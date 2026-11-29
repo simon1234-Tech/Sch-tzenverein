@@ -329,8 +329,12 @@
         } else {
           if (isSchankKioskMode()) {
             document.documentElement.classList.add('schank-kiosk-mode');
-            localStorage.setItem('kb_sv_member_name', 'Schankdienst (Tablet)');
-            localStorage.setItem('kbsv_member_name', 'Schankdienst (Tablet)');
+            var existingKioskName = String(localStorage.getItem('kb_sv_member_name') || localStorage.getItem('kbsv_member_name') || '').trim();
+            var resolvedKioskName = (existingKioskName && /\(Tablet\)$/i.test(existingKioskName))
+              ? existingKioskName
+              : 'Schankdienst (Tablet)';
+            localStorage.setItem('kb_sv_member_name', resolvedKioskName);
+            localStorage.setItem('kbsv_member_name', resolvedKioskName);
           }
           if (localStorage.getItem('kbsv_club_pin')) {
             document.documentElement.classList.add('kbsv-pre-unlocked');
@@ -397,11 +401,11 @@
             overflow: hidden;
             background-color: #7f1d1d;
             background-image:
-                linear-gradient(135deg, rgba(153, 27, 27, 0.84) 0%, rgba(127, 29, 29, 0.90) 60%, rgba(69, 10, 10, 0.94) 100%),
-                url('./berg.jpg');
-            background-size: cover;
-            background-position: center 35%;
-            background-repeat: no-repeat;
+                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
+            background-size: cover !important;
+            background-position: center 40% !important;
+            background-repeat: no-repeat !important;
             color: #ffffff;
             padding: 14px 16px 20px 16px;
             text-align: center;
@@ -748,6 +752,7 @@
             letter-spacing: 0.02em;
             line-height: 1.2;
             text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
             margin: 0;
         }
         .app-header p {
@@ -755,6 +760,7 @@
             font-size: 1.08rem;
             font-weight: 800;
             letter-spacing: 0.02em;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
             margin: 3px 0 0 0;
             opacity: 1;
         }
@@ -768,6 +774,79 @@
             opacity: 0.16;
             z-index: 0;
             display: block;
+        }
+        #app-header-seasonal-fx {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            display: none;
+        }
+        .header-snow-particle {
+            position: absolute;
+            top: -18px;
+            color: #ffffff;
+            opacity: 0.45;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            line-height: 1;
+            animation-name: headerSnowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: transform, opacity;
+        }
+        .header-sparkle-particle {
+            position: absolute;
+            bottom: -16px;
+            color: #fde047;
+            opacity: 0;
+            text-shadow: 0 0 6px rgba(253, 224, 71, 0.72);
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            line-height: 1;
+            animation-name: headerSparkle;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes headerSnowfall {
+            0% {
+                transform: translate3d(0, -10%, 0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.45;
+            }
+            86% {
+                opacity: 0.42;
+            }
+            100% {
+                transform: translate3d(14px, 165px, 0) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        @keyframes headerSparkle {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.55);
+                opacity: 0;
+            }
+            25% {
+                opacity: 0.72;
+            }
+            55% {
+                transform: translate3d(-8px, -68px, 0) scale(1.05);
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.32;
+            }
+            100% {
+                transform: translate3d(8px, -145px, 0) scale(0.45);
+                opacity: 0;
+            }
         }
 
         .page-content { display: none; }
@@ -3488,21 +3567,25 @@
         /* --- OBMANN-FARBWELTEN (ECHTZEIT-AKZENTE ÜBER CSS-VARIABLEN) --- */
         html[data-club-theme] .app-header {
             background-color: var(--app-primary-dark);
-            background-image: linear-gradient(180deg, var(--app-primary) 0%, var(--app-primary-dark) 100%);
-            background-image:
-                linear-gradient(135deg, color-mix(in srgb, var(--app-primary) 82%, transparent) 0%, color-mix(in srgb, var(--app-primary-dark) 90%, transparent) 60%, color-mix(in srgb, var(--app-primary-dark) 94%, #000000) 100%),
-                url('./berg.jpg');
-            background-size: cover;
-            background-position: center 35%;
-            background-repeat: no-repeat;
+            background-image: var(
+                --app-header-bg-image,
+                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80')
+            ) !important;
+            background-size: cover !important;
+            background-position: center 40% !important;
+            background-repeat: no-repeat !important;
             border-top-color: var(--app-accent);
             box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
         }
         html[data-club-theme="kaiser_bordeaux"] .app-header {
             background-color: #7f1d1d;
             background-image:
-                linear-gradient(135deg, rgba(153, 27, 27, 0.84) 0%, rgba(127, 29, 29, 0.90) 60%, rgba(69, 10, 10, 0.94) 100%),
-                url('./berg.jpg');
+                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
+            background-size: cover !important;
+            background-position: center 40% !important;
+            background-repeat: no-repeat !important;
         }
         html[data-club-theme] .app-header p {
             color: var(--app-accent);
@@ -3530,6 +3613,20 @@
         }
         html[data-club-theme] .chat-header-trigger-label {
             color: var(--app-primary-dark);
+        }
+        html[data-club-theme="montafoner_tannengruen"] .card-title,
+        html[data-club-theme="silvretta_schiefer"] .card-title,
+        html[data-club-theme="vorarlberg_festrot"] .card-title,
+        html[data-club-theme="festliches_nachtblau"] .card-title,
+        html[data-club-theme="christmas"] .card-title,
+        html[data-club-theme="newyear"] .card-title,
+        html[data-club-theme="montafoner_tannengruen"] .admin-glass-card-title,
+        html[data-club-theme="silvretta_schiefer"] .admin-glass-card-title,
+        html[data-club-theme="vorarlberg_festrot"] .admin-glass-card-title,
+        html[data-club-theme="festliches_nachtblau"] .admin-glass-card-title,
+        html[data-club-theme="christmas"] .admin-glass-card-title,
+        html[data-club-theme="newyear"] .admin-glass-card-title {
+            color: var(--app-primary) !important;
         }
         .admin-theme-grid {
             display: grid;
@@ -4725,6 +4822,75 @@
         body.schank-kiosk-mode #app-header-crest-btn.has-active-status {
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
             cursor: default !important;
+        }
+        #schank-kiosk-service-bar {
+            display: none;
+            background: #fefce8;
+            border: 2px solid #eab308;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-sizing: border-box;
+        }
+        body.schank-kiosk-mode:not(.app-locked) #schank-kiosk-service-bar {
+            display: block !important;
+        }
+        .schank-service-bar-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .schank-service-bar-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #713f12;
+            line-height: 1.25;
+        }
+        .schank-service-active-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #dcfce7;
+            color: #15803d;
+            border: 1.5px solid #86efac;
+            border-radius: 10px;
+            padding: 4px 10px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .schank-service-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .schank-service-chip {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #cbd5e1;
+            cursor: pointer;
+            touch-action: manipulation;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .schank-service-chip:active {
+            transform: scale(0.98);
+        }
+        .schank-service-chip.is-active {
+            background: #16a34a;
+            color: #ffffff;
+            border-color: #15803d;
+            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
         }
 
         /* --- JHV-DEMO-MODUS BANNER (EXKLUSIV FÜR OBMANN SIMON) --- */
@@ -5959,6 +6125,15 @@
         <div class="glass-card glass-card-blue">
             <div class="card-title" style="color: #2563eb;">🍻 Schankbuch & Preisliste</div>
 
+            <!-- SCHANK-TABLET: SCHNELLE SCHANKDIENST-AUSWAHL (NUR IM KIOSK-MODUS SICHTBAR) -->
+            <div id="schank-kiosk-service-bar" aria-label="Aktiver Schankdienst">
+                <div class="schank-service-bar-header">
+                    <span class="schank-service-bar-title">👤 Wer hat gerade Schankdienst?</span>
+                    <span id="schank-kiosk-service-active-label" class="schank-service-active-badge">Aktiv: Schankdienst (Allgemein)</span>
+                </div>
+                <div id="schank-kiosk-service-chips" class="schank-service-chips-wrap"></div>
+            </div>
+
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
                 <button type="button" id="tally-select-cash-btn" onclick="setTallyBillingMode('cash')" aria-pressed="true" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #166534; border-radius: 14px; padding: 14px 10px; font-weight: 800; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px;">
                     <span style="font-size: 0.96rem; line-height: 1.2;">💵 Bar-Abrechnung</span>
@@ -6642,9 +6817,6 @@
                             <div style="font-size: 0.94em; font-weight: 800;">
                                 Gesamt Firmen-Rechnungen: <span id="admin-tally-invoices-sum-value" style="font-size: 1.12em; color: #1d4ed8;">€ 0,00</span>
                             </div>
-                            <div id="admin-tally-invoices-tip-row" style="font-size: 0.84em; color: #a16207; font-weight: 800; margin-top: 2px;">
-                                Davon Trinkgeld: <span id="admin-tally-invoices-tip-value">€ 0,00</span>
-                            </div>
                             <div id="admin-tally-invoices-count" style="font-size: 0.78em; color: #1e40af; font-weight: 700; margin-top: 2px;">0 Rechnungen</div>
                         </div>
                     </div>
@@ -6667,6 +6839,13 @@
                                             Wähle eine der 8 Farbwelten aus – beim Speichern (<code>settings/theme</code>) wird das Design sofort in Echtzeit auf alle Mitglieder-Geräte übertragen.
                                         </p>
                                         <div id="admin-theme-tiles-grid" class="admin-theme-grid"></div>
+                                        <label for="admin-auto-seasonal-theme-toggle" style="display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 11px 12px; border-radius: 12px; background: #fefce8; border: 1.5px solid #fde047; cursor: pointer; touch-action: manipulation;">
+                                            <input type="checkbox" id="admin-auto-seasonal-theme-toggle" onchange="toggleAutoSeasonalTheme(this.checked)" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #14532d; flex-shrink: 0; cursor: pointer;">
+                                            <span style="display: flex; flex-direction: column; gap: 2px;">
+                                                <span style="font-size: 0.9rem; font-weight: 800; color: #713f12; line-height: 1.25;">🗓️ Weihnachten &amp; Silvester automatisch aktivieren</span>
+                                                <span style="font-size: 0.78rem; font-weight: 600; color: #854d0e; line-height: 1.35;">1.–26. Dez.: 🎄 Weihnachten &amp; Advent · 27. Dez.–6. Jän.: 🎆 Silvester &amp; Neujahr · ab 7. Jän.: Vereins-Standard</span>
+                                            </span>
+                                        </label>
                                         <button type="button" id="admin-theme-save-btn" onclick="saveClubAppTheme()" class="btn admin-btn-save btn-block" style="margin-top: 14px;">
                                             💾 Design für alle Mitglieder aktivieren
                                         </button>
@@ -8049,7 +8228,7 @@
         </div>
     </div>
 
-    <!-- GROßES PRÜF-POPUP FÜR FIRMEN- & FEIER-RECHNUNGEN MIT TRINKGELD -->
+    <!-- GROßES PRÜF-POPUP FÜR FIRMEN- & FEIER-RECHNUNGEN -->
     <div id="invoice-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-confirm-title">
         <div class="invoice-confirm-card modal-anim">
             <h3 id="invoice-confirm-title">🧾 Firmen- / Feier-Rechnung prüfen</h3>
@@ -8060,26 +8239,9 @@
             <div class="invoice-confirm-items-box">
                 <div class="invoice-confirm-items-header">Gebuchte Getränke &amp; Speisen</div>
                 <div id="invoice-confirm-items-list"></div>
-                <div class="invoice-confirm-subtotal-row">
-                    <span>Getränke-Summe:</span>
-                    <strong id="invoice-confirm-drinks-total">€ 0,00</strong>
-                </div>
-            </div>
-            <div class="bar-tip-box" style="background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 10px 12px; margin-top: 10px; margin-bottom: 0;">
-                <div class="bar-tip-header">
-                    <span class="bar-tip-label">💰 Trinkgeld (optional):</span>
-                    <strong id="invoice-tip-display">€ 0,00</strong>
-                </div>
-                <div class="bar-tip-quick-grid">
-                    <button type="button" class="bar-tip-btn is-selected" data-tip-mode="none" onclick="setInvoiceTip('none', this)">Keins (0 €)</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="add050" onclick="setInvoiceTip('add050', this)">+ 0,50 €</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="add100" onclick="setInvoiceTip('add100', this)">+ 1,00 €</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="roundup" onclick="setInvoiceTip('roundup', this)">Aufrunden</button>
-                </div>
-                <input type="number" id="invoice-tip-custom-input" class="bar-tip-custom-input" inputmode="decimal" min="0" step="0.50" placeholder="Oder eigenes Trinkgeld in € eintippen..." oninput="onInvoiceTipCustomInput()" onchange="onInvoiceTipCustomInput()" aria-label="Eigenes Trinkgeld für Rechnung in Euro">
             </div>
             <div class="invoice-confirm-grand-box">
-                <span class="invoice-confirm-grand-label">Rechnungs-Gesamtsumme inkl. Trinkgeld:</span>
+                <span class="invoice-confirm-grand-label">Rechnungs-Gesamtbetrag:</span>
                 <strong id="invoice-confirm-grand-total">€ 0,00</strong>
             </div>
             <div class="invoice-confirm-actions">
@@ -8493,72 +8655,6 @@
 
         let _invoiceConfirmActive = null;
 
-        function _updateInvoiceTipUI(activeMode = 'none', syncCustomInput = true) {
-            const tipDisplayEl = document.getElementById('invoice-tip-display');
-            const customInputEl = document.getElementById('invoice-tip-custom-input');
-            const grandTotalEl = document.getElementById('invoice-confirm-grand-total');
-            const drinksTotal = (_invoiceConfirmActive && Number.isFinite(_invoiceConfirmActive.total))
-                ? Math.round(_invoiceConfirmActive.total * 100) / 100
-                : 0;
-            const tipVal = (_invoiceConfirmActive && Number.isFinite(_invoiceConfirmActive.tip) && _invoiceConfirmActive.tip > 0)
-                ? Math.round(_invoiceConfirmActive.tip * 100) / 100
-                : 0;
-            const grandTotal = Math.round((drinksTotal + tipVal) * 100) / 100;
-
-            if (tipDisplayEl) {
-                tipDisplayEl.textContent = `€ ${_formatEuroAT(tipVal)}`;
-            }
-            if (syncCustomInput && customInputEl) {
-                customInputEl.value = tipVal > 0 ? tipVal.toFixed(2) : '';
-            }
-            if (grandTotalEl) {
-                grandTotalEl.textContent = `€ ${_formatEuroAT(grandTotal)}`;
-            }
-            const resolvedMode = tipVal <= 0 ? 'none' : activeMode;
-            document.querySelectorAll('#invoice-confirm-modal .bar-tip-btn').forEach(btn => {
-                const mode = btn.getAttribute('data-tip-mode') || '';
-                btn.classList.toggle('is-selected', mode === resolvedMode);
-            });
-        }
-
-        function setInvoiceTip(mode, btnEl) {
-            if (!_invoiceConfirmActive) return;
-            const totalAmount = Number.isFinite(_invoiceConfirmActive.total) ? _invoiceConfirmActive.total : 0;
-            const currentTipCents = Number.isFinite(_invoiceConfirmActive.tip) && _invoiceConfirmActive.tip > 0
-                ? Math.round(_invoiceConfirmActive.tip * 100)
-                : 0;
-            let nextTipCents = 0;
-
-            if (mode === 'none') {
-                nextTipCents = 0;
-            } else if (mode === 'add050') {
-                nextTipCents = currentTipCents + 50;
-            } else if (mode === 'add100') {
-                nextTipCents = currentTipCents + 100;
-            } else if (mode === 'roundup') {
-                const totalCents = Math.round(totalAmount * 100);
-                const rem = totalCents % 100;
-                nextTipCents = rem === 0 ? 100 : (100 - rem);
-            } else {
-                nextTipCents = currentTipCents;
-            }
-
-            _invoiceConfirmActive.tip = Math.max(0, Math.round(nextTipCents)) / 100;
-            _updateInvoiceTipUI(mode, true);
-        }
-
-        function onInvoiceTipCustomInput() {
-            if (!_invoiceConfirmActive) return;
-            const customInputEl = document.getElementById('invoice-tip-custom-input');
-            const rawVal = customInputEl ? String(customInputEl.value == null ? '' : customInputEl.value).trim().replace(',', '.') : '';
-            const parsed = rawVal ? parseFloat(rawVal) : 0;
-            const cleanTip = (Number.isFinite(parsed) && parsed > 0)
-                ? Math.round(parsed * 100) / 100
-                : 0;
-            _invoiceConfirmActive.tip = cleanTip;
-            _updateInvoiceTipUI(cleanTip > 0 ? 'custom' : 'none', false);
-        }
-
         function closeInvoiceConfirm(confirmed) {
             const modal = document.getElementById('invoice-confirm-modal');
             if (modal) {
@@ -8569,11 +8665,8 @@
             const current = _invoiceConfirmActive;
             _invoiceConfirmActive = null;
             if (current && typeof current.resolve === 'function') {
-                const selectedTip = (Number.isFinite(current.tip) && current.tip > 0)
-                    ? Number(current.tip.toFixed(2))
-                    : 0;
                 try {
-                    current.resolve(confirmed ? { confirmed: true, tip: selectedTip } : false);
+                    current.resolve(Boolean(confirmed));
                 } catch (e) {}
             }
         }
@@ -8583,13 +8676,12 @@
             const nameEl = document.getElementById('invoice-confirm-recipient-name');
             const metaEl = document.getElementById('invoice-confirm-recipient-meta');
             const itemsListEl = document.getElementById('invoice-confirm-items-list');
-            const drinksTotalEl = document.getElementById('invoice-confirm-drinks-total');
-            const tipCustomInput = document.getElementById('invoice-tip-custom-input');
+            const grandTotalEl = document.getElementById('invoice-confirm-grand-total');
             const okBtn = document.getElementById('invoice-confirm-ok');
 
             const safeTotal = Number.isFinite(Number(total)) ? Math.round(Number(total) * 100) / 100 : 0;
 
-            if (!modal || !nameEl || !itemsListEl || !drinksTotalEl) {
+            if (!modal || !nameEl || !itemsListEl || !grandTotalEl) {
                 return showClubConfirm({
                     icon: '🧾',
                     tone: 'invoice',
@@ -8636,12 +8728,10 @@
                 `;
             }).join('');
 
-            drinksTotalEl.textContent = `€ ${_formatEuroAT(safeTotal)}`;
-            if (tipCustomInput) tipCustomInput.value = '';
+            grandTotalEl.textContent = `€ ${_formatEuroAT(safeTotal)}`;
 
             return new Promise((resolve) => {
-                _invoiceConfirmActive = { total: safeTotal, tip: 0, resolve };
-                _updateInvoiceTipUI('none', true);
+                _invoiceConfirmActive = { total: safeTotal, resolve };
                 try { if (document.body) document.body.classList.add('invoice-confirm-open'); } catch (e) {}
                 modal.style.display = 'flex';
                 modal.style.pointerEvents = 'auto';
@@ -8662,8 +8752,6 @@
             window.updateBarCashChangeDisplay = updateBarCashChangeDisplay;
             window.openInvoiceConfirm = openInvoiceConfirm;
             window.closeInvoiceConfirm = closeInvoiceConfirm;
-            window.setInvoiceTip = setInvoiceTip;
-            window.onInvoiceTipCustomInput = onInvoiceTipCustomInput;
             window.alert = function(msg) {
                 const text = String(msg == null ? '' : msg);
                 const isAccessDenied = /⛔|zugriff verweigert|nur obmann|nur berechtigte|geschützt/i.test(text);
@@ -8820,19 +8908,110 @@
 
         const SCHANK_KIOSK_STORAGE_KEY = 'kb_sv_kiosk_schank';
         const SCHANK_KIOSK_MEMBER_NAME = 'Schankdienst (Tablet)';
+        const SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL = 'Schankdienst (Allgemein)';
         let schankKioskExitPromptOpen = false;
+
+        function getActiveSchankKioskMemberName() {
+            let stored = '';
+            try {
+                stored = String(localStorage.getItem('kb_sv_member_name') || localStorage.getItem('kbsv_member_name') || '').trim();
+            } catch (e) {}
+            if (stored && /\(Tablet\)$/i.test(stored)) {
+                return stored;
+            }
+            return SCHANK_KIOSK_MEMBER_NAME;
+        }
+
+        function getActiveSchankKioskDisplayName() {
+            const full = getActiveSchankKioskMemberName();
+            if (!full || full === SCHANK_KIOSK_MEMBER_NAME) {
+                return SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL;
+            }
+            const stripped = full.replace(/\s*\(Tablet\)$/i, '').trim();
+            if (!stripped || stripped.toLowerCase() === 'schankdienst' || stripped === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL) {
+                return SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL;
+            }
+            return stripped;
+        }
 
         function ensureSchankKioskIdentity() {
             if (!isSchankKioskMode()) return;
-            try { localStorage.setItem('kb_sv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
-            try { localStorage.setItem('kbsv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
+            const resolvedName = getActiveSchankKioskMemberName();
+            try { localStorage.setItem('kb_sv_member_name', resolvedName); } catch (e) {}
+            try { localStorage.setItem('kbsv_member_name', resolvedName); } catch (e) {}
         }
+
+        function selectSchankKioskServiceMember(memberName) {
+            if (!isSchankKioskMode()) return;
+            const clean = String(memberName || '').trim();
+            const isDefaultGeneral = !clean || clean === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL || clean.toLowerCase() === 'schankdienst';
+            const storedValue = isDefaultGeneral ? SCHANK_KIOSK_MEMBER_NAME : `${clean} (Tablet)`;
+            try { localStorage.setItem('kb_sv_member_name', storedValue); } catch (e) {}
+            try { localStorage.setItem('kbsv_member_name', storedValue); } catch (e) {}
+            renderSchankKioskServiceBar();
+        }
+
+        function renderSchankKioskServiceBar() {
+            const barEl = document.getElementById('schank-kiosk-service-bar');
+            const chipsEl = document.getElementById('schank-kiosk-service-chips');
+            const activeLabelEl = document.getElementById('schank-kiosk-service-active-label');
+            if (!barEl || !chipsEl) return;
+            if (!isSchankKioskMode()) {
+                barEl.style.display = 'none';
+                return;
+            }
+            ensureSchankKioskIdentity();
+            const activeDisplayName = getActiveSchankKioskDisplayName();
+            if (activeLabelEl) {
+                activeLabelEl.textContent = `Aktiv: ${activeDisplayName}`;
+            }
+
+            let rawList = [];
+            if (typeof officialBarMembers !== 'undefined' && Array.isArray(officialBarMembers)) {
+                rawList = officialBarMembers;
+            } else if (typeof officialActiveMembers !== 'undefined' && Array.isArray(officialActiveMembers) && officialActiveMembers.length > 0) {
+                rawList = officialActiveMembers;
+            } else if (typeof DEFAULT_ACTIVE_MEMBERS !== 'undefined' && Array.isArray(DEFAULT_ACTIVE_MEMBERS)) {
+                rawList = DEFAULT_ACTIVE_MEMBERS;
+            }
+
+            const seen = new Set();
+            const memberNames = [];
+            rawList.forEach(name => {
+                const clean = String(name || '').trim();
+                if (!clean) return;
+                const key = clean.toLowerCase();
+                if (key === 'schankdienst' || key === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL.toLowerCase() || seen.has(key)) return;
+                seen.add(key);
+                memberNames.push(clean);
+            });
+            memberNames.push(SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL);
+
+            chipsEl.innerHTML = '';
+            memberNames.forEach(label => {
+                const isSelected = label.toLowerCase() === activeDisplayName.toLowerCase();
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'schank-service-chip' + (isSelected ? ' is-active' : '');
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                btn.dataset.memberName = label;
+                btn.textContent = label;
+                btn.addEventListener('click', () => {
+                    selectSchankKioskServiceMember(label);
+                });
+                chipsEl.appendChild(btn);
+            });
+        }
+
+        window.selectSchankKioskServiceMember = selectSchankKioskServiceMember;
+        window.renderSchankKioskServiceBar = renderSchankKioskServiceBar;
 
         function applySchankKioskMode() {
             if (!isSchankKioskMode()) return;
             ensureSchankKioskIdentity();
             try { document.documentElement.classList.add('schank-kiosk-mode'); } catch (e) {}
             try { if (document.body) document.body.classList.add('schank-kiosk-mode'); } catch (e) {}
+            try { renderSchankKioskServiceBar(); } catch (e) {}
             try { if (typeof closeMemberNameSetupModal === 'function') closeMemberNameSetupModal(); } catch (e) {}
             try { if (typeof closeChatDrawer === 'function') closeChatDrawer(); } catch (e) {}
             if (document.body && !document.body.classList.contains('app-locked')) {
@@ -9546,7 +9725,7 @@
             }
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
-                return SCHANK_KIOSK_MEMBER_NAME;
+                return getActiveSchankKioskMemberName();
             }
             const recognizedBoard = isRecognizedBoardDevice();
             let stored = '';
@@ -10311,6 +10490,7 @@
             try { if (typeof renderChairmanMembersManager === 'function') renderChairmanMembersManager(); } catch(e) {}
             try { updateMemberNavigationMode(); } catch(e) {}
             try { updateAdminTabVisibility(); } catch(e) {}
+            try { if (typeof renderSchankKioskServiceBar === 'function') renderSchankKioskServiceBar(); } catch(e) {}
         }
 
         async function loadMembersFromFirestore() {
@@ -16546,7 +16726,7 @@
         function getBarServiceMemberName() {
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
-                return SCHANK_KIOSK_MEMBER_NAME;
+                return getActiveSchankKioskMemberName();
             }
             try {
                 return String(localStorage.getItem('kbsv_member_name') || localStorage.getItem('kb_sv_member_name') || '').trim() || 'Unbekannt';
@@ -16627,6 +16807,7 @@
                 time: timeStr,
                 dateTime: `${dateStr} ${timeStr}`,
                 tabName: saleTabName,
+                bookedBy: currentMemberName,
                 openedBy: tabOpenedBy,
                 cashier: currentMemberName,
                 items: itemsArray,
@@ -16720,12 +16901,11 @@
                 itemsArray: itemsArray,
                 total: total
             });
-            const confirmedInvoice = !!(invoiceConfirmResult && (invoiceConfirmResult === true || invoiceConfirmResult.confirmed));
+            const confirmedInvoice = Boolean(invoiceConfirmResult);
             if (!confirmedInvoice) return;
-            const selectedInvoiceTip = (invoiceConfirmResult && typeof invoiceConfirmResult === 'object' && Number.isFinite(Number(invoiceConfirmResult.tip)) && Number(invoiceConfirmResult.tip) > 0)
-                ? Number(Number(invoiceConfirmResult.tip).toFixed(2))
-                : 0;
 
+            const currentMemberName = getBarServiceMemberName();
+            const tabOpenedBy = String(activeTab && activeTab.openedBy ? activeTab.openedBy : currentMemberName).trim() || currentMemberName;
             const todayStr = new Date().toISOString().slice(0,10).replace(/-/g,'');
             const invoiceObj = {
                 invoiceNum: "RE-" + new Date().getFullYear() + "-" + todayStr.slice(4) + "-" + Math.floor(10 + Math.random() * 90),
@@ -16734,8 +16914,10 @@
                 recipientAttn: clientAttn,
                 recipientAddress: clientAddress,
                 recipientZipCity: clientZipCity,
+                bookedBy: currentMemberName,
+                openedBy: tabOpenedBy,
+                cashier: currentMemberName,
                 total: total,
-                tip: Number(selectedInvoiceTip.toFixed(2)),
                 items: itemsArray,
                 type: 'rechnung',
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -16760,24 +16942,15 @@
                     loadInvoices();
                 }
 
-                const grandTotal = Math.round((total + selectedInvoiceTip) * 100) / 100;
-                const amountText = grandTotal.toFixed(2).replace('.', ',');
-                const tipFeedbackSuffix = selectedInvoiceTip > 0
-                    ? ` inkl. € ${selectedInvoiceTip.toFixed(2).replace('.', ',')} Trinkgeld`
-                    : '';
-                showSchankbuchFeedback(`Firmen- / Feier-Rechnung (€ ${amountText}${tipFeedbackSuffix}) gespeichert!`);
-
-                const tipInfoBadgeHtml = selectedInvoiceTip > 0
-                    ? `<div style="margin: 2px 0 8px 0;"><span style="display: inline-block; background: #fefce8; color: #a16207; border: 1.5px solid #fde047; border-radius: 10px; padding: 3px 10px; font-size: 0.9rem; font-weight: 800;">+ € ${selectedInvoiceTip.toFixed(2).replace('.', ',')} Trinkgeld enthalten</span></div>`
-                    : '';
+                const amountText = total.toFixed(2).replace('.', ',');
+                showSchankbuchFeedback(`Firmen- / Feier-Rechnung (€ ${amountText}) gespeichert!`);
 
                 const downloadPdf = await showClubConfirm({
                     icon: '🧾',
                     tone: 'invoice',
                     title: `Rechnung ${invoiceObj.invoiceNum} gespeichert!`,
                     htmlMessage: `Empfänger: <strong style="color: #0f172a;">${escapeHtml(clientName)}</strong><br>`
-                        + `<span style="display: inline-block; margin: 10px 0 6px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.52rem; font-weight: 900; color: #1d4ed8;">€ ${amountText}</span>`
-                        + tipInfoBadgeHtml
+                        + `<span style="display: inline-block; margin: 10px 0 6px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.52rem; font-weight: 900; color: #1d4ed8;">€ ${amountText}</span><br>`
                         + `Möchtest du das Rechnungs-PDF jetzt direkt herunterladen?`,
                     okText: '📄 Ja, PDF laden',
                     cancelText: '✕ Schließen',
@@ -16839,14 +17012,20 @@
                     const dateDisplay = sale.dateTime || sale.date || '';
 
                     const tabBaseName = sale.tabName || DEFAULT_BAR_TAB_NAME;
+                    const bookedByStr = String(sale.bookedBy || sale.cashier || sale.openedBy || '').trim();
                     const openedByStr = String(sale.openedBy || '').trim();
-                    const cashierStr = String(sale.cashier || '').trim();
-                    const serviceText = formatCashSaleServiceText(openedByStr, cashierStr);
+                    const cashierStr = String(sale.cashier || bookedByStr || '').trim();
+                    const bookedByDetailText = bookedByStr
+                        ? (openedByStr && openedByStr !== bookedByStr
+                            ? `${bookedByStr} (Deckel: ${openedByStr})`
+                            : bookedByStr)
+                        : '';
 
                     list.push({
                         id: doc.id,
                         dateDisplay,
                         tabName: tabBaseName,
+                        bookedBy: bookedByStr,
                         openedBy: openedByStr,
                         cashier: cashierStr,
                         itemsSummary,
@@ -16859,8 +17038,8 @@
                     const tipBadgeHtml = tipNum > 0
                         ? `<span style="display: inline-block; background: #fefce8; color: #a16207; border: 1px solid #fde047; border-radius: 7px; padding: 1px 6px; font-size: 0.72em; font-weight: 800; white-space: nowrap; margin-top: 2px;">+ € ${tipNum.toFixed(2).replace('.', ',')} Trinkgeld</span>`
                         : '';
-                    const serviceBadgeHtml = serviceText
-                        ? ` <span style="color: #64748b; font-size: 0.85em; font-weight: 600;">(${escapeHtml(serviceText)})</span>`
+                    const bookedByLineHtml = bookedByDetailText
+                        ? `<div style="color: #475569; font-size: 0.78em; font-weight: 700; margin-top: 3px;">👤 Gebucht von: ${escapeHtml(bookedByDetailText)}</div>`
                         : '';
                     const isChairman = (typeof isChairmanSimonLoggedIn === 'function') && isChairmanSimonLoggedIn();
                     const cashActionsHtml = isChairman ? `
@@ -16876,13 +17055,14 @@
                                     <div style="min-width: 0; font-size: 0.96em; color: #0f172a;">
                                         <span style="display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">💵 BAR</span><span style="color: #64748b; font-size: 0.88em; font-weight: 600;">${escapeHtml(dateDisplay || '–')}</span>
                                         <span style="color: #cbd5e1; margin: 0 4px;">|</span>
-                                        <strong style="color: #0f172a;">${escapeHtml(tabBaseName)}</strong>${serviceBadgeHtml}
+                                        <strong style="color: #0f172a;">${escapeHtml(tabBaseName)}</strong>
                                     </div>
                                     <div style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0;">
                                         <span style="color: #15803d; font-weight: 800; font-size: 1.02em; white-space: nowrap;">€ ${amountStr}</span>
                                         ${tipBadgeHtml}
                                     </div>
                                 </div>
+                                ${bookedByLineHtml}
                                 ${itemsSummary ? `<div style="color: #475569; font-size: 0.78em; margin-top: 3px; line-height: 1.35;">${escapeHtml(itemsSummary)}</div>` : ''}
                             </div>
                             ${cashActionsHtml}
@@ -17174,7 +17354,6 @@
             if (!getAdminAuthUser()) return;
             const container = document.getElementById('admin-tally-history-list');
             const sumEl = document.getElementById('admin-tally-invoices-sum-value');
-            const tipSumEl = document.getElementById('admin-tally-invoices-tip-value');
             const countEl = document.getElementById('admin-tally-invoices-count');
             if (!container) return;
             try {
@@ -17183,7 +17362,6 @@
                 window.invoicesMap = {};
                 let invoiceCount = 0;
                 let totalInvoicesSum = 0;
-                let totalInvoicesTipSum = 0;
 
                 snapshot.forEach(doc => {
                     const inv = doc.data() || {};
@@ -17197,20 +17375,12 @@
                     }
                     const totalNum = isNaN(rawTotal) ? 0 : Math.round(Number(rawTotal) * 100) / 100;
 
-                    let rawTip = inv.tip;
-                    if (typeof rawTip === 'string') {
-                        rawTip = parseFloat(rawTip.replace('€', '').replace(',', '.').trim());
-                    }
-                    const tipNum = (Number.isFinite(Number(rawTip)) && Number(rawTip) > 0)
-                        ? Math.round(Number(rawTip) * 100) / 100
-                        : 0;
-
-                    totalInvoicesTipSum = Math.round((totalInvoicesTipSum + tipNum) * 100) / 100;
-                    totalInvoicesSum = Math.round((totalInvoicesSum + totalNum + tipNum) * 100) / 100;
+                    totalInvoicesSum = Math.round((totalInvoicesSum + totalNum) * 100) / 100;
 
                     const amountStr = totalNum.toFixed(2).replace('.', ',');
-                    const tipBadgeHtml = tipNum > 0
-                        ? `<span style="display: inline-block; background: #fefce8; color: #a16207; border: 1px solid #fde047; border-radius: 7px; padding: 1px 6px; font-size: 0.72em; font-weight: 800; white-space: nowrap; margin-left: 6px;">+ € ${tipNum.toFixed(2).replace('.', ',')} Trinkgeld</span>`
+                    const invoiceBookedByStr = String(inv.bookedBy || inv.cashier || inv.openedBy || '').trim();
+                    const invoiceBookedByHtml = invoiceBookedByStr
+                        ? `<div style="color: #475569; font-size: 0.78em; font-weight: 700; margin-top: 3px;">👤 Gebucht von: ${escapeHtml(invoiceBookedByStr)}</div>`
                         : '';
 
                     const safeDocId = escapeHtml(doc.id);
@@ -17223,7 +17393,8 @@
                         <div class="admin-list-row">
                             <div style="flex:1; min-width:0;">
                                 <span style="display: inline-block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">🧾 RECHNUNG</span><strong style="color:#0f172a;">${escapeHtml(inv.invoiceNum || 'RE')}</strong> – <span style="color:#334155;">${escapeHtml(inv.recipientName || 'Kunde')}</span><br>
-                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span>${tipBadgeHtml} <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
+                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span> <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
+                                ${invoiceBookedByHtml}
                             </div>
                             <div style="display: flex; gap: 5px; flex-shrink: 0;">
                                 <button type="button" class="btn admin-btn-edit" style="padding: 6px 9px !important; font-size: 0.78em !important;" data-doc-id="${safeDocId}" onclick="viewInvoiceModal(this.dataset.docId)" title="Rechnung Ansehen">👁️</button>
@@ -17235,7 +17406,6 @@
                 });
 
                 if (sumEl) sumEl.innerText = '€ ' + totalInvoicesSum.toFixed(2).replace('.', ',');
-                if (tipSumEl) tipSumEl.innerText = '€ ' + totalInvoicesTipSum.toFixed(2).replace('.', ',');
                 if (countEl) countEl.innerText = `${invoiceCount} ${invoiceCount === 1 ? 'Rechnung' : 'Rechnungen'}`;
 
                 if (invoiceCount === 0) {
@@ -17256,15 +17426,7 @@
             });
 
             const drinksTotal = Math.round(Number(inv.total || 0) * 100) / 100;
-            const tipNum = (Number.isFinite(Number(inv.tip)) && Number(inv.tip) > 0)
-                ? Math.round(Number(inv.tip) * 100) / 100
-                : 0;
-            const grandTotal = Math.round((drinksTotal + tipNum) * 100) / 100;
-            const totalsHtml = tipNum > 0
-                ? `<div style="display:flex; justify-content:space-between; padding:7px 0 4px 0; font-weight:700; font-size:0.9em; margin-top:6px; border-top:1.5px solid #cbd5e1; color:#334155;"><span>Getränke-Zwischensumme</span><span>€ ${drinksTotal.toFixed(2).replace('.', ',')}</span></div>`
-                    + `<div style="display:flex; justify-content:space-between; padding:4px 0; font-weight:800; font-size:0.9em; color:#a16207;"><span>+ Trinkgeld (freiwillig):</span><span>€ ${tipNum.toFixed(2).replace('.', ',')}</span></div>`
-                    + `<div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:4px; border-top:2px solid #b91c1c;"><span>Rechnungsbetrag gesamt:</span><span style="color:#b91c1c;">€ ${grandTotal.toFixed(2).replace('.', ',')}</span></div>`
-                : `<div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:6px; border-top:2px solid #b91c1c;"><span>Gesamtbetrag</span><span style="color:#b91c1c;">${drinksTotal.toFixed(2).replace('.', ',')} €</span></div>`;
+            const totalsHtml = `<div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:6px; border-top:2px solid #b91c1c;"><span>Gesamtbetrag</span><span style="color:#b91c1c;">${drinksTotal.toFixed(2).replace('.', ',')} €</span></div>`;
 
             const safeInvoiceNum = escapeHtml(inv.invoiceNum || '');
             let invoiceDateStr = String(inv.date || '').trim();
@@ -17375,31 +17537,13 @@
             ]);
 
             const drinksTotal = Math.round(parseFloat(invoiceData.total || 0) * 100) / 100;
-            let rawPdfTip = invoiceData.tip;
-            if (typeof rawPdfTip === 'string') {
-                rawPdfTip = parseFloat(rawPdfTip.replace('€', '').replace(',', '.').trim());
-            }
-            const pdfTipNum = (Number.isFinite(Number(rawPdfTip)) && Number(rawPdfTip) > 0)
-                ? Math.round(Number(rawPdfTip) * 100) / 100
-                : 0;
-            const pdfGrandTotal = Math.round((drinksTotal + pdfTipNum) * 100) / 100;
-
-            const summaryRows = pdfTipNum > 0
-                ? [
-                    [{ content: 'Getränke-Zwischensumme', styles: { fontStyle: 'bold' } }, { content: `€ ${drinksTotal.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold' } }],
-                    [{ content: '+ Trinkgeld (freiwillig):', styles: { fontStyle: 'normal', textColor: [161, 98, 7] } }, { content: `€ ${pdfTipNum.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold', textColor: [161, 98, 7] } }],
-                    [{ content: 'Rechnungsbetrag gesamt:', styles: { fontStyle: 'bold' } }, { content: `€ ${pdfGrandTotal.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold' } }]
-                ]
-                : [
-                    [{ content: 'Gesamtbetrag', styles: { fontStyle: 'bold' } }, { content: `${drinksTotal.toFixed(2).replace('.', ',')} €`, styles: { fontStyle: 'bold' } }]
-                ];
 
             doc.autoTable({
                 startY: 76,
                 head: [['Leistung', 'Betrag']],
                 body: [
                     ...tableBody,
-                    ...summaryRows
+                    [{ content: 'Gesamtbetrag', styles: { fontStyle: 'bold' } }, { content: `${drinksTotal.toFixed(2).replace('.', ',')} €`, styles: { fontStyle: 'bold' } }]
                 ],
                 theme: 'striped',
                 headStyles: { fillColor: [185, 28, 28], textColor: [255, 255, 255], fontStyle: 'bold' },
@@ -17424,7 +17568,7 @@
 
             doc.setFont("helvetica", "normal");
             doc.setFontSize(8.5);
-            doc.text(`Bitte überweisen Sie den Rechnungsbetrag von ${pdfGrandTotal.toFixed(2).replace('.', ',')} € innerhalb von 14 Tagen ohne Abzug auf unser Vereinskonto:`, 14, finalY + 5);
+            doc.text(`Bitte überweisen Sie den Rechnungsbetrag von ${drinksTotal.toFixed(2).replace('.', ',')} € innerhalb von 14 Tagen ohne Abzug auf unser Vereinskonto:`, 14, finalY + 5);
             
             doc.setFont("helvetica", "bold"); doc.text("IBAN:", 14, finalY + 12);
             doc.setFont("helvetica", "normal"); doc.text("AT86 3746 8000 0451 3511", 30, finalY + 12);
@@ -18622,27 +18766,231 @@
                 dark: '#3b0764',
                 primary: '#6d28d9',
                 accent: '#eab308'
+            },
+            montafoner_tannengruen: {
+                id: 'montafoner_tannengruen',
+                name: '🌲 Montafoner Tannengrün & Gold',
+                subtitle: 'Montafon',
+                dark: '#052e16',
+                primary: '#14532d',
+                accent: '#eab308',
+                headerGradient: 'linear-gradient(135deg, rgba(20, 83, 45, 0.80) 0%, rgba(5, 46, 22, 0.90) 100%)'
+            },
+            silvretta_schiefer: {
+                id: 'silvretta_schiefer',
+                name: '⛰️ Silvretta Schiefer & Messing',
+                subtitle: 'Silvretta',
+                dark: '#0f172a',
+                primary: '#1e293b',
+                accent: '#d97706',
+                headerGradient: 'linear-gradient(135deg, rgba(30, 41, 59, 0.80) 0%, rgba(15, 23, 42, 0.92) 100%)'
+            },
+            vorarlberg_festrot: {
+                id: 'vorarlberg_festrot',
+                name: '🇦🇹 Vorarlberg Fest-Rot & Gold',
+                subtitle: 'Vorarlberg',
+                dark: '#7f1d1d',
+                primary: '#b91c1c',
+                accent: '#facc15',
+                headerGradient: 'linear-gradient(135deg, rgba(185, 28, 28, 0.78) 0%, rgba(127, 29, 29, 0.88) 100%)'
+            },
+            festliches_nachtblau: {
+                id: 'festliches_nachtblau',
+                name: '🌌 Festliches Nachtblau & Champagner',
+                subtitle: 'Festlich',
+                dark: '#0f172a',
+                primary: '#1e3a8a',
+                accent: '#fde047',
+                headerGradient: 'linear-gradient(135deg, rgba(30, 58, 138, 0.80) 0%, rgba(15, 23, 42, 0.92) 100%)'
+            },
+            christmas: {
+                id: 'christmas',
+                name: '🎄 Weihnachten & Advent',
+                subtitle: 'Festtage',
+                dark: '#7f1d1d',
+                primary: '#14532d',
+                accent: '#facc15',
+                headerGradient: 'linear-gradient(135deg, rgba(20, 83, 45, 0.82) 0%, rgba(127, 29, 29, 0.86) 100%)',
+                seasonalFx: 'snow'
+            },
+            newyear: {
+                id: 'newyear',
+                name: '🎆 Silvester & Neujahr',
+                subtitle: 'Jahreswechsel',
+                dark: '#0f172a',
+                primary: '#1e3a8a',
+                accent: '#fde047',
+                headerGradient: 'linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 58, 138, 0.84) 55%, rgba(120, 53, 15, 0.82) 100%)',
+                seasonalFx: 'sparkle'
             }
         };
 
         let clubThemeUnsubscribe = null;
         let currentSavedClubThemeId = 'schuetzen_gruen';
         let selectedAdminThemeId = 'schuetzen_gruen';
+        let autoSeasonalThemeEnabled = false;
+        let manualThemeOverrideDate = '';
+
+        const CLUB_HEADER_MOUNTAIN_BG_URL = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80';
+
+        function getLocalDateIsoKey(dateObj) {
+            const d = dateObj instanceof Date ? dateObj : new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getSeasonalThemeForDate(dateObj) {
+            const d = dateObj instanceof Date ? dateObj : new Date();
+            const month = d.getMonth() + 1;
+            const day = d.getDate();
+            if (month === 12 && day >= 1 && day <= 26) {
+                return 'christmas';
+            }
+            if ((month === 12 && day >= 27) || (month === 1 && day <= 6)) {
+                return 'newyear';
+            }
+            return null;
+        }
+
+        function resolveEffectiveClubThemeId(savedThemeId, autoSeasonal, overrideDate, dateObj) {
+            const fallbackId = (savedThemeId && CLUB_APP_THEMES[savedThemeId]) ? savedThemeId : 'schuetzen_gruen';
+            const todayKey = getLocalDateIsoKey(dateObj);
+            if (Boolean(autoSeasonal) && String(overrideDate || '').trim() !== todayKey) {
+                const seasonalId = getSeasonalThemeForDate(dateObj);
+                if (seasonalId && CLUB_APP_THEMES[seasonalId]) {
+                    return seasonalId;
+                }
+            }
+            return fallbackId;
+        }
+
+        function hexColorToRgbParts(hexColor) {
+            const clean = String(hexColor || '').trim().replace(/^#/, '');
+            const full = clean.length === 3
+                ? clean.split('').map(c => c + c).join('')
+                : clean;
+            if (!/^[0-9a-fA-F]{6}$/.test(full)) {
+                return { r: 127, g: 29, b: 29 };
+            }
+            return {
+                r: parseInt(full.slice(0, 2), 16),
+                g: parseInt(full.slice(2, 4), 16),
+                b: parseInt(full.slice(4, 6), 16)
+            };
+        }
+
+        function buildClubHeaderBackgroundImage(theme) {
+            if (theme && typeof theme.headerGradient === 'string' && theme.headerGradient.trim()) {
+                return `${theme.headerGradient.trim()}, url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+            }
+            if (!theme || theme.id === 'kaiser_bordeaux') {
+                return `linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+            }
+            const p = hexColorToRgbParts(theme.primary);
+            const d = hexColorToRgbParts(theme.dark);
+            const deepR = Math.max(0, Math.round(d.r * 0.65));
+            const deepG = Math.max(0, Math.round(d.g * 0.65));
+            const deepB = Math.max(0, Math.round(d.b * 0.65));
+            return `linear-gradient(135deg, rgba(${p.r}, ${p.g}, ${p.b}, 0.76) 0%, rgba(${d.r}, ${d.g}, ${d.b}, 0.82) 55%, rgba(${deepR}, ${deepG}, ${deepB}, 0.88) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+        }
+
+        function renderHeaderSeasonalEffect(themeId) {
+            const headerEl = document.querySelector('.app-header');
+            if (!headerEl) return;
+            let fxLayer = document.getElementById('app-header-seasonal-fx');
+            const theme = CLUB_APP_THEMES[themeId];
+            const fxType = theme && theme.seasonalFx ? theme.seasonalFx : '';
+
+            if (!fxType) {
+                if (fxLayer) {
+                    fxLayer.innerHTML = '';
+                    fxLayer.style.display = 'none';
+                    fxLayer.dataset.fxType = '';
+                }
+                return;
+            }
+
+            if (!fxLayer) {
+                fxLayer = document.createElement('div');
+                fxLayer.id = 'app-header-seasonal-fx';
+                fxLayer.setAttribute('aria-hidden', 'true');
+                if (headerEl.firstChild) {
+                    headerEl.insertBefore(fxLayer, headerEl.firstChild);
+                } else {
+                    headerEl.appendChild(fxLayer);
+                }
+            }
+
+            if (fxLayer.dataset.fxType === fxType && fxLayer.children && fxLayer.children.length === 14) {
+                fxLayer.style.display = 'block';
+                return;
+            }
+
+            fxLayer.innerHTML = '';
+            fxLayer.dataset.fxType = fxType;
+            fxLayer.style.display = 'block';
+
+            const particleCount = 14;
+            for (let i = 0; i < particleCount; i++) {
+                const span = document.createElement('span');
+                const leftPct = Math.round((4 + (i * 92) / (particleCount - 1) + ((i % 3) - 1) * 1.8) * 10) / 10;
+                if (fxType === 'snow') {
+                    span.className = 'header-snow-particle';
+                    span.textContent = (i % 2 === 0) ? '❄' : '•';
+                    const sizeRem = (i % 2 === 0) ? (0.72 + (i % 4) * 0.10) : (0.62 + (i % 3) * 0.14);
+                    const durationSec = (7.2 + (i % 5) * 1.3).toFixed(1);
+                    const delaySec = (-((i * 1.15) % 9.5)).toFixed(2);
+                    span.style.left = `${Math.max(2, Math.min(97, leftPct))}%`;
+                    span.style.fontSize = `${sizeRem.toFixed(2)}rem`;
+                    span.style.animationDuration = `${durationSec}s`;
+                    span.style.animationDelay = `${delaySec}s`;
+                } else {
+                    span.className = 'header-sparkle-particle';
+                    span.textContent = (i % 2 === 0) ? '✨' : '✦';
+                    const sizeRem = (i % 2 === 0) ? (0.68 + (i % 3) * 0.11) : (0.58 + (i % 4) * 0.10);
+                    const durationSec = (4.6 + (i % 5) * 0.95).toFixed(1);
+                    const delaySec = (-((i * 0.85) % 6.8)).toFixed(2);
+                    span.style.left = `${Math.max(2, Math.min(97, leftPct))}%`;
+                    span.style.fontSize = `${sizeRem.toFixed(2)}rem`;
+                    span.style.animationDuration = `${durationSec}s`;
+                    span.style.animationDelay = `${delaySec}s`;
+                }
+                fxLayer.appendChild(span);
+            }
+        }
 
         function applyClubAppTheme(themeId) {
             const theme = CLUB_APP_THEMES[themeId] || CLUB_APP_THEMES.schuetzen_gruen;
             if (!theme) return;
+            const headerBgImage = buildClubHeaderBackgroundImage(theme);
             const root = document.documentElement;
             if (root) {
                 root.style.setProperty('--app-primary', theme.primary);
                 root.style.setProperty('--app-primary-dark', theme.dark);
                 root.style.setProperty('--app-accent', theme.accent);
+                root.style.setProperty('--app-header-bg-image', headerBgImage);
                 root.setAttribute('data-club-theme', theme.id);
             }
+            const headerEl = document.querySelector('.app-header');
+            if (headerEl && headerEl.style) {
+                headerEl.style.setProperty('background-image', headerBgImage, 'important');
+                headerEl.style.setProperty('background-size', 'cover', 'important');
+                headerEl.style.setProperty('background-position', 'center 40%', 'important');
+                headerEl.style.setProperty('background-repeat', 'no-repeat', 'important');
+            }
+            try { renderHeaderSeasonalEffect(theme.id); } catch (e) {}
         }
+
+        window.applyAppTheme = applyClubAppTheme;
 
         function renderAdminThemeTiles() {
             const gridEl = document.getElementById('admin-theme-tiles-grid');
+            const autoToggleEl = document.getElementById('admin-auto-seasonal-theme-toggle');
+            if (autoToggleEl) {
+                autoToggleEl.checked = Boolean(autoSeasonalThemeEnabled);
+            }
             if (!gridEl) return;
             if (!isChairmanSimonLoggedIn()) {
                 gridEl.innerHTML = '';
@@ -18678,6 +19026,41 @@
             }
         }
 
+        async function toggleAutoSeasonalTheme(isEnabled) {
+            if (!isChairmanSimonLoggedIn()) return;
+            const nextVal = Boolean(isEnabled);
+            autoSeasonalThemeEnabled = nextVal;
+            const nextOverride = nextVal ? '' : manualThemeOverrideDate;
+            manualThemeOverrideDate = nextOverride;
+            const feedbackEl = document.getElementById('admin-theme-feedback');
+            try {
+                await db.collection('settings').doc('theme').set({
+                    autoSeasonalTheme: nextVal,
+                    manualOverrideDate: nextOverride,
+                    updatedBy: 'Simon',
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                const effectiveId = resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+                applyClubAppTheme(effectiveId);
+                try { logAdminAudit('Saison-Automatik geändert', nextVal ? 'Weihnachten & Silvester automatisch aktiviert' : 'Saison-Automatik deaktiviert'); } catch (e) {}
+                if (feedbackEl) {
+                    feedbackEl.style.color = '#15803d';
+                    feedbackEl.textContent = nextVal
+                        ? '✅ Saison-Automatik aktiviert (1.–26. Dez. Weihnachten, 27. Dez.–6. Jän. Silvester).'
+                        : 'ℹ️ Saison-Automatik deaktiviert – es gilt das gespeicherte Vereins-Design.';
+                    feedbackEl.style.display = 'block';
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.style.color = '#b91c1c';
+                    feedbackEl.textContent = '❌ Fehler beim Speichern der Saison-Automatik: ' + (err && err.message ? err.message : err);
+                    feedbackEl.style.display = 'block';
+                }
+            }
+        }
+
+        window.toggleAutoSeasonalTheme = toggleAutoSeasonalTheme;
+
         async function saveClubAppTheme(themeId) {
             if (!isChairmanSimonLoggedIn()) return;
             const targetId = (themeId && CLUB_APP_THEMES[themeId]) ? themeId : selectedAdminThemeId;
@@ -18686,14 +19069,21 @@
             const saveBtn = document.getElementById('admin-theme-save-btn');
             const feedbackEl = document.getElementById('admin-theme-feedback');
             if (saveBtn) saveBtn.disabled = true;
+            const seasonalToday = getSeasonalThemeForDate();
+            const nextManualOverride = (autoSeasonalThemeEnabled && seasonalToday && theme.id !== seasonalToday)
+                ? getLocalDateIsoKey()
+                : '';
             try {
                 await db.collection('settings').doc('theme').set({
                     themeId: theme.id,
+                    autoSeasonalTheme: Boolean(autoSeasonalThemeEnabled),
+                    manualOverrideDate: nextManualOverride,
                     updatedBy: 'Simon',
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
                 currentSavedClubThemeId = theme.id;
                 selectedAdminThemeId = theme.id;
+                manualThemeOverrideDate = nextManualOverride;
                 applyClubAppTheme(theme.id);
                 renderAdminThemeTiles();
                 try { logAdminAudit('App-Farbdesign geändert', `Farbwelt: ${theme.name} (${theme.id})`); } catch (e) {}
@@ -18718,14 +19108,22 @@
             try {
                 clubThemeUnsubscribe = db.collection('settings').doc('theme').onSnapshot((doc) => {
                     if (doc && doc.exists && doc.data()) {
-                        const remoteThemeId = String(doc.data().themeId || '').trim();
+                        const d = doc.data();
+                        const remoteThemeId = String(d.themeId || '').trim();
                         if (remoteThemeId && CLUB_APP_THEMES[remoteThemeId]) {
                             currentSavedClubThemeId = remoteThemeId;
                             selectedAdminThemeId = remoteThemeId;
-                            applyClubAppTheme(remoteThemeId);
-                            if (isChairmanSimonLoggedIn()) {
-                                renderAdminThemeTiles();
-                            }
+                        }
+                        autoSeasonalThemeEnabled = Boolean(d.autoSeasonalTheme === true);
+                        manualThemeOverrideDate = String(d.manualOverrideDate || '').trim();
+                        const effectiveThemeId = resolveEffectiveClubThemeId(
+                            currentSavedClubThemeId,
+                            autoSeasonalThemeEnabled,
+                            manualThemeOverrideDate
+                        );
+                        applyClubAppTheme(effectiveThemeId);
+                        if (isChairmanSimonLoggedIn()) {
+                            renderAdminThemeTiles();
                         }
                     }
                 }, () => {});
