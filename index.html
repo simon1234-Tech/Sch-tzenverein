@@ -329,12 +329,8 @@
         } else {
           if (isSchankKioskMode()) {
             document.documentElement.classList.add('schank-kiosk-mode');
-            var existingKioskName = String(localStorage.getItem('kb_sv_member_name') || localStorage.getItem('kbsv_member_name') || '').trim();
-            var resolvedKioskName = (existingKioskName && /\(Tablet\)$/i.test(existingKioskName))
-              ? existingKioskName
-              : 'Schankdienst (Tablet)';
-            localStorage.setItem('kb_sv_member_name', resolvedKioskName);
-            localStorage.setItem('kbsv_member_name', resolvedKioskName);
+            localStorage.setItem('kb_sv_member_name', 'Schankdienst (Tablet)');
+            localStorage.setItem('kbsv_member_name', 'Schankdienst (Tablet)');
           }
           if (localStorage.getItem('kbsv_club_pin')) {
             document.documentElement.classList.add('kbsv-pre-unlocked');
@@ -401,11 +397,12 @@
             overflow: hidden;
             background-color: #7f1d1d;
             background-image:
-                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                linear-gradient(180deg, rgba(127, 29, 29, 0.78) 0%, rgba(153, 27, 27, 0.36) 46%, rgba(69, 10, 10, 0.82) 100%),
                 url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
             background-size: cover !important;
-            background-position: center 40% !important;
+            background-position: center 28% !important;
             background-repeat: no-repeat !important;
+            min-height: 92px;
             color: #ffffff;
             padding: 14px 16px 20px 16px;
             text-align: center;
@@ -752,7 +749,7 @@
             letter-spacing: 0.02em;
             line-height: 1.2;
             text-transform: uppercase;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.55);
             margin: 0;
         }
         .app-header p {
@@ -760,20 +757,12 @@
             font-size: 1.08rem;
             font-weight: 800;
             letter-spacing: 0.02em;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.55);
             margin: 3px 0 0 0;
             opacity: 1;
         }
         .app-header-mountains {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 58px;
-            pointer-events: none;
-            opacity: 0.16;
-            z-index: 0;
-            display: block;
+            display: none !important;
         }
         #app-header-seasonal-fx {
             position: absolute;
@@ -3569,11 +3558,11 @@
             background-color: var(--app-primary-dark);
             background-image: var(
                 --app-header-bg-image,
-                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                linear-gradient(180deg, rgba(127, 29, 29, 0.78) 0%, rgba(153, 27, 27, 0.36) 46%, rgba(69, 10, 10, 0.82) 100%),
                 url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80')
             ) !important;
             background-size: cover !important;
-            background-position: center 40% !important;
+            background-position: center 28% !important;
             background-repeat: no-repeat !important;
             border-top-color: var(--app-accent);
             box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
@@ -3581,10 +3570,10 @@
         html[data-club-theme="kaiser_bordeaux"] .app-header {
             background-color: #7f1d1d;
             background-image:
-                linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%),
+                linear-gradient(180deg, rgba(127, 29, 29, 0.78) 0%, rgba(153, 27, 27, 0.36) 46%, rgba(69, 10, 10, 0.82) 100%),
                 url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
             background-size: cover !important;
-            background-position: center 40% !important;
+            background-position: center 28% !important;
             background-repeat: no-repeat !important;
         }
         html[data-club-theme] .app-header p {
@@ -4823,75 +4812,6 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
             cursor: default !important;
         }
-        #schank-kiosk-service-bar {
-            display: none;
-            background: #fefce8;
-            border: 2px solid #eab308;
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            box-sizing: border-box;
-        }
-        body.schank-kiosk-mode:not(.app-locked) #schank-kiosk-service-bar {
-            display: block !important;
-        }
-        .schank-service-bar-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .schank-service-bar-title {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: #713f12;
-            line-height: 1.25;
-        }
-        .schank-service-active-badge {
-            display: inline-flex;
-            align-items: center;
-            background: #dcfce7;
-            color: #15803d;
-            border: 1.5px solid #86efac;
-            border-radius: 10px;
-            padding: 4px 10px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-        .schank-service-chips-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .schank-service-chip {
-            min-height: 44px;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            font-family: inherit;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1.5px solid #cbd5e1;
-            cursor: pointer;
-            touch-action: manipulation;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .schank-service-chip:active {
-            transform: scale(0.98);
-        }
-        .schank-service-chip.is-active {
-            background: #16a34a;
-            color: #ffffff;
-            border-color: #15803d;
-            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
-        }
 
         /* --- JHV-DEMO-MODUS BANNER (EXKLUSIV FÜR OBMANN SIMON) --- */
         #jhv-demo-banner {
@@ -5871,14 +5791,10 @@
     </script>
 
     <div class="app-header">
-        <svg class="app-header-mountains" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 80 L0 56 L68 34 L128 50 L205 18 L286 44 L365 22 L442 46 L526 26 L600 48 L600 80 Z" fill="#ffffff" fill-opacity="0.55"/>
-            <path d="M0 80 L0 64 L92 42 L166 58 L252 28 L334 54 L418 32 L505 56 L568 40 L600 54 L600 80 Z" fill="#ffffff"/>
-        </svg>
         <div class="app-header-top-row">
             <div class="app-header-crest-wrap">
                 <span id="app-header-crest-btn" class="app-header-crest" role="img" aria-label="Vereinswappen KB &amp; SV Gaschurn-Partenen" onclick="handleClubStatusCrestClick(event)" onkeydown="if(event.key==='Enter'||event.key===' '){handleClubStatusCrestClick(event);}">
-                    <img id="app-header-crest-img" data-club-crest="1" data-crest-src="logo.png?v=3" src="logo.png?v=3" alt="Vereinswappen" loading="eager" decoding="sync" fetchpriority="high" onerror="if(window.handleClubCrestError){window.handleClubCrestError(this);}">
+                    <img id="app-header-crest-img" data-club-crest="1" data-crest-src="https://simon1234-tech.github.io/Sch-tzenverein/logo.png" src="https://simon1234-tech.github.io/Sch-tzenverein/logo.png" alt="Vereinswappen" loading="eager" decoding="sync" fetchpriority="high" onerror="if(window.handleClubCrestError){window.handleClubCrestError(this);}else if(!this.dataset.ghFallback){this.dataset.ghFallback='1';this.src='https://simon1234-tech.github.io/Sch-tzenverein/logo.png';}">
                     <span id="club-status-video-badge" class="club-status-video-badge" aria-hidden="true">▶️</span>
                 </span>
                 <button type="button" id="club-status-add-btn" class="club-status-add-btn" onclick="openClubStatusUploadModal(event)" aria-label="Neuen 24h-Vereinsstatus hinzufügen" title="Neuen 24h-Vereinsstatus hinzufügen" style="display: none;">+</button>
@@ -5910,7 +5826,8 @@
     <script>
         (function initClubCrestInstantCache() {
             var CREST_CACHE_KEY = 'kb_sv_crest_dataurl_v3';
-            var CREST_SOURCES = ['logo.png?v=3', 'siegel.png', 'vereinslogo.png', 'maskottchen.png'];
+            var GITHUB_CREST_URL = 'https://simon1234-tech.github.io/Sch-tzenverein/logo.png';
+            var CREST_SOURCES = [GITHUB_CREST_URL, 'logo.png?v=3', 'siegel.png', 'vereinslogo.png', 'maskottchen.png'];
             var CREST_SVG_FALLBACK = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%230f172a' stroke='%23eab308' stroke-width='4'/%3E%3Ccircle cx='60' cy='60' r='48' fill='%237f1d1d' stroke='%23fde047' stroke-width='2'/%3E%3Ctext x='60' y='56' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='20' font-weight='900'%3EKB%26SV%3C/text%3E%3Ctext x='60' y='76' text-anchor='middle' fill='%23fde047' font-family='Arial,sans-serif' font-size='11' font-weight='800'%3EGASCHURN%3C/text%3E%3C/svg%3E";
             window.CLUB_CREST_SVG_FALLBACK = CREST_SVG_FALLBACK;
 
@@ -5920,31 +5837,28 @@
                     if (imgEl.dataset && imgEl.dataset.statusActive === '1') {
                         imgEl.dataset.statusActive = '0';
                         imgEl.dataset.fb = '0';
-                        imgEl.src = CREST_SOURCES[0];
+                        imgEl.src = GITHUB_CREST_URL;
                         return;
                     }
                     var currentSrc = String(imgEl.getAttribute('src') || '');
                     if (currentSrc.indexOf('data:image/png') === 0 || currentSrc.indexOf('data:image/jpeg') === 0) {
                         try { localStorage.removeItem(CREST_CACHE_KEY); } catch (e) {}
                         imgEl.dataset.fb = '0';
-                        imgEl.src = (imgEl.dataset && imgEl.dataset.crestSrc) || CREST_SOURCES[0];
+                        imgEl.src = GITHUB_CREST_URL;
                         return;
                     }
-                    if (!imgEl.dataset.fb || imgEl.dataset.fb === '0') {
-                        imgEl.dataset.fb = '1';
-                        imgEl.src = CREST_SOURCES[1];
-                    } else if (imgEl.dataset.fb === '1') {
-                        imgEl.dataset.fb = '2';
-                        imgEl.src = CREST_SOURCES[2];
-                    } else if (imgEl.dataset.fb === '2') {
-                        imgEl.dataset.fb = '3';
-                        imgEl.src = CREST_SOURCES[3];
-                    } else if (imgEl.dataset.fb === '3') {
-                        imgEl.dataset.fb = '4';
+                    var nextIdx = parseInt(imgEl.dataset.fb || '0', 10);
+                    if (isNaN(nextIdx) || nextIdx < 0) nextIdx = 0;
+                    while (nextIdx < CREST_SOURCES.length && CREST_SOURCES[nextIdx] === currentSrc) {
+                        nextIdx++;
+                    }
+                    if (nextIdx < CREST_SOURCES.length) {
+                        imgEl.dataset.fb = String(nextIdx + 1);
+                        imgEl.src = CREST_SOURCES[nextIdx];
+                    } else {
+                        imgEl.dataset.fb = String(CREST_SOURCES.length + 1);
                         imgEl.onerror = null;
                         imgEl.src = CREST_SVG_FALLBACK;
-                    } else {
-                        imgEl.onerror = null;
                     }
                 } catch (e) {
                     imgEl.onerror = null;
@@ -6124,15 +6038,6 @@
     <div id="page-drinks" class="page-content">
         <div class="glass-card glass-card-blue">
             <div class="card-title" style="color: #2563eb;">🍻 Schankbuch & Preisliste</div>
-
-            <!-- SCHANK-TABLET: SCHNELLE SCHANKDIENST-AUSWAHL (NUR IM KIOSK-MODUS SICHTBAR) -->
-            <div id="schank-kiosk-service-bar" aria-label="Aktiver Schankdienst">
-                <div class="schank-service-bar-header">
-                    <span class="schank-service-bar-title">👤 Wer hat gerade Schankdienst?</span>
-                    <span id="schank-kiosk-service-active-label" class="schank-service-active-badge">Aktiv: Schankdienst (Allgemein)</span>
-                </div>
-                <div id="schank-kiosk-service-chips" class="schank-service-chips-wrap"></div>
-            </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
                 <button type="button" id="tally-select-cash-btn" onclick="setTallyBillingMode('cash')" aria-pressed="true" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #166534; border-radius: 14px; padding: 14px 10px; font-weight: 800; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px;">
@@ -8908,110 +8813,19 @@
 
         const SCHANK_KIOSK_STORAGE_KEY = 'kb_sv_kiosk_schank';
         const SCHANK_KIOSK_MEMBER_NAME = 'Schankdienst (Tablet)';
-        const SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL = 'Schankdienst (Allgemein)';
         let schankKioskExitPromptOpen = false;
-
-        function getActiveSchankKioskMemberName() {
-            let stored = '';
-            try {
-                stored = String(localStorage.getItem('kb_sv_member_name') || localStorage.getItem('kbsv_member_name') || '').trim();
-            } catch (e) {}
-            if (stored && /\(Tablet\)$/i.test(stored)) {
-                return stored;
-            }
-            return SCHANK_KIOSK_MEMBER_NAME;
-        }
-
-        function getActiveSchankKioskDisplayName() {
-            const full = getActiveSchankKioskMemberName();
-            if (!full || full === SCHANK_KIOSK_MEMBER_NAME) {
-                return SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL;
-            }
-            const stripped = full.replace(/\s*\(Tablet\)$/i, '').trim();
-            if (!stripped || stripped.toLowerCase() === 'schankdienst' || stripped === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL) {
-                return SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL;
-            }
-            return stripped;
-        }
 
         function ensureSchankKioskIdentity() {
             if (!isSchankKioskMode()) return;
-            const resolvedName = getActiveSchankKioskMemberName();
-            try { localStorage.setItem('kb_sv_member_name', resolvedName); } catch (e) {}
-            try { localStorage.setItem('kbsv_member_name', resolvedName); } catch (e) {}
+            try { localStorage.setItem('kb_sv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
+            try { localStorage.setItem('kbsv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
         }
-
-        function selectSchankKioskServiceMember(memberName) {
-            if (!isSchankKioskMode()) return;
-            const clean = String(memberName || '').trim();
-            const isDefaultGeneral = !clean || clean === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL || clean.toLowerCase() === 'schankdienst';
-            const storedValue = isDefaultGeneral ? SCHANK_KIOSK_MEMBER_NAME : `${clean} (Tablet)`;
-            try { localStorage.setItem('kb_sv_member_name', storedValue); } catch (e) {}
-            try { localStorage.setItem('kbsv_member_name', storedValue); } catch (e) {}
-            renderSchankKioskServiceBar();
-        }
-
-        function renderSchankKioskServiceBar() {
-            const barEl = document.getElementById('schank-kiosk-service-bar');
-            const chipsEl = document.getElementById('schank-kiosk-service-chips');
-            const activeLabelEl = document.getElementById('schank-kiosk-service-active-label');
-            if (!barEl || !chipsEl) return;
-            if (!isSchankKioskMode()) {
-                barEl.style.display = 'none';
-                return;
-            }
-            ensureSchankKioskIdentity();
-            const activeDisplayName = getActiveSchankKioskDisplayName();
-            if (activeLabelEl) {
-                activeLabelEl.textContent = `Aktiv: ${activeDisplayName}`;
-            }
-
-            let rawList = [];
-            if (typeof officialBarMembers !== 'undefined' && Array.isArray(officialBarMembers)) {
-                rawList = officialBarMembers;
-            } else if (typeof officialActiveMembers !== 'undefined' && Array.isArray(officialActiveMembers) && officialActiveMembers.length > 0) {
-                rawList = officialActiveMembers;
-            } else if (typeof DEFAULT_ACTIVE_MEMBERS !== 'undefined' && Array.isArray(DEFAULT_ACTIVE_MEMBERS)) {
-                rawList = DEFAULT_ACTIVE_MEMBERS;
-            }
-
-            const seen = new Set();
-            const memberNames = [];
-            rawList.forEach(name => {
-                const clean = String(name || '').trim();
-                if (!clean) return;
-                const key = clean.toLowerCase();
-                if (key === 'schankdienst' || key === SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL.toLowerCase() || seen.has(key)) return;
-                seen.add(key);
-                memberNames.push(clean);
-            });
-            memberNames.push(SCHANK_KIOSK_DEFAULT_DISPLAY_LABEL);
-
-            chipsEl.innerHTML = '';
-            memberNames.forEach(label => {
-                const isSelected = label.toLowerCase() === activeDisplayName.toLowerCase();
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'schank-service-chip' + (isSelected ? ' is-active' : '');
-                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-                btn.dataset.memberName = label;
-                btn.textContent = label;
-                btn.addEventListener('click', () => {
-                    selectSchankKioskServiceMember(label);
-                });
-                chipsEl.appendChild(btn);
-            });
-        }
-
-        window.selectSchankKioskServiceMember = selectSchankKioskServiceMember;
-        window.renderSchankKioskServiceBar = renderSchankKioskServiceBar;
 
         function applySchankKioskMode() {
             if (!isSchankKioskMode()) return;
             ensureSchankKioskIdentity();
             try { document.documentElement.classList.add('schank-kiosk-mode'); } catch (e) {}
             try { if (document.body) document.body.classList.add('schank-kiosk-mode'); } catch (e) {}
-            try { renderSchankKioskServiceBar(); } catch (e) {}
             try { if (typeof closeMemberNameSetupModal === 'function') closeMemberNameSetupModal(); } catch (e) {}
             try { if (typeof closeChatDrawer === 'function') closeChatDrawer(); } catch (e) {}
             if (document.body && !document.body.classList.contains('app-locked')) {
@@ -9725,7 +9539,7 @@
             }
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
-                return getActiveSchankKioskMemberName();
+                return SCHANK_KIOSK_MEMBER_NAME;
             }
             const recognizedBoard = isRecognizedBoardDevice();
             let stored = '';
@@ -10490,7 +10304,6 @@
             try { if (typeof renderChairmanMembersManager === 'function') renderChairmanMembersManager(); } catch(e) {}
             try { updateMemberNavigationMode(); } catch(e) {}
             try { updateAdminTabVisibility(); } catch(e) {}
-            try { if (typeof renderSchankKioskServiceBar === 'function') renderSchankKioskServiceBar(); } catch(e) {}
         }
 
         async function loadMembersFromFirestore() {
@@ -16726,7 +16539,7 @@
         function getBarServiceMemberName() {
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
-                return getActiveSchankKioskMemberName();
+                return SCHANK_KIOSK_MEMBER_NAME;
             }
             try {
                 return String(localStorage.getItem('kbsv_member_name') || localStorage.getItem('kb_sv_member_name') || '').trim() || 'Unbekannt';
@@ -18774,7 +18587,7 @@
                 dark: '#052e16',
                 primary: '#14532d',
                 accent: '#eab308',
-                headerGradient: 'linear-gradient(135deg, rgba(20, 83, 45, 0.80) 0%, rgba(5, 46, 22, 0.90) 100%)'
+                headerGradient: 'linear-gradient(180deg, rgba(20, 83, 45, 0.78) 0%, rgba(20, 83, 45, 0.38) 46%, rgba(5, 46, 22, 0.82) 100%)'
             },
             silvretta_schiefer: {
                 id: 'silvretta_schiefer',
@@ -18783,7 +18596,7 @@
                 dark: '#0f172a',
                 primary: '#1e293b',
                 accent: '#d97706',
-                headerGradient: 'linear-gradient(135deg, rgba(30, 41, 59, 0.80) 0%, rgba(15, 23, 42, 0.92) 100%)'
+                headerGradient: 'linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(30, 41, 59, 0.38) 46%, rgba(15, 23, 42, 0.82) 100%)'
             },
             vorarlberg_festrot: {
                 id: 'vorarlberg_festrot',
@@ -18792,7 +18605,7 @@
                 dark: '#7f1d1d',
                 primary: '#b91c1c',
                 accent: '#facc15',
-                headerGradient: 'linear-gradient(135deg, rgba(185, 28, 28, 0.78) 0%, rgba(127, 29, 29, 0.88) 100%)'
+                headerGradient: 'linear-gradient(180deg, rgba(185, 28, 28, 0.78) 0%, rgba(185, 28, 28, 0.36) 46%, rgba(127, 29, 29, 0.82) 100%)'
             },
             festliches_nachtblau: {
                 id: 'festliches_nachtblau',
@@ -18801,7 +18614,7 @@
                 dark: '#0f172a',
                 primary: '#1e3a8a',
                 accent: '#fde047',
-                headerGradient: 'linear-gradient(135deg, rgba(30, 58, 138, 0.80) 0%, rgba(15, 23, 42, 0.92) 100%)'
+                headerGradient: 'linear-gradient(180deg, rgba(30, 58, 138, 0.78) 0%, rgba(30, 58, 138, 0.38) 46%, rgba(15, 23, 42, 0.82) 100%)'
             },
             christmas: {
                 id: 'christmas',
@@ -18810,7 +18623,7 @@
                 dark: '#7f1d1d',
                 primary: '#14532d',
                 accent: '#facc15',
-                headerGradient: 'linear-gradient(135deg, rgba(20, 83, 45, 0.82) 0%, rgba(127, 29, 29, 0.86) 100%)',
+                headerGradient: 'linear-gradient(180deg, rgba(20, 83, 45, 0.78) 0%, rgba(20, 83, 45, 0.40) 46%, rgba(127, 29, 29, 0.82) 100%)',
                 seasonalFx: 'snow'
             },
             newyear: {
@@ -18820,7 +18633,7 @@
                 dark: '#0f172a',
                 primary: '#1e3a8a',
                 accent: '#fde047',
-                headerGradient: 'linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 58, 138, 0.84) 55%, rgba(120, 53, 15, 0.82) 100%)',
+                headerGradient: 'linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 58, 138, 0.40) 46%, rgba(120, 53, 15, 0.82) 100%)',
                 seasonalFx: 'sparkle'
             }
         };
@@ -18886,14 +18699,14 @@
                 return `${theme.headerGradient.trim()}, url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
             }
             if (!theme || theme.id === 'kaiser_bordeaux') {
-                return `linear-gradient(135deg, rgba(153, 27, 27, 0.72) 0%, rgba(127, 29, 29, 0.80) 55%, rgba(69, 10, 10, 0.88) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+                return `linear-gradient(180deg, rgba(127, 29, 29, 0.78) 0%, rgba(153, 27, 27, 0.36) 46%, rgba(69, 10, 10, 0.82) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
             }
             const p = hexColorToRgbParts(theme.primary);
             const d = hexColorToRgbParts(theme.dark);
             const deepR = Math.max(0, Math.round(d.r * 0.65));
             const deepG = Math.max(0, Math.round(d.g * 0.65));
             const deepB = Math.max(0, Math.round(d.b * 0.65));
-            return `linear-gradient(135deg, rgba(${p.r}, ${p.g}, ${p.b}, 0.76) 0%, rgba(${d.r}, ${d.g}, ${d.b}, 0.82) 55%, rgba(${deepR}, ${deepG}, ${deepB}, 0.88) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+            return `linear-gradient(180deg, rgba(${d.r}, ${d.g}, ${d.b}, 0.78) 0%, rgba(${p.r}, ${p.g}, ${p.b}, 0.38) 46%, rgba(${deepR}, ${deepG}, ${deepB}, 0.82) 100%), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
         }
 
         function renderHeaderSeasonalEffect(themeId) {
@@ -18977,7 +18790,7 @@
             if (headerEl && headerEl.style) {
                 headerEl.style.setProperty('background-image', headerBgImage, 'important');
                 headerEl.style.setProperty('background-size', 'cover', 'important');
-                headerEl.style.setProperty('background-position', 'center 40%', 'important');
+                headerEl.style.setProperty('background-position', 'center 28%', 'important');
                 headerEl.style.setProperty('background-repeat', 'no-repeat', 'important');
             }
             try { renderHeaderSeasonalEffect(theme.id); } catch (e) {}
@@ -26137,8 +25950,8 @@
         /* =========================================================
            24-STUNDEN-VEREINSSTATUS (HEADER-RING, VIEWER & HD-UPLOAD)
            ========================================================= */
-        const CLUB_STATUS_DEFAULT_LOGO = 'logo.png?v=3';
-        const CLUB_STATUS_FALLBACK_LOGO = 'siegel.png';
+        const CLUB_STATUS_DEFAULT_LOGO = 'https://simon1234-tech.github.io/Sch-tzenverein/logo.png';
+        const CLUB_STATUS_FALLBACK_LOGO = 'https://simon1234-tech.github.io/Sch-tzenverein/logo.png';
         const CLUB_STATUS_TTL_MS = 24 * 60 * 60 * 1000;
         const CLUB_STATUS_IMAGE_DURATION_MS = 5000;
         const CLUB_STATUS_EXPIRY_CHECK_MS = 30000;
