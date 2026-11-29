@@ -395,7 +395,13 @@
         .app-header {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(180deg, #8b1515 0%, #580b0b 100%);
+            background-color: #7f1d1d;
+            background-image:
+                linear-gradient(135deg, rgba(153, 27, 27, 0.84) 0%, rgba(127, 29, 29, 0.90) 60%, rgba(69, 10, 10, 0.94) 100%),
+                url('./berg.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
             color: #ffffff;
             padding: 14px 16px 20px 16px;
             text-align: center;
@@ -3481,9 +3487,22 @@
 
         /* --- OBMANN-FARBWELTEN (ECHTZEIT-AKZENTE ÜBER CSS-VARIABLEN) --- */
         html[data-club-theme] .app-header {
-            background: linear-gradient(180deg, var(--app-primary) 0%, var(--app-primary-dark) 100%);
+            background-color: var(--app-primary-dark);
+            background-image: linear-gradient(180deg, var(--app-primary) 0%, var(--app-primary-dark) 100%);
+            background-image:
+                linear-gradient(135deg, color-mix(in srgb, var(--app-primary) 82%, transparent) 0%, color-mix(in srgb, var(--app-primary-dark) 90%, transparent) 60%, color-mix(in srgb, var(--app-primary-dark) 94%, #000000) 100%),
+                url('./berg.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
             border-top-color: var(--app-accent);
             box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+        }
+        html[data-club-theme="kaiser_bordeaux"] .app-header {
+            background-color: #7f1d1d;
+            background-image:
+                linear-gradient(135deg, rgba(153, 27, 27, 0.84) 0%, rgba(127, 29, 29, 0.90) 60%, rgba(69, 10, 10, 0.94) 100%),
+                url('./berg.jpg');
         }
         html[data-club-theme] .app-header p {
             color: var(--app-accent);
@@ -4978,7 +4997,8 @@
         /* --- GROßES VEREINS-BESTÄTIGUNGS-POPUP (#club-confirm-modal) --- */
         body.club-confirm-open .bottom-nav,
         body.club-alert-open .bottom-nav,
-        body.bar-cash-confirm-open .bottom-nav {
+        body.bar-cash-confirm-open .bottom-nav,
+        body.invoice-confirm-open .bottom-nav {
             z-index: 1000 !important;
             pointer-events: none !important;
         }
@@ -5312,6 +5332,27 @@
             color: #0f172a;
             box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
         }
+        .bar-tip-custom-input {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 2px solid #eab308;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0f172a;
+            background: #ffffff;
+            padding: 6px 12px;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .bar-tip-custom-input:focus {
+            border-color: #a16207;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.24);
+        }
         .bar-cash-confirm-actions {
             display: grid;
             grid-template-columns: 1fr 1.4fr;
@@ -5353,11 +5394,209 @@
         #bar-cash-confirm-ok:active {
             transform: scale(0.97);
         }
+
+        /* --- FIRMEN- / FEIER-RECHNUNG PRÜF-POPUP MIT TRINKGELD (#invoice-confirm-modal) --- */
+        #invoice-confirm-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10098;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        #invoice-confirm-modal .invoice-confirm-card {
+            background: #ffffff;
+            border: 3.5px solid #eab308;
+            border-radius: 26px;
+            max-width: 490px;
+            width: 100%;
+            max-height: 92dvh;
+            overflow-y: auto;
+            padding: 24px 22px;
+            text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            box-sizing: border-box;
+        }
+        #invoice-confirm-title {
+            font-size: 1.38rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            line-height: 1.25;
+        }
+        .invoice-confirm-recipient-box {
+            background: #eff6ff;
+            border: 1.5px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            text-align: left;
+            color: #0f172a;
+            line-height: 1.38;
+        }
+        #invoice-confirm-recipient-name {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            word-break: break-word;
+        }
+        #invoice-confirm-recipient-meta {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+        .invoice-confirm-items-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .invoice-confirm-items-header {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+        #invoice-confirm-items-list {
+            max-height: 168px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .invoice-confirm-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.92rem;
+            color: #0f172a;
+        }
+        .invoice-confirm-item-row:last-child {
+            border-bottom: none;
+        }
+        .invoice-confirm-item-left {
+            font-weight: 700;
+            min-width: 0;
+            word-break: break-word;
+        }
+        .invoice-confirm-item-unit {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .invoice-confirm-item-price {
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .invoice-confirm-subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 2px solid #cbd5e1;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #334155;
+        }
+        #invoice-tip-display {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #a16207;
+            background: #ffffff;
+            border: 1.5px solid #fde047;
+            border-radius: 10px;
+            padding: 2px 10px;
+            white-space: nowrap;
+        }
+        .invoice-confirm-grand-box {
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin: 12px 0 18px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .invoice-confirm-grand-label {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #1e40af;
+        }
+        #invoice-confirm-grand-total {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.15;
+        }
+        .invoice-confirm-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 10px;
+            width: 100%;
+        }
+        #invoice-confirm-cancel {
+            min-height: 58px;
+            border-radius: 16px;
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            color: #334155;
+            font-size: 1.12rem;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 10px 12px;
+            font-family: inherit;
+            touch-action: manipulation;
+            transition: transform 0.12s ease, background 0.15s ease;
+        }
+        #invoice-confirm-cancel:active {
+            transform: scale(0.97);
+        }
+        #invoice-confirm-ok {
+            min-height: 58px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border: 2px solid #eab308;
+            color: #ffffff;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 10px 12px;
+            font-family: inherit;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+            touch-action: manipulation;
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+        #invoice-confirm-ok:active {
+            transform: scale(0.97);
+        }
         @media (max-width: 390px) {
             .bar-cash-quick-btn {
                 font-size: 0.8rem;
             }
-            .bar-cash-confirm-actions {
+            .bar-cash-confirm-actions,
+            .invoice-confirm-actions {
                 grid-template-columns: 1fr;
             }
         }
@@ -6399,6 +6638,15 @@
                     <div class="admin-glass-card" id="admin-tally-invoices-card" style="border-top: 4px solid #2563eb;">
                         <div class="admin-glass-card-title"><span>🧾 Firmen- &amp; Feier-Rechnungen (mit PDF)</span></div>
                         <div id="admin-tally-history-list"><p class="admin-muted-text">Lade Rechnungen...</p></div>
+                        <div id="admin-tally-invoices-summary" style="margin-top: 12px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1.5px solid #93c5fd; border-radius: 12px; padding: 10px 14px; color: #1e3a8a;">
+                            <div style="font-size: 0.94em; font-weight: 800;">
+                                Gesamt Firmen-Rechnungen: <span id="admin-tally-invoices-sum-value" style="font-size: 1.12em; color: #1d4ed8;">€ 0,00</span>
+                            </div>
+                            <div id="admin-tally-invoices-tip-row" style="font-size: 0.84em; color: #a16207; font-weight: 800; margin-top: 2px;">
+                                Davon Trinkgeld: <span id="admin-tally-invoices-tip-value">€ 0,00</span>
+                            </div>
+                            <div id="admin-tally-invoices-count" style="font-size: 0.78em; color: #1e40af; font-weight: 700; margin-top: 2px;">0 Rechnungen</div>
+                        </div>
                     </div>
                 </section>
 
@@ -7792,10 +8040,51 @@
                     <button type="button" class="bar-tip-btn" data-tip-mode="add100" onclick="setBarCashTip('add100', this)">+ 1,00 €</button>
                     <button type="button" class="bar-tip-btn" data-tip-mode="roundup" onclick="setBarCashTip('roundup', this)">Aufrunden</button>
                 </div>
+                <input type="number" id="bar-tip-custom-input" class="bar-tip-custom-input" inputmode="decimal" min="0" step="0.50" placeholder="Oder eigenes Trinkgeld in € eintippen..." oninput="onBarCashTipCustomInput()" onchange="onBarCashTipCustomInput()" aria-label="Eigenes Trinkgeld in Euro">
             </div>
             <div class="bar-cash-confirm-actions">
                 <button type="button" id="bar-cash-confirm-cancel" onclick="closeBarCashConfirm(false)">✕ Abbrechen</button>
                 <button type="button" id="bar-cash-confirm-ok" onclick="closeBarCashConfirm(true)">✅ Ja, Bar bezahlt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROßES PRÜF-POPUP FÜR FIRMEN- & FEIER-RECHNUNGEN MIT TRINKGELD -->
+    <div id="invoice-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-confirm-title">
+        <div class="invoice-confirm-card modal-anim">
+            <h3 id="invoice-confirm-title">🧾 Firmen- / Feier-Rechnung prüfen</h3>
+            <div class="invoice-confirm-recipient-box">
+                <div id="invoice-confirm-recipient-name"></div>
+                <div id="invoice-confirm-recipient-meta"></div>
+            </div>
+            <div class="invoice-confirm-items-box">
+                <div class="invoice-confirm-items-header">Gebuchte Getränke &amp; Speisen</div>
+                <div id="invoice-confirm-items-list"></div>
+                <div class="invoice-confirm-subtotal-row">
+                    <span>Getränke-Summe:</span>
+                    <strong id="invoice-confirm-drinks-total">€ 0,00</strong>
+                </div>
+            </div>
+            <div class="bar-tip-box" style="background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 10px 12px; margin-top: 10px; margin-bottom: 0;">
+                <div class="bar-tip-header">
+                    <span class="bar-tip-label">💰 Trinkgeld (optional):</span>
+                    <strong id="invoice-tip-display">€ 0,00</strong>
+                </div>
+                <div class="bar-tip-quick-grid">
+                    <button type="button" class="bar-tip-btn is-selected" data-tip-mode="none" onclick="setInvoiceTip('none', this)">Keins (0 €)</button>
+                    <button type="button" class="bar-tip-btn" data-tip-mode="add050" onclick="setInvoiceTip('add050', this)">+ 0,50 €</button>
+                    <button type="button" class="bar-tip-btn" data-tip-mode="add100" onclick="setInvoiceTip('add100', this)">+ 1,00 €</button>
+                    <button type="button" class="bar-tip-btn" data-tip-mode="roundup" onclick="setInvoiceTip('roundup', this)">Aufrunden</button>
+                </div>
+                <input type="number" id="invoice-tip-custom-input" class="bar-tip-custom-input" inputmode="decimal" min="0" step="0.50" placeholder="Oder eigenes Trinkgeld in € eintippen..." oninput="onInvoiceTipCustomInput()" onchange="onInvoiceTipCustomInput()" aria-label="Eigenes Trinkgeld für Rechnung in Euro">
+            </div>
+            <div class="invoice-confirm-grand-box">
+                <span class="invoice-confirm-grand-label">Rechnungs-Gesamtsumme inkl. Trinkgeld:</span>
+                <strong id="invoice-confirm-grand-total">€ 0,00</strong>
+            </div>
+            <div class="invoice-confirm-actions">
+                <button type="button" id="invoice-confirm-cancel" onclick="closeInvoiceConfirm(false)">✕ Abbrechen</button>
+                <button type="button" id="invoice-confirm-ok" onclick="closeInvoiceConfirm(true)">✅ Ja, Rechnung erstellen</button>
             </div>
         </div>
     </div>
@@ -8018,13 +8307,17 @@
             });
         }
 
-        function _updateBarCashTipUI(activeMode = 'none') {
+        function _updateBarCashTipUI(activeMode = 'none', syncCustomInput = true) {
             const tipDisplayEl = document.getElementById('bar-tip-display');
+            const customInputEl = document.getElementById('bar-tip-custom-input');
             const tipVal = (_barCashConfirmActive && Number.isFinite(_barCashConfirmActive.tip) && _barCashConfirmActive.tip > 0)
                 ? Math.round(_barCashConfirmActive.tip * 100) / 100
                 : 0;
             if (tipDisplayEl) {
                 tipDisplayEl.textContent = `€ ${_formatEuroAT(tipVal)}`;
+            }
+            if (syncCustomInput && customInputEl) {
+                customInputEl.value = tipVal > 0 ? tipVal.toFixed(2) : '';
             }
             const resolvedMode = tipVal <= 0 ? 'none' : activeMode;
             document.querySelectorAll('#bar-cash-confirm-modal .bar-tip-btn').forEach(btn => {
@@ -8056,7 +8349,20 @@
             }
 
             _barCashConfirmActive.tip = Math.max(0, Math.round(nextTipCents)) / 100;
-            _updateBarCashTipUI(mode);
+            _updateBarCashTipUI(mode, true);
+            updateBarCashChangeDisplay(true);
+        }
+
+        function onBarCashTipCustomInput() {
+            if (!_barCashConfirmActive) return;
+            const customInputEl = document.getElementById('bar-tip-custom-input');
+            const rawVal = customInputEl ? String(customInputEl.value == null ? '' : customInputEl.value).trim().replace(',', '.') : '';
+            const parsed = rawVal ? parseFloat(rawVal) : 0;
+            const cleanTip = (Number.isFinite(parsed) && parsed > 0)
+                ? Math.round(parsed * 100) / 100
+                : 0;
+            _barCashConfirmActive.tip = cleanTip;
+            _updateBarCashTipUI(cleanTip > 0 ? 'custom' : 'none', false);
             updateBarCashChangeDisplay(true);
         }
 
@@ -8143,6 +8449,7 @@
             const itemsSummaryEl = document.getElementById('bar-cash-items-summary');
             const totalEl = document.getElementById('bar-cash-total-amount');
             const givenInput = document.getElementById('bar-cash-given-input');
+            const tipCustomInput = document.getElementById('bar-tip-custom-input');
             const okBtn = document.getElementById('bar-cash-confirm-ok');
 
             if (!modal || !tabNameEl || !itemsSummaryEl || !totalEl || !givenInput) {
@@ -8170,13 +8477,172 @@
             itemsSummaryEl.textContent = summaryText;
             totalEl.textContent = `€ ${_formatEuroAT(safeTotal)}`;
             givenInput.value = '';
+            if (tipCustomInput) tipCustomInput.value = '';
             _clearBarCashQuickSelection();
 
             return new Promise((resolve) => {
                 _barCashConfirmActive = { total: safeTotal, tip: 0, resolve };
-                _updateBarCashTipUI('none');
+                _updateBarCashTipUI('none', true);
                 updateBarCashChangeDisplay();
                 try { if (document.body) document.body.classList.add('bar-cash-confirm-open'); } catch (e) {}
+                modal.style.display = 'flex';
+                modal.style.pointerEvents = 'auto';
+                try { if (okBtn) okBtn.focus(); } catch (e) {}
+            });
+        }
+
+        let _invoiceConfirmActive = null;
+
+        function _updateInvoiceTipUI(activeMode = 'none', syncCustomInput = true) {
+            const tipDisplayEl = document.getElementById('invoice-tip-display');
+            const customInputEl = document.getElementById('invoice-tip-custom-input');
+            const grandTotalEl = document.getElementById('invoice-confirm-grand-total');
+            const drinksTotal = (_invoiceConfirmActive && Number.isFinite(_invoiceConfirmActive.total))
+                ? Math.round(_invoiceConfirmActive.total * 100) / 100
+                : 0;
+            const tipVal = (_invoiceConfirmActive && Number.isFinite(_invoiceConfirmActive.tip) && _invoiceConfirmActive.tip > 0)
+                ? Math.round(_invoiceConfirmActive.tip * 100) / 100
+                : 0;
+            const grandTotal = Math.round((drinksTotal + tipVal) * 100) / 100;
+
+            if (tipDisplayEl) {
+                tipDisplayEl.textContent = `€ ${_formatEuroAT(tipVal)}`;
+            }
+            if (syncCustomInput && customInputEl) {
+                customInputEl.value = tipVal > 0 ? tipVal.toFixed(2) : '';
+            }
+            if (grandTotalEl) {
+                grandTotalEl.textContent = `€ ${_formatEuroAT(grandTotal)}`;
+            }
+            const resolvedMode = tipVal <= 0 ? 'none' : activeMode;
+            document.querySelectorAll('#invoice-confirm-modal .bar-tip-btn').forEach(btn => {
+                const mode = btn.getAttribute('data-tip-mode') || '';
+                btn.classList.toggle('is-selected', mode === resolvedMode);
+            });
+        }
+
+        function setInvoiceTip(mode, btnEl) {
+            if (!_invoiceConfirmActive) return;
+            const totalAmount = Number.isFinite(_invoiceConfirmActive.total) ? _invoiceConfirmActive.total : 0;
+            const currentTipCents = Number.isFinite(_invoiceConfirmActive.tip) && _invoiceConfirmActive.tip > 0
+                ? Math.round(_invoiceConfirmActive.tip * 100)
+                : 0;
+            let nextTipCents = 0;
+
+            if (mode === 'none') {
+                nextTipCents = 0;
+            } else if (mode === 'add050') {
+                nextTipCents = currentTipCents + 50;
+            } else if (mode === 'add100') {
+                nextTipCents = currentTipCents + 100;
+            } else if (mode === 'roundup') {
+                const totalCents = Math.round(totalAmount * 100);
+                const rem = totalCents % 100;
+                nextTipCents = rem === 0 ? 100 : (100 - rem);
+            } else {
+                nextTipCents = currentTipCents;
+            }
+
+            _invoiceConfirmActive.tip = Math.max(0, Math.round(nextTipCents)) / 100;
+            _updateInvoiceTipUI(mode, true);
+        }
+
+        function onInvoiceTipCustomInput() {
+            if (!_invoiceConfirmActive) return;
+            const customInputEl = document.getElementById('invoice-tip-custom-input');
+            const rawVal = customInputEl ? String(customInputEl.value == null ? '' : customInputEl.value).trim().replace(',', '.') : '';
+            const parsed = rawVal ? parseFloat(rawVal) : 0;
+            const cleanTip = (Number.isFinite(parsed) && parsed > 0)
+                ? Math.round(parsed * 100) / 100
+                : 0;
+            _invoiceConfirmActive.tip = cleanTip;
+            _updateInvoiceTipUI(cleanTip > 0 ? 'custom' : 'none', false);
+        }
+
+        function closeInvoiceConfirm(confirmed) {
+            const modal = document.getElementById('invoice-confirm-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+            }
+            try { if (document.body) document.body.classList.remove('invoice-confirm-open'); } catch (e) {}
+            const current = _invoiceConfirmActive;
+            _invoiceConfirmActive = null;
+            if (current && typeof current.resolve === 'function') {
+                const selectedTip = (Number.isFinite(current.tip) && current.tip > 0)
+                    ? Number(current.tip.toFixed(2))
+                    : 0;
+                try {
+                    current.resolve(confirmed ? { confirmed: true, tip: selectedTip } : false);
+                } catch (e) {}
+            }
+        }
+
+        function openInvoiceConfirm({ recipientName = '', recipientAttn = '', recipientAddress = '', recipientZipCity = '', occasion = '', itemsArray = [], total = 0 } = {}) {
+            const modal = document.getElementById('invoice-confirm-modal');
+            const nameEl = document.getElementById('invoice-confirm-recipient-name');
+            const metaEl = document.getElementById('invoice-confirm-recipient-meta');
+            const itemsListEl = document.getElementById('invoice-confirm-items-list');
+            const drinksTotalEl = document.getElementById('invoice-confirm-drinks-total');
+            const tipCustomInput = document.getElementById('invoice-tip-custom-input');
+            const okBtn = document.getElementById('invoice-confirm-ok');
+
+            const safeTotal = Number.isFinite(Number(total)) ? Math.round(Number(total) * 100) / 100 : 0;
+
+            if (!modal || !nameEl || !itemsListEl || !drinksTotalEl) {
+                return showClubConfirm({
+                    icon: '🧾',
+                    tone: 'invoice',
+                    title: 'Firmen- / Feier-Rechnung prüfen',
+                    htmlMessage: `Empfänger: <strong>${escapeHtml(recipientName || 'Kunde')}</strong><br>Gesamtbetrag: <strong>€ ${_formatEuroAT(safeTotal)}</strong>`,
+                    okText: '✅ Ja, Rechnung erstellen',
+                    isDanger: false
+                });
+            }
+
+            if (_invoiceConfirmActive && typeof _invoiceConfirmActive.resolve === 'function') {
+                try { _invoiceConfirmActive.resolve(false); } catch (e) {}
+                _invoiceConfirmActive = null;
+            }
+
+            nameEl.textContent = String(recipientName || 'Kunde');
+            const metaParts = [];
+            if (occasion && String(occasion).trim()) {
+                metaParts.push(`Anlass / Deckel: ${String(occasion).trim()}`);
+            }
+            if (recipientAttn && String(recipientAttn).trim()) {
+                metaParts.push(String(recipientAttn).trim());
+            }
+            const addrCombined = [recipientAddress, recipientZipCity].map(s => String(s || '').trim()).filter(Boolean).join(', ');
+            if (addrCombined) {
+                metaParts.push(addrCombined);
+            }
+            if (metaEl) {
+                metaEl.textContent = metaParts.join(' · ');
+                metaEl.style.display = metaParts.length > 0 ? 'block' : 'none';
+            }
+
+            const safeItems = Array.isArray(itemsArray) ? itemsArray : [];
+            itemsListEl.innerHTML = safeItems.map(it => {
+                const qty = Number(it.count) || 0;
+                const linePrice = Number.isFinite(Number(it.price)) ? Math.round(Number(it.price) * 100) / 100 : 0;
+                const unitPrice = qty > 0 ? Math.round((linePrice / qty) * 100) / 100 : linePrice;
+                const safeName = escapeHtml(String(it.name || it.key || '').trim());
+                return `
+                    <div class="invoice-confirm-item-row">
+                        <span class="invoice-confirm-item-left">${qty}× ${safeName} <span class="invoice-confirm-item-unit">(à € ${_formatEuroAT(unitPrice)})</span></span>
+                        <span class="invoice-confirm-item-price">€ ${_formatEuroAT(linePrice)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            drinksTotalEl.textContent = `€ ${_formatEuroAT(safeTotal)}`;
+            if (tipCustomInput) tipCustomInput.value = '';
+
+            return new Promise((resolve) => {
+                _invoiceConfirmActive = { total: safeTotal, tip: 0, resolve };
+                _updateInvoiceTipUI('none', true);
+                try { if (document.body) document.body.classList.add('invoice-confirm-open'); } catch (e) {}
                 modal.style.display = 'flex';
                 modal.style.pointerEvents = 'auto';
                 try { if (okBtn) okBtn.focus(); } catch (e) {}
@@ -8192,7 +8658,12 @@
             window.closeBarCashConfirm = closeBarCashConfirm;
             window.setBarCashQuickAmount = setBarCashQuickAmount;
             window.setBarCashTip = setBarCashTip;
+            window.onBarCashTipCustomInput = onBarCashTipCustomInput;
             window.updateBarCashChangeDisplay = updateBarCashChangeDisplay;
+            window.openInvoiceConfirm = openInvoiceConfirm;
+            window.closeInvoiceConfirm = closeInvoiceConfirm;
+            window.setInvoiceTip = setInvoiceTip;
+            window.onInvoiceTipCustomInput = onInvoiceTipCustomInput;
             window.alert = function(msg) {
                 const text = String(msg == null ? '' : msg);
                 const isAccessDenied = /⛔|zugriff verweigert|nur obmann|nur berechtigte|geschützt/i.test(text);
@@ -8216,6 +8687,13 @@
                     if (evt.key === 'Escape') {
                         evt.preventDefault();
                         closeBarCashConfirm(false);
+                    }
+                    return;
+                }
+                if (_invoiceConfirmActive) {
+                    if (evt.key === 'Escape') {
+                        evt.preventDefault();
+                        closeInvoiceConfirm(false);
                     }
                     return;
                 }
@@ -8900,6 +9378,8 @@
         const MEMBER_IDENTITY_STORAGE_KEY = 'kbsv_member_name';
         const VERIFIED_ADMIN_MEMBER_STORAGE_KEY = 'kbsv_verified_admin_member';
         const BOARD_DEVICE_STORAGE_KEY = 'kb_sv_is_board_device';
+        const BOARD_NAME_STORAGE_KEY = 'kb_sv_board_name';
+        const BOARD_ADMIN_EMAIL_REGEX = /^admin\+(simon|heimo|karin|sabrina)@kb-sv-gaschurn\.at$/i;
         const BOARD_ADMIN_FIRST_NAMES = ['simon', 'heimo', 'karin', 'sabrina'];
         const ADMIN_PROTECTED_MEMBER_NAMES = [
             "Schweighofer Simon",
@@ -8917,6 +9397,112 @@
 
         function markDeviceAsBoardDevice() {
             try { localStorage.setItem(BOARD_DEVICE_STORAGE_KEY, '1'); } catch (e) {}
+        }
+
+        function extractBoardFirstNameFromEmail(email) {
+            const match = String(email || '').trim().match(BOARD_ADMIN_EMAIL_REGEX);
+            if (!match || !match[1]) return '';
+            const lower = match[1].toLowerCase();
+            return lower.charAt(0).toUpperCase() + lower.slice(1);
+        }
+
+        function hideAllMemberNameSetupModals() {
+            ['member-name-setup-modal', 'name-modal'].forEach(id => {
+                const modalEl = document.getElementById(id);
+                if (modalEl) {
+                    modalEl.style.setProperty('display', 'none', 'important');
+                    modalEl.style.pointerEvents = 'none';
+                }
+            });
+        }
+
+        function isRecognizedBoardDevice() {
+            try {
+                const currentUser = (typeof firebase !== 'undefined' && firebase && typeof firebase.auth === 'function')
+                    ? firebase.auth().currentUser
+                    : null;
+                if (currentUser && !currentUser.isAnonymous && BOARD_ADMIN_EMAIL_REGEX.test(String(currentUser.email || '').trim())) {
+                    return true;
+                }
+            } catch (e) {}
+            try {
+                if (localStorage.getItem('kb_sv_is_board_device') === '1') {
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function persistBoardDeviceIdentity(user, fallbackKey = '') {
+            let boardName = extractBoardFirstNameFromEmail(user && user.email);
+            if (!boardName) {
+                const resolvedKey = resolveAdminKeyFromUser(user, fallbackKey);
+                if (resolvedKey && BOARD_ADMIN_FIRST_NAMES.includes(String(resolvedKey).toLowerCase())) {
+                    const lower = String(resolvedKey).toLowerCase();
+                    boardName = lower.charAt(0).toUpperCase() + lower.slice(1);
+                }
+            }
+            if (!boardName) return '';
+            try {
+                localStorage.setItem('kb_sv_is_board_device', '1');
+                localStorage.setItem('kb_sv_board_name', boardName);
+                localStorage.setItem('kb_sv_member_name', boardName);
+            } catch (e) {}
+            const mappedMember = ADMIN_KEY_TO_MEMBER_NAME[boardName.toLowerCase()];
+            if (mappedMember) {
+                try {
+                    localStorage.setItem(MEMBER_IDENTITY_STORAGE_KEY, mappedMember);
+                    localStorage.setItem(VERIFIED_ADMIN_MEMBER_STORAGE_KEY, mappedMember);
+                } catch (e) {}
+            }
+            try { hideAllMemberNameSetupModals(); } catch (e) {}
+            return boardName;
+        }
+
+        function ensureRecognizedBoardDeviceIdentity() {
+            if (!isRecognizedBoardDevice()) return false;
+            try {
+                const currentUser = (typeof firebase !== 'undefined' && firebase && typeof firebase.auth === 'function')
+                    ? firebase.auth().currentUser
+                    : null;
+                const emailBoardName = extractBoardFirstNameFromEmail(currentUser && currentUser.email);
+                if (emailBoardName) {
+                    persistBoardDeviceIdentity(currentUser, emailBoardName);
+                } else {
+                    const storedBoardName = String(localStorage.getItem('kb_sv_board_name') || '').trim();
+                    const fallbackBoardName = storedBoardName || 'Vorstand';
+                    const existingAlt = String(localStorage.getItem('kb_sv_member_name') || '').trim();
+                    if (!existingAlt) {
+                        localStorage.setItem('kb_sv_member_name', fallbackBoardName);
+                    }
+                    const existingMain = String(localStorage.getItem(MEMBER_IDENTITY_STORAGE_KEY) || '').trim();
+                    if (!existingMain) {
+                        const mappedMember = storedBoardName
+                            ? (ADMIN_KEY_TO_MEMBER_NAME[storedBoardName.toLowerCase()] || '')
+                            : '';
+                        const resolvedIdentity = mappedMember || fallbackBoardName;
+                        localStorage.setItem(MEMBER_IDENTITY_STORAGE_KEY, resolvedIdentity);
+                        if (mappedMember) {
+                            localStorage.setItem(VERIFIED_ADMIN_MEMBER_STORAGE_KEY, mappedMember);
+                        }
+                    }
+                }
+            } catch (e) {}
+            try { hideAllMemberNameSetupModals(); } catch (e) {}
+            if (!(typeof isJhvDemoMode === 'function' && isJhvDemoMode()) && !isSchankKioskMode()) {
+                ['nav-card', 'nav-admin-btn'].forEach(navId => {
+                    const navEl = document.getElementById(navId);
+                    if (navEl) {
+                        navEl.style.setProperty('display', 'flex', 'important');
+                        navEl.style.order = '5';
+                    }
+                });
+            }
+            return true;
+        }
+
+        if (typeof window !== 'undefined') {
+            window.isRecognizedBoardDevice = isRecognizedBoardDevice;
         }
 
         function isBoardMemberName(name) {
@@ -8962,14 +9548,25 @@
                 ensureSchankKioskIdentity();
                 return SCHANK_KIOSK_MEMBER_NAME;
             }
+            const recognizedBoard = isRecognizedBoardDevice();
             let stored = '';
             let verifiedAdmin = '';
             try { stored = String(localStorage.getItem(MEMBER_IDENTITY_STORAGE_KEY) || '').trim(); } catch (e) {}
             try { verifiedAdmin = String(localStorage.getItem(VERIFIED_ADMIN_MEMBER_STORAGE_KEY) || '').trim(); } catch (e) {}
-            if (!stored) return '';
+            if (!stored) {
+                if (recognizedBoard) {
+                    let boardName = '';
+                    let boardMemberAlt = '';
+                    try { boardName = String(localStorage.getItem('kb_sv_board_name') || '').trim(); } catch (e) {}
+                    try { boardMemberAlt = String(localStorage.getItem('kb_sv_member_name') || '').trim(); } catch (e) {}
+                    const mappedFull = boardName ? (ADMIN_KEY_TO_MEMBER_NAME[boardName.toLowerCase()] || '') : '';
+                    return mappedFull || boardMemberAlt || boardName || 'Vorstand';
+                }
+                return '';
+            }
             const isAdmin = !!(typeof auth !== 'undefined' && auth && getAdminAuthUser());
             const isDeviceVerifiedAdmin = !!(verifiedAdmin && verifiedAdmin === stored);
-            if (!isAdmin && !isDeviceVerifiedAdmin && isAdminProtectedMemberName(stored)) {
+            if (!isAdmin && !isDeviceVerifiedAdmin && !recognizedBoard && isAdminProtectedMemberName(stored)) {
                 try { localStorage.removeItem(MEMBER_IDENTITY_STORAGE_KEY); } catch (e) {}
                 return '';
             }
@@ -9195,8 +9792,7 @@
                 }
             }
 
-            let isBoardDeviceForNav = false;
-            try { isBoardDeviceForNav = localStorage.getItem('kb_sv_is_board_device') === '1'; } catch (e) {}
+            const isBoardDeviceForNav = isRecognizedBoardDevice();
             const hasAdminTabAccess = inJhvDemo
                 ? Boolean(typeof demoShowAdmin !== 'undefined' && demoShowAdmin)
                 : ((Array.isArray(adminMembers) && (adminMembers.includes(currentSelectedName) || memberHasAdminTabRight(currentSelectedName, adminMembers)))
@@ -9237,8 +9833,7 @@
                 hasAdminTabAccess = Boolean(typeof demoShowAdmin !== 'undefined' && demoShowAdmin);
             } else {
                 const currentSelectedName = getCurrentMemberNameForAccess();
-                let isBoardDevice = false;
-                try { isBoardDevice = localStorage.getItem('kb_sv_is_board_device') === '1'; } catch (e) {}
+                const isBoardDevice = isRecognizedBoardDevice();
                 hasAdminTabAccess = (Array.isArray(adminMembers) && (adminMembers.includes(currentSelectedName) || memberHasAdminTabRight(currentSelectedName, adminMembers)))
                     || isBoardDevice
                     || isBoardAdminLoggedIn();
@@ -9281,8 +9876,10 @@
             if (lockscreenCrestSecretTapCount >= 3) {
                 lockscreenCrestSecretTapCount = 0;
                 lockscreenCrestSecretTapTimer = null;
+                adminLoginFlowActive = true;
                 try { localStorage.setItem('kb_sv_is_board_device', '1'); } catch (e) {}
                 try { markDeviceAsBoardDevice(); } catch (e) {}
+                try { ensureRecognizedBoardDeviceIdentity(); } catch (e) {}
                 try { updateLockscreenAdminLinkVisibility(); } catch (e) {}
                 try { updateAdminTabVisibility(); } catch (e) {}
                 try { closeMemberNameSetupModal(); } catch (e) {}
@@ -9294,7 +9891,7 @@
             lockscreenCrestSecretTapTimer = setTimeout(() => {
                 lockscreenCrestSecretTapCount = 0;
                 lockscreenCrestSecretTapTimer = null;
-            }, 1000);
+            }, 1200);
         }
 
         let nameModalSecretTapCount = 0;
@@ -9513,6 +10110,11 @@
                 closeMemberNameSetupModal();
                 return;
             }
+            if (isRecognizedBoardDevice()) {
+                ensureRecognizedBoardDeviceIdentity();
+                closeMemberNameSetupModal();
+                return;
+            }
             if (document.body.classList.contains('app-locked') && !(typeof auth !== 'undefined' && auth && getAdminAuthUser())) return;
             if (!allowCancel) {
                 let openAdminFlag = false;
@@ -9542,11 +10144,7 @@
         }
 
         function closeMemberNameSetupModal() {
-            const modal = document.getElementById('member-name-setup-modal');
-            if (modal) {
-                modal.style.setProperty('display', 'none', 'important');
-                modal.style.pointerEvents = 'none';
-            }
+            hideAllMemberNameSetupModals();
             pendingEventVoteAfterSetup = null;
             pendingNewsLikeAfterSetup = null;
         }
@@ -16112,20 +16710,21 @@
             const clientAddress = custAddrEl ? custAddrEl.value.trim() : "";
             const clientZipCity = custZipEl ? custZipEl.value.trim() : "";
 
-            const gesamtBetragFormatiert = total.toFixed(2).replace('.', ',');
-            const confirmedInvoice = await showClubConfirm({
-                icon: '🧾',
-                tone: 'invoice',
-                title: 'Firmen-Rechnung erstellen?',
-                htmlMessage: `Empfänger:<br><strong style="font-size: 1.38rem; color: #0f172a;">${escapeHtml(clientName)}</strong><br>`
-                    + `<span style="display: inline-block; margin: 10px 0 8px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.58rem; font-weight: 900; color: #1d4ed8;">€ ${gesamtBetragFormatiert}</span><br>`
-                    + `<span style="font-size: 1.06rem; color: #475569;">Als Firmen- / Feier-Rechnung speichern und den Deckel abschließen?</span>`,
-                okText: '✅ Ja, Rechnung drucken',
-                isDanger: false
-            });
-            if (!confirmedInvoice) return;
-
             const itemsArray = buildItemsArrayFromCounts(countsCopy);
+            const invoiceConfirmResult = await openInvoiceConfirm({
+                recipientName: clientName,
+                recipientAttn: clientAttn,
+                recipientAddress: clientAddress,
+                recipientZipCity: clientZipCity,
+                occasion: (!activeTab.isDefaultBar && activeTab.name && activeTab.name !== clientName) ? activeTab.name : '',
+                itemsArray: itemsArray,
+                total: total
+            });
+            const confirmedInvoice = !!(invoiceConfirmResult && (invoiceConfirmResult === true || invoiceConfirmResult.confirmed));
+            if (!confirmedInvoice) return;
+            const selectedInvoiceTip = (invoiceConfirmResult && typeof invoiceConfirmResult === 'object' && Number.isFinite(Number(invoiceConfirmResult.tip)) && Number(invoiceConfirmResult.tip) > 0)
+                ? Number(Number(invoiceConfirmResult.tip).toFixed(2))
+                : 0;
 
             const todayStr = new Date().toISOString().slice(0,10).replace(/-/g,'');
             const invoiceObj = {
@@ -16136,6 +16735,7 @@
                 recipientAddress: clientAddress,
                 recipientZipCity: clientZipCity,
                 total: total,
+                tip: Number(selectedInvoiceTip.toFixed(2)),
                 items: itemsArray,
                 type: 'rechnung',
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -16160,15 +16760,24 @@
                     loadInvoices();
                 }
 
-                const amountText = total.toFixed(2).replace('.', ',');
-                showSchankbuchFeedback(`Firmen- / Feier-Rechnung (€ ${amountText}) gespeichert!`);
+                const grandTotal = Math.round((total + selectedInvoiceTip) * 100) / 100;
+                const amountText = grandTotal.toFixed(2).replace('.', ',');
+                const tipFeedbackSuffix = selectedInvoiceTip > 0
+                    ? ` inkl. € ${selectedInvoiceTip.toFixed(2).replace('.', ',')} Trinkgeld`
+                    : '';
+                showSchankbuchFeedback(`Firmen- / Feier-Rechnung (€ ${amountText}${tipFeedbackSuffix}) gespeichert!`);
+
+                const tipInfoBadgeHtml = selectedInvoiceTip > 0
+                    ? `<div style="margin: 2px 0 8px 0;"><span style="display: inline-block; background: #fefce8; color: #a16207; border: 1.5px solid #fde047; border-radius: 10px; padding: 3px 10px; font-size: 0.9rem; font-weight: 800;">+ € ${selectedInvoiceTip.toFixed(2).replace('.', ',')} Trinkgeld enthalten</span></div>`
+                    : '';
 
                 const downloadPdf = await showClubConfirm({
                     icon: '🧾',
                     tone: 'invoice',
                     title: `Rechnung ${invoiceObj.invoiceNum} gespeichert!`,
                     htmlMessage: `Empfänger: <strong style="color: #0f172a;">${escapeHtml(clientName)}</strong><br>`
-                        + `<span style="display: inline-block; margin: 10px 0 8px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.52rem; font-weight: 900; color: #1d4ed8;">€ ${amountText}</span><br>`
+                        + `<span style="display: inline-block; margin: 10px 0 6px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.52rem; font-weight: 900; color: #1d4ed8;">€ ${amountText}</span>`
+                        + tipInfoBadgeHtml
                         + `Möchtest du das Rechnungs-PDF jetzt direkt herunterladen?`,
                     okText: '📄 Ja, PDF laden',
                     cancelText: '✕ Schließen',
@@ -16564,12 +17173,17 @@
         async function loadInvoices() {
             if (!getAdminAuthUser()) return;
             const container = document.getElementById('admin-tally-history-list');
+            const sumEl = document.getElementById('admin-tally-invoices-sum-value');
+            const tipSumEl = document.getElementById('admin-tally-invoices-tip-value');
+            const countEl = document.getElementById('admin-tally-invoices-count');
             if (!container) return;
             try {
                 const snapshot = await db.collection("tally_billings").orderBy("createdAt", "desc").get();
                 let html = "";
                 window.invoicesMap = {};
                 let invoiceCount = 0;
+                let totalInvoicesSum = 0;
+                let totalInvoicesTipSum = 0;
 
                 snapshot.forEach(doc => {
                     const inv = doc.data() || {};
@@ -16581,8 +17195,23 @@
                     if (typeof rawTotal === 'string') {
                         rawTotal = parseFloat(rawTotal.replace('€', '').replace(',', '.').trim());
                     }
-                    const totalNum = isNaN(rawTotal) ? 0 : rawTotal;
+                    const totalNum = isNaN(rawTotal) ? 0 : Math.round(Number(rawTotal) * 100) / 100;
+
+                    let rawTip = inv.tip;
+                    if (typeof rawTip === 'string') {
+                        rawTip = parseFloat(rawTip.replace('€', '').replace(',', '.').trim());
+                    }
+                    const tipNum = (Number.isFinite(Number(rawTip)) && Number(rawTip) > 0)
+                        ? Math.round(Number(rawTip) * 100) / 100
+                        : 0;
+
+                    totalInvoicesTipSum = Math.round((totalInvoicesTipSum + tipNum) * 100) / 100;
+                    totalInvoicesSum = Math.round((totalInvoicesSum + totalNum + tipNum) * 100) / 100;
+
                     const amountStr = totalNum.toFixed(2).replace('.', ',');
+                    const tipBadgeHtml = tipNum > 0
+                        ? `<span style="display: inline-block; background: #fefce8; color: #a16207; border: 1px solid #fde047; border-radius: 7px; padding: 1px 6px; font-size: 0.72em; font-weight: 800; white-space: nowrap; margin-left: 6px;">+ € ${tipNum.toFixed(2).replace('.', ',')} Trinkgeld</span>`
+                        : '';
 
                     const safeDocId = escapeHtml(doc.id);
                     const isChairman = (typeof isChairmanSimonLoggedIn === 'function') && isChairmanSimonLoggedIn();
@@ -16594,7 +17223,7 @@
                         <div class="admin-list-row">
                             <div style="flex:1; min-width:0;">
                                 <span style="display: inline-block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">🧾 RECHNUNG</span><strong style="color:#0f172a;">${escapeHtml(inv.invoiceNum || 'RE')}</strong> – <span style="color:#334155;">${escapeHtml(inv.recipientName || 'Kunde')}</span><br>
-                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span> <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
+                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span>${tipBadgeHtml} <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
                             </div>
                             <div style="display: flex; gap: 5px; flex-shrink: 0;">
                                 <button type="button" class="btn admin-btn-edit" style="padding: 6px 9px !important; font-size: 0.78em !important;" data-doc-id="${safeDocId}" onclick="viewInvoiceModal(this.dataset.docId)" title="Rechnung Ansehen">👁️</button>
@@ -16604,6 +17233,10 @@
                         </div>
                     `;
                 });
+
+                if (sumEl) sumEl.innerText = '€ ' + totalInvoicesSum.toFixed(2).replace('.', ',');
+                if (tipSumEl) tipSumEl.innerText = '€ ' + totalInvoicesTipSum.toFixed(2).replace('.', ',');
+                if (countEl) countEl.innerText = `${invoiceCount} ${invoiceCount === 1 ? 'Rechnung' : 'Rechnungen'}`;
 
                 if (invoiceCount === 0) {
                     container.innerHTML = '<p class="admin-muted-text" style="text-align:center; padding:10px;">Keine Firmen- oder Feier-Rechnungen in der Datenbank gefunden.</p>';
@@ -16621,6 +17254,17 @@
             (inv.items || []).forEach(i => {
                 itemsHtml += `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f1f5f9;"><span>${escapeHtml(i.name)} (${escapeHtml(i.count)}x)</span><strong>${(i.price || 0).toFixed(2).replace('.', ',')} €</strong></div>`;
             });
+
+            const drinksTotal = Math.round(Number(inv.total || 0) * 100) / 100;
+            const tipNum = (Number.isFinite(Number(inv.tip)) && Number(inv.tip) > 0)
+                ? Math.round(Number(inv.tip) * 100) / 100
+                : 0;
+            const grandTotal = Math.round((drinksTotal + tipNum) * 100) / 100;
+            const totalsHtml = tipNum > 0
+                ? `<div style="display:flex; justify-content:space-between; padding:7px 0 4px 0; font-weight:700; font-size:0.9em; margin-top:6px; border-top:1.5px solid #cbd5e1; color:#334155;"><span>Getränke-Zwischensumme</span><span>€ ${drinksTotal.toFixed(2).replace('.', ',')}</span></div>`
+                    + `<div style="display:flex; justify-content:space-between; padding:4px 0; font-weight:800; font-size:0.9em; color:#a16207;"><span>+ Trinkgeld (freiwillig):</span><span>€ ${tipNum.toFixed(2).replace('.', ',')}</span></div>`
+                    + `<div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:4px; border-top:2px solid #b91c1c;"><span>Rechnungsbetrag gesamt:</span><span style="color:#b91c1c;">€ ${grandTotal.toFixed(2).replace('.', ',')}</span></div>`
+                : `<div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:6px; border-top:2px solid #b91c1c;"><span>Gesamtbetrag</span><span style="color:#b91c1c;">${drinksTotal.toFixed(2).replace('.', ',')} €</span></div>`;
 
             const safeInvoiceNum = escapeHtml(inv.invoiceNum || '');
             let invoiceDateStr = String(inv.date || '').trim();
@@ -16649,7 +17293,7 @@
                 <div style="margin-bottom:12px;">
                     <div style="background:#b91c1c; color:white; padding:6px 8px; font-weight:bold; font-size:0.75em; display:flex; justify-content:space-between; border-radius:6px 6px 0 0;"><span>Leistung</span><span>Betrag</span></div>
                     ${itemsHtml}
-                    <div style="display:flex; justify-content:space-between; padding:8px 0; font-weight:bold; font-size:1em; margin-top:6px; border-top:2px solid #b91c1c;"><span>Gesamtbetrag</span><span style="color:#b91c1c;">${(inv.total || 0).toFixed(2).replace('.', ',')} €</span></div>
+                    ${totalsHtml}
                     <div style="font-size:0.74em; font-weight:600; color:#475569; margin-top:4px;">Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung gemäß § 6 Abs. 1 Z 27 UStG.</div>
                 </div>
                 <div style="font-size:0.75em; color:#475569; background:#f1f5f9; padding:10px; border-radius:8px;">
@@ -16730,12 +17374,32 @@
                 `${parseFloat(item.price).toFixed(2).replace('.', ',')} €`
             ]);
 
+            const drinksTotal = Math.round(parseFloat(invoiceData.total || 0) * 100) / 100;
+            let rawPdfTip = invoiceData.tip;
+            if (typeof rawPdfTip === 'string') {
+                rawPdfTip = parseFloat(rawPdfTip.replace('€', '').replace(',', '.').trim());
+            }
+            const pdfTipNum = (Number.isFinite(Number(rawPdfTip)) && Number(rawPdfTip) > 0)
+                ? Math.round(Number(rawPdfTip) * 100) / 100
+                : 0;
+            const pdfGrandTotal = Math.round((drinksTotal + pdfTipNum) * 100) / 100;
+
+            const summaryRows = pdfTipNum > 0
+                ? [
+                    [{ content: 'Getränke-Zwischensumme', styles: { fontStyle: 'bold' } }, { content: `€ ${drinksTotal.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold' } }],
+                    [{ content: '+ Trinkgeld (freiwillig):', styles: { fontStyle: 'normal', textColor: [161, 98, 7] } }, { content: `€ ${pdfTipNum.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold', textColor: [161, 98, 7] } }],
+                    [{ content: 'Rechnungsbetrag gesamt:', styles: { fontStyle: 'bold' } }, { content: `€ ${pdfGrandTotal.toFixed(2).replace('.', ',')}`, styles: { fontStyle: 'bold' } }]
+                ]
+                : [
+                    [{ content: 'Gesamtbetrag', styles: { fontStyle: 'bold' } }, { content: `${drinksTotal.toFixed(2).replace('.', ',')} €`, styles: { fontStyle: 'bold' } }]
+                ];
+
             doc.autoTable({
                 startY: 76,
                 head: [['Leistung', 'Betrag']],
                 body: [
                     ...tableBody,
-                    [{ content: 'Gesamtbetrag', styles: { fontStyle: 'bold' } }, { content: `${parseFloat(invoiceData.total || 0).toFixed(2).replace('.', ',')} €`, styles: { fontStyle: 'bold' } }]
+                    ...summaryRows
                 ],
                 theme: 'striped',
                 headStyles: { fillColor: [185, 28, 28], textColor: [255, 255, 255], fontStyle: 'bold' },
@@ -16760,7 +17424,7 @@
 
             doc.setFont("helvetica", "normal");
             doc.setFontSize(8.5);
-            doc.text(`Bitte überweisen Sie den Rechnungsbetrag von ${(invoiceData.total || 0).toFixed(2).replace('.', ',')} € innerhalb von 14 Tagen ohne Abzug auf unser Vereinskonto:`, 14, finalY + 5);
+            doc.text(`Bitte überweisen Sie den Rechnungsbetrag von ${pdfGrandTotal.toFixed(2).replace('.', ',')} € innerhalb von 14 Tagen ohne Abzug auf unser Vereinskonto:`, 14, finalY + 5);
             
             doc.setFont("helvetica", "bold"); doc.text("IBAN:", 14, finalY + 12);
             doc.setFont("helvetica", "normal"); doc.text("AT86 3746 8000 0451 3511", 30, finalY + 12);
@@ -17033,6 +17697,19 @@
             try {
                 if (isSchankKioskMode()) {
                     applySchankKioskMode();
+                } else if (isRecognizedBoardDevice()) {
+                    ensureRecognizedBoardDeviceIdentity();
+                    try { updateFooterMemberIdentity(); } catch (e) {}
+                    try { updateAdminTabVisibility(); } catch (e) {}
+                    let openAdminFlag = false;
+                    try { openAdminFlag = localStorage.getItem('kb_sv_open_admin_after_reload') === '1'; } catch (e) {}
+                    if (openAdminFlag) {
+                        try { localStorage.removeItem('kb_sv_open_admin_after_reload'); } catch (e) {}
+                        adminLoginFlowActive = true;
+                        redirectBoardUserToAdminPasswordLogin();
+                    } else if (getAdminAuthUser()) {
+                        try { showAdminMenuImmediately(); } catch (e) {}
+                    }
                 } else {
                     let openAdminFlag = false;
                     try { openAdminFlag = localStorage.getItem('kb_sv_open_admin_after_reload') === '1'; } catch (e) {}
@@ -17620,7 +18297,9 @@
 
         function openAdminDirectLogin() {
             if (isSchankKioskMode()) return;
+            adminLoginFlowActive = true;
             try { closeMemberNameSetupModal(); } catch (e) {}
+            try { hideAllMemberNameSetupModals(); } catch (e) {}
             try { updateAdminTabVisibility(); } catch (e) {}
             const lockScreen = document.getElementById('club-lock-screen');
             if (lockScreen) {
@@ -17646,6 +18325,7 @@
         }
 
         function exitAdminDirectLogin() {
+            adminLoginFlowActive = false;
             document.documentElement.classList.remove('kbsv-pre-unlocked');
             document.documentElement.classList.add('kbsv-pre-locked');
             document.body.classList.remove('admin-direct-login');
@@ -17704,10 +18384,22 @@
                     await ensureFirebaseSession();
                     if (isSchankKioskMode()) {
                         ensureSchankKioskIdentity();
+                    } else if (isRecognizedBoardDevice()) {
+                        ensureRecognizedBoardDeviceIdentity();
                     }
                     await unlockClubApp();
                     if (isSchankKioskMode()) {
                         applySchankKioskMode();
+                    } else if (isRecognizedBoardDevice()) {
+                        ensureRecognizedBoardDeviceIdentity();
+                        try { updateFooterMemberIdentity(); } catch (err) {}
+                        try { updateMemberNavigationMode(); } catch (err) {}
+                        try { updateAdminTabVisibility(); } catch (err) {}
+                        if (getAdminAuthUser() || adminLoginFlowActive) {
+                            switchTab('card');
+                        } else {
+                            switchTab('news');
+                        }
                     } else if (!adminLoginFlowActive) {
                         switchTab('news');
                     }
@@ -19141,15 +19833,17 @@
 
             signInBoardAdminParallel(candidateEmails, password)
                 .then((userCredential) => {
+                    const signedInUser = userCredential && userCredential.user;
                     const resolvedKey =
-                        resolveAdminKeyFromUser(userCredential && userCredential.user, '') ||
-                        resolveAdminKeyFromUser(userCredential && userCredential.user, selectedUser) ||
+                        resolveAdminKeyFromUser(signedInUser, '') ||
+                        resolveAdminKeyFromUser(signedInUser, selectedUser) ||
                         selectedUser ||
                         '';
                     activeAdminName = resolvedKey;
+                    const persistedBoardName = persistBoardDeviceIdentity(signedInUser, resolvedKey);
                     const mappedMember = ADMIN_KEY_TO_MEMBER_NAME[resolvedKey] || ADMIN_KEY_TO_MEMBER_NAME[String(selectedUser || '').toLowerCase()];
                     const boardKey = String(resolvedKey || selectedUser || '').trim().toLowerCase();
-                    if (BOARD_ADMIN_FIRST_NAMES.includes(boardKey) || isBoardMemberName(mappedMember)) {
+                    if (persistedBoardName || BOARD_ADMIN_FIRST_NAMES.includes(boardKey) || isBoardMemberName(mappedMember)) {
                         markDeviceAsBoardDevice();
                     }
                     if (mappedMember) {
@@ -19159,6 +19853,7 @@
                         } catch (err) {}
                     }
                     try { closeMemberNameSetupModal(); } catch (err) {}
+                    try { hideAllMemberNameSetupModals(); } catch (err) {}
                     document.documentElement.classList.add('kbsv-pre-unlocked');
                     document.documentElement.classList.remove('kbsv-pre-locked');
                     document.body.classList.add('admin-mode');
@@ -19231,10 +19926,11 @@
             if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) return;
             if (isBoardAdminUser(user)) {
                 const resolvedKey = resolveAdminKeyFromUser(user, '') || resolveAdminKeyFromUser(user, activeAdminName);
+                const persistedBoardName = persistBoardDeviceIdentity(user, resolvedKey);
                 if (resolvedKey) {
                     activeAdminName = resolvedKey;
                     const mappedMember = ADMIN_KEY_TO_MEMBER_NAME[resolvedKey];
-                    if (BOARD_ADMIN_FIRST_NAMES.includes(String(resolvedKey).toLowerCase()) || isBoardMemberName(mappedMember)) {
+                    if (persistedBoardName || BOARD_ADMIN_FIRST_NAMES.includes(String(resolvedKey).toLowerCase()) || isBoardMemberName(mappedMember)) {
                         markDeviceAsBoardDevice();
                     }
                     if (mappedMember) {
@@ -19247,6 +19943,7 @@
                 try { localStorage.removeItem('kb_sv_open_admin_after_reload'); } catch (e) {}
                 adminLoginFlowActive = false;
                 try { closeMemberNameSetupModal(); } catch (e) {}
+                try { hideAllMemberNameSetupModals(); } catch (e) {}
                 document.documentElement.classList.add('kbsv-pre-unlocked');
                 document.documentElement.classList.remove('kbsv-pre-locked');
                 document.body.classList.add('admin-mode');
@@ -20306,9 +21003,9 @@
         }
 
         const HELP_VOICE_STORAGE_KEY = 'kbsv_help_voice_uri';
-        const HELP_HEADING_PAUSE_MS = 420;
-        const HELP_SENTENCE_PAUSE_MS = 300;
-        const HELP_COMMA_PAUSE_MS = 140;
+        const HELP_SENTENCE_PAUSE_MS = 320;
+        const HELP_SPEECH_RATE = 0.94;
+        const HELP_SPEECH_PITCH = 1.02;
         let memberHelpSentencePauseTimer = null;
         let activeHelpSpeechUtterance = null;
         let helpSpeechVoicesBound = false;
@@ -20321,24 +21018,42 @@
 
         function scoreGermanHelpVoice(voice) {
             if (!voice) return -999;
-            const lang = String(voice.lang || '').trim().toLowerCase();
+            const lang = String(voice.lang || '').trim().toLowerCase().replace('_', '-');
             if (!lang.startsWith('de')) return -999;
             const name = String(voice.name || '').trim();
             let score = 0;
 
-            if (/\b(natural|neural|online|wavenet|studio|siri|premium|enhanced)\b/i.test(name)) {
+            const isOnlineNatural = /online\s*\(\s*natural\s*\)/i.test(name);
+            const isTier1Quality = isOnlineNatural || /\b(natural|premium|enhanced|neural)\b/i.test(name);
+            const isGoogleDeutsch = /google\s*deutsch/i.test(name);
+            const isAppleQualityName = /\b(anna|helena|petra|markus)\b/i.test(name);
+            const isPreferredDeRegion = (lang === 'de-at' || lang.startsWith('de-at-') || lang === 'de-de' || lang.startsWith('de-de-'));
+
+            // Priorität 1: Natural / Online (Natural) / Premium / Enhanced / Neural & Google Deutsch
+            if (isTier1Quality) {
+                score += 300;
+                if (isOnlineNatural) score += 25;
+                if (/\b(katja|conrad|amala|killian|anna|helena|petra|markus)\b/i.test(name)) {
+                    score += 15;
+                }
+            } else if (isGoogleDeutsch) {
+                score += 280;
+            } else if (isAppleQualityName && isPreferredDeRegion) {
+                // Priorität 2: Apple-Stimmen Anna, Helena, Petra, Markus (de-AT / de-DE)
                 score += 150;
+            } else if (isAppleQualityName) {
+                score += 130;
             }
-            if (/google\s*deutsch/i.test(name) || /\b(katja|conrad|amala|killian|anna|helena|markus|petra|vicki|yannick)\b/i.test(name)) {
-                score += 90;
-            }
-            if (lang === 'de-at' || lang.startsWith('de-at-') || lang === 'de_at') {
-                score += 25;
-            } else if (lang === 'de-de' || lang.startsWith('de-de-') || lang === 'de_de') {
-                score += 10;
+
+            // Feine regionale Gewichtung (de-AT / de-DE vor sonstigen de-Varianten)
+            if (lang === 'de-at' || lang.startsWith('de-at-')) {
+                score += 20;
+            } else if (lang === 'de-de' || lang.startsWith('de-de-')) {
+                score += 12;
             } else {
                 score += 5;
             }
+
             if (/\b(espeak|festival|pico|compact)\b/i.test(name)) {
                 score -= 100;
             }
@@ -20471,6 +21186,8 @@
         function cleanHelpSpeechText(rawText) {
             let text = String(rawText || '');
             text = text
+                .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+                .replace(/[\u{2600}-\u{27BF}\u{FE0E}\u{FE0F}\u{200D}]/gu, '')
                 .replace(/\bKB\s*&\s*SV\b/gi, 'Kameradschaftsbund und Schützenverein')
                 .replace(/\bz\.\s*B\./gi, 'zum Beispiel')
                 .replace(/\bbzw\./gi, 'beziehungsweise')
@@ -20478,9 +21195,8 @@
                 .replace(/\bStv\./gi, 'Stellvertreter')
                 .replace(/\bu\.\s*a\./gi, 'unter anderem')
                 .replace(/\bca\./gi, 'zirka')
-                .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0E}\u{FE0F}\u{200D}]/gu, ' ')
-                .replace(/[→•·▪■◆★☆►▶⏹🔊🔔📲🔍👤📰📅💬🍻🎯📖✖]/g, ' ')
-                .replace(/[„“”"«»]/g, '')
+                .replace(/[→←↑↓•·▪■◆★☆►▶⏹🔊🔔📲🔍👤📰📅💬🍻🎯📖✖✕✔✓⚡🔥💡🛡️🔐🧾💵🔄]/g, ' ')
+                .replace(/[„“”"«»`~^_*#|\\<>[\]{}]/g, ' ')
                 .replace(/\s+[–—-]\s+/g, ', ')
                 .replace(/[–—]/g, ', ')
                 .replace(/\s+/g, ' ')
@@ -20495,7 +21211,9 @@
             const protectedText = cleaned
                 .replace(/(\d):(\d)/g, '$1__COLON__$2')
                 .replace(/(\d)\.(\d)/g, '$1__DOT__$2');
-            const rawParts = protectedText.match(/[^.!?:]+[.!?:]*/g) || [protectedText];
+            const rawParts = protectedText
+                .replace(/([.!?:])\s+/g, '$1\n')
+                .split('\n');
             return rawParts
                 .map(part => part
                     .replace(/__COLON__/g, ':')
@@ -20505,52 +21223,18 @@
                 .filter(part => /[A-Za-zÄÖÜäöüß0-9]/.test(part));
         }
 
-        function buildHelpSpeechSegments(rawText, treatFirstAsHeading = true) {
+        function buildHelpSpeechSegments(rawText) {
             const sentences = splitHelpSpeechIntoSentences(rawText);
-            const segments = [];
-
-            sentences.forEach((sentence, sIdx) => {
-                const isHeading = treatFirstAsHeading && sIdx === 0 && sentences.length > 1;
-                if (isHeading) {
-                    segments.push({
-                        text: sentence,
-                        rate: 0.91,
-                        pitch: 0.99,
-                        pauseAfterMs: HELP_HEADING_PAUSE_MS
-                    });
-                    return;
-                }
-
-                const clauses = sentence
-                    .split(/,\s+/)
-                    .map(c => c.trim())
-                    .filter(c => /[A-Za-zÄÖÜäöüß0-9]/.test(c));
-
-                clauses.forEach((clause, cIdx) => {
-                    const isLastClause = (cIdx === clauses.length - 1);
-                    const isLastSentence = (sIdx === sentences.length - 1);
-                    const spokenClause = isLastClause ? clause : `${clause},`;
-                    let pauseAfterMs = 0;
-                    if (!isLastClause) {
-                        pauseAfterMs = HELP_COMMA_PAUSE_MS;
-                    } else if (!isLastSentence) {
-                        pauseAfterMs = HELP_SENTENCE_PAUSE_MS;
-                    }
-                    segments.push({
-                        text: spokenClause,
-                        rate: 0.94,
-                        pitch: 0.96,
-                        pauseAfterMs
-                    });
-                });
-            });
-
-            return segments;
+            return sentences.map((sentence, idx) => ({
+                text: sentence,
+                rate: HELP_SPEECH_RATE,
+                pitch: HELP_SPEECH_PITCH,
+                pauseAfterMs: idx < sentences.length - 1 ? HELP_SENTENCE_PAUSE_MS : 0
+            }));
         }
 
         function speakHelpSentencesSequentially(rawText, currentToken, onComplete, options = {}) {
-            const treatFirstAsHeading = options.treatFirstAsHeading !== false;
-            const segments = buildHelpSpeechSegments(rawText, treatFirstAsHeading);
+            const segments = buildHelpSpeechSegments(rawText);
             if (segments.length === 0) {
                 if (typeof onComplete === 'function') onComplete();
                 return;
@@ -20568,8 +21252,8 @@
 
                 const seg = segments[idx];
                 const utterance = new SpeechSynthesisUtterance(seg.text);
-                utterance.rate = seg.rate;
-                utterance.pitch = seg.pitch;
+                utterance.rate = 0.94;
+                utterance.pitch = 1.02;
                 utterance.volume = 1.0;
                 if (chosenVoice) {
                     utterance.voice = chosenVoice;
@@ -27239,7 +27923,7 @@
                 }
                 try { updateLockscreenAdminLinkVisibility(); } catch(e) {}
                 try { syncClubPinLockoutState(); } catch(e) {}
-                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'bar-cash-confirm-modal'].forEach(id => {
+                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'bar-cash-confirm-modal', 'invoice-confirm-modal'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && getComputedStyle(el).display === 'none') {
                         el.style.pointerEvents = 'none';
@@ -27249,6 +27933,9 @@
             try { initLargeFontMode(); } catch(e) {}
 
             const runStandardLiveStartup = () => {
+                if (!isSchankKioskMode() && isRecognizedBoardDevice()) {
+                    try { ensureRecognizedBoardDeviceIdentity(); } catch(e) {}
+                }
                 try {
                     const newsPage = document.getElementById('page-news');
                     updateAppFooterVisibility((newsPage && newsPage.classList.contains('active')) ? 'news' : '');
@@ -27297,6 +27984,12 @@
                             redirectBoardUserToAdminPasswordLogin();
                         }
                     } catch(e) {}
+                } else if (isRecognizedBoardDevice()) {
+                    try { ensureRecognizedBoardDeviceIdentity(); } catch(e) {}
+                    try { updateAdminTabVisibility(); } catch(e) {}
+                    if (!document.body.classList.contains('app-locked') && getAdminAuthUser()) {
+                        try { switchTab('card'); } catch(e) {}
+                    }
                 }
             };
 
