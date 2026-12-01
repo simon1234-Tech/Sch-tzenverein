@@ -14685,6 +14685,20 @@
             }
         }
 
+        const INVENTORY_BOTTLES_PER_CRATE = 20;
+
+        function formatInventoryBottleHintText(kistenVal) {
+            const num = Math.max(0, Number(kistenVal) || 0);
+            const bottles = Math.round(num * INVENTORY_BOTTLES_PER_CRATE);
+            return `= ${bottles} Flaschen (20er-Kiste)`;
+        }
+
+        function updateInventoryBottleHint(key, kistenVal) {
+            const hintEl = document.getElementById('inv-bottles-hint-' + key);
+            if (!hintEl) return;
+            hintEl.textContent = formatInventoryBottleHintText(kistenVal);
+        }
+
         function renderInventoryDisplay() {
             const container = document.getElementById('admin-inventory-display');
             renderInventoryLastUpdatedBox();
@@ -14705,13 +14719,17 @@
             items.forEach(item => {
                 const draftVal = Math.max(0, Math.round((Number(inventoryDraftData && inventoryDraftData[item.key]) || 0) * 100) / 100);
                 const inputVal = formatInventoryInputValue(draftVal);
+                const isCrateItem = item.unit === 'Kisten';
                 html += `
                     <div data-inv-key="${item.key}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px;">
                         <div style="font-weight: 800; font-size: 0.96rem; color: #0f172a; min-width: 0; flex: 1;">${escapeHtml(item.label)}</div>
-                        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-                            <button type="button" onclick="adjustInventoryDraft('${item.key}', -1)" aria-label="${escapeHtml(item.label)} um 1 verringern" style="width: 44px; height: 44px; border-radius: 12px; background: #fee2e2; color: #b91c1c; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #fca5a5; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">−</button>
-                            <input type="number" min="0" step="any" id="inv-input-${item.key}" value="${escapeHtml(inputVal)}" oninput="handleInventoryNumberInput('${item.key}', this.value, false)" onchange="handleInventoryNumberInput('${item.key}', this.value, true)" aria-label="${escapeHtml(item.label)} Bestand" style="width: 68px; height: 44px; text-align: center; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; padding: 0 4px; box-sizing: border-box;">
-                            <button type="button" onclick="adjustInventoryDraft('${item.key}', 1)" aria-label="${escapeHtml(item.label)} um 1 erhöhen" style="width: 44px; height: 44px; border-radius: 12px; background: #dcfce7; color: #15803d; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #86efac; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">+</button>
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <button type="button" onclick="adjustInventoryDraft('${item.key}', -1)" aria-label="${escapeHtml(item.label)} um 1 verringern" style="width: 44px; height: 44px; border-radius: 12px; background: #fee2e2; color: #b91c1c; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #fca5a5; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">−</button>
+                                <input type="number" min="0" step="any" id="inv-input-${item.key}" value="${escapeHtml(inputVal)}" oninput="handleInventoryNumberInput('${item.key}', this.value, false)" onchange="handleInventoryNumberInput('${item.key}', this.value, true)" aria-label="${escapeHtml(item.label)} Bestand" style="width: 68px; height: 44px; text-align: center; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; padding: 0 4px; box-sizing: border-box;">
+                                <button type="button" onclick="adjustInventoryDraft('${item.key}', 1)" aria-label="${escapeHtml(item.label)} um 1 erhöhen" style="width: 44px; height: 44px; border-radius: 12px; background: #dcfce7; color: #15803d; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #86efac; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">+</button>
+                            </div>
+                            ${isCrateItem ? `<div id="inv-bottles-hint-${item.key}" style="font-size: 0.76rem; font-weight: 700; color: #475569; margin-top: 5px; text-align: center; line-height: 1.25;">${escapeHtml(formatInventoryBottleHintText(draftVal))}</div>` : ''}
                         </div>
                     </div>
                 `;
@@ -14733,6 +14751,7 @@
             if (!inventoryDraftData) syncInventoryDraftFromSaved();
             const trimmed = String(rawValue === undefined || rawValue === null ? '' : rawValue).trim().replace(',', '.');
             if (trimmed === '' && !normalizeField) {
+                updateInventoryBottleHint(key, 0);
                 setInventorySaveFeedback('', false);
                 return;
             }
@@ -14745,6 +14764,7 @@
                 const inputEl = document.getElementById('inv-input-' + key);
                 if (inputEl) inputEl.value = formatInventoryInputValue(nextVal);
             }
+            updateInventoryBottleHint(key, nextVal);
             setInventorySaveFeedback('', false);
             updateInventorySaveButtonState();
         }
@@ -14765,6 +14785,7 @@
             inventoryDraftData[key] = nextVal;
             if (inputEl) {
                 inputEl.value = formatInventoryInputValue(nextVal);
+                updateInventoryBottleHint(key, nextVal);
             } else {
                 renderInventoryDisplay();
             }
@@ -14806,6 +14827,9 @@
                 bier: Math.max(0, Number(inventoryData && inventoryData.bier) || 0),
                 limo: Math.max(0, Number(inventoryData && inventoryData.limo) || 0)
             };
+            const prevUpdatedAt = inventoryData ? inventoryData.updatedAt : undefined;
+            const prevUpdatedBy = inventoryData ? inventoryData.updatedBy : undefined;
+            const prevLastInventoryChangeTime = lastInventoryChangeTime;
 
             const changeParts = [];
             Object.keys(INVENTORY_ITEM_META).forEach(k => {
@@ -14839,6 +14863,9 @@
                 syncInventoryDraftFromSaved();
             } catch (e) {
                 Object.keys(prevSnapshot).forEach(k => { inventoryData[k] = prevSnapshot[k]; });
+                inventoryData.updatedAt = prevUpdatedAt;
+                inventoryData.updatedBy = prevUpdatedBy;
+                lastInventoryChangeTime = prevLastInventoryChangeTime;
                 setInventorySaveFeedback('❌ Fehler beim Speichern des Lagerbestands. Bitte Verbindung prüfen.', true);
             } finally {
                 inventorySavingInFlight = false;
@@ -20668,11 +20695,14 @@
 
         async function deductInventoryFromCounts(countsObj) {
             if (!countsObj) return;
+            const BOTTLES_PER_CRATE = 20;
             const hQty = Number(countsObj.hauswuerste || 0);
             const wQty = Number(countsObj.wienerle || 0);
             const bQty = Number(countsObj.bier || 0);
+            const rQty = Number(countsObj.radler || 0);
             const lQty = Number(countsObj.limo || 0);
-            if (hQty <= 0 && wQty <= 0 && bQty <= 0 && lQty <= 0) return;
+            const mQty = Number(countsObj.mineral || 0);
+            if (hQty <= 0 && wQty <= 0 && bQty <= 0 && rQty <= 0 && lQty <= 0 && mQty <= 0) return;
 
             try {
                 const invRef = db.collection("settings").doc("inventory");
@@ -20684,10 +20714,30 @@
                 } catch (readErr) {}
 
                 const nextInv = { ...inventoryData };
-                if (hQty > 0) nextInv.hauswuerste = Math.max(0, Number(nextInv.hauswuerste || 0) - hQty);
-                if (wQty > 0) nextInv.wienerle = Math.max(0, Number(nextInv.wienerle || 0) - wQty);
-                if (bQty > 0) nextInv.bier = Math.max(0, Math.round((Number(nextInv.bier || 0) - (bQty / 24)) * 100) / 100);
-                if (lQty > 0) nextInv.limo = Math.max(0, Math.round((Number(nextInv.limo || 0) - (lQty / 24)) * 100) / 100);
+                let hasInventoryUpdate = false;
+                if (hQty > 0) {
+                    nextInv.hauswuerste = Math.max(0, Math.round((Number(nextInv.hauswuerste || 0) - hQty) * 100) / 100);
+                    hasInventoryUpdate = true;
+                }
+                if (wQty > 0) {
+                    nextInv.wienerle = Math.max(0, Math.round((Number(nextInv.wienerle || 0) - wQty) * 100) / 100);
+                    hasInventoryUpdate = true;
+                }
+                const bierCrateDelta = (bQty / BOTTLES_PER_CRATE) + ((rQty * 0.5) / BOTTLES_PER_CRATE);
+                if (bierCrateDelta > 0) {
+                    nextInv.bier = Math.max(0, Math.round((Number(nextInv.bier || 0) - bierCrateDelta) * 100) / 100);
+                    hasInventoryUpdate = true;
+                }
+                const limoCrateDelta = (lQty / BOTTLES_PER_CRATE) + ((rQty * 0.5) / BOTTLES_PER_CRATE);
+                if (limoCrateDelta > 0) {
+                    nextInv.limo = Math.max(0, Math.round((Number(nextInv.limo || 0) - limoCrateDelta) * 100) / 100);
+                    hasInventoryUpdate = true;
+                }
+                if (mQty > 0 && nextInv.mineral !== undefined && nextInv.mineral !== null && !isNaN(Number(nextInv.mineral))) {
+                    nextInv.mineral = Math.max(0, Math.round((Number(nextInv.mineral) - (mQty / BOTTLES_PER_CRATE)) * 100) / 100);
+                    hasInventoryUpdate = true;
+                }
+                if (!hasInventoryUpdate) return;
 
                 inventoryData = nextInv;
                 const now = new Date();
