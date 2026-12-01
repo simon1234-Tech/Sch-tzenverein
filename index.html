@@ -1108,10 +1108,10 @@
         #tally-order-list-items .price-item,
         #tally-order-list-items .price-item.tally-item-highlight,
         #tally-order-list-items .price-item.is-qty-active {
-            display: grid;
-            grid-template-columns: 1fr auto auto;
-            align-items: center;
-            gap: 14px;
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr !important;
+            align-items: center !important;
+            gap: 8px !important;
             background: #ffffff;
             border: none;
             border-bottom: 1px solid #e2e8f0;
@@ -1126,6 +1126,8 @@
             align-items: center;
             gap: 10px;
             min-width: 0;
+            justify-self: start !important;
+            text-align: left !important;
         }
         #tally-order-list-items .tally-item-info {
             flex: 1;
@@ -1143,20 +1145,23 @@
         #tally-order-list-items .tally-item-price,
         #tally-order-list-items .price-item.is-qty-active .tally-item-price {
             display: inline-block;
-            min-width: 82px;
-            text-align: center;
-            background: #f1f5f9;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 5px 12px;
-            font-size: 1.02rem;
-            font-weight: 800;
-            color: #1e293b;
+            justify-self: center !important;
+            text-align: center !important;
+            margin: 0 auto !important;
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border: 1.5px solid #64748b !important;
+            border-radius: 9px !important;
+            padding: 4px 11px !important;
+            font-size: 1.02rem !important;
+            font-weight: 900 !important;
             font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-            justify-self: center;
+            white-space: nowrap !important;
         }
         #tally-order-list-items .counter-controls {
+            justify-self: end !important;
+            display: flex !important;
+            align-items: center !important;
             gap: 10px;
             flex-shrink: 0;
         }
@@ -5191,12 +5196,28 @@
                 z-index: 10;
             }
 
-            /* Smartphone-Elemente ausblenden, da sie rechts im Live-Bon sitzen */
+            /* Smartphone-Elemente unter der linken Liste ausblenden, da sie rechts im Live-Bon sitzen */
+            html.schank-kiosk-mode #tally-mode-switch-row,
+            html.schank-kiosk-mode #tally-active-mode-banner,
+            html.schank-kiosk-mode #tally-order-list-total-bar,
+            html.schank-kiosk-mode #tally-zero-selection-bar,
+            html.schank-kiosk-mode #tally-zero-selection-btn,
+            html.schank-kiosk-mode #tally-cash-checkout-section,
+            html.schank-kiosk-mode #tally-cash-checkout-section .tally-cash-checkout-grid,
+            html.schank-kiosk-mode #save-cash-sale-btn,
+            html.schank-kiosk-mode #quick-direct-cash-btn,
+            html.schank-kiosk-mode #split-open-tab-btn,
+            html.schank-kiosk-mode #tally-reset-drinks-btn,
             body.schank-kiosk-mode #tally-mode-switch-row,
             body.schank-kiosk-mode #tally-active-mode-banner,
             body.schank-kiosk-mode #tally-order-list-total-bar,
             body.schank-kiosk-mode #tally-zero-selection-bar,
+            body.schank-kiosk-mode #tally-zero-selection-btn,
             body.schank-kiosk-mode #tally-cash-checkout-section,
+            body.schank-kiosk-mode #tally-cash-checkout-section .tally-cash-checkout-grid,
+            body.schank-kiosk-mode #save-cash-sale-btn,
+            body.schank-kiosk-mode #quick-direct-cash-btn,
+            body.schank-kiosk-mode #split-open-tab-btn,
             body.schank-kiosk-mode #tally-reset-drinks-btn {
                 display: none !important;
             }
@@ -5345,6 +5366,7 @@
                 align-items: center !important;
                 justify-content: flex-start !important;
                 justify-self: stretch !important;
+                margin: 0 !important;
                 min-width: 0 !important;
                 background: transparent !important;
                 border: none !important;
@@ -5356,7 +5378,7 @@
                 color: #1e293b !important;
                 text-align: left !important;
                 font-variant-numeric: tabular-nums;
-                white-space: nowrap;
+                white-space: nowrap !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .counter-controls {
                 grid-column: 2 !important;
@@ -7876,7 +7898,7 @@
                             <button type="button" class="tally-cat-chip is-active" data-category="ALL" role="tab" aria-selected="true" onclick="selectTallyCategoryFilter('ALL')">📋 Alle anzeigen</button>
                             <button type="button" class="tally-cat-chip" data-category="Speisen" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🌭 Speisen</button>
                             <button type="button" class="tally-cat-chip" data-category="Getränke &amp; Bier" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🍺 Getränke &amp; Bier</button>
-                            <button type="button" class="tally-cat-chip" data-category="Heissgetränke &amp; Sonstiges" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">☕ Heissgetränke &amp; Sonstiges</button>
+                            <button type="button" class="tally-cat-chip" data-category="Heißgetränke &amp; Sonstiges" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">☕ Heißgetränke &amp; Sonstiges</button>
                             <button type="button" class="tally-cat-chip" data-category="Luftgewehrschießen" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🎯 Luftgewehrschießen</button>
                         </div>
                         <div id="tally-order-list-items">
@@ -7894,9 +7916,9 @@
                             <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="weingespr" onclick="handleKioskTileTap(event, 'weingespr')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein gespritzt</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('weingespr', -1)" aria-label="Wein gespritzt minus">−</button><span id="count-weingespr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('weingespr', 1)" aria-label="Wein gespritzt plus">+</button></div></div>
                             <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="schnaps" onclick="handleKioskTileTap(event, 'schnaps')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Schnaps 2 cl.</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('schnaps', -1)" aria-label="Schnaps minus">−</button><span id="count-schnaps" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('schnaps', 1)" aria-label="Schnaps plus">+</button></div></div>
 
-                            <div class="strich-category-header" data-category="Heissgetränke &amp; Sonstiges"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Beverage.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;☕&lt;/span&gt;';"></span><span>Heissgetränke &amp; Sonstiges</span></div>
-                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="kaffee" onclick="handleKioskTileTap(event, 'kaffee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span></div></div><span class="tally-item-price">€ 3,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
-                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="tee" onclick="handleKioskTileTap(event, 'tee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span></div></div><span class="tally-item-price">€ 2,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
+                            <div class="strich-category-header" data-category="Heißgetränke &amp; Sonstiges"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Beverage.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;☕&lt;/span&gt;';"></span><span>Heißgetränke &amp; Sonstiges</span></div>
+                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="kaffee" onclick="handleKioskTileTap(event, 'kaffee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span></div></div><span class="tally-item-price">€ 3,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
+                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="tee" onclick="handleKioskTileTap(event, 'tee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span></div></div><span class="tally-item-price">€ 2,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Luftgewehrschießen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Direct%20Hit.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🎯&lt;/span&gt;';"></span><span>Luftgewehrschießen</span></div>
                             <div class="price-item tally-item-highlight" data-category="Luftgewehrschießen" data-item-id="luftgewehr" onclick="handleKioskTileTap(event, 'luftgewehr')">
@@ -8362,64 +8384,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- AUFKLAPPBARE VORSTANDS- & ADMIN-ANLEITUNG (REFERENZ ERHALTEN) -->
-                    <div class="admin-accordion-box" id="admin-guide-accordion-box" style="display: none; margin: 12px 0 0 0; border-color: #e2e8f0;">
-                        <button type="button" class="admin-accordion-header" onclick="toggleAdminAccordion(this)" aria-expanded="false" style="background: #ffffff; color: #0f172a;">
-                            <span>📘 Vorstands- &amp; Admin-Anleitung</span>
-                            <span class="admin-accordion-arrow" style="color: #64748b;" aria-hidden="true">▼</span>
-                        </button>
-                        <div class="admin-accordion-body">
-                            <div class="admin-accordion-inner">
-                                <div class="admin-accordion-content" style="border-top-color: #e2e8f0; display: flex; flex-direction: column; gap: 10px; font-size: 0.85em; line-height: 1.52; color: #1e293b;">
-                                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #991b1b; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #991b1b; margin-bottom: 6px;">Kapitel 1 – 🔐 Vorstands-Login, Erkennung ohne Namens-Popup &amp; 5-Minuten-Auto-Logout</div>
-                                        <div style="display: flex; flex-direction: column; gap: 5px; color: #334155;">
-                                            <div><strong>Berechtigte Vorstands-Konten:</strong> <strong>Simon</strong> (Obmann / Haupt-Admin), <strong>Heimo</strong>, <strong>Karin</strong> und <strong>Sabrina</strong> (authentifiziert über Firebase Authentication).</div>
-                                            <div><strong>Direkte Vorstands-Erkennung:</strong> Sobald ein Vorstands-Gerät angemeldet ist (oder per <strong>3× Tippen auf das Vereinslogo/den Vereinsnamen</strong> freigeschaltet wurde), wird das grüne Mitglieder-Namensauswahl-Popup komplett übersprungen und der Vorstandsname automatisch gesetzt.</div>
-                                            <div><strong>Sicherheit &amp; Blitz-Login:</strong> Parallele Vorstands-Anmeldung (<code>Promise.any</code>), automatische Sperre bei Fehleingaben inklusive stiller Sicherheits-Push-Warnung exklusiv an Obmann Simon, sowie automatischer Logout nach <strong>5 Minuten Inaktivität</strong>.</div>
-                                        </div>
-                                    </div>
-                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1e40af; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">Kapitel 2 – 👑 Helle Obmann- &amp; Vorstands-Steuerzentrale</div>
-                                        <div style="display: flex; flex-direction: column; gap: 6px; color: #334155;">
-                                            <div><strong>Live-Cockpit oben:</strong> Zeigt Live-Kennzahlen (<strong>Mitglieder</strong>, <strong>Offene Deckel</strong>, <strong>Kommende Termine</strong>) sowie den goldenen Vollbreite-Banner <strong>„📸 24h-Status-Foto verwalten“</strong> (nur Obmann Simon).</div>
-                                            <div><strong>3 klare Profi-Sektionen:</strong> <strong>Betrieb &amp; Kommunikation</strong> (<em>News &amp; Termine</em>, <em>Dienstplan &amp; Push</em>, <em>Eilmeldung &amp; Chat</em>, <em>Lagerbestand</em>), <strong>Schank &amp; Finanzen</strong> (<em>Bar-Abrechnungen</em> inklusive Einzel-Kassenbon-Ansicht <code>👁️</code> &amp; Trinkgeld-Auswertung, <em>Firmen-Rechnungen</em> mit digitalem Unterschrifts-Nachweis &amp; PDF-Vorschau, <em>Schankbuch-Preise</em>) sowie <strong>Verwaltung &amp; Sicherheit</strong> (<em>Schlüsselliste &amp; PDF</em>, <em>Mitglieder &amp; Rechte</em>, <em>Waffenbuch &amp; Log</em> gemäß <code>ZVR-624291509</code>).</div>
-                                            <div><strong>Kompakte Systemleiste unten:</strong> <em>Vorstands-Handbuch</em>, <em>App-Farbdesign &amp; Saison-Themes</em> (inklusive <em>Weihnachten &amp; Advent</em> sowie <em>Silvester &amp; Neujahr</em> mit Automatik-Schalter, während das Header-Winterpanorama immer farbecht bleibt), <em>Zugangscode &amp; QR-Codes</em>, <em>JHV-Demo-Modus öffnen</em>, <em>App-Stand frisch laden</em> sowie <strong>Jahresabschluss-Backup &amp; passwortgeschützter Testdaten-Reset</strong>.</div>
-                                        </div>
-                                    </div>
-                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">Kapitel 3 – 🛡️ Server-Sicherheit (<code>Firebase Anonymous Auth</code> &amp; Firestore Rules)</div>
-                                        <div style="display: flex; flex-direction: column; gap: 5px; color: #334155;">
-                                            <div>Alle Mitglieder-Sitzungen melden sich beim Start und Entsperren unsichtbar über <strong><code>signInAnonymously()</code></strong> an (<code>isSignedIn()</code>), sodass unauthentifizierte Zugriffe von außen auf Datenbank-Sammlungen durch die Google-Server blockiert werden.</div>
-                                            <div>Wichtige Admin-Aktionen werden im <strong>unveränderlichen Sicherheits-Audit-Log (<code>audit_logs</code>)</strong> protokolliert (weder änderbar noch löschbar); im Code sind keinerlei Klartext-Passwörter oder Klartext-PINs hinterlegt.</div>
-                                        </div>
-                                    </div>
-                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">Kapitel 4 – 🍺 Ausschank-Tablet (<code>?mode=bar</code> / Redmi Pad Pro &amp; Kiosk-Betrieb)</div>
-                                        <div style="display: flex; flex-direction: column; gap: 5px; color: #334155;">
-                                            <div>Wird die App auf dem Schützenhaus-Tablet mit <strong><code>?mode=bar</code></strong> geöffnet (z. B. verriegelt im <em>Fully Kiosk Browser</em> oder <em>Geführten Zugriff</em>), läuft das Tablet nach einmaliger Code-Eingabe im reinen Vollbild-Schankmodus unter <strong>„Schankdienst (Tablet)“</strong> ohne Chat, News, Termine, Waffenbuch oder Admin-Zugang.</div>
-                                            <div>Oben rechts im Tablet-Header stehen <strong>„🔄 Aktualisieren“</strong> (Cache-Refresh ohne Datenverlust) und <strong>„🚪 Schankbuch beenden“</strong> (sperrt das Tablet direkt zurück auf den Sperrbildschirm).</div>
-                                            <div>Unterstützt offene Tische, <strong>„⚡ Direkt Bar kassieren“</strong>, <strong>„✂️ Getrennt zahlen“</strong>, den eingebauten <strong>Wechselgeld- &amp; Trinkgeld-Rechner</strong> (<code>tip</code>), die verpflichtende <strong>Besteller-Unterschrift bei Firmen-Rechnungen</strong> (<code>signatureData</code>, nicht auf dem PDF sichtbar) sowie den <strong>Firebase-Offline-Tresor</strong> bei WLAN-Schwankungen.</div>
-                                        </div>
-                                    </div>
-                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">Kapitel 5 – 🎬 Gesicherter JHV-Präsentationsmodus (<code>?demo=jhv</code>) &amp; Automatische Updates</div>
-                                        <div style="display: flex; flex-direction: column; gap: 5px; color: #334155;">
-                                            <div>Exklusiv für Obmann Simon über <strong>System &amp; Einstellungen → „🎬 JHV-Demo-Modus öffnen“</strong> startbar: Läuft komplett mit Musterdaten im Arbeitsspeicher (ohne echte Firebase-Daten zu laden oder zu verändern), öffnet das Waffenbuch ohne QR-Code-Scan und bietet im Demo-Banner Live-Umschalter (<strong><code>🍺 Schankbuch</code></strong>, <strong><code>🎯 Waffenbuch</code></strong>, <strong><code>🔐 Admin</code></strong>) sowie den großen <strong>Mitglieder-QR-Code</strong> für die Leinwand.</div>
-                                            <div>Bei jeder neuen <code>index.html</code> auf GitHub erkennt die App automatisch den neuen Stand und zeigt allen Mitgliedern ein Update-Popup (<strong>„🔄 Jetzt aktualisieren“</strong>) an.</div>
-                                        </div>
-                                    </div>
-                                    <div id="admin-guide-chairman-extra" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #eab308; border-radius: 10px; padding: 10px 12px;">
-                                        <div style="font-weight: 800; color: #92400e; margin-bottom: 6px;">Hinweis für Obmann Simon – 👑 Exklusive Haupt-Admin-Rechte</div>
-                                        <div style="display: flex; flex-direction: column; gap: 6px; color: #334155;">
-                                            <div>Zusätzlich zu allen Vorstands-Funktionen stehen dir exklusiv der Banner <strong>📸 24h-Status-Foto verwalten</strong>, das Verwalten aller 3 Rollen-Schalter pro Mitglied (<code>🍺 Schankbuch</code>, <code>🎯 Waffenwart</code>, <code>🔐 Admin</code>), <strong>Schankbuch-Preise</strong>, <strong>Waffenbuch &amp; Audit-Log</strong> inklusive Jahresabschluss-Backup &amp; passwortgeschütztem Testdaten-Reset sowie die Systemleiste (<strong>App-Farbdesign &amp; Saison-Themes</strong>, <strong>Zugangscode &amp; QR-Codes</strong>, <strong>🎬 JHV-Demo-Modus öffnen</strong> und <strong>App-Stand frisch laden</strong>) zur Verfügung.</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- VOLLBILD-DETAILANSICHT FÜR DEN GEWÄHLTEN ARBEITSBEREICH -->
@@ -8762,7 +8726,7 @@
                                             <select id="chairman-new-bar-item-category" class="form-control">
                                                 <option value="Speisen">Speisen</option>
                                                 <option value="Getränke & Bier" selected>Getränke &amp; Bier</option>
-                                                <option value="Heissgetränke & Sonstiges">Heissgetränke &amp; Sonstiges</option>
+                                                <option value="Heißgetränke & Sonstiges">Heißgetränke &amp; Sonstiges</option>
                                                 <option value="Luftgewehrschießen">Luftgewehrschießen</option>
                                             </select>
                                         </div>
@@ -8951,19 +8915,6 @@
                                         <div id="admin-audit-logs-list" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
                                             <p class="admin-muted-text">Lade Sicherheits-Protokolle...</p>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <!-- KARTE 6d: VORSTANDS- & ADMIN-HANDBUCH -->
-                                <div class="chairman-subcard">
-                                    <div class="chairman-sub-block" id="admin-handbook-card">
-                                        <div class="chairman-subcard-title"><span>📘 Vorstands- &amp; Admin-Handbuch</span></div>
-                                        <p class="chairman-subcard-desc">
-                                            Übersichtliche Anleitung zu allen Admin-Modulen, Berechtigungen, Exporten und Sicherheitsfunktionen – inklusive Druck- &amp; PDF-Funktion.
-                                        </p>
-                                        <button type="button" id="admin-open-handbook-btn" onclick="openAdminHelpModal()" class="btn admin-btn-edit btn-block" style="margin-top: 0;">
-                                            📘 Vorstands- &amp; Admin-Handbuch öffnen
-                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -11130,9 +11081,15 @@
 
         let kioskPosLayoutBound = false;
 
+        function isWideSchankKioskPos() {
+            if (typeof isSchankKioskMode !== 'function' || !isSchankKioskMode()) return false;
+            if (typeof window === 'undefined') return false;
+            return window.innerWidth >= 820;
+        }
+
         function syncSchankKioskPosSlots() {
             if (!isSchankKioskMode()) return;
-            const isWideTablet = (typeof window !== 'undefined' && window.innerWidth >= 820);
+            const isWideTablet = isWideSchankKioskPos();
             const mappings = [
                 { elId: 'tally-open-tabs-card', slotId: 'kiosk-bon-tabs-slot', anchorId: 'kiosk-slot-anchor-tabs' },
                 { elId: 'schankbuch-save-feedback', slotId: 'kiosk-bon-feedback-slot', anchorId: 'kiosk-slot-anchor-feedback' },
@@ -11153,6 +11110,43 @@
                     }
                 }
             });
+
+            const leftDuplicateDefaults = [
+                { id: 'tally-mode-switch-row', display: 'grid' },
+                { id: 'tally-active-mode-banner', display: 'block' },
+                { id: 'tally-order-list-total-bar', display: 'flex' },
+                { id: 'tally-zero-selection-bar', display: null },
+                { id: 'tally-cash-checkout-section', display: null },
+                { id: 'tally-reset-drinks-btn', display: '' }
+            ];
+            leftDuplicateDefaults.forEach(({ id, display }) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (isWideTablet) {
+                    el.hidden = true;
+                    el.style.setProperty('display', 'none', 'important');
+                } else {
+                    el.hidden = false;
+                    if (display === '') {
+                        el.style.removeProperty('display');
+                    } else if (display !== null) {
+                        el.style.display = display;
+                    }
+                }
+            });
+            if (!isWideTablet) {
+                const cashSection = document.getElementById('tally-cash-checkout-section');
+                if (cashSection) {
+                    const isCashMode = (typeof activeTallyBillingMode === 'undefined' || activeTallyBillingMode !== 'invoice');
+                    cashSection.style.display = isCashMode ? 'block' : 'none';
+                }
+                if (typeof calculateTotal === 'function') {
+                    try { calculateTotal(); } catch (e) {}
+                }
+                if (typeof updateSchankbuchHelperButtonsVisibility === 'function') {
+                    try { updateSchankbuchHelperButtonsVisibility(); } catch (e) {}
+                }
+            }
         }
 
         function renderSchankKioskLiveBon() {
@@ -18402,8 +18396,8 @@
             { id: 'wein8', label: 'Wein 1/8 lt.', price: 3.00, category: 'Getränke & Bier', emoji: '🍷' },
             { id: 'weingespr', label: 'Wein gespritzt', price: 3.50, category: 'Getränke & Bier', emoji: '🍷' },
             { id: 'schnaps', label: 'Schnaps 2 cl.', price: 3.50, category: 'Getränke & Bier', emoji: '🥃' },
-            { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heissgetränke & Sonstiges', emoji: '☕' },
-            { id: 'tee', label: 'Tee', price: 2.50, category: 'Heissgetränke & Sonstiges', emoji: '🍵' },
+            { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heißgetränke & Sonstiges', emoji: '☕' },
+            { id: 'tee', label: 'Tee', price: 2.50, category: 'Heißgetränke & Sonstiges', emoji: '🍵' },
             { id: 'luftgewehr', label: 'Luftgewehrschießen', price: 8.00, category: 'Luftgewehrschießen', emoji: '🎯', suffix: ' / P.', highlight: true }
         ];
         let clubBarMenuItems = DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
@@ -18776,7 +18770,7 @@
         function renderPublicBarMenuItems() {
             const container = document.getElementById('tally-order-list-items');
             if (!container) return;
-            const categoryOrder = ['Speisen', 'Getränke & Bier', 'Heissgetränke & Sonstiges', 'Luftgewehrschießen'];
+            const categoryOrder = ['Speisen', 'Getränke & Bier', 'Heißgetränke & Sonstiges', 'Luftgewehrschießen'];
             const grouped = new Map();
             categoryOrder.forEach(c => grouped.set(c, []));
             clubBarMenuItems.forEach(item => {
@@ -18829,11 +18823,13 @@
                     const price = Math.max(0, Math.round((Number(it && it.price) || 0) * 100) / 100);
                     if (!id || !label) return null;
                     const def = DEFAULT_BAR_MENU_ITEMS.find(d => d.id === id);
+                    const rawCategory = String((it && it.category) || (def && def.category) || 'Getränke & Bier').trim();
+                    const normalizedCategory = rawCategory.replace(/Heissgetränke/g, 'Heißgetränke').replace(/heissgetränke/g, 'heißgetränke');
                     return {
                         id,
                         label,
                         price,
-                        category: String((it && it.category) || (def && def.category) || 'Getränke & Bier').trim(),
+                        category: normalizedCategory,
                         emoji: String((it && it.emoji) || (def && def.emoji) || '🍺').trim(),
                         suffix: (it && it.suffix) || (def && def.suffix) || '',
                         highlight: Boolean((it && it.highlight) || (def && def.highlight))
@@ -19488,6 +19484,10 @@
         function updateQuickDirectCashButtonVisibility(currentTotal) {
             const btn = document.getElementById('quick-direct-cash-btn');
             if (!btn) return;
+            if (typeof isWideSchankKioskPos === 'function' && isWideSchankKioskPos()) {
+                btn.style.setProperty('display', 'none', 'important');
+                return;
+            }
             const hasItems = Number(currentTotal || 0) > 0;
             btn.style.display = hasItems ? 'inline-flex' : 'none';
             if (hasItems) {
@@ -19601,7 +19601,13 @@
             renderOpenTabsBar();
 
             if (cashSection) {
-                cashSection.style.display = isCash ? 'block' : 'none';
+                if (typeof isWideSchankKioskPos === 'function' && isWideSchankKioskPos()) {
+                    cashSection.hidden = true;
+                    cashSection.style.setProperty('display', 'none', 'important');
+                } else {
+                    cashSection.hidden = false;
+                    cashSection.style.display = isCash ? 'block' : 'none';
+                }
             }
             if (invoiceSection) {
                 invoiceSection.style.display = isCash ? 'none' : 'block';
@@ -19907,11 +19913,16 @@
                     if (Number.isFinite(n) && n > 0) openItemSum += n;
                 }
             }
-            const shouldShow = isExistingOpenTab && openItemSum > 0;
-            btn.style.display = shouldShow ? 'inline-flex' : 'none';
-            if (shouldShow) {
-                btn.style.alignItems = 'center';
-                btn.style.justifyContent = 'center';
+            const hideForWideKiosk = (typeof isWideSchankKioskPos === 'function' && isWideSchankKioskPos());
+            const shouldShow = !hideForWideKiosk && isExistingOpenTab && openItemSum > 0;
+            if (hideForWideKiosk) {
+                btn.style.setProperty('display', 'none', 'important');
+            } else {
+                btn.style.display = shouldShow ? 'inline-flex' : 'none';
+                if (shouldShow) {
+                    btn.style.alignItems = 'center';
+                    btn.style.justifyContent = 'center';
+                }
             }
             if (typeof updateSchankbuchHelperButtonsVisibility === 'function') {
                 updateSchankbuchHelperButtonsVisibility();
@@ -19928,6 +19939,7 @@
                 !activeTab.isVirtualDefault
             );
             const isInvoiceMode = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
+            const hideForWideKiosk = (typeof isWideSchankKioskPos === 'function' && isWideSchankKioskPos());
 
             let currentItemSum = 0;
             if (typeof drinkCounts === 'object' && drinkCounts) {
@@ -19939,7 +19951,13 @@
 
             const zeroBar = document.getElementById('tally-zero-selection-bar');
             if (zeroBar) {
-                zeroBar.style.display = (!isExistingOpenTab && currentItemSum > 0) ? 'flex' : 'none';
+                if (hideForWideKiosk) {
+                    zeroBar.hidden = true;
+                    zeroBar.style.setProperty('display', 'none', 'important');
+                } else {
+                    zeroBar.hidden = false;
+                    zeroBar.style.display = (!isExistingOpenTab && currentItemSum > 0) ? 'flex' : 'none';
+                }
             }
 
             const manageBtn = document.getElementById('manage-open-tab-btn');
@@ -23782,7 +23800,7 @@
             }
             const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'artikel';
             const id = `custom_${slug}_${Date.now().toString(36)}`;
-            const emojiMap = { 'Speisen': '🍽️', 'Getränke & Bier': '🍺', 'Heissgetränke & Sonstiges': '☕', 'Luftgewehrschießen': '🎯' };
+            const emojiMap = { 'Speisen': '🍽️', 'Getränke & Bier': '🍺', 'Heißgetränke & Sonstiges': '☕', 'Luftgewehrschießen': '🎯' };
             const updatedItems = [
                 ...clubBarMenuItems,
                 { id, label, price: Math.round(price * 100) / 100, category, emoji: emojiMap[category] || '🍺', suffix: '', highlight: false }
