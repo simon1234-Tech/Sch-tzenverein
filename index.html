@@ -1816,6 +1816,12 @@
             border: 1px solid rgba(5, 150, 105, 0.4) !important;
             box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24) !important;
         }
+        #admin-inventory-save-btn.is-unsaved {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+            color: #ffffff !important;
+            border: 2px solid #fde047 !important;
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.38) !important;
+        }
         .admin-btn-edit {
             background: linear-gradient(135deg, #f59e0b, #d97706) !important;
             color: #0f172a !important;
@@ -9563,7 +9569,7 @@
                 <!-- VOLLBILD-DETAILANSICHT FÜR DEN GEWÄHLTEN ARBEITSBEREICH -->
                 <div id="admin-view-panel" style="display: none;">
                     <div class="admin-view-backbar">
-                        <button type="button" id="admin-view-back-btn" class="admin-view-back-btn" onclick="closeAdminView()">← Zurück zum Admin-Menü</button>
+                        <button type="button" id="admin-view-back-btn" class="admin-view-back-btn" onclick="handleAdminViewBackClick()">← Zurück zum Admin-Menü</button>
                         <div id="admin-view-panel-title" class="admin-view-back-title"></div>
                     </div>
 
@@ -13054,6 +13060,28 @@
             closeAdminView();
         }
 
+        async function handleAdminViewBackClick() {
+            if (currentOpenAdminViewId === 'inventory' && inventoryHasUnsavedChanges && !inventorySavingInFlight) {
+                const shouldSave = await showClubConfirm({
+                    icon: '⚠️',
+                    tone: 'warning',
+                    title: 'Ungespeicherte Änderungen',
+                    message: 'Du hast ungespeicherte Änderungen im Lagerbestand. Möchtest du sie vorher speichern?',
+                    okText: '💾 Ja, speichern',
+                    cancelText: 'Ohne Speichern verlassen',
+                    isDanger: false
+                });
+                if (shouldSave) {
+                    const saved = await saveInventoryChanges();
+                    if (!saved) return;
+                } else {
+                    syncInventoryDraftFromSaved();
+                    renderInventoryDisplay();
+                }
+            }
+            closeAdminView();
+        }
+
         function closeAdminView() {
             currentOpenAdminViewId = null;
             const isChairman = isChairmanSimonLoggedIn();
@@ -14523,9 +14551,15 @@
             const statusBox = document.getElementById('admin-inventory-last-updated');
             if (!statusBox) return;
 
-            const updatedDate = parseInventoryUpdatedAtDate(inventoryData && inventoryData.updatedAt);
-            const formattedDateTime = formatInventoryDateTime(updatedDate);
-            const updatedBy = String((inventoryData && inventoryData.updatedBy) || '').trim();
+            let formattedDateTime = '';
+            const rawLastUpdatedAt = inventoryData && inventoryData.lastUpdatedAt;
+            if (typeof rawLastUpdatedAt === 'string' && rawLastUpdatedAt.trim()) {
+                formattedDateTime = rawLastUpdatedAt.trim().replace(/\s*Uhr\s*$/i, '').trim();
+            } else {
+                const updatedDate = parseInventoryUpdatedAtDate(rawLastUpdatedAt || (inventoryData && inventoryData.updatedAt));
+                formattedDateTime = formatInventoryDateTime(updatedDate);
+            }
+            const updatedBy = String((inventoryData && (inventoryData.lastUpdatedBy || inventoryData.updatedBy)) || '').trim();
 
             let mainTextHtml = 'Noch keine Änderung protokolliert';
             if (formattedDateTime && updatedBy) {
@@ -14581,12 +14615,15 @@
             }, 2500);
         }
 
-        function buildInventoryFirestorePayload(adminFirstName) {
+        function buildInventoryFirestorePayload(adminFirstName, formattedLastUpdatedAt) {
             const serverTs = (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue && typeof firebase.firestore.FieldValue.serverTimestamp === 'function')
                 ? firebase.firestore.FieldValue.serverTimestamp()
                 : new Date();
+            const safeLastUpdatedAt = formattedLastUpdatedAt || (formatInventoryDateTime(new Date()) + " Uhr");
             return {
                 ...inventoryData,
+                lastUpdatedAt: safeLastUpdatedAt,
+                lastUpdatedBy: adminFirstName,
                 updatedAt: serverTs,
                 updatedBy: adminFirstName
             };
@@ -14654,9 +14691,13 @@
                             ? Math.max(0, Number(loaded.limo))
                             : Math.max(0, Number(inventoryData && inventoryData.limo) || 0)
                     };
-                    const loadedDate = parseInventoryUpdatedAtDate(inventoryData.updatedAt);
-                    if (loadedDate) {
-                        lastInventoryChangeTime = formatInventoryDateTime(loadedDate) + " Uhr";
+                    if (typeof inventoryData.lastUpdatedAt === 'string' && inventoryData.lastUpdatedAt.trim()) {
+                        lastInventoryChangeTime = inventoryData.lastUpdatedAt.trim();
+                    } else {
+                        const loadedDate = parseInventoryUpdatedAtDate(inventoryData.lastUpdatedAt || inventoryData.updatedAt);
+                        if (loadedDate) {
+                            lastInventoryChangeTime = formatInventoryDateTime(loadedDate) + " Uhr";
+                        }
                     }
                 } else {
                     await db.collection("settings").doc("inventory").set(inventoryData);
@@ -14668,7 +14709,7 @@
 
         function formatInventoryInputValue(val) {
             const num = Math.max(0, Math.round((Number(val) || 0) * 100) / 100);
-            return String(num);
+            return Number.isInteger(num) ? String(num) : num.toFixed(2);
         }
 
         function updateInventorySaveButtonState() {
@@ -14677,11 +14718,17 @@
                 const curVal = Math.max(0, Math.round((Number(inventoryDraftData && inventoryDraftData[k]) || 0) * 100) / 100);
                 return Math.abs(curVal - savedVal) > 0.0001;
             });
+            if (typeof window !== 'undefined') {
+                window.hasUnsavedInventoryChanges = inventoryHasUnsavedChanges;
+            }
             const saveBtn = document.getElementById('admin-inventory-save-btn');
-            if (saveBtn && !inventorySavingInFlight) {
-                saveBtn.textContent = inventoryHasUnsavedChanges
-                    ? '💾 Lagerbestand speichern (Änderungen offen)'
-                    : '💾 Lagerbestand speichern';
+            if (saveBtn) {
+                saveBtn.classList.toggle('is-unsaved', inventoryHasUnsavedChanges);
+                if (!inventorySavingInFlight) {
+                    saveBtn.textContent = inventoryHasUnsavedChanges
+                        ? '💾 Ungespeicherte Änderungen speichern'
+                        : '💾 Lagerbestand speichern';
+                }
             }
         }
 
@@ -14690,7 +14737,7 @@
         function formatInventoryBottleHintText(kistenVal) {
             const num = Math.max(0, Number(kistenVal) || 0);
             const bottles = Math.round(num * INVENTORY_BOTTLES_PER_CRATE);
-            return `= ${bottles} Flaschen (20er-Kiste)`;
+            return `= ${bottles} Flaschen (à 20er-Kiste)`;
         }
 
         function updateInventoryBottleHint(key, kistenVal) {
@@ -14720,13 +14767,15 @@
                 const draftVal = Math.max(0, Math.round((Number(inventoryDraftData && inventoryDraftData[item.key]) || 0) * 100) / 100);
                 const inputVal = formatInventoryInputValue(draftVal);
                 const isCrateItem = item.unit === 'Kisten';
+                const inputModeAttr = isCrateItem ? 'decimal' : 'numeric';
+                const stepAttr = isCrateItem ? '0.05' : '1';
                 html += `
                     <div data-inv-key="${item.key}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px;">
                         <div style="font-weight: 800; font-size: 0.96rem; color: #0f172a; min-width: 0; flex: 1;">${escapeHtml(item.label)}</div>
                         <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
                             <div style="display: flex; align-items: center; gap: 8px;">
                                 <button type="button" onclick="adjustInventoryDraft('${item.key}', -1)" aria-label="${escapeHtml(item.label)} um 1 verringern" style="width: 44px; height: 44px; border-radius: 12px; background: #fee2e2; color: #b91c1c; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #fca5a5; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">−</button>
-                                <input type="number" min="0" step="any" id="inv-input-${item.key}" value="${escapeHtml(inputVal)}" oninput="handleInventoryNumberInput('${item.key}', this.value, false)" onchange="handleInventoryNumberInput('${item.key}', this.value, true)" aria-label="${escapeHtml(item.label)} Bestand" style="width: 68px; height: 44px; text-align: center; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; padding: 0 4px; box-sizing: border-box;">
+                                <input type="number" inputmode="${inputModeAttr}" min="0" step="${stepAttr}" id="inv-input-${item.key}" value="${escapeHtml(inputVal)}" oninput="handleInventoryNumberInput('${item.key}', this.value, false)" onchange="handleInventoryNumberInput('${item.key}', this.value, true)" aria-label="${escapeHtml(item.label)} Bestand" style="width: 74px; height: 44px; text-align: center; font-size: 1.1rem; font-weight: 800; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; padding: 0 4px; box-sizing: border-box;">
                                 <button type="button" onclick="adjustInventoryDraft('${item.key}', 1)" aria-label="${escapeHtml(item.label)} um 1 erhöhen" style="width: 44px; height: 44px; border-radius: 12px; background: #dcfce7; color: #15803d; font-size: 1.3rem; font-weight: 900; border: 1.5px solid #86efac; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">+</button>
                             </div>
                             ${isCrateItem ? `<div id="inv-bottles-hint-${item.key}" style="font-size: 0.76rem; font-weight: 700; color: #475569; margin-top: 5px; text-align: center; line-height: 1.25;">${escapeHtml(formatInventoryBottleHintText(draftVal))}</div>` : ''}
@@ -14749,20 +14798,25 @@
             if (!getAdminAuthUser()) return;
             if (!INVENTORY_ITEM_META[key]) return;
             if (!inventoryDraftData) syncInventoryDraftFromSaved();
+            const isCrateItem = INVENTORY_ITEM_META[key].unit === 'Kisten';
+            const inputEl = document.getElementById('inv-input-' + key);
             const trimmed = String(rawValue === undefined || rawValue === null ? '' : rawValue).trim().replace(',', '.');
             if (trimmed === '' && !normalizeField) {
+                inventoryDraftData[key] = 0;
                 updateInventoryBottleHint(key, 0);
                 setInventorySaveFeedback('', false);
+                updateInventorySaveButtonState();
                 return;
             }
             const parsed = Number(trimmed);
-            const nextVal = (!isNaN(parsed) && isFinite(parsed))
-                ? Math.max(0, Math.round(parsed * 100) / 100)
-                : 0;
+            const isValidNum = !isNaN(parsed) && isFinite(parsed);
+            const clampedRaw = isValidNum ? Math.max(0, parsed) : 0;
+            const nextVal = isCrateItem
+                ? Math.max(0, Math.round(clampedRaw * 100) / 100)
+                : Math.max(0, Math.round(clampedRaw));
             inventoryDraftData[key] = nextVal;
-            if (normalizeField) {
-                const inputEl = document.getElementById('inv-input-' + key);
-                if (inputEl) inputEl.value = formatInventoryInputValue(nextVal);
+            if (inputEl && (normalizeField || (isValidNum && parsed < 0) || trimmed.startsWith('-'))) {
+                inputEl.value = formatInventoryInputValue(nextVal);
             }
             updateInventoryBottleHint(key, nextVal);
             setInventorySaveFeedback('', false);
@@ -14773,6 +14827,7 @@
             if (!getAdminAuthUser()) return;
             if (!INVENTORY_ITEM_META[key]) return;
             if (!inventoryDraftData) syncInventoryDraftFromSaved();
+            const isCrateItem = INVENTORY_ITEM_META[key].unit === 'Kisten';
             const inputEl = document.getElementById('inv-input-' + key);
             let currentVal = Number(inventoryDraftData[key]) || 0;
             if (inputEl && String(inputEl.value).trim() !== '') {
@@ -14781,7 +14836,10 @@
                     currentVal = Math.max(0, parsedDom);
                 }
             }
-            const nextVal = Math.max(0, Math.round((currentVal + Number(delta || 0)) * 100) / 100);
+            const rawNext = currentVal + Number(delta || 0);
+            const nextVal = isCrateItem
+                ? Math.max(0, Math.round(rawNext * 100) / 100)
+                : Math.max(0, Math.round(rawNext));
             inventoryDraftData[key] = nextVal;
             if (inputEl) {
                 inputEl.value = formatInventoryInputValue(nextVal);
@@ -14798,16 +14856,17 @@
         }
 
         async function saveInventoryChanges() {
-            if (!getAdminAuthUser() || inventorySavingInFlight) return;
+            if (!getAdminAuthUser() || inventorySavingInFlight) return false;
             if (!inventoryDraftData) syncInventoryDraftFromSaved();
 
             Object.keys(INVENTORY_ITEM_META).forEach(k => {
+                const isCrateItem = INVENTORY_ITEM_META[k].unit === 'Kisten';
                 const inputEl = document.getElementById('inv-input-' + k);
                 if (inputEl) {
                     const raw = String(inputEl.value || '').trim().replace(',', '.');
                     const parsed = raw === '' ? 0 : Number(raw);
                     const cleanVal = (!isNaN(parsed) && isFinite(parsed))
-                        ? Math.max(0, Math.round(parsed * 100) / 100)
+                        ? (isCrateItem ? Math.max(0, Math.round(parsed * 100) / 100) : Math.max(0, Math.round(parsed)))
                         : Math.max(0, Number(inventoryDraftData[k]) || 0);
                     inventoryDraftData[k] = cleanVal;
                     inputEl.value = formatInventoryInputValue(cleanVal);
@@ -14829,6 +14888,8 @@
             };
             const prevUpdatedAt = inventoryData ? inventoryData.updatedAt : undefined;
             const prevUpdatedBy = inventoryData ? inventoryData.updatedBy : undefined;
+            const prevLastUpdatedAt = inventoryData ? inventoryData.lastUpdatedAt : undefined;
+            const prevLastUpdatedBy = inventoryData ? inventoryData.lastUpdatedBy : undefined;
             const prevLastInventoryChangeTime = lastInventoryChangeTime;
 
             const changeParts = [];
@@ -14845,14 +14906,17 @@
             });
 
             const now = new Date();
+            const formattedNow = formatInventoryDateTime(now) + " Uhr";
             const adminFirstName = (typeof getCurrentAdminFirstName === 'function') ? getCurrentAdminFirstName() : 'Vorstand';
+            inventoryData.lastUpdatedAt = formattedNow;
+            inventoryData.lastUpdatedBy = adminFirstName;
             inventoryData.updatedAt = now;
             inventoryData.updatedBy = adminFirstName;
-            lastInventoryChangeTime = formatInventoryDateTime(now) + " Uhr";
+            lastInventoryChangeTime = formattedNow;
 
             let saveSucceeded = false;
             try {
-                const writePayload = buildInventoryFirestorePayload(adminFirstName);
+                const writePayload = buildInventoryFirestorePayload(adminFirstName, formattedNow);
                 await db.collection("settings").doc("inventory").set(writePayload);
                 saveSucceeded = true;
                 const summary = changeParts.length > 0
@@ -14865,6 +14929,8 @@
                 Object.keys(prevSnapshot).forEach(k => { inventoryData[k] = prevSnapshot[k]; });
                 inventoryData.updatedAt = prevUpdatedAt;
                 inventoryData.updatedBy = prevUpdatedBy;
+                inventoryData.lastUpdatedAt = prevLastUpdatedAt;
+                inventoryData.lastUpdatedBy = prevLastUpdatedBy;
                 lastInventoryChangeTime = prevLastInventoryChangeTime;
                 setInventorySaveFeedback('❌ Fehler beim Speichern des Lagerbestands. Bitte Verbindung prüfen.', true);
             } finally {
@@ -14879,6 +14945,7 @@
                 triggerInventorySavedFlash();
                 setInventorySaveFeedback('✅ Lagerbestand erfolgreich gespeichert!', false);
             }
+            return saveSucceeded;
         }
 
         function editInventory() {
