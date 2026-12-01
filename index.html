@@ -1108,16 +1108,16 @@
         #tally-order-list-items .price-item,
         #tally-order-list-items .price-item.tally-item-highlight,
         #tally-order-list-items .price-item.is-qty-active {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
             align-items: center;
+            gap: 14px;
             background: #ffffff;
             border: none;
             border-bottom: 1px solid #e2e8f0;
             border-left: 3px solid #86efac;
             border-radius: 0;
             padding: 10px 6px 10px 10px;
-            gap: 10px;
             box-shadow: none;
             box-sizing: border-box;
         }
@@ -1125,7 +1125,6 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            flex: 1;
             min-width: 0;
         }
         #tally-order-list-items .tally-item-info {
@@ -1135,22 +1134,27 @@
             line-height: 1.35;
         }
         #tally-order-list-items .tally-item-name {
-            font-weight: 700;
+            font-size: 1.02rem;
+            font-weight: 800;
             color: #0f172a;
             overflow-wrap: break-word;
             word-break: break-word;
         }
         #tally-order-list-items .tally-item-price,
         #tally-order-list-items .price-item.is-qty-active .tally-item-price {
-            display: inline;
-            color: #64748b;
-            font-weight: 600;
-            font-size: 0.92em;
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            padding: 0;
+            display: inline-block;
+            min-width: 82px;
+            text-align: center;
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
             white-space: nowrap;
+            justify-self: center;
         }
         #tally-order-list-items .counter-controls {
             gap: 10px;
@@ -1182,6 +1186,25 @@
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
             flex-shrink: 0;
             touch-action: manipulation;
+        }
+        @media (max-width: 420px) {
+            #tally-order-list-items .price-item,
+            #tally-order-list-items .price-item.tally-item-highlight,
+            #tally-order-list-items .price-item.is-qty-active {
+                gap: 8px;
+            }
+            #tally-order-list-items .tally-item-name {
+                font-size: 0.94rem;
+            }
+            #tally-order-list-items .tally-item-price,
+            #tally-order-list-items .price-item.is-qty-active .tally-item-price {
+                min-width: 68px;
+                padding: 4px 8px;
+                font-size: 0.92rem;
+            }
+            #tally-order-list-items .counter-controls {
+                gap: 6px;
+            }
         }
         .tally-category-filter-chips {
             display: flex;
@@ -5068,29 +5091,30 @@
             display: none;
         }
 
-        /* --- TABLET-KIOSK (?mode=bar): ALPIN-SCHIEFER, VEREINS-WEINROT & MESSING-GOLD --- */
+        /* --- TABLET-KIOSK (?mode=bar): SCHÜTZENHAUS GASTRO-POS (TANNENGRÜN, GOLD & ALPIN-HELLGRAU) --- */
         html.schank-kiosk-mode,
         body.schank-kiosk-mode {
-            background: #f3f2ee !important;
-            background-color: #f3f2ee !important;
+            background: #f3f4f6 !important;
+            background-color: #f3f4f6 !important;
             background-image: none !important;
         }
         html.schank-kiosk-mode .app-header,
         html.schank-kiosk-mode[data-club-theme] .app-header,
         html.schank-kiosk-mode[data-club-theme="kaiser_bordeaux"] .app-header,
         body.schank-kiosk-mode .app-header {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-            background-color: #0f172a !important;
-            background-image: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            background: linear-gradient(135deg, #1b3b2b 0%, #0f291e 100%) !important;
+            background-color: #0f291e !important;
+            background-image: linear-gradient(135deg, #1b3b2b 0%, #0f291e 100%) !important;
+            color: #ffffff !important;
             border-top: none !important;
-            border-bottom: 3.5px solid #d97706 !important;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24) !important;
+            border-bottom: 3px solid #eab308 !important;
+            box-shadow: 0 8px 24px rgba(15, 41, 30, 0.24) !important;
             padding: 14px 20px 16px 20px !important;
         }
         html.schank-kiosk-mode .app-header h1,
         body.schank-kiosk-mode .app-header h1 {
             color: #ffffff !important;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.40) !important;
             letter-spacing: 0.03em;
         }
         html.schank-kiosk-mode .app-header p,
@@ -5103,24 +5127,28 @@
         html.schank-kiosk-mode .app-header-crest,
         html.schank-kiosk-mode[data-club-theme] .app-header-crest,
         body.schank-kiosk-mode .app-header-crest {
-            border-color: #d97706 !important;
+            border-color: #eab308 !important;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.40), 0 0 0 2px rgba(253, 230, 138, 0.35) !important;
         }
         body.schank-kiosk-mode #refresh-schank-kiosk-btn {
-            background: rgba(255, 255, 255, 0.12) !important;
-            border: 1.5px solid rgba(253, 230, 138, 0.45) !important;
-            color: #ffffff !important;
+            background: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+            color: #0f291e !important;
+            font-weight: 800 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
         }
         body.schank-kiosk-mode #exit-schank-kiosk-btn {
-            background: linear-gradient(135deg, #881337 0%, #7f1d1d 100%) !important;
-            border: 1.5px solid rgba(253, 230, 138, 0.55) !important;
-            color: #ffffff !important;
+            background: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+            color: #991b1b !important;
+            font-weight: 800 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
         }
 
-        /* --- MODERNES 2-SPALTEN-KASSENSYSTEM EXKLUSIV IM TABLET-KIOSK (min-width: 820px) --- */
+        /* --- MODERNES 2-SPALTEN-GASTRO-KASSENSYSTEM EXKLUSIV IM TABLET-KIOSK (min-width: 820px) --- */
         @media (min-width: 820px) {
             body.schank-kiosk-mode {
-                max-width: 1360px !important;
+                max-width: 1380px !important;
                 width: 100%;
                 padding-left: 16px !important;
                 padding-right: 16px !important;
@@ -5141,18 +5169,10 @@
                 margin: 0 !important;
             }
             body.schank-kiosk-mode #page-drinks > .glass-card.glass-card-blue > .card-title {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                color: #1e293b !important;
-                font-size: 1.25rem !important;
-                font-weight: 900 !important;
-                margin: 0 0 14px 4px !important;
-                padding: 0 !important;
-                border-bottom: none !important;
+                display: none !important;
             }
 
-            /* 2-Spalten-Raster: Links Speisen & Getränke (1.75fr), Rechts Fester Live-Bon (1fr) */
+            /* 2-Spalten-Raster: Links Produktkacheln (1.75fr), Rechts Fester Live-Bon (1fr) */
             body.schank-kiosk-mode .kiosk-pos-grid {
                 display: grid !important;
                 grid-template-columns: 1.75fr 1fr;
@@ -5175,12 +5195,13 @@
             body.schank-kiosk-mode #tally-mode-switch-row,
             body.schank-kiosk-mode #tally-active-mode-banner,
             body.schank-kiosk-mode #tally-order-list-total-bar,
+            body.schank-kiosk-mode #tally-zero-selection-bar,
             body.schank-kiosk-mode #tally-cash-checkout-section,
             body.schank-kiosk-mode #tally-reset-drinks-btn {
                 display: none !important;
             }
 
-            /* Linke Spalte: Schankbuch-Liste als edle weiße Karten */
+            /* Linke Spalte: Kategorie-Reiter & Direkt-Tipp-Produktkacheln */
             body.schank-kiosk-mode #tally-order-list-card {
                 background: transparent !important;
                 border: none !important;
@@ -5190,126 +5211,202 @@
                 margin: 0 !important;
             }
             body.schank-kiosk-mode #tally-category-filter-chips {
-                background: #ffffff;
-                border: 1.5px solid #e2e8f0;
-                border-radius: 16px;
-                padding: 10px 12px;
-                margin-bottom: 14px !important;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+                display: flex !important;
+                flex-wrap: wrap;
                 gap: 8px;
+                background: transparent !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 0 14px 0 !important;
+                box-shadow: none !important;
             }
             body.schank-kiosk-mode .tally-cat-chip {
-                background: #f8fafc !important;
+                background: #ffffff !important;
                 border: 1.5px solid #cbd5e1 !important;
                 color: #1e293b !important;
-                border-radius: 12px !important;
-                padding: 9px 14px !important;
-                font-size: 0.9rem !important;
                 font-weight: 800 !important;
+                border-radius: 10px !important;
+                padding: 9px 16px !important;
+                font-size: 0.92rem !important;
+                min-height: 40px !important;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+                transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+            }
+            body.schank-kiosk-mode .tally-cat-chip:active {
+                transform: scale(0.97);
             }
             body.schank-kiosk-mode .tally-cat-chip.is-active {
-                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-                border-color: #d97706 !important;
-                color: #fde68a !important;
-                box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18) !important;
+                background: #c8a24a !important;
+                border-color: #c8a24a !important;
+                color: #ffffff !important;
+                box-shadow: 0 3px 10px rgba(200, 162, 74, 0.32) !important;
+            }
+
+            body.schank-kiosk-mode #tally-order-list-items {
+                display: grid !important;
+                grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+                gap: 12px !important;
+                align-items: stretch;
             }
             body.schank-kiosk-mode #tally-order-list-items .strich-category-header {
-                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-                color: #fde68a !important;
-                border: none !important;
-                border-left: 5px solid #d97706 !important;
-                border-radius: 12px !important;
-                padding: 10px 14px !important;
-                font-weight: 800 !important;
-                margin-top: 14px !important;
-                margin-bottom: 10px !important;
-                box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12) !important;
+                display: none !important;
             }
-            body.schank-kiosk-mode #tally-order-list-items .strich-category-header:first-child {
-                margin-top: 0 !important;
-            }
-            body.schank-kiosk-mode #tally-order-list-items .strich-category-header .bar-cat-visual-badge {
-                border-color: rgba(217, 119, 6, 0.55) !important;
-                background: #ffffff !important;
-            }
-            body.schank-kiosk-mode #tally-order-list-items .price-item {
+            body.schank-kiosk-mode #tally-order-list-items .price-item,
+            body.schank-kiosk-mode #tally-order-list-items .price-item.tally-item-highlight,
+            body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active {
+                display: grid !important;
+                grid-template-columns: 1fr auto !important;
+                grid-template-rows: auto 1fr auto !important;
+                column-gap: 0 !important;
+                row-gap: 0 !important;
+                align-items: stretch !important;
                 background: #ffffff !important;
                 border: 1.5px solid #e2e8f0 !important;
+                border-left: 1.5px solid #e2e8f0 !important;
                 border-radius: 14px !important;
-                padding: 10px 14px !important;
-                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-                margin-bottom: 8px !important;
-                transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+                padding: 10px !important;
+                margin: 0 !important;
+                box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05) !important;
+                cursor: pointer;
+                position: relative;
+                user-select: none;
+                -webkit-user-select: none;
+                touch-action: manipulation;
+                transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .price-item:active {
+                transform: scale(0.985);
             }
             body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active {
-                border-color: #eab308 !important;
-                background: #fefce8 !important;
-                box-shadow: 0 4px 12px rgba(234, 179, 8, 0.18) !important;
+                border-color: #c8a24a !important;
+                border-left-color: #c8a24a !important;
+                background: #fffdf5 !important;
+                box-shadow: 0 4px 14px rgba(200, 162, 74, 0.24) !important;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .tally-item-lead {
+                display: contents !important;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .bar-row-visual-icon {
+                grid-column: 1 / -1 !important;
+                grid-row: 1 !important;
+                width: 100% !important;
+                height: 82px !important;
+                background: #f8fafc !important;
+                border-radius: 10px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                position: relative !important;
+                margin: 0 0 8px 0 !important;
+                overflow: hidden !important;
+                flex-shrink: 0 !important;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .bar-row-visual-icon img,
+            body.schank-kiosk-mode #tally-order-list-items .bar-row-visual-icon svg {
+                transform: scale(1.65) !important;
+                transition: transform 0.14s ease;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active .bar-row-visual-icon::after {
+                content: attr(data-qty-badge);
+                position: absolute;
+                right: 6px;
+                bottom: 6px;
+                background: #0f172a;
+                color: #ffffff;
+                font-weight: 900;
+                font-size: 0.8rem;
+                line-height: 1.2;
+                padding: 2px 7px;
+                border-radius: 6px;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+                z-index: 2;
+                pointer-events: none;
+            }
+            body.schank-kiosk-mode #tally-order-list-items .tally-item-info {
+                grid-column: 1 / -1 !important;
+                grid-row: 2 !important;
+                display: block !important;
+                margin: 0 0 8px 0 !important;
+                line-height: 1.25 !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .tally-item-name {
+                display: block;
+                font-size: 0.96rem !important;
+                font-weight: 800 !important;
                 color: #0f172a !important;
-                font-weight: 800 !important;
-                font-size: 1.02rem !important;
+                line-height: 1.25 !important;
             }
-            body.schank-kiosk-mode #tally-order-list-items .tally-item-price {
-                background: #f8fafc !important;
-                color: #334155 !important;
-                border: 1px solid #cbd5e1 !important;
-                border-radius: 8px !important;
-                padding: 3px 9px !important;
-                font-weight: 800 !important;
-                font-size: 0.88rem !important;
-                display: inline-block;
+            body.schank-kiosk-mode #tally-order-list-items .tally-item-price,
+            body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active .tally-item-price {
+                grid-column: 1 !important;
+                grid-row: 3 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                justify-self: stretch !important;
+                min-width: 0 !important;
+                background: transparent !important;
+                border: none !important;
+                border-top: 1px solid #f1f5f9 !important;
+                border-radius: 0 !important;
+                padding: 8px 6px 0 0 !important;
+                font-size: 0.98rem !important;
+                font-weight: 900 !important;
+                color: #1e293b !important;
+                text-align: left !important;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
             }
             body.schank-kiosk-mode #tally-order-list-items .counter-controls {
-                gap: 10px !important;
+                grid-column: 2 !important;
+                grid-row: 3 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                border-top: 1px solid #f1f5f9 !important;
+                padding: 8px 0 0 0 !important;
+                gap: 6px !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .tally-item-qty {
-                min-width: 28px !important;
-                font-size: 1.15rem !important;
-                font-weight: 900 !important;
-                color: #334155 !important;
-                text-align: center;
-            }
-            body.schank-kiosk-mode #tally-order-list-items .tally-item-qty.is-qty-active {
-                color: #92400e !important;
+                display: none !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .counter-btn-minus {
-                width: 44px !important;
-                height: 44px !important;
-                min-width: 44px !important;
-                min-height: 44px !important;
-                border-radius: 12px !important;
+                width: 32px !important;
+                height: 32px !important;
+                min-width: 32px !important;
+                min-height: 32px !important;
+                border-radius: 8px !important;
                 background: #f1f5f9 !important;
                 color: #334155 !important;
-                border: 1.5px solid #cbd5e1 !important;
-                font-size: 1.35rem !important;
+                border: 1px solid #cbd5e1 !important;
+                font-size: 1.15rem !important;
                 font-weight: 900 !important;
                 box-shadow: none !important;
                 padding: 0 !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .counter-btn-plus {
-                width: 44px !important;
-                height: 44px !important;
-                min-width: 44px !important;
-                min-height: 44px !important;
-                border-radius: 12px !important;
-                background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
+                width: 32px !important;
+                height: 32px !important;
+                min-width: 32px !important;
+                min-height: 32px !important;
+                border-radius: 8px !important;
+                background: #c8a24a !important;
                 color: #ffffff !important;
                 border: none !important;
-                font-size: 1.35rem !important;
+                font-size: 1.15rem !important;
                 font-weight: 900 !important;
-                box-shadow: 0 2px 6px rgba(202, 138, 4, 0.30) !important;
+                box-shadow: 0 2px 6px rgba(200, 162, 74, 0.30) !important;
                 padding: 0 !important;
             }
 
-            /* Rechte Spalte: Fester Live-Bon & Kassa */
+            /* Rechte Spalte: Fester Live-Kassenbon */
             #kiosk-live-bon-card {
                 background: #ffffff;
-                border: 2.5px solid #d97706;
-                border-radius: 20px;
-                padding: 18px;
-                box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+                border: 1.5px solid #cbd5e1;
+                border-radius: 18px;
+                padding: 16px;
+                box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
                 box-sizing: border-box;
             }
             .kiosk-bon-header {
@@ -5317,13 +5414,13 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 10px;
-                padding-bottom: 12px;
-                margin-bottom: 12px;
-                border-bottom: 2px solid #f1f5f9;
+                padding-bottom: 10px;
+                margin-bottom: 10px;
+                border-bottom: 1.5px solid #e2e8f0;
             }
             .kiosk-bon-title {
                 margin: 0;
-                font-size: 1.08rem;
+                font-size: 1.12rem;
                 font-weight: 900;
                 color: #0f172a;
                 letter-spacing: -0.01em;
@@ -5336,10 +5433,10 @@
                 align-items: center;
                 max-width: 48%;
                 padding: 4px 10px;
-                border-radius: 10px;
-                background: #fff1f2;
-                border: 1.5px solid #fda4af;
-                color: #881337;
+                border-radius: 999px;
+                background: #f0fdf4;
+                border: 1.5px solid #86efac;
+                color: #166534;
                 font-size: 0.78rem;
                 font-weight: 800;
                 white-space: nowrap;
@@ -5350,42 +5447,43 @@
                 background: #f8fafc !important;
                 border: 1.5px solid #e2e8f0 !important;
                 border-radius: 14px !important;
-                padding: 12px !important;
-                margin: 0 0 14px 0 !important;
+                padding: 10px 12px !important;
+                margin: 0 0 12px 0 !important;
                 box-shadow: none !important;
             }
             #kiosk-bon-tabs-slot #open-tab-add-btn {
-                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-                border: 1.5px solid #d97706 !important;
-                color: #fde68a !important;
-                min-height: 44px;
+                background: linear-gradient(135deg, #1b3b2b 0%, #0f291e 100%) !important;
+                border: 1.5px solid #eab308 !important;
+                color: #ffffff !important;
+                min-height: 42px;
             }
             #kiosk-bon-tabs-slot .open-tabs-bar {
-                max-height: 118px;
+                max-height: 112px;
                 overflow-y: auto;
                 padding-right: 2px;
             }
             .kiosk-bon-items-wrap {
-                background: #fcfcfb;
-                border: 1.5px dashed #cbd5e1;
-                border-radius: 14px;
-                padding: 12px;
-                margin-bottom: 14px;
-                min-height: 116px;
-                max-height: 34vh;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 10px 12px;
+                margin-bottom: 12px;
+                min-height: 150px;
+                max-height: 290px;
                 overflow-y: auto;
+                box-sizing: border-box;
             }
             .kiosk-bon-empty {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                min-height: 88px;
+                min-height: 128px;
                 text-align: center;
                 color: #64748b;
                 font-size: 0.92rem;
                 font-weight: 700;
-                gap: 4px;
+                gap: 6px;
             }
             .kiosk-bon-row {
                 display: flex;
@@ -5415,116 +5513,126 @@
                 display: inline-block;
                 min-width: 24px;
                 padding: 1px 6px;
-                margin-right: 5px;
-                border-radius: 7px;
-                background: #fef3c7;
-                color: #92400e;
+                margin-right: 6px;
+                border-radius: 6px;
+                background: #0f172a;
+                color: #ffffff;
                 font-weight: 900;
-                font-size: 0.84rem;
+                font-size: 0.8rem;
                 text-align: center;
             }
             .kiosk-bon-row-unit {
-                font-size: 0.78rem;
+                font-size: 0.76rem;
                 font-weight: 700;
                 color: #64748b;
-                padding-left: 31px;
+                padding-left: 32px;
             }
             .kiosk-bon-row-subtotal {
-                font-size: 0.95rem;
+                font-size: 0.96rem;
                 font-weight: 900;
                 color: #0f172a;
                 white-space: nowrap;
                 flex-shrink: 0;
+                font-variant-numeric: tabular-nums;
             }
             .kiosk-bon-total-box {
+                background: #16803c;
+                color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                padding: 12px 16px;
                 display: flex;
-                align-items: baseline;
                 justify-content: space-between;
+                align-items: center;
                 gap: 12px;
-                padding: 12px 14px;
-                margin-bottom: 14px;
-                border-radius: 14px;
-                background: #f8fafc;
-                border: 1.5px solid #e2e8f0;
+                margin-bottom: 12px;
+                box-shadow: 0 4px 12px rgba(22, 128, 60, 0.22);
             }
             .kiosk-bon-total-label {
-                font-size: 0.95rem;
+                font-size: 1.1rem;
                 font-weight: 800;
-                color: #334155;
+                color: #ffffff;
             }
             #kiosk-bon-total-price {
-                font-size: 1.65rem;
+                font-size: 1.45rem;
                 font-weight: 900;
-                color: #0f172a;
+                color: #ffffff;
                 letter-spacing: -0.02em;
                 white-space: nowrap;
+                font-variant-numeric: tabular-nums;
             }
             .kiosk-bon-actions {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
             }
             .kiosk-bon-btn {
                 width: 100%;
-                min-height: 48px;
-                border-radius: 14px;
-                padding: 12px 14px;
-                font-size: 0.97rem;
+                min-height: 50px;
+                border-radius: 12px;
+                padding: 10px 10px;
+                font-size: 0.92rem;
                 font-weight: 800;
                 cursor: pointer;
                 font-family: inherit;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 8px;
-                transition: transform 0.1s ease, filter 0.15s ease;
+                gap: 6px;
+                text-align: center;
+                line-height: 1.2;
+                transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
                 touch-action: manipulation;
                 box-sizing: border-box;
             }
-            .kiosk-bon-btn:active {
-                transform: scale(0.985);
+            .kiosk-bon-btn:active:not(:disabled) {
+                transform: scale(0.98);
             }
             .kiosk-bon-btn-save {
-                background: #e0f2fe;
-                border: 1.5px solid #7dd3fc;
-                color: #0369a1;
-            }
-            .kiosk-bon-btn-cash {
-                background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+                background: #1e293b;
                 border: none;
                 color: #ffffff;
-                font-size: 1.02rem;
-                font-weight: 900;
-                box-shadow: 0 4px 12px rgba(180, 83, 9, 0.30);
             }
             .kiosk-bon-btn-split {
-                background: #eff6ff;
-                border: 1.5px solid #93c5fd;
-                color: #1d4ed8;
+                background: #475569;
+                border: none;
+                color: #ffffff;
+            }
+            .kiosk-bon-btn-split:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+            .kiosk-bon-btn-cash {
+                background: #16803c;
+                border: none;
+                color: #ffffff;
+                font-size: 0.96rem;
+                font-weight: 900;
+                box-shadow: 0 4px 12px rgba(22, 128, 60, 0.28);
             }
             .kiosk-bon-btn-invoice {
-                background: #1e293b;
-                border: 1.5px solid #0f172a;
+                background: #2563eb;
+                border: none;
                 color: #ffffff;
             }
             .kiosk-bon-btn-invoice.is-active {
-                background: linear-gradient(135deg, #881337 0%, #7f1d1d 100%);
-                border-color: #d97706;
-                color: #fde68a;
+                background: #1d4ed8;
+                box-shadow: 0 0 0 2px #93c5fd;
             }
             .kiosk-bon-btn-clear {
+                grid-column: 1 / -1;
                 margin-top: 2px;
-                min-height: 40px;
+                min-height: 38px;
                 background: #fff1f2;
                 border: 1.5px solid #fecdd3;
                 color: #9f1239;
-                font-size: 0.85rem;
+                font-size: 0.84rem;
                 font-weight: 800;
             }
             #kiosk-bon-invoice-slot #tally-invoice-checkout-section {
                 margin-top: 12px !important;
-                border: 1.5px solid #cbd5e1 !important;
-                border-top: 4px solid #1e293b !important;
+                border: 1.5px solid #bfdbfe !important;
+                border-top: 4px solid #2563eb !important;
                 box-shadow: none !important;
                 padding: 14px !important;
             }
@@ -5934,6 +6042,192 @@
             }
         }
 
+        /* --- SCHANKBUCH BEDIENHELFER: AUF 0 SETZEN & TISCH UMBENENNEN / ZUSAMMENLEGEN --- */
+        #tally-zero-selection-bar {
+            display: none;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+        #tally-zero-selection-btn,
+        #kiosk-bon-zero-btn {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: #475569;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            touch-action: manipulation;
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+        }
+        #tally-zero-selection-btn:active,
+        #kiosk-bon-zero-btn:active {
+            transform: scale(0.97);
+        }
+        #kiosk-bon-zero-btn {
+            display: none;
+            width: 100%;
+            margin-top: -6px;
+            margin-bottom: 10px;
+        }
+        #manage-open-tab-btn {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-family: inherit;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+        }
+        #manage-open-tab-btn:active {
+            transform: scale(0.98);
+        }
+        #manage-open-tab-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.80);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10096;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        #manage-open-tab-modal .manage-open-tab-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            max-height: 92dvh;
+            overflow-y: auto;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+            box-sizing: border-box;
+            color: #0f172a;
+        }
+        .manage-open-tab-section {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+        .manage-open-tab-section-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+        .manage-open-tab-rename-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        #manage-open-tab-rename-input {
+            flex: 1;
+            min-width: 0;
+            min-height: 44px;
+            padding: 8px 12px;
+            border-radius: 11px;
+            border: 1.5px solid #94a3b8;
+            background: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0f172a;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+        }
+        #manage-open-tab-rename-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        #manage-open-tab-rename-save-btn {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border: none;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+        #manage-open-tab-merge-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 34dvh;
+            overflow-y: auto;
+        }
+        .manage-open-tab-merge-btn {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+        }
+        .manage-open-tab-merge-btn:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+        .manage-open-tab-merge-btn:active {
+            transform: scale(0.98);
+        }
+        #manage-open-tab-cancel-btn {
+            width: 100%;
+            min-height: 48px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
         /* --- TEILZAHLUNGS-POPUP FÜR OFFENE DECKEL (#split-tab-modal) --- */
         #split-tab-modal {
             position: fixed;
@@ -6138,111 +6432,226 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 18px;
+            padding: 16px;
             pointer-events: none;
             box-sizing: border-box;
         }
         #bar-cash-confirm-modal .bar-cash-confirm-card {
-            background: #ffffff;
-            border: 3.5px solid #eab308;
-            border-radius: 26px;
-            max-width: 480px;
+            max-width: 560px;
             width: 100%;
             max-height: 92dvh;
-            overflow-y: auto;
-            padding: 24px 22px;
-            text-align: center;
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            border-radius: 26px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 2px solid #eab308;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
             box-sizing: border-box;
         }
+        .bar-cash-pos-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 18px 22px;
+            border-bottom: 3px solid #eab308;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+        .bar-cash-pos-header-text {
+            min-width: 0;
+            flex: 1 1 240px;
+        }
+        .bar-cash-pos-kicker {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #fde047;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
         #bar-cash-confirm-title {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 900;
-            color: #0f172a;
-            margin: 0 0 6px 0;
+            color: #ffffff;
+            margin: 2px 0 0 0;
             line-height: 1.25;
         }
-        #bar-cash-meta {
-            font-size: 0.96rem;
-            color: #475569;
-            margin: 0 0 12px 0;
-            line-height: 1.4;
-            word-break: break-word;
-        }
         #bar-cash-tab-name {
-            display: block;
-            font-size: 1.08rem;
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(253, 224, 71, 0.5);
+            color: #fef9c3;
+            font-size: 0.84rem;
             font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 4px;
+            line-height: 1.2;
+            max-width: 100%;
+            word-break: break-word;
+            box-sizing: border-box;
+        }
+        .bar-cash-pos-body {
+            padding: 18px 20px 22px 20px;
+            text-align: left;
+            overflow-y: auto;
+            flex: 1;
+            box-sizing: border-box;
+        }
+        #bar-cash-meta {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.45;
+            margin: 0 0 14px 0;
+            word-break: break-word;
+            box-sizing: border-box;
         }
         #bar-cash-items-summary {
             display: block;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #475569;
+            color: #334155;
             max-height: 76px;
             overflow-y: auto;
-            line-height: 1.38;
+            line-height: 1.45;
+        }
+        .bar-cash-kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
         }
         .bar-cash-total-box {
             background: #f0fdf4;
-            border: 2px solid #86efac;
+            border: 2px solid #22c55e;
             border-radius: 16px;
-            padding: 10px 14px;
+            padding: 12px 14px;
+            text-align: center;
             display: flex;
-            align-items: baseline;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 4px;
+            box-sizing: border-box;
         }
         .bar-cash-total-label {
-            font-size: 1.05rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            color: #334155;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #166534;
+            line-height: 1.2;
         }
         #bar-cash-total-amount {
-            font-size: 1.85rem;
+            font-size: 1.65rem;
             font-weight: 900;
-            color: #0f172a;
+            color: #14532d;
             line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .bar-cash-change-tile {
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-sizing: border-box;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
+        }
+        .bar-cash-change-tile.is-short {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+        .bar-cash-change-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #1e40af;
+            line-height: 1.2;
+        }
+        .bar-cash-change-tile.is-short .bar-cash-change-label {
+            color: #b91c1c;
+        }
+        #bar-change-output {
+            margin: 0;
+            min-height: 0;
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #1d4ed8;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        #bar-change-output.is-change {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #1d4ed8;
+        }
+        #bar-change-output.is-short {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #dc2626;
+        }
+        #bar-change-output.is-idle {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #1d4ed8;
         }
         .bar-cash-calc-box {
             background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
             padding: 14px;
-            margin: 14px 0 0 0;
+            margin: 0 0 12px 0;
             box-sizing: border-box;
         }
         .bar-cash-calc-label {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 800;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 8px;
+            color: #1e293b;
+            letter-spacing: 0.01em;
+            margin-bottom: 10px;
             text-align: left;
         }
         .bar-cash-quick-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
+            gap: 7px;
             margin-bottom: 10px;
         }
         .bar-cash-quick-btn {
             min-height: 44px;
-            border-radius: 12px;
+            border-radius: 11px;
             background: #ffffff;
-            border: 1.5px solid #94a3b8;
+            border: 1.5px solid #cbd5e1;
             font-weight: 800;
             font-size: 0.9rem;
             color: #0f172a;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
             cursor: pointer;
             padding: 4px 2px;
             font-family: inherit;
             touch-action: manipulation;
-            transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+            transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
         }
         .bar-cash-quick-btn:active {
             transform: scale(0.95);
@@ -6250,14 +6659,15 @@
         .bar-cash-quick-btn.is-selected {
             background: #dcfce7;
             border-color: #16a34a;
-            color: #15803d;
+            color: #14532d;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.18);
         }
         #bar-cash-given-input {
             width: 100%;
-            min-height: 48px;
+            min-height: 46px;
             border-radius: 12px;
-            border: 2px solid #cbd5e1;
-            font-size: 1.15rem;
+            border: 1.5px solid #94a3b8;
+            font-size: 1.1rem;
             font-weight: 800;
             text-align: center;
             color: #0f172a;
@@ -6269,37 +6679,15 @@
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         #bar-cash-given-input:focus {
-            border-color: #16a34a;
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
-        }
-        #bar-change-output {
-            margin-top: 10px;
-            min-height: 30px;
-            line-height: 1.25;
-            word-break: break-word;
-        }
-        #bar-change-output.is-change {
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: #15803d;
-        }
-        #bar-change-output.is-short {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #dc2626;
-        }
-        #bar-change-output.is-idle {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #64748b;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
         }
         .bar-tip-box {
-            background: #fefce8;
+            background: #fffbeb;
             border: 1.5px solid #fde047;
-            border-radius: 14px;
-            padding: 10px 12px;
-            margin-top: 10px;
-            margin-bottom: 18px;
+            border-radius: 16px;
+            padding: 14px;
+            margin: 0 0 18px 0;
             box-sizing: border-box;
         }
         .bar-tip-header {
@@ -6307,7 +6695,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         .bar-tip-label {
             font-size: 0.86rem;
@@ -6315,19 +6703,20 @@
             color: #854d0e;
         }
         #bar-tip-display {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 900;
-            color: #a16207;
-            background: #ffffff;
-            border: 1.5px solid #fde047;
-            border-radius: 10px;
-            padding: 2px 10px;
+            color: #854d0e;
+            background: #fef9c3;
+            border: 1.5px solid #eab308;
+            border-radius: 999px;
+            padding: 3px 12px;
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
         .bar-tip-quick-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            gap: 7px;
         }
         .bar-tip-btn {
             min-height: 42px;
@@ -6335,8 +6724,9 @@
             background: #ffffff;
             border: 1.5px solid #eab308;
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: #713f12;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
             cursor: pointer;
             padding: 4px 3px;
             font-family: inherit;
@@ -6355,11 +6745,11 @@
         }
         .bar-tip-custom-input {
             width: 100%;
-            min-height: 46px;
-            margin-top: 8px;
+            min-height: 44px;
+            margin-top: 9px;
             border-radius: 12px;
-            border: 2px solid #eab308;
-            font-size: 1.1rem;
+            border: 1.5px solid #eab308;
+            font-size: 1rem;
             font-weight: 800;
             text-align: center;
             color: #0f172a;
@@ -6376,17 +6766,17 @@
         }
         .bar-cash-confirm-actions {
             display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 10px;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 12px;
             width: 100%;
         }
         #bar-cash-confirm-cancel {
-            min-height: 58px;
-            border-radius: 16px;
+            min-height: 56px;
+            border-radius: 14px;
             background: #f1f5f9;
-            border: 2px solid #cbd5e1;
+            border: 1.5px solid #cbd5e1;
             color: #334155;
-            font-size: 1.08rem;
+            font-size: 1.02rem;
             font-weight: 800;
             cursor: pointer;
             padding: 10px 12px;
@@ -6398,22 +6788,42 @@
             transform: scale(0.97);
         }
         #bar-cash-confirm-ok {
-            min-height: 58px;
-            border-radius: 16px;
+            min-height: 56px;
+            border-radius: 14px;
             background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-            border: 2px solid #eab308;
+            border: none;
             color: #ffffff;
-            font-size: 1.12rem;
+            font-size: 1.1rem;
             font-weight: 900;
             cursor: pointer;
-            padding: 10px 12px;
+            padding: 10px 14px;
             font-family: inherit;
-            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.32);
             touch-action: manipulation;
             transition: transform 0.12s ease, filter 0.15s ease;
         }
         #bar-cash-confirm-ok:active {
             transform: scale(0.97);
+        }
+        @media (max-width: 420px) {
+            .bar-cash-pos-header {
+                padding: 15px 16px;
+            }
+            .bar-cash-pos-body {
+                padding: 14px 14px 18px 14px;
+            }
+            #bar-cash-confirm-title {
+                font-size: 1.18rem;
+            }
+            #bar-cash-total-amount,
+            #bar-change-output,
+            #bar-change-output.is-change,
+            #bar-change-output.is-idle {
+                font-size: 1.38rem;
+            }
+            #bar-change-output.is-short {
+                font-size: 1.25rem;
+            }
         }
 
         /* --- FIRMEN- / FEIER-RECHNUNG PRÜF-POPUP MIT TRINKGELD (#invoice-confirm-modal) --- */
@@ -7456,6 +7866,9 @@
                             </button>
                         </div>
                         <div id="open-tabs-bar" class="open-tabs-bar"></div>
+                        <button type="button" id="manage-open-tab-btn" onclick="openManageOpenTabModal()">
+                            🔀 Tisch umbenennen / zusammenlegen
+                        </button>
                     </div>
 
                     <div id="tally-order-list-card">
@@ -7468,33 +7881,37 @@
                         </div>
                         <div id="tally-order-list-items">
                             <div class="strich-category-header" data-category="Speisen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Dog.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🌭&lt;/span&gt;';"></span><span>Speisen</span></div>
-                            <div class="price-item" data-category="Speisen" data-item-id="hauswuerste"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Hauswürste</span> <span class="tally-item-price">(€ 7,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('hauswuerste', -1)" aria-label="Paar Hauswürste minus">−</button><span id="count-hauswuerste" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('hauswuerste', 1)" aria-label="Paar Hauswürste plus">+</button></div></div>
-                            <div class="price-item" data-category="Speisen" data-item-id="wienerle"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Wienerle</span> <span class="tally-item-price">(€ 7,00)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('wienerle', -1)" aria-label="Paar Wienerle minus">−</button><span id="count-wienerle" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('wienerle', 1)" aria-label="Paar Wienerle plus">+</button></div></div>
+                            <div class="price-item" data-category="Speisen" data-item-id="hauswuerste" onclick="handleKioskTileTap(event, 'hauswuerste')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Hauswürste</span></div></div><span class="tally-item-price">€ 7,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('hauswuerste', -1)" aria-label="Paar Hauswürste minus">−</button><span id="count-hauswuerste" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('hauswuerste', 1)" aria-label="Paar Hauswürste plus">+</button></div></div>
+                            <div class="price-item" data-category="Speisen" data-item-id="wienerle" onclick="handleKioskTileTap(event, 'wienerle')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Wienerle</span></div></div><span class="tally-item-price">€ 7,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wienerle', -1)" aria-label="Paar Wienerle minus">−</button><span id="count-wienerle" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wienerle', 1)" aria-label="Paar Wienerle plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Getränke &amp; Bier"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Beer%20Mug.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🍺&lt;/span&gt;';"></span><span>Getränke &amp; Bier</span></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="bier"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Bier 0,33 lt.</span> <span class="tally-item-price">(€ 3,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('bier', -1)" aria-label="Bier minus">−</button><span id="count-bier" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('bier', 1)" aria-label="Bier plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="radler"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Radler 0,33 lt.</span> <span class="tally-item-price">(€ 3,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('radler', -1)" aria-label="Radler minus">−</button><span id="count-radler" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('radler', 1)" aria-label="Radler plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="limo"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Limo 0,3 lt.</span> <span class="tally-item-price">(€ 3,00)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('limo', -1)" aria-label="Limo minus">−</button><span id="count-limo" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('limo', 1)" aria-label="Limo plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="mineral"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Mineral 1/4 lt.</span> <span class="tally-item-price">(€ 2,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('mineral', -1)" aria-label="Mineral minus">−</button><span id="count-mineral" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('mineral', 1)" aria-label="Mineral plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein4"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/4 lt.</span> <span class="tally-item-price">(€ 4,00)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('wein4', -1)" aria-label="Wein 1/4 minus">−</button><span id="count-wein4" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('wein4', 1)" aria-label="Wein 1/4 plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein8"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/8 lt.</span> <span class="tally-item-price">(€ 3,00)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('wein8', -1)" aria-label="Wein 1/8 minus">−</button><span id="count-wein8" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('wein8', 1)" aria-label="Wein 1/8 plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="weingespr"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein gespritzt</span> <span class="tally-item-price">(€ 3,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('weingespr', -1)" aria-label="Wein gespritzt minus">−</button><span id="count-weingespr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('weingespr', 1)" aria-label="Wein gespritzt plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="schnaps"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Schnaps 2 cl.</span> <span class="tally-item-price">(€ 3,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('schnaps', -1)" aria-label="Schnaps minus">−</button><span id="count-schnaps" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('schnaps', 1)" aria-label="Schnaps plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="bier" onclick="handleKioskTileTap(event, 'bier')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Bier 0,33 lt.</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('bier', -1)" aria-label="Bier minus">−</button><span id="count-bier" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('bier', 1)" aria-label="Bier plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="radler" onclick="handleKioskTileTap(event, 'radler')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Radler 0,33 lt.</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('radler', -1)" aria-label="Radler minus">−</button><span id="count-radler" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('radler', 1)" aria-label="Radler plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="limo" onclick="handleKioskTileTap(event, 'limo')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Limo 0,3 lt.</span></div></div><span class="tally-item-price">€ 3,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('limo', -1)" aria-label="Limo minus">−</button><span id="count-limo" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('limo', 1)" aria-label="Limo plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="mineral" onclick="handleKioskTileTap(event, 'mineral')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Mineral 1/4 lt.</span></div></div><span class="tally-item-price">€ 2,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('mineral', -1)" aria-label="Mineral minus">−</button><span id="count-mineral" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('mineral', 1)" aria-label="Mineral plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein4" onclick="handleKioskTileTap(event, 'wein4')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/4 lt.</span></div></div><span class="tally-item-price">€ 4,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein4', -1)" aria-label="Wein 1/4 minus">−</button><span id="count-wein4" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein4', 1)" aria-label="Wein 1/4 plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein8" onclick="handleKioskTileTap(event, 'wein8')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/8 lt.</span></div></div><span class="tally-item-price">€ 3,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein8', -1)" aria-label="Wein 1/8 minus">−</button><span id="count-wein8" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein8', 1)" aria-label="Wein 1/8 plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="weingespr" onclick="handleKioskTileTap(event, 'weingespr')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein gespritzt</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('weingespr', -1)" aria-label="Wein gespritzt minus">−</button><span id="count-weingespr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('weingespr', 1)" aria-label="Wein gespritzt plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="schnaps" onclick="handleKioskTileTap(event, 'schnaps')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Schnaps 2 cl.</span></div></div><span class="tally-item-price">€ 3,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('schnaps', -1)" aria-label="Schnaps minus">−</button><span id="count-schnaps" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('schnaps', 1)" aria-label="Schnaps plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Heissgetränke &amp; Sonstiges"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Beverage.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;☕&lt;/span&gt;';"></span><span>Heissgetränke &amp; Sonstiges</span></div>
-                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="kaffee"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span> <span class="tally-item-price">(€ 3,00)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
-                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="tee"><div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span> <span class="tally-item-price">(€ 2,50)</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
+                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="kaffee" onclick="handleKioskTileTap(event, 'kaffee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span></div></div><span class="tally-item-price">€ 3,00</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
+                            <div class="price-item" data-category="Heissgetränke &amp; Sonstiges" data-item-id="tee" onclick="handleKioskTileTap(event, 'tee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span></div></div><span class="tally-item-price">€ 2,50</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Luftgewehrschießen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Direct%20Hit.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🎯&lt;/span&gt;';"></span><span>Luftgewehrschießen</span></div>
-                            <div class="price-item tally-item-highlight" data-category="Luftgewehrschießen" data-item-id="luftgewehr">
-                                <div class="tally-item-lead"><span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🎯</span><div class="tally-item-info"><span class="tally-item-name">Luftgewehrschießen</span> <span class="tally-item-price">(€ 8,00 / P.)</span></div></div>
-                                <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('luftgewehr', -1)" aria-label="Luftgewehrschießen minus">−</button><span id="count-luftgewehr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('luftgewehr', 1)" aria-label="Luftgewehrschießen plus">+</button></div>
+                            <div class="price-item tally-item-highlight" data-category="Luftgewehrschießen" data-item-id="luftgewehr" onclick="handleKioskTileTap(event, 'luftgewehr')">
+                                <div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🎯</span><div class="tally-item-info"><span class="tally-item-name">Luftgewehrschießen</span></div></div>
+                                <span class="tally-item-price">€ 8,00 / P.</span>
+                                <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr', -1)" aria-label="Luftgewehrschießen minus">−</button><span id="count-luftgewehr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr', 1)" aria-label="Luftgewehrschießen plus">+</button></div>
                             </div>
                         </div>
 
                         <div id="tally-order-list-total-bar" style="margin-top: 14px; padding-top: 10px; border-top: 2px solid #cbd5e1; display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15em;">
                             <span>Gesamtbetrag (<span id="total-tab-name" style="color: #15803d;">Direktabrechnung / Bar</span>):</span>
                             <span id="total-price" style="color: var(--primary-red);">€ 0,00</span>
+                        </div>
+                        <div id="tally-zero-selection-bar">
+                            <button type="button" id="tally-zero-selection-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 Auf 0 setzen</button>
                         </div>
                     </div>
 
@@ -7536,7 +7953,7 @@
                 <aside id="kiosk-live-bon-aside" class="kiosk-pos-right" aria-label="Aktuelle Bestellung und Live-Bon">
                     <div id="kiosk-live-bon-card">
                         <div class="kiosk-bon-header">
-                            <h2 class="kiosk-bon-title">🧾 Aktuelle Bestellung / Live-Bon</h2>
+                            <h2 class="kiosk-bon-title">Aktuelle Bestellung</h2>
                             <span id="kiosk-bon-active-tab-badge" class="kiosk-bon-tab-badge">Direktabrechnung / Bar</span>
                         </div>
 
@@ -7545,29 +7962,31 @@
                         <div id="kiosk-bon-items-list" class="kiosk-bon-items-wrap" aria-live="polite">
                             <div class="kiosk-bon-empty">
                                 <span style="font-size: 1.5rem;">🍻</span>
-                                <span>Noch keine Artikel gewählt</span>
+                                <span>Tippe links auf ein Produkt</span>
                             </div>
                         </div>
 
                         <div class="kiosk-bon-total-box">
-                            <span class="kiosk-bon-total-label">Gesamtbetrag</span>
+                            <span class="kiosk-bon-total-label">Gesamt:</span>
                             <span id="kiosk-bon-total-price">€ 0,00</span>
                         </div>
+
+                        <button type="button" id="kiosk-bon-zero-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 Auf 0 setzen</button>
 
                         <div id="kiosk-bon-feedback-slot"></div>
 
                         <div class="kiosk-bon-actions">
                             <button type="button" id="kiosk-bon-save-tab-btn" class="kiosk-bon-btn kiosk-bon-btn-save" onclick="kioskSaveCurrentTabAction(this)">
-                                💾 Deckel speichern
+                                Deckel speichern
                             </button>
-                            <button type="button" id="kiosk-bon-direct-cash-btn" class="kiosk-bon-btn kiosk-bon-btn-cash" onclick="kioskDirectBarCashAction(this)">
-                                ⚡ Direkt Bar kassieren
-                            </button>
-                            <button type="button" id="kiosk-bon-split-btn" class="kiosk-bon-btn kiosk-bon-btn-split" style="display: none;" onclick="openSplitTabModal()">
+                            <button type="button" id="kiosk-bon-split-btn" class="kiosk-bon-btn kiosk-bon-btn-split" onclick="openSplitTabModal()" disabled>
                                 ✂️ Getrennt zahlen
                             </button>
-                            <button type="button" id="kiosk-bon-invoice-btn" class="kiosk-bon-btn kiosk-bon-btn-invoice" onclick="kioskToggleInvoiceMode()">
-                                🧾 Rechnung erstellen
+                            <button type="button" id="kiosk-bon-direct-cash-btn" class="kiosk-bon-btn kiosk-bon-btn-cash" onclick="kioskDirectBarCashAction(this)">
+                                💵 Bar kassieren
+                            </button>
+                            <button type="button" id="kiosk-bon-invoice-btn" class="kiosk-bon-btn kiosk-bon-btn-invoice" onclick="kioskToggleInvoiceMode(this)">
+                                🧾 Rechnung
                             </button>
                             <button type="button" id="kiosk-bon-clear-btn" class="kiosk-bon-btn kiosk-bon-btn-clear" onclick="confirmResetDrinks()">
                                 🗑️ Aktuellen Deckel leeren / löschen
@@ -9612,6 +10031,33 @@
         </div>
     </div>
 
+    <!-- TISCH UMBENENNEN / ZUSAMMENLEGEN MODAL (#manage-open-tab-modal) -->
+    <div id="manage-open-tab-modal" role="dialog" aria-modal="true" aria-labelledby="manage-open-tab-title" onclick="if (event.target === this) closeManageOpenTabModal();">
+        <div class="manage-open-tab-card modal-anim">
+            <h3 id="manage-open-tab-title" style="margin: 0 0 6px 0; font-size: 1.24rem; font-weight: 900; color: #0f172a;">🔀 Tisch umbenennen / zusammenlegen</h3>
+            <div style="margin-bottom: 14px; font-size: 0.88rem; color: #475569;">
+                Aktueller Deckel: <strong id="manage-open-tab-current-name" style="color: #0f172a;"></strong>
+            </div>
+
+            <div id="manage-open-tab-error" role="alert" aria-live="polite" style="display: none; margin-bottom: 12px; padding: 9px 11px; border-radius: 10px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.85rem; font-weight: 800; line-height: 1.35;"></div>
+
+            <div class="manage-open-tab-section">
+                <div class="manage-open-tab-section-title">✏️ Option A: Tisch / Gast umbenennen</div>
+                <div class="manage-open-tab-rename-row">
+                    <input type="text" id="manage-open-tab-rename-input" placeholder="Neuer Tisch- oder Gastname..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); confirmRenameActiveOpenTab(); }">
+                    <button type="button" id="manage-open-tab-rename-save-btn" onclick="confirmRenameActiveOpenTab(this)">💾 Speichern</button>
+                </div>
+            </div>
+
+            <div class="manage-open-tab-section">
+                <div class="manage-open-tab-section-title">🔀 Option B: Auf bestehenden Tisch übertragen</div>
+                <div id="manage-open-tab-merge-list"></div>
+            </div>
+
+            <button type="button" id="manage-open-tab-cancel-btn" onclick="closeManageOpenTabModal()">✕ Abbrechen</button>
+        </div>
+    </div>
+
     <!-- TEILZAHLUNGS-MODAL FÜR OFFENE DECKEL (GETRENNT ZAHLEN) -->
     <div id="split-tab-modal" role="dialog" aria-modal="true" aria-labelledby="split-tab-title" onclick="if (event.target === this) closeSplitTabModal();">
         <div class="split-tab-card modal-anim">
@@ -9636,43 +10082,55 @@
     <!-- GROßES BAR-ZAHLUNGS-POPUP MIT WECHSELGELD-RECHNER -->
     <div id="bar-cash-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="bar-cash-confirm-title" aria-describedby="bar-cash-meta">
         <div class="bar-cash-confirm-card modal-anim">
-            <h3 id="bar-cash-confirm-title">💵 Bar-Zahlung abschließen</h3>
-            <div id="bar-cash-meta">
+            <div class="bar-cash-pos-header">
+                <div class="bar-cash-pos-header-text">
+                    <div class="bar-cash-pos-kicker">SCHANKKASSA · BAR-ABSCHLUSS</div>
+                    <h3 id="bar-cash-confirm-title">💵 Bar-Zahlung abschließen</h3>
+                </div>
                 <span id="bar-cash-tab-name"></span>
-                <span id="bar-cash-items-summary"></span>
             </div>
-            <div class="bar-cash-total-box">
-                <span class="bar-cash-total-label">Zu zahlen:</span>
-                <strong id="bar-cash-total-amount">€ 0,00</strong>
-            </div>
-            <div class="bar-cash-calc-box">
-                <div class="bar-cash-calc-label">Wechselgeld-Rechner (optional)</div>
-                <div class="bar-cash-quick-grid">
-                    <button type="button" class="bar-cash-quick-btn" data-quick-mode="exact" onclick="setBarCashQuickAmount('exact', this)">Passend</button>
-                    <button type="button" class="bar-cash-quick-btn" data-quick-amount="10" onclick="setBarCashQuickAmount(10, this)">10 €</button>
-                    <button type="button" class="bar-cash-quick-btn" data-quick-amount="20" onclick="setBarCashQuickAmount(20, this)">20 €</button>
-                    <button type="button" class="bar-cash-quick-btn" data-quick-amount="50" onclick="setBarCashQuickAmount(50, this)">50 €</button>
-                    <button type="button" class="bar-cash-quick-btn" data-quick-amount="100" onclick="setBarCashQuickAmount(100, this)">100 €</button>
+            <div class="bar-cash-pos-body">
+                <div id="bar-cash-meta">
+                    <span id="bar-cash-items-summary"></span>
                 </div>
-                <input type="number" id="bar-cash-given-input" inputmode="decimal" step="0.50" min="0" placeholder="Gegeben in €..." oninput="updateBarCashChangeDisplay()" onchange="updateBarCashChangeDisplay()" aria-label="Gegebener Betrag in Euro">
-                <div id="bar-change-output" class="is-idle" aria-live="polite"></div>
-            </div>
-            <div class="bar-tip-box" style="background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 10px 12px; margin-top: 10px;">
-                <div class="bar-tip-header">
-                    <span class="bar-tip-label">💰 Trinkgeld (optional):</span>
-                    <strong id="bar-tip-display">€ 0,00</strong>
+                <div class="bar-cash-kpi-grid">
+                    <div class="bar-cash-total-box">
+                        <span class="bar-cash-total-label">ZU ZAHLEN</span>
+                        <strong id="bar-cash-total-amount">€ 0,00</strong>
+                    </div>
+                    <div id="bar-cash-change-tile" class="bar-cash-change-tile">
+                        <span id="bar-change-tile-label" class="bar-cash-change-label">RÜCKGELD AN GAST</span>
+                        <div id="bar-change-output" class="is-idle" aria-live="polite">€ 0,00</div>
+                    </div>
                 </div>
-                <div class="bar-tip-quick-grid">
-                    <button type="button" class="bar-tip-btn is-selected" data-tip-mode="none" onclick="setBarCashTip('none', this)">Keins (0 €)</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="add050" onclick="setBarCashTip('add050', this)">+ 0,50 €</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="add100" onclick="setBarCashTip('add100', this)">+ 1,00 €</button>
-                    <button type="button" class="bar-tip-btn" data-tip-mode="roundup" onclick="setBarCashTip('roundup', this)">Aufrunden</button>
+                <div class="bar-cash-calc-box">
+                    <div class="bar-cash-calc-label">💶 Gegebener Betrag (Wechselgeld-Rechner)</div>
+                    <div class="bar-cash-quick-grid">
+                        <button type="button" class="bar-cash-quick-btn" data-quick-mode="exact" onclick="setBarCashQuickAmount('exact', this)">Passend</button>
+                        <button type="button" class="bar-cash-quick-btn" data-quick-amount="10" onclick="setBarCashQuickAmount(10, this)">10 €</button>
+                        <button type="button" class="bar-cash-quick-btn" data-quick-amount="20" onclick="setBarCashQuickAmount(20, this)">20 €</button>
+                        <button type="button" class="bar-cash-quick-btn" data-quick-amount="50" onclick="setBarCashQuickAmount(50, this)">50 €</button>
+                        <button type="button" class="bar-cash-quick-btn" data-quick-amount="100" onclick="setBarCashQuickAmount(100, this)">100 €</button>
+                    </div>
+                    <input type="number" id="bar-cash-given-input" inputmode="decimal" step="0.50" min="0" placeholder="Gegeben in €..." oninput="updateBarCashChangeDisplay()" onchange="updateBarCashChangeDisplay()" aria-label="Gegebener Betrag in Euro">
                 </div>
-                <input type="number" id="bar-tip-custom-input" class="bar-tip-custom-input" inputmode="decimal" min="0" step="0.50" placeholder="Oder eigenes Trinkgeld in € eintippen..." oninput="onBarCashTipCustomInput()" onchange="onBarCashTipCustomInput()" aria-label="Eigenes Trinkgeld in Euro">
-            </div>
-            <div class="bar-cash-confirm-actions">
-                <button type="button" id="bar-cash-confirm-cancel" onclick="closeBarCashConfirm(false)">✕ Abbrechen</button>
-                <button type="button" id="bar-cash-confirm-ok" onclick="closeBarCashConfirm(true)">✅ Ja, Bar bezahlt</button>
+                <div class="bar-tip-box">
+                    <div class="bar-tip-header">
+                        <span class="bar-tip-label">🪙 Trinkgeld (optional)</span>
+                        <strong id="bar-tip-display">€ 0,00</strong>
+                    </div>
+                    <div class="bar-tip-quick-grid">
+                        <button type="button" class="bar-tip-btn is-selected" data-tip-mode="none" onclick="setBarCashTip('none', this)">Keins (0 €)</button>
+                        <button type="button" class="bar-tip-btn" data-tip-mode="add050" onclick="setBarCashTip('add050', this)">+ 0,50 €</button>
+                        <button type="button" class="bar-tip-btn" data-tip-mode="add100" onclick="setBarCashTip('add100', this)">+ 1,00 €</button>
+                        <button type="button" class="bar-tip-btn" data-tip-mode="roundup" onclick="setBarCashTip('roundup', this)">Aufrunden</button>
+                    </div>
+                    <input type="number" id="bar-tip-custom-input" class="bar-tip-custom-input" inputmode="decimal" min="0" step="0.50" placeholder="Oder eigenes Trinkgeld in € eintippen..." oninput="onBarCashTipCustomInput()" onchange="onBarCashTipCustomInput()" aria-label="Eigenes Trinkgeld in Euro">
+                </div>
+                <div class="bar-cash-confirm-actions">
+                    <button type="button" id="bar-cash-confirm-cancel" onclick="closeBarCashConfirm(false)">✕ Abbrechen</button>
+                    <button type="button" id="bar-cash-confirm-ok" onclick="closeBarCashConfirm(true)">✅ Bar-Zahlung abschließen</button>
+                </div>
             </div>
         </div>
     </div>
@@ -10119,6 +10577,8 @@
         function updateBarCashChangeDisplay(keepQuickSelection = false) {
             const outputEl = document.getElementById('bar-change-output');
             const inputEl = document.getElementById('bar-cash-given-input');
+            const tileEl = document.getElementById('bar-cash-change-tile');
+            const tileLabelEl = document.getElementById('bar-change-tile-label');
             if (!outputEl || !inputEl) return;
             if (!keepQuickSelection) {
                 _clearBarCashQuickSelection();
@@ -10126,13 +10586,17 @@
             const rawVal = String(inputEl.value == null ? '' : inputEl.value).trim().replace(',', '.');
             if (!rawVal) {
                 outputEl.className = 'is-idle';
-                outputEl.textContent = 'Gegebenen Betrag antippen oder eingeben';
+                outputEl.textContent = '€ 0,00';
+                if (tileEl) tileEl.classList.remove('is-short');
+                if (tileLabelEl) tileLabelEl.textContent = 'RÜCKGELD AN GAST';
                 return;
             }
             const givenNum = parseFloat(rawVal);
             if (!Number.isFinite(givenNum) || givenNum < 0) {
                 outputEl.className = 'is-idle';
-                outputEl.textContent = '';
+                outputEl.textContent = '€ 0,00';
+                if (tileEl) tileEl.classList.remove('is-short');
+                if (tileLabelEl) tileLabelEl.textContent = 'RÜCKGELD AN GAST';
                 return;
             }
             const totalAmount = (_barCashConfirmActive && Number.isFinite(_barCashConfirmActive.total))
@@ -10148,10 +10612,14 @@
 
             if (diffCents >= 0) {
                 outputEl.className = 'is-change';
-                outputEl.textContent = `Rückgeld: € ${_formatEuroAT(diffCents / 100)}`;
+                outputEl.textContent = `€ ${_formatEuroAT(diffCents / 100)}`;
+                if (tileEl) tileEl.classList.remove('is-short');
+                if (tileLabelEl) tileLabelEl.textContent = 'RÜCKGELD AN GAST';
             } else {
                 outputEl.className = 'is-short';
-                outputEl.textContent = `Es fehlen noch: € ${_formatEuroAT(Math.abs(diffCents) / 100)}`;
+                outputEl.textContent = `− € ${_formatEuroAT(Math.abs(diffCents) / 100)}`;
+                if (tileEl) tileEl.classList.add('is-short');
+                if (tileLabelEl) tileLabelEl.textContent = 'ES FEHLEN NOCH';
             }
         }
 
@@ -10741,7 +11209,7 @@
 
             if (listEl) {
                 if (rows.length === 0) {
-                    listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Noch keine Artikel gewählt</span></div>';
+                    listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe links auf ein Produkt</span></div>';
                 } else {
                     const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || ''));
                     listEl.innerHTML = rows.map(item => {
@@ -10758,16 +11226,35 @@
                 }
             }
 
+            const kioskZeroBtn = document.getElementById('kiosk-bon-zero-btn');
+            if (kioskZeroBtn) {
+                const showKioskZero = !isExistingOpenTab && openItemSum > 0;
+                kioskZeroBtn.style.display = showKioskZero ? 'inline-flex' : 'none';
+            }
+
             if (splitBtn) {
-                const showSplit = isExistingOpenTab && openItemSum > 0 && !isInvoiceMode;
-                splitBtn.style.display = showSplit ? 'flex' : 'none';
+                const canSplit = isExistingOpenTab && openItemSum > 0 && !isInvoiceMode;
+                splitBtn.style.display = 'flex';
+                splitBtn.disabled = !canSplit;
             }
 
             if (invoiceBtn) {
                 invoiceBtn.classList.toggle('is-active', isInvoiceMode);
-                invoiceBtn.textContent = isInvoiceMode ? '🧾 Firmen-Rechnung aktiv (Zurück zu Bar)' : '🧾 Rechnung erstellen';
+                invoiceBtn.textContent = isInvoiceMode ? '🧾 Rechnung (aktiv)' : '🧾 Rechnung';
             }
         }
+
+        function handleKioskTileTap(evt, itemId) {
+            if (!isSchankKioskMode()) return;
+            if (typeof window !== 'undefined' && window.innerWidth < 820) return;
+            if (evt && evt.target && typeof evt.target.closest === 'function' && evt.target.closest('.counter-controls')) {
+                return;
+            }
+            if (typeof changeCount === 'function') {
+                changeCount(itemId, 1);
+            }
+        }
+        window.handleKioskTileTap = handleKioskTileTap;
 
         async function kioskSaveCurrentTabAction(btnEl) {
             if (!isSchankKioskMode()) return;
@@ -10828,9 +11315,20 @@
             renderSchankKioskLiveBon();
         }
 
-        function kioskToggleInvoiceMode() {
+        async function kioskToggleInvoiceMode(btnEl) {
             if (!isSchankKioskMode() || typeof setTallyBillingMode !== 'function') return;
-            const nextMode = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice') ? 'cash' : 'invoice';
+            const isCurrentlyInvoice = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
+            if (isCurrentlyInvoice) {
+                const custInput = document.getElementById('cust-name');
+                const typedCust = custInput ? String(custInput.value || '').trim() : '';
+                const currentTotal = (typeof calculateTotal === 'function') ? calculateTotal() : 0;
+                if (typedCust && currentTotal > 0 && typeof saveTallyBilling === 'function') {
+                    await saveTallyBilling(btnEl);
+                    renderSchankKioskLiveBon();
+                    return;
+                }
+            }
+            const nextMode = isCurrentlyInvoice ? 'cash' : 'invoice';
             setTallyBillingMode(nextMode);
             syncSchankKioskPosSlots();
             renderSchankKioskLiveBon();
@@ -10850,6 +11348,7 @@
                 kioskPosLayoutBound = true;
                 window.addEventListener('resize', () => {
                     try { syncSchankKioskPosSlots(); } catch (e) {}
+                    try { if (typeof applyTallyCategoryFilter === 'function') applyTallyCategoryFilter(); } catch (e) {}
                 });
             }
         }
@@ -18191,6 +18690,16 @@
             return `${firstEmoji} ${clean}`;
         }
 
+        function getKioskCategoryTabLabel(categoryName) {
+            const clean = String(categoryName || '').trim();
+            const lower = clean.toLowerCase();
+            if (lower === 'speisen') return 'Speisen';
+            if (lower.includes('getränk') && lower.includes('bier')) return 'Getränke';
+            if (lower.includes('heissgetränk') || lower.includes('heißgetränk')) return 'Heißgetränke';
+            if (lower.includes('luftgewehr') || lower.includes('schieß') || lower.includes('schiess')) return 'Schießen';
+            return clean;
+        }
+
         function renderTallyCategoryFilterChips(groupedCategories) {
             const chipsEl = document.getElementById('tally-category-filter-chips');
             if (!chipsEl) return;
@@ -18205,11 +18714,13 @@
             if (activeTallyCategoryFilter !== 'ALL' && !availableCats.some(entry => entry.cat === activeTallyCategoryFilter)) {
                 activeTallyCategoryFilter = 'ALL';
             }
-            let chipsHtml = `<button type="button" class="tally-cat-chip${activeTallyCategoryFilter === 'ALL' ? ' is-active' : ''}" data-category="ALL" role="tab" aria-selected="${activeTallyCategoryFilter === 'ALL' ? 'true' : 'false'}" onclick="selectTallyCategoryFilter('ALL')">📋 Alle anzeigen</button>`;
+            const isKioskPos = (typeof isSchankKioskMode === 'function' && isSchankKioskMode());
+            const allChipLabel = isKioskPos ? 'Alles' : '📋 Alle anzeigen';
+            let chipsHtml = `<button type="button" class="tally-cat-chip${activeTallyCategoryFilter === 'ALL' ? ' is-active' : ''}" data-category="ALL" role="tab" aria-selected="${activeTallyCategoryFilter === 'ALL' ? 'true' : 'false'}" onclick="selectTallyCategoryFilter('ALL')">${allChipLabel}</button>`;
             availableCats.forEach(({ cat, items }) => {
                 const isSelected = activeTallyCategoryFilter === cat;
                 const safeCat = escapeHtml(cat);
-                const label = escapeHtml(getTallyCategoryChipLabel(cat, items));
+                const label = escapeHtml(isKioskPos ? getKioskCategoryTabLabel(cat) : getTallyCategoryChipLabel(cat, items));
                 chipsHtml += `<button type="button" class="tally-cat-chip${isSelected ? ' is-active' : ''}" data-category="${safeCat}" role="tab" aria-selected="${isSelected ? 'true' : 'false'}" onclick="selectTallyCategoryFilter(this.dataset.category)">${label}</button>`;
             });
             chipsEl.innerHTML = chipsHtml;
@@ -18221,6 +18732,7 @@
             const filter = String(activeTallyCategoryFilter || 'ALL');
             const rows = container.querySelectorAll('.price-item');
             const visibleCategories = new Set();
+            const isKioskWidePos = (typeof isSchankKioskMode === 'function' && isSchankKioskMode() && typeof window !== 'undefined' && window.innerWidth >= 820);
 
             rows.forEach(row => {
                 const rowCat = String((row.dataset && row.dataset.category) || '');
@@ -18229,7 +18741,9 @@
                     ? Number(drinkCounts[itemId] || 0)
                     : 0;
                 const isQtySelected = qty > 0 || (row.classList && row.classList.contains('is-qty-active'));
-                const showRow = (filter === 'ALL') || (rowCat === filter) || isQtySelected;
+                const showRow = isKioskWidePos
+                    ? ((filter === 'ALL') || (rowCat === filter))
+                    : ((filter === 'ALL') || (rowCat === filter) || isQtySelected);
                 row.style.display = showRow ? '' : 'none';
                 if (showRow && rowCat) {
                     visibleCategories.add(rowCat);
@@ -18281,15 +18795,15 @@
                     const safeId = escapeHtml(item.id);
                     const safeLabel = escapeHtml(item.label);
                     const itemIcon = getBarItemIcon(item.label, cat);
-                    const rowVisualHtml = `<span class="bar-row-visual-icon" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; margin-right: 4px; flex-shrink: 0;">${itemIcon}</span>`;
                     const suffix = item.suffix ? escapeHtml(item.suffix) : '';
                     const priceText = formatBarPriceEur(item.price) + suffix;
                     const qty = (typeof drinkCounts === 'object' && drinkCounts && drinkCounts[item.id]) ? Number(drinkCounts[item.id]) : 0;
+                    const rowVisualHtml = `<span class="bar-row-visual-icon" data-qty-badge="${qty}×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; margin-right: 4px; flex-shrink: 0;">${itemIcon}</span>`;
                     const rowClasses = ['price-item'];
                     if (item.highlight) rowClasses.push('tally-item-highlight');
                     if (qty > 0) rowClasses.push('is-qty-active');
                     const qtyClasses = qty > 0 ? 'tally-item-qty is-qty-active' : 'tally-item-qty';
-                    html += `<div class="${rowClasses.join(' ')}" data-category="${safeCat}" data-item-id="${safeId}"><div class="tally-item-lead">${rowVisualHtml}<div class="tally-item-info"><span class="tally-item-name">${safeLabel}</span> <span class="tally-item-price">(${priceText})</span></div></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="changeCount('${safeId}', -1)" aria-label="${safeLabel} minus">−</button><span id="count-${safeId}" class="${qtyClasses}">${qty}</span><button type="button" class="counter-btn counter-btn-plus" onclick="changeCount('${safeId}', 1)" aria-label="${safeLabel} plus">+</button></div></div>`;
+                    html += `<div class="${rowClasses.join(' ')}" data-category="${safeCat}" data-item-id="${safeId}" onclick="handleKioskTileTap(event, '${safeId}')"><div class="tally-item-lead">${rowVisualHtml}<div class="tally-item-info"><span class="tally-item-name">${safeLabel}</span></div></div><span class="tally-item-price">${priceText}</span><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('${safeId}', -1)" aria-label="${safeLabel} minus">−</button><span id="count-${safeId}" class="${qtyClasses}">${qty}</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('${safeId}', 1)" aria-label="${safeLabel} plus">+</button></div></div>`;
                 });
             });
             container.innerHTML = html;
@@ -18505,6 +19019,10 @@
             const rowEl = typeof countEl.closest === 'function' ? countEl.closest('.price-item') : null;
             if (rowEl && rowEl.classList) {
                 rowEl.classList.toggle('is-qty-active', isActive);
+                const iconEl = rowEl.querySelector('.bar-row-visual-icon');
+                if (iconEl) {
+                    iconEl.setAttribute('data-qty-badge', `${numericQty}×`);
+                }
             }
             try {
                 if (typeof applyTallyCategoryFilter === 'function' && activeTallyCategoryFilter !== 'ALL') {
@@ -19395,7 +19913,308 @@
                 btn.style.alignItems = 'center';
                 btn.style.justifyContent = 'center';
             }
+            if (typeof updateSchankbuchHelperButtonsVisibility === 'function') {
+                updateSchankbuchHelperButtonsVisibility();
+            }
         }
+
+        function updateSchankbuchHelperButtonsVisibility() {
+            const activeTab = typeof getActiveOpenTab === 'function' ? getActiveOpenTab() : null;
+            const isExistingOpenTab = !!(
+                activeTab &&
+                activeTab.id &&
+                !activeTab.isDefaultBar &&
+                activeTab.id !== DEFAULT_BAR_TAB_DOC_ID &&
+                !activeTab.isVirtualDefault
+            );
+            const isInvoiceMode = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
+
+            let currentItemSum = 0;
+            if (typeof drinkCounts === 'object' && drinkCounts) {
+                for (const k in drinkCounts) {
+                    const n = Number(drinkCounts[k] || 0);
+                    if (Number.isFinite(n) && n > 0) currentItemSum += n;
+                }
+            }
+
+            const zeroBar = document.getElementById('tally-zero-selection-bar');
+            if (zeroBar) {
+                zeroBar.style.display = (!isExistingOpenTab && currentItemSum > 0) ? 'flex' : 'none';
+            }
+
+            const manageBtn = document.getElementById('manage-open-tab-btn');
+            if (manageBtn) {
+                manageBtn.style.display = (isExistingOpenTab && !isInvoiceMode) ? 'inline-flex' : 'none';
+            }
+        }
+
+        function resetUnsavedDrinkSelectionToZero() {
+            const activeTab = typeof getActiveOpenTab === 'function' ? getActiveOpenTab() : null;
+            const isExistingOpenTab = !!(
+                activeTab &&
+                activeTab.id &&
+                !activeTab.isDefaultBar &&
+                activeTab.id !== DEFAULT_BAR_TAB_DOC_ID &&
+                !activeTab.isVirtualDefault
+            );
+            if (isExistingOpenTab) return;
+
+            const emptyCounts = createEmptyDrinkCounts();
+            if (activeTab) {
+                if (pendingTabSyncTimers[activeTab.id]) {
+                    clearTimeout(pendingTabSyncTimers[activeTab.id]);
+                    delete pendingTabSyncTimers[activeTab.id];
+                }
+                delete pendingTabDeltas[activeTab.id];
+                const wasPersistedDefault = !activeTab.isVirtualDefault && activeTab.id === DEFAULT_BAR_TAB_DOC_ID;
+                activeTab.counts = emptyCounts;
+                activeTab.isVirtualDefault = true;
+                if (wasPersistedDefault) {
+                    try { db.collection("open_tabs").doc(DEFAULT_BAR_TAB_DOC_ID).delete().catch(() => {}); } catch (e) {}
+                }
+            }
+            applyCountsToDrinkUI(emptyCounts);
+            renderOpenTabsBar();
+            saveOpenTabsLocalBackup();
+        }
+
+        let _manageOpenTabId = null;
+        let _manageOpenTabInFlight = false;
+
+        function setManageOpenTabError(message) {
+            const errEl = document.getElementById('manage-open-tab-error');
+            if (!errEl) return;
+            if (message) {
+                errEl.textContent = String(message);
+                errEl.style.display = 'block';
+            } else {
+                errEl.textContent = '';
+                errEl.style.display = 'none';
+            }
+        }
+
+        function closeManageOpenTabModal() {
+            const modal = document.getElementById('manage-open-tab-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+            }
+            setManageOpenTabError('');
+            _manageOpenTabId = null;
+        }
+
+        function openManageOpenTabModal() {
+            const activeTab = typeof getActiveOpenTab === 'function' ? getActiveOpenTab() : null;
+            const isExistingOpenTab = !!(
+                activeTab &&
+                activeTab.id &&
+                !activeTab.isDefaultBar &&
+                activeTab.id !== DEFAULT_BAR_TAB_DOC_ID &&
+                !activeTab.isVirtualDefault
+            );
+            if (!isExistingOpenTab) return;
+
+            _manageOpenTabId = activeTab.id;
+            setManageOpenTabError('');
+
+            const currentNameEl = document.getElementById('manage-open-tab-current-name');
+            const renameInput = document.getElementById('manage-open-tab-rename-input');
+            const mergeListEl = document.getElementById('manage-open-tab-merge-list');
+            const modal = document.getElementById('manage-open-tab-modal');
+
+            const currentTotal = computeCountsTotal(normalizeDrinkCounts(activeTab.counts));
+            const currentTotalStr = '€ ' + currentTotal.toFixed(2).replace('.', ',');
+            if (currentNameEl) {
+                currentNameEl.textContent = `${activeTab.name} (${currentTotalStr})`;
+            }
+            if (renameInput) {
+                renameInput.value = String(activeTab.name || '');
+            }
+
+            if (mergeListEl) {
+                const otherTabs = openTabsList.filter(t =>
+                    t &&
+                    t.id &&
+                    t.id !== activeTab.id &&
+                    !t.isDefaultBar &&
+                    t.id !== DEFAULT_BAR_TAB_DOC_ID &&
+                    !t.isVirtualDefault
+                );
+                if (otherTabs.length === 0) {
+                    mergeListEl.innerHTML = '<div style="font-size: 0.85rem; color: #64748b; padding: 6px 2px; line-height: 1.4;">Derzeit ist kein weiterer offener Tisch zum Zusammenlegen vorhanden.</div>';
+                } else {
+                    mergeListEl.innerHTML = otherTabs.map(t => {
+                        const targetTotal = computeCountsTotal(normalizeDrinkCounts(t.counts));
+                        const targetTotalStr = '€ ' + targetTotal.toFixed(2).replace('.', ',');
+                        return `<button type="button" class="manage-open-tab-merge-btn" data-target-tab-id="${escapeHtml(t.id)}" onclick="mergeActiveOpenTabInto(this.dataset.targetTabId, this)">`
+                            + `<span>🍺 ${escapeHtml(t.name)}</span>`
+                            + `<span style="color: #1d4ed8; font-variant-numeric: tabular-nums; white-space: nowrap;">${targetTotalStr} →</span>`
+                            + `</button>`;
+                    }).join('');
+                }
+            }
+
+            if (modal) {
+                modal.style.display = 'flex';
+                modal.style.pointerEvents = 'auto';
+            }
+            if (renameInput) {
+                try { renameInput.focus(); renameInput.select(); } catch (e) {}
+            }
+        }
+
+        async function confirmRenameActiveOpenTab(btnEl) {
+            if (_manageOpenTabInFlight || !_manageOpenTabId) return;
+            const sourceTab = openTabsList.find(t => t.id === _manageOpenTabId);
+            if (!sourceTab || sourceTab.isDefaultBar || sourceTab.id === DEFAULT_BAR_TAB_DOC_ID || sourceTab.isVirtualDefault) {
+                closeManageOpenTabModal();
+                return;
+            }
+            const renameInput = document.getElementById('manage-open-tab-rename-input');
+            const nextName = renameInput ? String(renameInput.value || '').trim() : '';
+            if (!nextName) {
+                setManageOpenTabError('⚠️ Bitte einen neuen Tisch- oder Gastnamen eingeben.');
+                if (renameInput) renameInput.focus();
+                return;
+            }
+            if (nextName === String(sourceTab.name || '').trim()) {
+                closeManageOpenTabModal();
+                return;
+            }
+            const duplicate = openTabsList.find(t =>
+                t &&
+                t.id !== sourceTab.id &&
+                !t.isDefaultBar &&
+                t.id !== DEFAULT_BAR_TAB_DOC_ID &&
+                String(t.name || '').trim().toLowerCase() === nextName.toLowerCase()
+            );
+            if (duplicate) {
+                setManageOpenTabError(`⚠️ Der Tisch „${duplicate.name}“ existiert bereits. Nutze unten Option B zum Zusammenlegen.`);
+                return;
+            }
+
+            _manageOpenTabInFlight = true;
+            if (btnEl) btnEl.disabled = true;
+            setManageOpenTabError('');
+            try {
+                if (pendingCreatePromises[sourceTab.id]) {
+                    try { await pendingCreatePromises[sourceTab.id]; } catch (e) {}
+                }
+                const oldName = sourceTab.name;
+                sourceTab.name = nextName;
+                renderOpenTabsBar();
+                saveOpenTabsLocalBackup();
+
+                try {
+                    await db.collection("open_tabs").doc(sourceTab.id).update({
+                        name: nextName,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                } catch (updErr) {
+                    await db.collection("open_tabs").doc(sourceTab.id).set({
+                        name: nextName,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+
+                closeManageOpenTabModal();
+                showSchankbuchFeedback(`Tisch „${oldName}“ wurde in „${nextName}“ umbenannt.`);
+            } catch (err) {
+                setManageOpenTabError('⚠️ Umbenennen fehlgeschlagen: ' + (err && err.message ? err.message : String(err)));
+            } finally {
+                _manageOpenTabInFlight = false;
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        async function mergeActiveOpenTabInto(targetTabId, btnEl) {
+            if (_manageOpenTabInFlight || !_manageOpenTabId || !targetTabId || targetTabId === _manageOpenTabId) return;
+            const sourceTab = openTabsList.find(t => t.id === _manageOpenTabId);
+            const targetTab = openTabsList.find(t => t.id === targetTabId);
+            if (!sourceTab || !targetTab || sourceTab.isDefaultBar || targetTab.isDefaultBar) {
+                closeManageOpenTabModal();
+                return;
+            }
+
+            _manageOpenTabInFlight = true;
+            if (btnEl) btnEl.disabled = true;
+            setManageOpenTabError('');
+            try {
+                const sourceId = sourceTab.id;
+                const targetId = targetTab.id;
+                const sourceName = String(sourceTab.name || '');
+                const targetName = String(targetTab.name || '');
+
+                if (pendingTabSyncTimers[sourceId]) {
+                    clearTimeout(pendingTabSyncTimers[sourceId]);
+                    delete pendingTabSyncTimers[sourceId];
+                }
+                delete pendingTabDeltas[sourceId];
+                if (pendingTabSyncTimers[targetId]) {
+                    clearTimeout(pendingTabSyncTimers[targetId]);
+                    delete pendingTabSyncTimers[targetId];
+                }
+                delete pendingTabDeltas[targetId];
+
+                if (pendingCreatePromises[sourceId]) {
+                    try { await pendingCreatePromises[sourceId]; } catch (e) {}
+                }
+                if (pendingCreatePromises[targetId]) {
+                    try { await pendingCreatePromises[targetId]; } catch (e) {}
+                }
+
+                const srcCounts = normalizeDrinkCounts(sourceTab.counts);
+                const tgtCounts = normalizeDrinkCounts(targetTab.counts);
+                const mergedCounts = createEmptyDrinkCounts();
+                for (const k in drinkPrices) {
+                    mergedCounts[k] = Math.max(0, (Number(tgtCounts[k]) || 0) + (Number(srcCounts[k]) || 0));
+                }
+                const mergedTotal = computeCountsTotal(mergedCounts);
+
+                targetTab.counts = mergedCounts;
+                pendingNewTabIds.delete(sourceId);
+                delete pendingCreatePromises[sourceId];
+                openTabsList = openTabsList.filter(t => t.id !== sourceId);
+                activeOpenTabId = targetId;
+                applyCountsToDrinkUI(targetTab.counts);
+                renderOpenTabsBar();
+                saveOpenTabsLocalBackup();
+
+                try {
+                    const batch = db.batch();
+                    batch.update(db.collection("open_tabs").doc(targetId), {
+                        counts: mergedCounts,
+                        total: mergedTotal,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    batch.delete(db.collection("open_tabs").doc(sourceId));
+                    await batch.commit();
+                } catch (batchErr) {
+                    await db.collection("open_tabs").doc(targetId).set({
+                        name: targetName,
+                        counts: mergedCounts,
+                        total: mergedTotal,
+                        isDefaultBar: false,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                    await db.collection("open_tabs").doc(sourceId).delete();
+                }
+
+                closeManageOpenTabModal();
+                showSchankbuchFeedback(`„${sourceName}“ wurde auf „${targetName}“ übertragen!`);
+            } catch (err) {
+                setManageOpenTabError('⚠️ Zusammenlegen fehlgeschlagen: ' + (err && err.message ? err.message : String(err)));
+            } finally {
+                _manageOpenTabInFlight = false;
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+
+        window.resetUnsavedDrinkSelectionToZero = resetUnsavedDrinkSelectionToZero;
+        window.openManageOpenTabModal = openManageOpenTabModal;
+        window.closeManageOpenTabModal = closeManageOpenTabModal;
+        window.confirmRenameActiveOpenTab = confirmRenameActiveOpenTab;
+        window.mergeActiveOpenTabInto = mergeActiveOpenTabInto;
 
         function setSplitTabError(message) {
             const errEl = document.getElementById('split-tab-error');
@@ -31612,7 +32431,7 @@
                 }
                 try { updateLockscreenAdminLinkVisibility(); } catch(e) {}
                 try { syncClubPinLockoutState(); } catch(e) {}
-                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'split-tab-modal', 'bar-cash-confirm-modal', 'invoice-confirm-modal', 'invoice-signature-preview-modal', 'view-cash-sale-modal', 'reset-testdata-modal'].forEach(id => {
+                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'manage-open-tab-modal', 'split-tab-modal', 'bar-cash-confirm-modal', 'invoice-confirm-modal', 'invoice-signature-preview-modal', 'view-cash-sale-modal', 'reset-testdata-modal'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && getComputedStyle(el).display === 'none') {
                         el.style.pointerEvents = 'none';
