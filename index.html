@@ -24884,12 +24884,16 @@
 
         const CLUB_HEADER_MOUNTAIN_BG_URL = 'https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg';
 
-        function saveClubThemeCache(themeId, autoSeasonal, overrideDate) {
+        function saveClubThemeCache(themeId, autoSeasonal) {
             try {
+                const safeThemeId = (themeId && CLUB_APP_THEMES[themeId]) ? themeId : 'schuetzen_gruen';
+                const autoEnabled = Boolean(autoSeasonal);
                 localStorage.setItem(CLUB_THEME_CACHE_KEY, JSON.stringify({
-                    themeId: (themeId && CLUB_APP_THEMES[themeId]) ? themeId : 'schuetzen_gruen',
-                    autoSeasonalTheme: Boolean(autoSeasonal),
-                    manualOverrideDate: String(overrideDate || '').trim()
+                    theme: safeThemeId,
+                    themeId: safeThemeId,
+                    autoSeason: autoEnabled,
+                    autoSeasonalTheme: autoEnabled,
+                    manualOverrideDate: ''
                 }));
             } catch (e) {}
         }
@@ -24900,30 +24904,35 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && typeof parsed === 'object') {
-                        const cachedId = String(parsed.themeId || parsed.activeTheme || '').trim();
+                        const cachedId = String(parsed.theme || parsed.themeId || parsed.activeTheme || '').trim();
                         if (cachedId && CLUB_APP_THEMES[cachedId]) {
                             currentSavedClubThemeId = cachedId;
                             selectedAdminThemeId = cachedId;
                         }
-                        autoSeasonalThemeEnabled = Boolean(parsed.autoSeasonalTheme === true);
-                        manualThemeOverrideDate = String(parsed.manualOverrideDate || '').trim();
+                        autoSeasonalThemeEnabled = (parsed.autoSeason !== undefined)
+                            ? Boolean(parsed.autoSeason === true)
+                            : Boolean(parsed.autoSeasonalTheme === true);
+                        manualThemeOverrideDate = '';
                     }
                 }
             } catch (e) {}
-            const effectiveThemeId = resolveEffectiveClubThemeId(
+            const autoToggleEl = document.getElementById('admin-auto-seasonal-theme-toggle');
+            if (autoToggleEl) {
+                autoToggleEl.checked = Boolean(autoSeasonalThemeEnabled);
+            }
+            const activeTheme = resolveEffectiveThemeKey(
                 currentSavedClubThemeId,
-                autoSeasonalThemeEnabled,
-                manualThemeOverrideDate
+                autoSeasonalThemeEnabled
             );
-            applyClubAppTheme(effectiveThemeId);
-            return effectiveThemeId;
+            applyAppTheme(activeTheme);
+            return activeTheme;
         }
 
         function refreshActiveClubHeaderTheme() {
             const targetId = (currentEffectiveClubThemeId && CLUB_APP_THEMES[currentEffectiveClubThemeId])
                 ? currentEffectiveClubThemeId
-                : resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
-            applyClubAppTheme(targetId);
+                : resolveEffectiveThemeKey(currentSavedClubThemeId, autoSeasonalThemeEnabled);
+            applyAppTheme(targetId);
             requestAnimationFrame(() => {
                 try { renderHeaderSeasonalEffect(targetId); } catch (e) {}
             });
@@ -24950,16 +24959,26 @@
             return null;
         }
 
-        function resolveEffectiveClubThemeId(savedThemeId, autoSeasonal, overrideDate, dateObj) {
-            const fallbackId = (savedThemeId && CLUB_APP_THEMES[savedThemeId]) ? savedThemeId : 'schuetzen_gruen';
-            const todayKey = getLocalDateIsoKey(dateObj);
-            if (Boolean(autoSeasonal) && String(overrideDate || '').trim() !== todayKey) {
-                const seasonalId = getSeasonalThemeForDate(dateObj);
-                if (seasonalId && CLUB_APP_THEMES[seasonalId]) {
-                    return seasonalId;
+        function resolveEffectiveThemeKey(savedThemeKey, autoSeasonEnabled, dateObj) {
+            const fallbackKey = (savedThemeKey && CLUB_APP_THEMES[savedThemeKey]) ? savedThemeKey : 'schuetzen_gruen';
+            if (autoSeasonEnabled === true) {
+                const now = dateObj instanceof Date ? dateObj : new Date();
+                const m = now.getMonth() + 1;
+                const d = now.getDate();
+                if (m === 12 && d >= 1 && d <= 26) {
+                    return 'christmas';
+                }
+                if ((m === 12 && d >= 27) || (m === 1 && d <= 6)) {
+                    return 'newyear';
                 }
             }
-            return fallbackId;
+            return fallbackKey;
+        }
+
+        window.resolveEffectiveThemeKey = resolveEffectiveThemeKey;
+
+        function resolveEffectiveClubThemeId(savedThemeId, autoSeasonal, _overrideDate, dateObj) {
+            return resolveEffectiveThemeKey(savedThemeId, Boolean(autoSeasonal), dateObj);
         }
 
         function hexColorToRgbParts(hexColor) {
@@ -25393,28 +25412,36 @@
             if (!isChairmanSimonLoggedIn()) return;
             const nextVal = Boolean(isEnabled);
             autoSeasonalThemeEnabled = nextVal;
-            const nextOverride = nextVal ? '' : manualThemeOverrideDate;
-            manualThemeOverrideDate = nextOverride;
-            const immediateEffectiveId = resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
-            applyClubAppTheme(immediateEffectiveId);
-            saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+            manualThemeOverrideDate = '';
+            const immediateTheme = resolveEffectiveThemeKey(currentSavedClubThemeId, autoSeasonalThemeEnabled);
+            applyAppTheme(immediateTheme);
+            saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled);
             const feedbackEl = document.getElementById('admin-theme-feedback');
             try {
                 await db.collection('settings').doc('theme').set({
+                    theme: currentSavedClubThemeId,
+                    themeId: currentSavedClubThemeId,
+                    autoSeason: nextVal,
                     autoSeasonalTheme: nextVal,
-                    manualOverrideDate: nextOverride,
+                    manualOverrideDate: '',
                     updatedBy: 'Simon',
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
-                const effectiveId = resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
-                applyClubAppTheme(effectiveId);
-                saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+                const activeTheme = resolveEffectiveThemeKey(currentSavedClubThemeId, autoSeasonalThemeEnabled);
+                applyAppTheme(activeTheme);
+                saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled);
                 try { logAdminAudit('Saison-Automatik geändert', nextVal ? 'Weihnachten & Silvester automatisch aktiviert' : 'Saison-Automatik deaktiviert'); } catch (e) {}
                 if (feedbackEl) {
                     feedbackEl.style.color = '#15803d';
-                    feedbackEl.textContent = nextVal
-                        ? '✅ Saison-Automatik aktiviert (1.–26. Dez. Weihnachten, 27. Dez.–6. Jän. Silvester).'
-                        : 'ℹ️ Saison-Automatik deaktiviert – es gilt das gespeicherte Vereins-Design.';
+                    if (nextVal && activeTheme === 'christmas') {
+                        feedbackEl.textContent = '✅ Saison-Automatik aktiv: „🎄 Weihnachten & Advent“ (1.–26. Dez.) wurde für alle Mitglieder aktiviert!';
+                    } else if (nextVal && activeTheme === 'newyear') {
+                        feedbackEl.textContent = '✅ Saison-Automatik aktiv: „🎆 Silvester & Neujahr“ (27. Dez.–6. Jän.) wurde für alle Mitglieder aktiviert!';
+                    } else if (nextVal) {
+                        feedbackEl.textContent = '✅ Saison-Automatik aktiviert (1.–26. Dez. Weihnachten, 27. Dez.–6. Jän. Silvester).';
+                    } else {
+                        feedbackEl.textContent = 'ℹ️ Saison-Automatik deaktiviert – es gilt das gespeicherte Vereins-Design.';
+                    }
                     feedbackEl.style.display = 'block';
                 }
             } catch (err) {
@@ -25435,29 +25462,38 @@
             if (!theme) return;
             const saveBtn = document.getElementById('admin-theme-save-btn');
             const feedbackEl = document.getElementById('admin-theme-feedback');
+            const autoToggleEl = document.getElementById('admin-auto-seasonal-theme-toggle');
+            const isCheckboxChecked = autoToggleEl ? Boolean(autoToggleEl.checked) : Boolean(autoSeasonalThemeEnabled);
+            autoSeasonalThemeEnabled = isCheckboxChecked;
+            manualThemeOverrideDate = '';
             if (saveBtn) saveBtn.disabled = true;
-            const seasonalToday = getSeasonalThemeForDate();
-            const nextManualOverride = (autoSeasonalThemeEnabled && seasonalToday && theme.id !== seasonalToday)
-                ? getLocalDateIsoKey()
-                : '';
             try {
                 await db.collection('settings').doc('theme').set({
+                    theme: theme.id,
                     themeId: theme.id,
-                    autoSeasonalTheme: Boolean(autoSeasonalThemeEnabled),
-                    manualOverrideDate: nextManualOverride,
+                    autoSeason: isCheckboxChecked,
+                    autoSeasonalTheme: isCheckboxChecked,
+                    manualOverrideDate: '',
                     updatedBy: 'Simon',
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
                 currentSavedClubThemeId = theme.id;
                 selectedAdminThemeId = theme.id;
-                manualThemeOverrideDate = nextManualOverride;
-                saveClubThemeCache(theme.id, autoSeasonalThemeEnabled, nextManualOverride);
-                applyClubAppTheme(theme.id);
+                manualThemeOverrideDate = '';
+                saveClubThemeCache(theme.id, isCheckboxChecked);
+                const activeTheme = resolveEffectiveThemeKey(theme.id, isCheckboxChecked);
+                applyAppTheme(activeTheme);
                 renderAdminThemeTiles();
-                try { logAdminAudit('App-Farbdesign geändert', `Farbwelt: ${theme.name} (${theme.id})`); } catch (e) {}
+                try { logAdminAudit('App-Farbdesign geändert', `Farbwelt: ${theme.name} (${theme.id}), Saison-Automatik: ${isCheckboxChecked ? 'Ein' : 'Aus'}`); } catch (e) {}
                 if (feedbackEl) {
                     feedbackEl.style.color = '#15803d';
-                    feedbackEl.textContent = `✅ Design „${theme.name}“ wurde für alle Mitglieder gespeichert.`;
+                    if (isCheckboxChecked && activeTheme === 'christmas') {
+                        feedbackEl.textContent = '✅ Saison-Automatik aktiv: „🎄 Weihnachten & Advent“ (1.–26. Dez.) wurde für alle Mitglieder aktiviert!';
+                    } else if (isCheckboxChecked && activeTheme === 'newyear') {
+                        feedbackEl.textContent = '✅ Saison-Automatik aktiv: „🎆 Silvester & Neujahr“ (27. Dez.–6. Jän.) wurde für alle Mitglieder aktiviert!';
+                    } else {
+                        feedbackEl.textContent = `✅ Design „${theme.name}“ wurde für alle Mitglieder gespeichert.`;
+                    }
                     feedbackEl.style.display = 'block';
                 }
             } catch (err) {
@@ -25477,21 +25513,27 @@
                 clubThemeUnsubscribe = db.collection('settings').doc('theme').onSnapshot((doc) => {
                     if (doc && doc.exists && doc.data()) {
                         const d = doc.data();
-                        const remoteThemeId = String(d.themeId || d.activeTheme || '').trim();
-                        if (remoteThemeId && CLUB_APP_THEMES[remoteThemeId]) {
-                            currentSavedClubThemeId = remoteThemeId;
-                            selectedAdminThemeId = remoteThemeId;
+                        const savedTheme = String(d.theme || d.themeId || d.activeTheme || '').trim();
+                        if (savedTheme && CLUB_APP_THEMES[savedTheme]) {
+                            currentSavedClubThemeId = savedTheme;
+                            selectedAdminThemeId = savedTheme;
                         }
-                        autoSeasonalThemeEnabled = Boolean(d.autoSeasonalTheme === true);
-                        manualThemeOverrideDate = String(d.manualOverrideDate || '').trim();
-                        saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+                        const autoSeason = (d.autoSeason !== undefined)
+                            ? Boolean(d.autoSeason === true)
+                            : Boolean(d.autoSeasonalTheme === true);
+                        autoSeasonalThemeEnabled = autoSeason;
+                        manualThemeOverrideDate = '';
+                        saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled);
                     }
-                    const effectiveThemeId = resolveEffectiveClubThemeId(
+                    const autoToggleEl = document.getElementById('admin-auto-seasonal-theme-toggle');
+                    if (autoToggleEl) {
+                        autoToggleEl.checked = Boolean(autoSeasonalThemeEnabled);
+                    }
+                    const activeTheme = resolveEffectiveThemeKey(
                         currentSavedClubThemeId,
-                        autoSeasonalThemeEnabled,
-                        manualThemeOverrideDate
+                        autoSeasonalThemeEnabled
                     );
-                    applyClubAppTheme(effectiveThemeId);
+                    applyAppTheme(activeTheme);
                     if (isChairmanSimonLoggedIn()) {
                         renderAdminThemeTiles();
                     }
