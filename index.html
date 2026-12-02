@@ -397,13 +397,12 @@
             overflow: hidden;
             background-color: #0f172a;
             background-image:
-                linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.05) 48%, rgba(0, 0, 0, 0.62) 100%),
-                url('./berg.jpg'),
-                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
+                url('./winter-header.jpg'),
+                url('https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg') !important;
             background-size: cover !important;
-            background-position: center 28% !important;
+            background-position: center 74% !important;
             background-repeat: no-repeat !important;
-            min-height: 92px;
+            min-height: 156px;
             color: #ffffff;
             padding: 14px 16px 20px 16px;
             text-align: center;
@@ -420,7 +419,7 @@
             justify-content: space-between;
             gap: 12px;
             position: relative;
-            z-index: 1;
+            z-index: 3;
         }
         .app-header-crest-wrap {
             position: relative;
@@ -736,7 +735,7 @@
         }
         .app-header-title-wrap {
             position: relative;
-            z-index: 1;
+            z-index: 3;
             text-align: center;
             margin-top: 8px;
             user-select: none;
@@ -770,14 +769,25 @@
             inset: 0;
             overflow: hidden;
             pointer-events: none;
-            z-index: 0;
+            z-index: 2;
             display: none;
+            --sb-start: 54px;
+            --sb-end: calc(100% - 63px);
+        }
+        #header-fireworks-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            display: block;
         }
         .header-snow-particle {
             position: absolute;
             top: -18px;
             color: #ffffff;
-            opacity: 0.45;
+            opacity: 0.52;
             user-select: none;
             -webkit-user-select: none;
             pointer-events: none;
@@ -787,20 +797,226 @@
             animation-iteration-count: infinite;
             will-change: transform, opacity;
         }
-        .header-sparkle-particle {
+        .header-snowmen-stage {
             position: absolute;
-            bottom: -16px;
-            color: #fde047;
-            opacity: 0;
-            text-shadow: 0 0 6px rgba(253, 224, 71, 0.72);
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .header-snowman {
+            position: absolute;
+            bottom: 4px;
+            width: 44px;
+            height: 52px;
+            pointer-events: none;
             user-select: none;
             -webkit-user-select: none;
+            filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.48));
+            will-change: transform;
+        }
+        .header-snowman svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+        .header-snowman.is-left {
+            left: 18px;
+            transform-origin: center bottom;
+            animation: snowmanLeftAct 4.8s ease-in-out infinite;
+        }
+        .header-snowman.is-right {
+            right: 18px;
+            transform-origin: center bottom;
+            animation: snowmanRightAct 4.8s ease-in-out infinite;
+        }
+        .header-snowball {
+            position: absolute;
+            bottom: 28px;
+            left: var(--sb-start);
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 14px rgba(186, 230, 253, 0.8);
             pointer-events: none;
-            line-height: 1;
-            animation-name: headerSparkle;
-            animation-timing-function: ease-in-out;
-            animation-iteration-count: infinite;
+            animation: headerSnowballFlight 4.8s linear infinite;
+            will-change: left, transform, opacity;
+        }
+        .header-snow-splash {
+            position: absolute;
+            bottom: 28px;
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.5);
             will-change: transform, opacity;
+        }
+        .header-snow-splash.is-right {
+            right: 36px;
+            animation: headerSnowSplashRight 4.8s ease-out infinite;
+        }
+        .header-snow-splash.is-left {
+            left: 36px;
+            animation: headerSnowSplashLeft 4.8s ease-out infinite;
+        }
+        .header-snow-splash span {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.95);
+        }
+        .header-snow-splash span:nth-child(1) { top: 0; left: 7px; }
+        .header-snow-splash span:nth-child(2) { top: 4px; right: 0; }
+        .header-snow-splash span:nth-child(3) { bottom: 1px; right: 2px; }
+        .header-snow-splash span:nth-child(4) { bottom: 1px; left: 2px; }
+        .header-snow-splash span:nth-child(5) { top: 4px; left: 0; }
+        @media (max-width: 479px) {
+            #app-header-seasonal-fx {
+                --sb-start: 38px;
+                --sb-end: calc(100% - 47px);
+            }
+            .header-snowman {
+                width: 34px;
+                height: 40px;
+            }
+            .header-snowman.is-left {
+                left: 8px;
+            }
+            .header-snowman.is-right {
+                right: 8px;
+            }
+            .header-snowball {
+                bottom: 22px;
+            }
+            .header-snow-splash {
+                bottom: 21px;
+            }
+            .header-snow-splash.is-left {
+                left: 22px;
+            }
+            .header-snow-splash.is-right {
+                right: 22px;
+            }
+        }
+        @keyframes snowmanLeftAct {
+            0%, 100% { transform: rotate(0deg); }
+            4% { transform: rotate(8deg) translateX(2px); }
+            12% { transform: rotate(0deg); }
+            84% { transform: rotate(0deg); }
+            87% { transform: rotate(-9deg) translateX(-1px); }
+            93% { transform: rotate(0deg); }
+        }
+        @keyframes snowmanRightAct {
+            0%, 100% { transform: scaleX(-1) rotate(3deg); }
+            34% { transform: scaleX(-1) rotate(3deg); }
+            37% { transform: scaleX(-1) rotate(-8deg) translateX(-1px); }
+            43% { transform: scaleX(-1) rotate(3deg); }
+            50% { transform: scaleX(-1) rotate(3deg); }
+            54% { transform: scaleX(-1) rotate(10deg) translateX(2px); }
+            62% { transform: scaleX(-1) rotate(3deg); }
+        }
+        @keyframes headerSnowballFlight {
+            0% {
+                left: var(--sb-start);
+                transform: translateY(0px) scale(0.85);
+                opacity: 0;
+            }
+            3% {
+                left: var(--sb-start);
+                transform: translateY(-5px) scale(1);
+                opacity: 1;
+            }
+            17.5% {
+                left: calc(50% - 4.5px);
+                transform: translateY(-28px) scale(1.08);
+                opacity: 1;
+            }
+            33.5% {
+                left: var(--sb-end);
+                transform: translateY(-3px) scale(1);
+                opacity: 1;
+            }
+            35% {
+                left: var(--sb-end);
+                transform: translateY(0px) scale(1.25);
+                opacity: 0;
+            }
+            49.5% {
+                left: var(--sb-end);
+                transform: translateY(0px) scale(0.85);
+                opacity: 0;
+            }
+            50% {
+                left: var(--sb-end);
+                transform: translateY(0px) scale(0.85);
+                opacity: 0;
+            }
+            53% {
+                left: var(--sb-end);
+                transform: translateY(-5px) scale(1);
+                opacity: 1;
+            }
+            67.5% {
+                left: calc(50% - 4.5px);
+                transform: translateY(-28px) scale(1.08);
+                opacity: 1;
+            }
+            83.5% {
+                left: var(--sb-start);
+                transform: translateY(-3px) scale(1);
+                opacity: 1;
+            }
+            85% {
+                left: var(--sb-start);
+                transform: translateY(0px) scale(1.25);
+                opacity: 0;
+            }
+            100% {
+                left: var(--sb-start);
+                transform: translateY(0px) scale(0.85);
+                opacity: 0;
+            }
+        }
+        @keyframes headerSnowSplashRight {
+            0%, 33.5% {
+                transform: scale(0.45);
+                opacity: 0;
+            }
+            35% {
+                transform: scale(0.85);
+                opacity: 1;
+            }
+            44% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+        @keyframes headerSnowSplashLeft {
+            0%, 83.5% {
+                transform: scale(0.45);
+                opacity: 0;
+            }
+            85% {
+                transform: scale(0.85);
+                opacity: 1;
+            }
+            94% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
         }
         @keyframes headerSnowfall {
             0% {
@@ -808,33 +1024,13 @@
                 opacity: 0;
             }
             12% {
-                opacity: 0.45;
+                opacity: 0.52;
             }
             86% {
-                opacity: 0.42;
+                opacity: 0.46;
             }
             100% {
                 transform: translate3d(14px, 165px, 0) rotate(180deg);
-                opacity: 0;
-            }
-        }
-        @keyframes headerSparkle {
-            0% {
-                transform: translate3d(0, 0, 0) scale(0.55);
-                opacity: 0;
-            }
-            25% {
-                opacity: 0.72;
-            }
-            55% {
-                transform: translate3d(-8px, -68px, 0) scale(1.05);
-                opacity: 0.85;
-            }
-            85% {
-                opacity: 0.32;
-            }
-            100% {
-                transform: translate3d(8px, -145px, 0) scale(0.45);
                 opacity: 0;
             }
         }
@@ -1256,14 +1452,14 @@
             margin-top: 0 !important;
         }
 
-        /* --- ADMIN LIGHT GLASSMORPHISM DESIGN (EXKLUSIV FÜR EINGELOGGTEN #admin-panel) --- */
         #admin-panel {
-            background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #ecfdf5 100%);
+            background: #f8fafc;
             border-radius: 22px;
-            padding: 16px;
+            padding: 16px 14px calc(96px + env(safe-area-inset-bottom)) 14px;
             color: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            box-sizing: border-box;
         }
         .admin-glass-stage {
             background:
@@ -3731,12 +3927,11 @@
             background-color: #0f172a;
             background-image: var(
                 --app-header-bg-image,
-                linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.05) 48%, rgba(0, 0, 0, 0.62) 100%),
-                url('./berg.jpg'),
-                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80')
+                url('./winter-header.jpg'),
+                url('https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg')
             ) !important;
             background-size: cover !important;
-            background-position: center 28% !important;
+            background-position: center 74% !important;
             background-repeat: no-repeat !important;
             border-top-color: var(--app-accent);
             box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
@@ -3744,11 +3939,10 @@
         html[data-club-theme="kaiser_bordeaux"] .app-header {
             background-color: #0f172a;
             background-image:
-                linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.05) 48%, rgba(0, 0, 0, 0.62) 100%),
-                url('./berg.jpg'),
-                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
+                url('./winter-header.jpg'),
+                url('https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg') !important;
             background-size: cover !important;
-            background-position: center 28% !important;
+            background-position: center 74% !important;
             background-repeat: no-repeat !important;
         }
         html[data-club-theme] .app-header p {
@@ -3933,7 +4127,7 @@
             display: block;
             background: transparent;
             border-radius: 0;
-            padding: 0;
+            padding: 0 0 16px 0;
             color: #0f172a;
             box-shadow: none;
             box-sizing: border-box;
@@ -3942,40 +4136,57 @@
         .admin-cockpit-header {
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 16px 18px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            border-radius: 16px;
+            padding: 16px 16px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             box-sizing: border-box;
         }
         .admin-cockpit-header-left {
             min-width: 0;
             flex: 1;
         }
+        .admin-cockpit-kicker {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+        .admin-cockpit-heading-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
         .admin-dark-menu-heading {
-            font-size: 1.25rem;
+            font-size: 1.18rem;
             font-weight: 900;
             color: #0f172a;
             margin: 0;
             line-height: 1.2;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.015em;
             text-align: left;
         }
         .admin-cockpit-status-pill {
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.72rem;
+            font-weight: 800;
             color: #15803d;
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-radius: 999px;
-            display: inline-block;
-            margin-top: 4px;
-            line-height: 1.25;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.3;
+            white-space: nowrap;
         }
         #admin-home-logout-btn.admin-dark-logout-btn {
             background: #fef2f2;
@@ -3983,9 +4194,9 @@
             color: #b91c1c;
             font-family: inherit;
             font-weight: 800;
-            font-size: 0.82rem;
-            padding: 8px 12px;
-            border-radius: 12px;
+            font-size: 0.8rem;
+            padding: 8px 11px;
+            border-radius: 11px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -3993,7 +4204,7 @@
             white-space: nowrap;
             flex-shrink: 0;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);
+            box-shadow: 0 1px 4px rgba(185, 28, 28, 0.06);
             box-sizing: border-box;
             transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
@@ -4008,20 +4219,20 @@
         .admin-cockpit-kpi-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 9px;
+            margin-bottom: 16px;
         }
         .admin-cockpit-kpi-card {
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 10px 8px;
+            border-radius: 16px;
+            padding: 11px 8px;
             text-align: center;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             box-sizing: border-box;
         }
         .admin-cockpit-kpi-value {
-            font-size: 1.32rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: #0f172a;
             line-height: 1.15;
@@ -4037,94 +4248,173 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .admin-dark-tile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            align-items: stretch;
+        .admin-menu-group {
+            margin-top: 0;
+            margin-bottom: 16px;
         }
-        .admin-dark-tile {
-            position: relative;
-            width: 100%;
-            height: 100%;
+        .admin-menu-group:last-child {
+            margin-bottom: 0;
+        }
+        .admin-dark-section-divider {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748b;
+            margin: 0 0 8px 4px;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .admin-section-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .admin-cockpit-group-card {
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
             border-radius: 16px;
-            padding: 14px 12px;
-            min-height: 104px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
+            box-sizing: border-box;
+        }
+        .admin-cockpit-row {
+            width: 100%;
+            min-height: 62px;
+            padding: 12px 14px;
+            border: none;
+            border-bottom: 1px solid #f1f5f9;
+            border-radius: 0;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-start;
+            gap: 12px;
+            color: #0f172a;
+            font-family: inherit;
             text-align: left;
             cursor: pointer;
-            font-family: inherit;
-            color: #0f172a;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             box-sizing: border-box;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease;
+            transition: background 0.14s ease, transform 0.1s ease;
         }
-        .admin-dark-tile:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-            transform: translateY(-1px);
+        .admin-cockpit-row:last-child,
+        .admin-cockpit-row.is-last-visible {
+            border-bottom: none;
         }
-        .admin-dark-tile:active {
-            transform: scale(0.985);
+        .admin-cockpit-row:hover {
+            background: #f8fafc;
         }
-        .admin-dark-tile.chairman-tile:hover {
-            border-color: #cbd5e1;
+        .admin-cockpit-row:active {
+            background: #f1f5f9;
         }
-        .admin-dark-tile-icon {
-            font-size: 1.25rem;
-            line-height: 1;
+        .admin-cockpit-row-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .admin-cockpit-row-right {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .admin-cockpit-icon-box {
             width: 38px;
             height: 38px;
             border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
             background: #f1f5f9;
-            border: 1px solid #e2e8f0;
+            color: #334155;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            box-sizing: border-box;
+        }
+        .admin-cockpit-icon-box svg {
+            width: 20px;
+            height: 20px;
+            display: block;
             flex-shrink: 0;
         }
-        .admin-dark-tile-icon.tile-tone-blue {
-            background: #eff6ff;
-            border-color: #bfdbfe;
-        }
-        .admin-dark-tile-icon.tile-tone-green {
+        .admin-cockpit-icon-box.tone-green {
             background: #f0fdf4;
-            border-color: #bbf7d0;
+            color: #15803d;
+            border-color: #dcfce7;
         }
-        .admin-dark-tile-icon.tile-tone-red {
-            background: #fef2f2;
-            border-color: #fecaca;
+        .admin-cockpit-icon-box.tone-emerald {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #d1fae5;
         }
-        .admin-dark-tile-icon.tile-tone-amber {
+        .admin-cockpit-icon-box.tone-amber {
             background: #fffbeb;
+            color: #b45309;
+            border-color: #fef3c7;
+        }
+        .admin-cockpit-icon-box.tone-gold {
+            background: #fef9c3;
+            color: #a16207;
             border-color: #fde68a;
         }
-        .admin-dark-tile-icon.tile-tone-purple {
-            background: #faf5ff;
-            border-color: #e9d5ff;
+        .admin-cockpit-icon-box.tone-blue {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #dbeafe;
         }
-        .admin-dark-tile-text {
+        .admin-cockpit-icon-box.tone-indigo {
+            background: #eef2ff;
+            color: #4338ca;
+            border-color: #e0e7ff;
+        }
+        .admin-cockpit-icon-box.tone-purple {
+            background: #faf5ff;
+            color: #7e22ce;
+            border-color: #f3e8ff;
+        }
+        .admin-cockpit-icon-box.tone-red {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fee2e2;
+        }
+        .admin-cockpit-icon-box.tone-teal {
+            background: #f0fdfa;
+            color: #0f766e;
+            border-color: #ccfbf1;
+        }
+        .admin-cockpit-icon-box.tone-sky {
+            background: #f0f9ff;
+            color: #0369a1;
+            border-color: #e0f2fe;
+        }
+        .admin-cockpit-icon-box.tone-slate {
+            background: #f1f5f9;
+            color: #475569;
+            border-color: #e2e8f0;
+        }
+        .admin-cockpit-row-text {
             display: flex;
             flex-direction: column;
-            width: 100%;
             min-width: 0;
+            flex: 1;
         }
-        .admin-dark-tile-title {
+        .admin-cockpit-row-title {
             font-size: 0.94rem;
             font-weight: 800;
             color: #0f172a;
-            margin-top: 8px;
-            line-height: 1.22;
-            word-break: break-word;
+            line-height: 1.24;
             display: block;
         }
-        .admin-dark-tile-sub {
-            font-size: 0.74rem;
+        .admin-cockpit-row-sub {
+            font-size: 0.76rem;
             font-weight: 500;
             color: #64748b;
             line-height: 1.3;
@@ -4133,176 +4423,38 @@
         }
         .admin-dark-status-dot {
             display: none;
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             background: #16a34a;
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22), 0 0 8px rgba(22, 163, 74, 0.55);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2), 0 0 6px rgba(22, 163, 74, 0.45);
             flex-shrink: 0;
         }
         #admin-menu-home:not(.is-chairman-mode) .chairman-only-item {
             display: none !important;
         }
-        #chairman-own-menu-view {
-            display: none;
+        #chairman-own-menu-view,
+        #admin-menu-chairman-group {
             margin: 0;
             padding: 0;
-            border-top: none;
+            border: none;
             box-sizing: border-box;
-        }
-        .admin-menu-group {
-            margin-top: 0;
-        }
-        .admin-dark-section-divider {
-            font-size: 0.74rem;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #475569;
-            margin: 18px 0 8px 2px;
-            line-height: 1.2;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-        .admin-section-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
         }
         #chairman-status-upload-btn {
-            position: relative;
-            width: 100%;
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 2px solid #eab308;
-            border-radius: 16px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-            cursor: pointer;
-            font-family: inherit;
-            color: #78350f;
-            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.14);
-            margin-bottom: 18px;
-            box-sizing: border-box;
-            transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            background: linear-gradient(90deg, #fffdf4 0%, #fefce8 100%);
+            border-bottom: 1px solid #fef08a;
         }
         #chairman-status-upload-btn:hover {
-            border-color: #ca8a04;
-            box-shadow: 0 6px 16px rgba(234, 179, 8, 0.22);
+            background: linear-gradient(90deg, #fefce8 0%, #fef9c3 100%);
         }
-        #chairman-status-upload-btn:active {
-            transform: scale(0.988);
-        }
-        .admin-quick-action-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-            flex: 1;
-        }
-        .admin-quick-action-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
-            border: 1.5px solid #ca8a04;
-            box-shadow: 0 3px 8px rgba(202, 138, 4, 0.25);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-        .admin-quick-action-text {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-        .admin-quick-action-title {
-            font-size: 0.96rem;
-            font-weight: 900;
+        #chairman-status-upload-btn .admin-cockpit-row-title {
             color: #78350f;
-            line-height: 1.2;
         }
-        .admin-quick-action-sub {
-            font-size: 0.76rem;
-            font-weight: 600;
+        #chairman-status-upload-btn .admin-cockpit-row-sub {
             color: #92400e;
-            margin-top: 2px;
-            line-height: 1.3;
         }
-        .admin-quick-action-right {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .admin-quick-action-right .admin-dark-bar-chevron {
-            color: #b45309;
-        }
-        .admin-dark-settings-list {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-top: 8px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-        .admin-dark-setting-row {
-            width: 100%;
-            min-height: 48px;
-            padding: 13px 15px;
-            border: none;
-            border-bottom: 1px solid #f1f5f9;
-            border-radius: 0;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            color: #0f172a;
-            font-family: inherit;
-            font-size: 0.89rem;
-            font-weight: 700;
-            line-height: 1.25;
-            text-align: left;
-            cursor: pointer;
-            box-sizing: border-box;
-            transition: background 0.14s ease, color 0.14s ease;
-        }
-        .admin-dark-setting-row:last-child {
-            border-bottom: none;
-        }
-        .admin-dark-setting-row:hover {
-            background: #f8fafc;
-            color: #0f172a;
-        }
-        .admin-dark-setting-row:active {
-            background: #f1f5f9;
-        }
-        .admin-dark-setting-row-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-        }
-        .admin-dark-setting-icon {
-            font-size: 1.12rem;
-            line-height: 1;
-            width: 24px;
-            text-align: center;
-            flex-shrink: 0;
+        #chairman-status-upload-btn .admin-dark-bar-chevron {
+            color: #ca8a04;
         }
         .admin-dark-bar-chevron {
             font-size: 1.25rem;
@@ -9388,183 +9540,264 @@
                     <button type="button" id="btn-mode-chairman" class="admin-mode-tab-btn" role="tab" aria-selected="false" onclick="switchAdminMenuMode('chairman')">👑 Obmann-Steuerzentrale</button>
                 </div>
 
-                <!-- ADMIN START-ÜBERSICHT: HELLE, PROFESSIONELLE VEREINS-STEUERZENTRALE -->
+                <!-- ADMIN START-ÜBERSICHT: HELLES, PROFESSIONELLES SVG-COCKPIT -->
                 <div id="admin-menu-home">
-                    <!-- 1. COCKPIT-KOPFZEILE -->
+                    <!-- 1. EINHEITLICHE COCKPIT-KOPFKARTE -->
                     <div class="admin-cockpit-header">
                         <div class="admin-cockpit-header-left">
-                            <h2 id="admin-dark-menu-heading" class="admin-dark-menu-heading">👑 Obmann-Steuerzentrale</h2>
-                            <span class="admin-cockpit-status-pill">● Angemeldet &amp; Gesichert</span>
+                            <div class="admin-cockpit-kicker">KB &amp; SV GASCHURN-PARTENEN</div>
+                            <div class="admin-cockpit-heading-row">
+                                <h2 id="admin-dark-menu-heading" class="admin-dark-menu-heading">Obmann-Steuerzentrale</h2>
+                                <span class="admin-cockpit-status-pill">● Online</span>
+                            </div>
                         </div>
-                        <button type="button" id="admin-home-logout-btn" class="admin-dark-logout-btn" onclick="logoutAdmin()">🚪 Abmelden</button>
+                        <button type="button" id="admin-home-logout-btn" class="admin-dark-logout-btn" onclick="logoutAdmin()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <span>Abmelden</span>
+                        </button>
                     </div>
 
-                    <!-- LIVE-KENNZAHLEN-LEISTE -->
+                    <!-- 2. KOMPAKTE LIVE-KENNZAHLEN -->
                     <div class="admin-cockpit-kpi-grid" aria-label="Vereins-Kennzahlen">
                         <div class="admin-cockpit-kpi-card">
                             <div id="admin-kpi-members" class="admin-cockpit-kpi-value">–</div>
-                            <div class="admin-cockpit-kpi-label">👥 Mitglieder</div>
+                            <div class="admin-cockpit-kpi-label">Mitglieder</div>
                         </div>
                         <div class="admin-cockpit-kpi-card">
                             <div id="admin-kpi-open-tabs" class="admin-cockpit-kpi-value">0</div>
-                            <div class="admin-cockpit-kpi-label">🍺 Offene Deckel</div>
+                            <div class="admin-cockpit-kpi-label">Offene Deckel</div>
                         </div>
                         <div class="admin-cockpit-kpi-card">
                             <div id="admin-kpi-events" class="admin-cockpit-kpi-value">–</div>
-                            <div class="admin-cockpit-kpi-label">📅 Termine</div>
+                            <div class="admin-cockpit-kpi-label">Termine</div>
                         </div>
                     </div>
 
-                    <!-- 2. SCHNELLAKTION 24H-STATUS-FOTO (AUSSCHLIESSLICH FÜR OBMANN SIMON SICHTBAR) -->
-                    <div id="chairman-own-menu-view" style="display: none !important;">
-                        <div id="admin-menu-chairman-group" style="display: none !important;">
-                            <button type="button" class="chairman-tile chairman-only-item" id="chairman-status-upload-btn" onclick="openClubStatusUploadModal(event)" style="display: none;">
-                                <span class="admin-quick-action-left">
-                                    <span class="admin-quick-action-icon" aria-hidden="true">📸</span>
-                                    <span class="admin-quick-action-text">
-                                        <span class="admin-quick-action-title">📸 24h-Status-Foto verwalten</span>
-                                        <span class="admin-quick-action-sub">Foto oder Kurzclip für 24 Stunden im Vereinswappen teilen</span>
-                                    </span>
-                                </span>
-                                <span class="admin-quick-action-right">
-                                    <span id="chairman-status-active-dot" class="admin-dark-status-dot" aria-hidden="true"></span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 3. STRUKTURIERTE 2-SPALTEN-SEKTIONEN (ROLLEN-SICHTBARKEIT FÜR ALLE 4 ADMINS & OBMANN) -->
+                    <!-- 3. 4 THEMATISCHE GRUPPEN MIT INLINE-SVG-ICONS -->
                     <div id="admin-menu-general-group" role="navigation" aria-label="Admin- und Obmann-Bereiche">
-                        <!-- SEKTION 1: BETRIEB & KOMMUNIKATION -->
-                        <div class="admin-menu-group" data-menu-group="betrieb">
-                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #2563eb;" aria-hidden="true"></span>BETRIEB &amp; KOMMUNIKATION</div>
-                            <div class="admin-dark-tile-grid">
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-news-events" data-admin-view="news-events" onclick="openAdminView('news-events')">
-                                    <span class="admin-dark-tile-icon tile-tone-blue" aria-hidden="true">📰</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">News &amp; Termine</span>
-                                        <span class="admin-dark-tile-sub">Beiträge &amp; Ausrückungen</span>
+                        <!-- SEKTION 1: BETRIEB & KASSE -->
+                        <div class="admin-menu-group" data-menu-group="betrieb-kasse">
+                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #16a34a;" aria-hidden="true"></span>BETRIEB &amp; KASSE</div>
+                            <div class="admin-cockpit-group-card">
+                                <button type="button" class="admin-cockpit-row" id="admin-nav-btn-inventory" data-admin-view="inventory" onclick="openAdminView('inventory')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-green" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Lagerbestand</span>
+                                            <span class="admin-cockpit-row-sub">Getränkevorrat &amp; Kisten prüfen</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-duty" data-admin-view="duty" onclick="openAdminView('duty')">
-                                    <span class="admin-dark-tile-icon tile-tone-amber" aria-hidden="true">📅</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Dienstplan &amp; Push</span>
-                                        <span class="admin-dark-tile-sub">Schankdienste &amp; Erinnerungen</span>
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-chairman-bar" data-admin-view="chairman-bar" onclick="openAdminView('chairman-bar')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-amber" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Schankbuch-Preise</span>
+                                            <span class="admin-cockpit-row-sub">Getränke &amp; Speisen pflegen</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-chairman-comm" data-admin-view="chairman-comm" onclick="openAdminView('chairman-comm')">
-                                    <span class="admin-dark-tile-icon tile-tone-red" aria-hidden="true">📢</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Eilmeldung &amp; Chat</span>
-                                        <span class="admin-dark-tile-sub">Banner &amp; Chat-Verwaltung</span>
+                                <button type="button" class="admin-cockpit-row" id="admin-nav-btn-drinks-cash" data-admin-view="drinks-cash" onclick="openAdminView('drinks-cash')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-emerald" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Bar-Abrechnungen</span>
+                                            <span class="admin-cockpit-row-sub">Kassenbons, Trinkgeld &amp; PDF</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-tile" id="admin-nav-btn-inventory" data-admin-view="inventory" onclick="openAdminView('inventory')">
-                                    <span class="admin-dark-tile-icon tile-tone-green" aria-hidden="true">📦</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Lagerbestand</span>
-                                        <span class="admin-dark-tile-sub">Getränkevorrat prüfen</span>
+                                <button type="button" class="admin-cockpit-row" id="admin-nav-btn-drinks-invoices" data-admin-view="drinks-invoices" onclick="openAdminView('drinks-invoices')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-blue" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Firmen-Rechnungen</span>
+                                            <span class="admin-cockpit-row-sub">Offene &amp; bezahlte PDFs</span>
+                                        </span>
                                     </span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- SEKTION 2: SCHANK & FINANZEN -->
-                        <div class="admin-menu-group" data-menu-group="schank">
-                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #16a34a;" aria-hidden="true"></span>SCHANK &amp; FINANZEN</div>
-                            <div class="admin-dark-tile-grid">
-                                <button type="button" class="admin-dark-tile" id="admin-nav-btn-drinks-cash" data-admin-view="drinks-cash" onclick="openAdminView('drinks-cash')">
-                                    <span class="admin-dark-tile-icon tile-tone-green" aria-hidden="true">💵</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Bar-Abrechnungen</span>
-                                        <span class="admin-dark-tile-sub">Kassenbons &amp; Trinkgeld</span>
-                                    </span>
-                                </button>
-                                <button type="button" class="admin-dark-tile" id="admin-nav-btn-drinks-invoices" data-admin-view="drinks-invoices" onclick="openAdminView('drinks-invoices')">
-                                    <span class="admin-dark-tile-icon tile-tone-blue" aria-hidden="true">🧾</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Firmen-Rechnungen</span>
-                                        <span class="admin-dark-tile-sub">Offene &amp; bezahlte PDFs</span>
-                                    </span>
-                                </button>
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-chairman-bar" data-admin-view="chairman-bar" onclick="openAdminView('chairman-bar')">
-                                    <span class="admin-dark-tile-icon tile-tone-amber" aria-hidden="true">🍺</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Schankbuch-Preise</span>
-                                        <span class="admin-dark-tile-sub">Getränke &amp; Speisen pflegen</span>
-                                    </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- SEKTION 3: VERWALTUNG & SICHERHEIT -->
-                        <div class="admin-menu-group" data-menu-group="verwaltung">
-                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #b91c1c;" aria-hidden="true"></span>VERWALTUNG &amp; SICHERHEIT</div>
-                            <div class="admin-dark-tile-grid">
-                                <button type="button" class="admin-dark-tile" id="admin-nav-btn-members" data-admin-view="members" onclick="openAdminView('members')">
-                                    <span class="admin-dark-tile-icon tile-tone-amber" aria-hidden="true">🔑</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Schlüsselliste &amp; PDF</span>
-                                        <span class="admin-dark-tile-sub">Schlüsselinhaber &amp; Druck</span>
+                        <!-- SEKTION 2: TERMINE & TEAM -->
+                        <div class="admin-menu-group" data-menu-group="termine-team">
+                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #2563eb;" aria-hidden="true"></span>TERMINE &amp; TEAM</div>
+                            <div class="admin-cockpit-group-card">
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-duty" data-admin-view="duty" onclick="openAdminView('duty')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-amber" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Dienstplan &amp; Push</span>
+                                            <span class="admin-cockpit-row-sub">Schankdienste &amp; Erinnerungen</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-chairman-members" data-admin-view="chairman-members" onclick="openAdminView('chairman-members')">
-                                    <span class="admin-dark-tile-icon tile-tone-purple" aria-hidden="true">👥</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Mitglieder &amp; Rechte</span>
-                                        <span class="admin-dark-tile-sub">Rollen &amp; Freigaben</span>
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-news-events" data-admin-view="news-events" onclick="openAdminView('news-events')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-blue" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">News &amp; Termine</span>
+                                            <span class="admin-cockpit-row-sub">Beiträge &amp; Ausrückungen</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-tile chairman-tile chairman-only-item" id="admin-nav-btn-weapons" data-admin-view="chairman-logs" onclick="openAdminView('chairman-logs')">
-                                    <span class="admin-dark-tile-icon tile-tone-red" aria-hidden="true">📋</span>
-                                    <span class="admin-dark-tile-text">
-                                        <span class="admin-dark-tile-title">Waffenbuch &amp; Log</span>
-                                        <span class="admin-dark-tile-sub">Protokolle &amp; Sicherheits-Log</span>
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-chairman-members" data-admin-view="chairman-members" onclick="openAdminView('chairman-members')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-purple" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Mitglieder &amp; Rechte</span>
+                                            <span class="admin-cockpit-row-sub">Rollen &amp; Freigaben verwalten</span>
+                                        </span>
                                     </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- 4. SYSTEM & EINSTELLUNGEN -->
-                        <div class="admin-menu-group" data-menu-group="system">
-                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #64748b;" aria-hidden="true"></span>SYSTEM &amp; EINSTELLUNGEN</div>
-                            <div class="admin-dark-settings-list">
-                                <button type="button" id="admin-dark-handbook-bar-btn" class="admin-dark-setting-row" onclick="openAdminHelpModal()">
-                                    <span class="admin-dark-setting-row-left">
-                                        <span class="admin-dark-setting-icon" aria-hidden="true">📘</span>
-                                        <span>Vorstands- &amp; Admin-Handbuch</span>
+                        <!-- SEKTION 3: KOMMUNIKATION -->
+                        <div class="admin-menu-group" data-menu-group="kommunikation">
+                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #eab308;" aria-hidden="true"></span>KOMMUNIKATION</div>
+                            <div class="admin-cockpit-group-card">
+                                <div id="chairman-own-menu-view" style="display: none !important;">
+                                    <div id="admin-menu-chairman-group" style="display: none !important;">
+                                        <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="chairman-status-upload-btn" onclick="openClubStatusUploadModal(event)" style="display: none;">
+                                            <span class="admin-cockpit-row-left">
+                                                <span class="admin-cockpit-icon-box tone-gold" aria-hidden="true">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                                                </span>
+                                                <span class="admin-cockpit-row-text">
+                                                    <span class="admin-cockpit-row-title">24h-Status-Foto</span>
+                                                    <span class="admin-cockpit-row-sub">Foto oder Kurzclip im Wappen teilen</span>
+                                                </span>
+                                            </span>
+                                            <span class="admin-cockpit-row-right">
+                                                <span id="chairman-status-active-dot" class="admin-dark-status-dot" aria-hidden="true"></span>
+                                                <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-chairman-comm" data-admin-view="chairman-comm" onclick="openAdminView('chairman-comm')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-red" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Eilmeldung &amp; Chat</span>
+                                            <span class="admin-cockpit-row-sub">Startseiten-Banner &amp; Chat-Sperre</span>
+                                        </span>
                                     </span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-setting-row chairman-only-item" id="admin-nav-btn-chairman-theme" data-admin-view="chairman-theme" onclick="openAdminView('chairman-theme')">
-                                    <span class="admin-dark-setting-row-left">
-                                        <span class="admin-dark-setting-icon" aria-hidden="true">🎨</span>
-                                        <span>App-Farbdesign &amp; Saison-Themes</span>
+                            </div>
+                        </div>
+
+                        <!-- SEKTION 4: PROTOKOLLE & SYSTEM -->
+                        <div class="admin-menu-group" data-menu-group="protokolle-system">
+                            <div class="admin-dark-section-divider"><span class="admin-section-dot" style="background: #64748b;" aria-hidden="true"></span>PROTOKOLLE &amp; SYSTEM</div>
+                            <div class="admin-cockpit-group-card">
+                                <button type="button" class="admin-cockpit-row chairman-tile chairman-only-item" id="admin-nav-btn-weapons" data-admin-view="chairman-logs" onclick="openAdminView('chairman-logs')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-red" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Waffenbuch &amp; Log</span>
+                                            <span class="admin-cockpit-row-sub">Entnahmen &amp; Sicherheits-Protokoll</span>
+                                        </span>
                                     </span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-setting-row chairman-only-item" id="admin-nav-btn-chairman-security" data-admin-view="chairman-security" onclick="openAdminView('chairman-security')">
-                                    <span class="admin-dark-setting-row-left">
-                                        <span class="admin-dark-setting-icon" aria-hidden="true">📲</span>
-                                        <span>Zugangscode &amp; QR-Codes</span>
+                                <button type="button" class="admin-cockpit-row" id="admin-nav-btn-members" data-admin-view="members" onclick="openAdminView('members')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-amber" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Schlüsselliste &amp; PDF</span>
+                                            <span class="admin-cockpit-row-sub">Schlüsselinhaber &amp; Druckliste</span>
+                                        </span>
                                     </span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-setting-row chairman-only-item" id="admin-jhv-demo-btn" onclick="openJhvDemoMode()">
-                                    <span class="admin-dark-setting-row-left">
-                                        <span class="admin-dark-setting-icon" aria-hidden="true">🎬</span>
-                                        <span>JHV-Demo-Modus öffnen (Beamer)</span>
+                                <button type="button" class="admin-cockpit-row" id="admin-dark-handbook-bar-btn" onclick="openAdminHelpModal()">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-indigo" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Vorstands-Handbuch</span>
+                                            <span class="admin-cockpit-row-sub">Anleitung &amp; Druckversion</span>
+                                        </span>
                                     </span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
-                                <button type="button" class="admin-dark-setting-row" id="admin-clean-reload-btn" onclick="forceCleanAppReload(this)">
-                                    <span class="admin-dark-setting-row-left">
-                                        <span class="admin-dark-setting-icon" aria-hidden="true">🔄</span>
-                                        <span>App-Stand frisch laden</span>
+                                <button type="button" class="admin-cockpit-row chairman-only-item" id="admin-nav-btn-chairman-theme" data-admin-view="chairman-theme" onclick="openAdminView('chairman-theme')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-purple" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">App-Farbdesign</span>
+                                            <span class="admin-cockpit-row-sub">Themes &amp; Saison-Automatik</span>
+                                        </span>
                                     </span>
-                                    <span class="admin-dark-bar-chevron" aria-hidden="true">›</span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
+                                </button>
+                                <button type="button" class="admin-cockpit-row chairman-only-item" id="admin-nav-btn-chairman-security" data-admin-view="chairman-security" onclick="openAdminView('chairman-security')">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-teal" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">Zugangscode &amp; QR-Codes</span>
+                                            <span class="admin-cockpit-row-sub">Vereins-Code &amp; Tresor-QR</span>
+                                        </span>
+                                    </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
+                                </button>
+                                <button type="button" class="admin-cockpit-row chairman-only-item" id="admin-jhv-demo-btn" onclick="openJhvDemoMode()">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-sky" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">JHV-Demo-Modus</span>
+                                            <span class="admin-cockpit-row-sub">Präsentationsmodus für Beamer</span>
+                                        </span>
+                                    </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
+                                </button>
+                                <button type="button" class="admin-cockpit-row" id="admin-clean-reload-btn" onclick="forceCleanAppReload(this)">
+                                    <span class="admin-cockpit-row-left">
+                                        <span class="admin-cockpit-icon-box tone-slate" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                        </span>
+                                        <span class="admin-cockpit-row-text">
+                                            <span class="admin-cockpit-row-title">App-Stand frisch laden</span>
+                                            <span class="admin-cockpit-row-sub">Cache aktualisieren</span>
+                                        </span>
+                                    </span>
+                                    <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
                                 </button>
                             </div>
                         </div>
@@ -13038,15 +13271,19 @@
             const isChairman = isChairmanSimonLoggedIn();
             const headingEl = document.getElementById('admin-dark-menu-heading');
             if (headingEl) {
-                headingEl.textContent = isChairman ? '👑 Obmann-Steuerzentrale' : '🛡️ Vorstands-Steuerzentrale';
+                headingEl.textContent = isChairman ? 'Obmann-Steuerzentrale' : 'Vorstands-Bereich';
             }
             const homeEl = document.getElementById('admin-menu-home');
             if (homeEl) {
                 homeEl.classList.toggle('is-chairman-mode', isChairman);
                 homeEl.querySelectorAll('.admin-menu-group').forEach(groupEl => {
                     const buttons = Array.from(groupEl.querySelectorAll('button'));
-                    const hasVisible = buttons.some(btn => isChairman || !btn.classList.contains('chairman-only-item'));
-                    groupEl.style.display = hasVisible ? 'block' : 'none';
+                    const visibleButtons = buttons.filter(btn => isChairman || !btn.classList.contains('chairman-only-item'));
+                    buttons.forEach(btn => btn.classList.remove('is-last-visible'));
+                    if (visibleButtons.length > 0) {
+                        visibleButtons[visibleButtons.length - 1].classList.add('is-last-visible');
+                    }
+                    groupEl.style.display = visibleButtons.length > 0 ? 'block' : 'none';
                 });
             }
             const modeSwitcherEl = document.getElementById('admin-mode-switcher');
@@ -24594,7 +24831,7 @@
         let autoSeasonalThemeEnabled = false;
         let manualThemeOverrideDate = '';
 
-        const CLUB_HEADER_MOUNTAIN_BG_URL = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80';
+        const CLUB_HEADER_MOUNTAIN_BG_URL = 'https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg';
 
         function getLocalDateIsoKey(dateObj) {
             const d = dateObj instanceof Date ? dateObj : new Date();
@@ -24644,10 +24881,230 @@
             };
         }
 
-        const CLUB_HEADER_NEUTRAL_OVERLAY = 'linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.05) 48%, rgba(0, 0, 0, 0.62) 100%)';
-
         function buildClubHeaderBackgroundImage() {
-            return `${CLUB_HEADER_NEUTRAL_OVERLAY}, url('./berg.jpg'), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+            return `url('./winter-header.jpg'), url('${CLUB_HEADER_MOUNTAIN_BG_URL}')`;
+        }
+
+        let _headerFireworksRafId = null;
+        let _headerFireworksResizeHandler = null;
+
+        function stopHeaderFireworks() {
+            if (_headerFireworksRafId !== null) {
+                try { cancelAnimationFrame(_headerFireworksRafId); } catch (e) {}
+                _headerFireworksRafId = null;
+            }
+            if (_headerFireworksResizeHandler) {
+                try { window.removeEventListener('resize', _headerFireworksResizeHandler); } catch (e) {}
+                _headerFireworksResizeHandler = null;
+            }
+            const existingCanvas = document.getElementById('header-fireworks-canvas');
+            if (existingCanvas && existingCanvas.parentNode) {
+                existingCanvas.parentNode.removeChild(existingCanvas);
+            }
+        }
+
+        function buildHeaderSnowmanSvg() {
+            return `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Zweig-Arme -->
+                <path d="M13 33 L4 27 M7 29 L4 24 M7 29 L3 31" stroke="#6b3f1d" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M35 32 L45 23 M41 26.5 L45 26 M41 26.5 L42 21.5" stroke="#6b3f1d" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <!-- Bauch & Körper -->
+                <ellipse cx="24" cy="44" rx="13.5" ry="10.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                <circle cx="24" cy="31" r="9.8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+                <!-- Kohleknöpfe -->
+                <circle cx="24" cy="30" r="1.4" fill="#1e293b"/>
+                <circle cx="24" cy="35" r="1.4" fill="#1e293b"/>
+                <circle cx="24" cy="42" r="1.5" fill="#1e293b"/>
+                <!-- Roter Schal -->
+                <rect x="15.5" y="22.5" width="17" height="4.2" rx="2.1" fill="#dc2626"/>
+                <path d="M27.5 25.5 L31.5 34.5 L27.5 35.5 L24.5 26.2 Z" fill="#b91c1c"/>
+                <rect x="16.2" y="23.5" width="15.6" height="1.1" rx="0.5" fill="#fca5a5" opacity="0.55"/>
+                <!-- Kopf -->
+                <circle cx="24" cy="17.2" r="7.4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+                <!-- Augen & Lächeln -->
+                <circle cx="22.2" cy="15.5" r="1.15" fill="#0f172a"/>
+                <circle cx="26.8" cy="15.5" r="1.15" fill="#0f172a"/>
+                <circle cx="21.8" cy="20.1" r="0.75" fill="#334155"/>
+                <circle cx="24.0" cy="20.8" r="0.75" fill="#334155"/>
+                <circle cx="26.2" cy="20.1" r="0.75" fill="#334155"/>
+                <!-- Karottennase -->
+                <polygon points="24.5,16.9 33.2,18.2 24.5,19.3" fill="#f97316"/>
+                <!-- Schwarzer Zylinder -->
+                <rect x="14.5" y="9.4" width="19" height="2.6" rx="1.3" fill="#0f172a"/>
+                <rect x="17.5" y="1.8" width="13" height="8.2" rx="1.6" fill="#1e293b"/>
+                <rect x="17.5" y="7.5" width="13" height="1.9" fill="#dc2626"/>
+            </svg>`;
+        }
+
+        function startHeaderFireworks(fxLayer, headerEl) {
+            stopHeaderFireworks();
+            if (!fxLayer || !headerEl) return;
+
+            const canvas = document.createElement('canvas');
+            canvas.id = 'header-fireworks-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            fxLayer.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const FIREWORK_COLORS = ['#fde047', '#f87171', '#38bdf8', '#ffffff', '#4ade80'];
+            let width = 320;
+            let height = 110;
+            let dpr = 1;
+
+            const syncSize = () => {
+                const rect = headerEl.getBoundingClientRect();
+                width = Math.max(180, Math.round(rect.width || headerEl.clientWidth || 320));
+                height = Math.max(84, Math.round(rect.height || headerEl.clientHeight || 110));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            syncSize();
+            _headerFireworksResizeHandler = syncSize;
+            window.addEventListener('resize', _headerFireworksResizeHandler);
+
+            const rockets = [];
+            const sparks = [];
+            let lastTime = performance.now();
+            let nextLaunchInMs = 260;
+
+            const launchRocket = () => {
+                const startX = width * (0.14 + Math.random() * 0.72);
+                const targetY = height * (0.18 + Math.random() * 0.34);
+                const color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+                const travelDist = Math.max(36, height - targetY);
+                const speedY = -(travelDist / (0.48 + Math.random() * 0.20));
+                rockets.push({
+                    x: startX,
+                    y: height + 4,
+                    prevX: startX,
+                    prevY: height + 4,
+                    vx: (Math.random() - 0.5) * 28,
+                    vy: speedY,
+                    targetY,
+                    color
+                });
+            };
+
+            const explodeRocket = (rocket) => {
+                const count = 26 + Math.floor(Math.random() * 9); // 26–34 Funken
+                const secondaryColor = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.24;
+                    const speed = 34 + Math.random() * 78;
+                    let sparkColor = rocket.color;
+                    if (i % 5 === 0) sparkColor = '#ffffff';
+                    else if (i % 4 === 0) sparkColor = secondaryColor;
+                    sparks.push({
+                        x: rocket.x,
+                        y: rocket.y,
+                        prevX: rocket.x,
+                        prevY: rocket.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 8,
+                        alpha: 1,
+                        decay: 0.72 + Math.random() * 0.45,
+                        size: 1.4 + Math.random() * 1.4,
+                        color: sparkColor,
+                        twinkleOffset: Math.random() * Math.PI * 2
+                    });
+                }
+            };
+
+            const tick = (now) => {
+                if (_headerFireworksRafId === null) return;
+                const rawDt = (now - lastTime) / 1000;
+                lastTime = now;
+                const dt = Math.min(Math.max(rawDt, 0.008), 0.05);
+
+                if (document.hidden) {
+                    _headerFireworksRafId = requestAnimationFrame(tick);
+                    return;
+                }
+
+                nextLaunchInMs -= dt * 1000;
+                if (nextLaunchInMs <= 0) {
+                    launchRocket();
+                    nextLaunchInMs = 1100 + Math.random() * 700; // alle 1.1 – 1.8 Sekunden
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    const r = rockets[i];
+                    r.prevX = r.x;
+                    r.prevY = r.y;
+                    r.x += r.vx * dt;
+                    r.y += r.vy * dt;
+                    r.vy += 45 * dt;
+
+                    ctx.save();
+                    ctx.strokeStyle = r.color;
+                    ctx.lineWidth = 2.1;
+                    ctx.globalAlpha = 0.92;
+                    ctx.shadowColor = r.color;
+                    ctx.shadowBlur = 7;
+                    ctx.beginPath();
+                    ctx.moveTo(r.prevX, r.prevY);
+                    ctx.lineTo(r.x, r.y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, 1.9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    if (r.y <= r.targetY || r.vy >= -12) {
+                        explodeRocket(r);
+                        rockets.splice(i, 1);
+                    }
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.prevX = s.x;
+                    s.prevY = s.y;
+                    s.vx *= Math.pow(0.965, dt * 60);
+                    s.vy *= Math.pow(0.965, dt * 60);
+                    s.vy += 82 * dt; // Schwerkraft
+                    s.x += s.vx * dt;
+                    s.y += s.vy * dt;
+                    s.alpha -= s.decay * dt;
+
+                    if (s.alpha <= 0.02 || s.y > height + 12) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+
+                    const twinkle = 0.75 + 0.25 * Math.sin(now * 0.022 + s.twinkleOffset);
+                    const drawAlpha = Math.max(0, Math.min(1, s.alpha * twinkle));
+
+                    ctx.save();
+                    ctx.globalAlpha = drawAlpha;
+                    ctx.strokeStyle = s.color;
+                    ctx.lineWidth = Math.max(1, s.size * 0.72);
+                    ctx.shadowColor = s.color;
+                    ctx.shadowBlur = 6;
+                    ctx.beginPath();
+                    ctx.moveTo(s.prevX, s.prevY);
+                    ctx.lineTo(s.x, s.y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = s.color;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                _headerFireworksRafId = requestAnimationFrame(tick);
+            };
+
+            _headerFireworksRafId = requestAnimationFrame(tick);
         }
 
         function renderHeaderSeasonalEffect(themeId) {
@@ -24658,6 +25115,7 @@
             const fxType = theme && theme.seasonalFx ? theme.seasonalFx : '';
 
             if (!fxType) {
+                stopHeaderFireworks();
                 if (fxLayer) {
                     fxLayer.innerHTML = '';
                     fxLayer.style.display = 'none';
@@ -24677,20 +25135,20 @@
                 }
             }
 
-            if (fxLayer.dataset.fxType === fxType && fxLayer.children && fxLayer.children.length === 14) {
+            if (fxType === 'snow') {
+                stopHeaderFireworks();
+                if (fxLayer.dataset.fxType === 'snow' && fxLayer.querySelector('.header-snowmen-stage')) {
+                    fxLayer.style.display = 'block';
+                    return;
+                }
+                fxLayer.innerHTML = '';
+                fxLayer.dataset.fxType = 'snow';
                 fxLayer.style.display = 'block';
-                return;
-            }
 
-            fxLayer.innerHTML = '';
-            fxLayer.dataset.fxType = fxType;
-            fxLayer.style.display = 'block';
-
-            const particleCount = 14;
-            for (let i = 0; i < particleCount; i++) {
-                const span = document.createElement('span');
-                const leftPct = Math.round((4 + (i * 92) / (particleCount - 1) + ((i % 3) - 1) * 1.8) * 10) / 10;
-                if (fxType === 'snow') {
+                const particleCount = 14;
+                for (let i = 0; i < particleCount; i++) {
+                    const span = document.createElement('span');
+                    const leftPct = Math.round((4 + (i * 92) / (particleCount - 1) + ((i % 3) - 1) * 1.8) * 10) / 10;
                     span.className = 'header-snow-particle';
                     span.textContent = (i % 2 === 0) ? '❄' : '•';
                     const sizeRem = (i % 2 === 0) ? (0.72 + (i % 4) * 0.10) : (0.62 + (i % 3) * 0.14);
@@ -24700,18 +25158,31 @@
                     span.style.fontSize = `${sizeRem.toFixed(2)}rem`;
                     span.style.animationDuration = `${durationSec}s`;
                     span.style.animationDelay = `${delaySec}s`;
-                } else {
-                    span.className = 'header-sparkle-particle';
-                    span.textContent = (i % 2 === 0) ? '✨' : '✦';
-                    const sizeRem = (i % 2 === 0) ? (0.68 + (i % 3) * 0.11) : (0.58 + (i % 4) * 0.10);
-                    const durationSec = (4.6 + (i % 5) * 0.95).toFixed(1);
-                    const delaySec = (-((i * 0.85) % 6.8)).toFixed(2);
-                    span.style.left = `${Math.max(2, Math.min(97, leftPct))}%`;
-                    span.style.fontSize = `${sizeRem.toFixed(2)}rem`;
-                    span.style.animationDuration = `${durationSec}s`;
-                    span.style.animationDelay = `${delaySec}s`;
+                    fxLayer.appendChild(span);
                 }
-                fxLayer.appendChild(span);
+
+                const stage = document.createElement('div');
+                stage.className = 'header-snowmen-stage';
+                stage.innerHTML = `
+                    <div class="header-snowman is-left">${buildHeaderSnowmanSvg()}</div>
+                    <div class="header-snowman is-right">${buildHeaderSnowmanSvg()}</div>
+                    <div class="header-snowball"></div>
+                    <div class="header-snow-splash is-right"><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="header-snow-splash is-left"><span></span><span></span><span></span><span></span><span></span></div>
+                `;
+                fxLayer.appendChild(stage);
+                return;
+            }
+
+            if (fxType === 'sparkle') {
+                if (fxLayer.dataset.fxType === 'sparkle' && _headerFireworksRafId !== null && document.getElementById('header-fireworks-canvas')) {
+                    fxLayer.style.display = 'block';
+                    return;
+                }
+                fxLayer.innerHTML = '';
+                fxLayer.dataset.fxType = 'sparkle';
+                fxLayer.style.display = 'block';
+                startHeaderFireworks(fxLayer, headerEl);
             }
         }
 
@@ -24731,7 +25202,7 @@
             if (headerEl && headerEl.style) {
                 headerEl.style.setProperty('background-image', headerBgImage, 'important');
                 headerEl.style.setProperty('background-size', 'cover', 'important');
-                headerEl.style.setProperty('background-position', 'center 28%', 'important');
+                headerEl.style.setProperty('background-position', 'center 74%', 'important');
                 headerEl.style.setProperty('background-repeat', 'no-repeat', 'important');
             }
             try { renderHeaderSeasonalEffect(theme.id); } catch (e) {}
