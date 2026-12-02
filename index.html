@@ -393,8 +393,8 @@
         }
 
         .app-header {
-            position: relative;
-            overflow: hidden;
+            position: relative !important;
+            overflow: hidden !important;
             background-color: #0f172a;
             background-image:
                 url('./winter-header.jpg'),
@@ -418,16 +418,22 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            position: relative;
-            z-index: 3;
+            position: relative !important;
+            z-index: 3 !important;
+            background: transparent !important;
         }
         .app-header-crest-wrap {
-            position: relative;
+            position: relative !important;
+            z-index: 3 !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             margin-left: 2px;
+        }
+        #header-help-btn {
+            position: relative !important;
+            z-index: 3 !important;
         }
         .app-header-crest {
             position: relative;
@@ -734,8 +740,9 @@
             display: block;
         }
         .app-header-title-wrap {
-            position: relative;
-            z-index: 3;
+            position: relative !important;
+            z-index: 3 !important;
+            background: transparent !important;
             text-align: center;
             margin-top: 8px;
             user-select: none;
@@ -765,29 +772,42 @@
             display: none !important;
         }
         #app-header-seasonal-fx {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 2;
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: hidden !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
             display: none;
             --sb-start: 54px;
             --sb-end: calc(100% - 63px);
         }
+        #app-header-seasonal-fx.is-active {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            display: block !important;
+        }
         #header-fireworks-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-            display: block;
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            display: block !important;
         }
         .header-snow-particle {
             position: absolute;
             top: -18px;
+            z-index: 2;
             color: #ffffff;
-            opacity: 0.52;
+            opacity: 0.88;
+            text-shadow: 0 1px 4px rgba(15, 23, 42, 0.55);
             user-select: none;
             -webkit-user-select: none;
             pointer-events: none;
@@ -798,11 +818,14 @@
             will-change: transform, opacity;
         }
         .header-snowmen-stage {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2;
-            overflow: hidden;
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+            display: block !important;
+            overflow: hidden !important;
         }
         .header-snowman {
             position: absolute;
@@ -1024,13 +1047,13 @@
                 opacity: 0;
             }
             12% {
-                opacity: 0.52;
+                opacity: 0.9;
             }
             86% {
-                opacity: 0.46;
+                opacity: 0.82;
             }
             100% {
-                transform: translate3d(14px, 165px, 0) rotate(180deg);
+                transform: translate3d(14px, 195px, 0) rotate(180deg);
                 opacity: 0;
             }
         }
@@ -9232,7 +9255,6 @@
 
                     <div id="tally-order-list-card">
                         <div id="tally-category-filter-chips" class="tally-category-filter-chips" role="tablist" aria-label="Kategorie-Filter">
-                            <button type="button" class="tally-cat-chip is-active" data-category="ALL" role="tab" aria-selected="true" onclick="selectTallyCategoryFilter('ALL')">📋 Alle anzeigen</button>
                             <button type="button" class="tally-cat-chip" data-category="Speisen" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🌭 Speisen</button>
                             <button type="button" class="tally-cat-chip" data-category="Getränke &amp; Bier" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🍺 Getränke &amp; Bier</button>
                             <button type="button" class="tally-cat-chip" data-category="Heißgetränke &amp; Sonstiges" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">☕ Heißgetränke &amp; Sonstiges</button>
@@ -12820,8 +12842,12 @@
 
         const BAR_THEME_STORAGE_KEY = 'kb_sv_bar_theme';
         const BAR_THEME_VALID_KEYS = ['light', 'night', 'forest', 'slate'];
+        let _jhvDemoBarTheme = 'light';
 
         function resolveSavedBarTheme() {
+            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
+                return BAR_THEME_VALID_KEYS.includes(_jhvDemoBarTheme) ? _jhvDemoBarTheme : 'light';
+            }
             try {
                 const stored = String(localStorage.getItem(BAR_THEME_STORAGE_KEY) || '').trim().toLowerCase();
                 if (BAR_THEME_VALID_KEYS.includes(stored)) {
@@ -12860,7 +12886,11 @@
                 });
             } catch (e) {}
             if (persist) {
-                try { localStorage.setItem(BAR_THEME_STORAGE_KEY, resolved); } catch (e) {}
+                if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
+                    _jhvDemoBarTheme = resolved;
+                } else {
+                    try { localStorage.setItem(BAR_THEME_STORAGE_KEY, resolved); } catch (e) {}
+                }
             }
             return resolved;
         }
@@ -20319,8 +20349,7 @@
                 activeTallyCategoryFilter = 'ALL';
             }
             const isKioskPos = (typeof isSchankKioskMode === 'function' && isSchankKioskMode());
-            const allChipLabel = isKioskPos ? 'Alles' : '📋 Alle anzeigen';
-            let chipsHtml = `<button type="button" class="tally-cat-chip${activeTallyCategoryFilter === 'ALL' ? ' is-active' : ''}" data-category="ALL" role="tab" aria-selected="${activeTallyCategoryFilter === 'ALL' ? 'true' : 'false'}" onclick="selectTallyCategoryFilter('ALL')">${allChipLabel}</button>`;
+            let chipsHtml = '';
             availableCats.forEach(({ cat, items }) => {
                 const isSelected = activeTallyCategoryFilter === cat;
                 const safeCat = escapeHtml(cat);
@@ -20363,7 +20392,8 @@
         }
 
         function selectTallyCategoryFilter(categoryName) {
-            activeTallyCategoryFilter = String(categoryName || 'ALL') || 'ALL';
+            const requested = String(categoryName || 'ALL') || 'ALL';
+            activeTallyCategoryFilter = (requested !== 'ALL' && activeTallyCategoryFilter === requested) ? 'ALL' : requested;
             const chipsEl = document.getElementById('tally-category-filter-chips');
             if (chipsEl) {
                 chipsEl.querySelectorAll('.tally-cat-chip').forEach(btn => {
@@ -21277,6 +21307,9 @@
         }
 
         function getBarServiceMemberName() {
+            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
+                return 'Max Mustermann';
+            }
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
                 return SCHANK_KIOSK_MEMBER_NAME;
@@ -22542,19 +22575,26 @@
                 const amountText = total.toFixed(2).replace('.', ',');
                 showSchankbuchFeedback(`Firmen- / Feier-Rechnung (€ ${amountText}) gespeichert!`);
 
+                const inDemoInvoiceMode = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
                 const downloadPdf = await showClubConfirm({
                     icon: '🧾',
                     tone: 'invoice',
                     title: `Rechnung ${invoiceObj.invoiceNum} gespeichert!`,
                     htmlMessage: `Empfänger: <strong style="color: #0f172a;">${escapeHtml(clientName)}</strong><br>`
                         + `<span style="display: inline-block; margin: 10px 0 6px 0; padding: 6px 18px; border-radius: 14px; background: #dbeafe; border: 2px solid #93c5fd; font-size: 1.52rem; font-weight: 900; color: #1d4ed8;">€ ${amountText}</span><br>`
-                        + `Möchtest du das Rechnungs-PDF jetzt direkt herunterladen?`,
-                    okText: '📄 Ja, PDF laden',
+                        + (inDemoInvoiceMode
+                            ? `Möchtest du die Rechnungs-PDF-Vorschau (ohne Unterschrift auf dem PDF) jetzt öffnen?`
+                            : `Möchtest du das Rechnungs-PDF jetzt direkt herunterladen?`),
+                    okText: inDemoInvoiceMode ? '📄 Vorschau öffnen' : '📄 Ja, PDF laden',
                     cancelText: '✕ Schließen',
                     isDanger: false
                 });
                 if (downloadPdf) {
-                    generateInvoicePDF(docRef.id);
+                    if (inDemoInvoiceMode) {
+                        viewInvoiceModal(docRef.id);
+                    } else {
+                        generateInvoicePDF(docRef.id);
+                    }
                 }
             } catch (err) {
                 await showClubAlert({
@@ -22698,7 +22738,8 @@
         }
 
         function openViewCashSaleModal(saleId) {
-            if (!getAdminAuthUser()) return;
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
             const lookupId = String(saleId || '').trim();
             if (!lookupId) return;
             const sale = (window.cashSalesById && window.cashSalesById[lookupId])
@@ -23125,7 +23166,8 @@
         }
 
         function openInvoiceSignaturePreview(docId) {
-            if (!getAdminAuthUser()) return;
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
             const inv = window.invoicesMap && window.invoicesMap[docId];
             if (!inv || typeof inv.signatureData !== 'string' || !inv.signatureData.startsWith('data:image/')) {
                 alert('Für diese Rechnung liegt keine digitale Unterschrift vor.');
@@ -23169,7 +23211,8 @@
         window.closeInvoiceSignaturePreview = closeInvoiceSignaturePreview;
 
         function viewInvoiceModal(docId) {
-            if (!getAdminAuthUser()) return;
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
             const inv = window.invoicesMap[docId];
             if (!inv) return;
             let itemsHtml = "";
@@ -23233,7 +23276,8 @@
         }
 
         async function generateInvoicePDF(docId) {
-            if (!getAdminAuthUser()) return;
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
             const invoiceData = window.invoicesMap[docId];
             if (!invoiceData) return;
             const sealBase64 = await loadSealImageBase64();
@@ -24372,6 +24416,11 @@
             document.documentElement.classList.remove('kbsv-pre-locked');
             document.body.classList.remove('app-locked');
             document.body.classList.remove('admin-direct-login');
+            try {
+                if (typeof refreshActiveClubHeaderTheme === 'function') {
+                    refreshActiveClubHeaderTheme();
+                }
+            } catch (e) {}
             const lockScreen = document.getElementById('club-lock-screen');
             if (lockScreen) {
                 lockScreen.style.display = 'none';
@@ -24825,13 +24874,60 @@
             }
         };
 
+        const CLUB_THEME_CACHE_KEY = 'kb_sv_club_theme_cache_v1';
         let clubThemeUnsubscribe = null;
         let currentSavedClubThemeId = 'schuetzen_gruen';
+        let currentEffectiveClubThemeId = 'schuetzen_gruen';
         let selectedAdminThemeId = 'schuetzen_gruen';
         let autoSeasonalThemeEnabled = false;
         let manualThemeOverrideDate = '';
 
         const CLUB_HEADER_MOUNTAIN_BG_URL = 'https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg';
+
+        function saveClubThemeCache(themeId, autoSeasonal, overrideDate) {
+            try {
+                localStorage.setItem(CLUB_THEME_CACHE_KEY, JSON.stringify({
+                    themeId: (themeId && CLUB_APP_THEMES[themeId]) ? themeId : 'schuetzen_gruen',
+                    autoSeasonalTheme: Boolean(autoSeasonal),
+                    manualOverrideDate: String(overrideDate || '').trim()
+                }));
+            } catch (e) {}
+        }
+
+        function initClubThemeFromCache() {
+            try {
+                const raw = localStorage.getItem(CLUB_THEME_CACHE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        const cachedId = String(parsed.themeId || parsed.activeTheme || '').trim();
+                        if (cachedId && CLUB_APP_THEMES[cachedId]) {
+                            currentSavedClubThemeId = cachedId;
+                            selectedAdminThemeId = cachedId;
+                        }
+                        autoSeasonalThemeEnabled = Boolean(parsed.autoSeasonalTheme === true);
+                        manualThemeOverrideDate = String(parsed.manualOverrideDate || '').trim();
+                    }
+                }
+            } catch (e) {}
+            const effectiveThemeId = resolveEffectiveClubThemeId(
+                currentSavedClubThemeId,
+                autoSeasonalThemeEnabled,
+                manualThemeOverrideDate
+            );
+            applyClubAppTheme(effectiveThemeId);
+            return effectiveThemeId;
+        }
+
+        function refreshActiveClubHeaderTheme() {
+            const targetId = (currentEffectiveClubThemeId && CLUB_APP_THEMES[currentEffectiveClubThemeId])
+                ? currentEffectiveClubThemeId
+                : resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+            applyClubAppTheme(targetId);
+            requestAnimationFrame(() => {
+                try { renderHeaderSeasonalEffect(targetId); } catch (e) {}
+            });
+        }
 
         function getLocalDateIsoKey(dateObj) {
             const d = dateObj instanceof Date ? dateObj : new Date();
@@ -24887,6 +24983,8 @@
 
         let _headerFireworksRafId = null;
         let _headerFireworksResizeHandler = null;
+        let _headerFireworksResizeObserver = null;
+        let _headerFireworksSyncSize = null;
 
         function stopHeaderFireworks() {
             if (_headerFireworksRafId !== null) {
@@ -24897,6 +24995,11 @@
                 try { window.removeEventListener('resize', _headerFireworksResizeHandler); } catch (e) {}
                 _headerFireworksResizeHandler = null;
             }
+            if (_headerFireworksResizeObserver) {
+                try { _headerFireworksResizeObserver.disconnect(); } catch (e) {}
+                _headerFireworksResizeObserver = null;
+            }
+            _headerFireworksSyncSize = null;
             const existingCanvas = document.getElementById('header-fireworks-canvas');
             if (existingCanvas && existingCanvas.parentNode) {
                 existingCanvas.parentNode.removeChild(existingCanvas);
@@ -24950,26 +25053,43 @@
 
             const FIREWORK_COLORS = ['#fde047', '#f87171', '#38bdf8', '#ffffff', '#4ade80'];
             let width = 320;
-            let height = 110;
+            let height = 156;
             let dpr = 1;
 
             const syncSize = () => {
                 const rect = headerEl.getBoundingClientRect();
-                width = Math.max(180, Math.round(rect.width || headerEl.clientWidth || 320));
-                height = Math.max(84, Math.round(rect.height || headerEl.clientHeight || 110));
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const measuredW = Math.round(rect.width || headerEl.clientWidth || 0);
+                const measuredH = Math.round(rect.height || headerEl.clientHeight || 0);
+                const nextW = Math.max(180, measuredW || 320);
+                const nextH = Math.max(110, measuredH || 156);
+                const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+                if (canvas.width === Math.round(nextW * nextDpr) && canvas.height === Math.round(nextH * nextDpr) && width === nextW && height === nextH && dpr === nextDpr) {
+                    return;
+                }
+                width = nextW;
+                height = nextH;
+                dpr = nextDpr;
                 canvas.width = Math.round(width * dpr);
                 canvas.height = Math.round(height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             };
             syncSize();
+            _headerFireworksSyncSize = syncSize;
             _headerFireworksResizeHandler = syncSize;
             window.addEventListener('resize', _headerFireworksResizeHandler);
+            try {
+                if (typeof ResizeObserver === 'function') {
+                    _headerFireworksResizeObserver = new ResizeObserver(() => {
+                        syncSize();
+                    });
+                    _headerFireworksResizeObserver.observe(headerEl);
+                }
+            } catch (e) {}
 
             const rockets = [];
             const sparks = [];
             let lastTime = performance.now();
-            let nextLaunchInMs = 260;
+            let nextLaunchInMs = 0;
 
             const launchRocket = () => {
                 const startX = width * (0.14 + Math.random() * 0.72);
@@ -25020,9 +25140,13 @@
                 lastTime = now;
                 const dt = Math.min(Math.max(rawDt, 0.008), 0.05);
 
-                if (document.hidden) {
+                if (document.hidden || headerEl.clientWidth === 0 || headerEl.clientHeight === 0) {
                     _headerFireworksRafId = requestAnimationFrame(tick);
                     return;
+                }
+
+                if (Math.abs(headerEl.clientWidth - width) > 2 || Math.abs(headerEl.clientHeight - height) > 2) {
+                    syncSize();
                 }
 
                 nextLaunchInMs -= dt * 1000;
@@ -25117,8 +25241,9 @@
             if (!fxType) {
                 stopHeaderFireworks();
                 if (fxLayer) {
+                    fxLayer.classList.remove('is-active');
                     fxLayer.innerHTML = '';
-                    fxLayer.style.display = 'none';
+                    fxLayer.style.setProperty('display', 'none', 'important');
                     fxLayer.dataset.fxType = '';
                 }
                 return;
@@ -25128,6 +25253,8 @@
                 fxLayer = document.createElement('div');
                 fxLayer.id = 'app-header-seasonal-fx';
                 fxLayer.setAttribute('aria-hidden', 'true');
+            }
+            if (fxLayer.parentNode !== headerEl) {
                 if (headerEl.firstChild) {
                     headerEl.insertBefore(fxLayer, headerEl.firstChild);
                 } else {
@@ -25137,13 +25264,13 @@
 
             if (fxType === 'snow') {
                 stopHeaderFireworks();
+                fxLayer.classList.add('is-active');
+                fxLayer.style.setProperty('display', 'block', 'important');
                 if (fxLayer.dataset.fxType === 'snow' && fxLayer.querySelector('.header-snowmen-stage')) {
-                    fxLayer.style.display = 'block';
                     return;
                 }
                 fxLayer.innerHTML = '';
                 fxLayer.dataset.fxType = 'snow';
-                fxLayer.style.display = 'block';
 
                 const particleCount = 14;
                 for (let i = 0; i < particleCount; i++) {
@@ -25175,13 +25302,16 @@
             }
 
             if (fxType === 'sparkle') {
+                fxLayer.classList.add('is-active');
+                fxLayer.style.setProperty('display', 'block', 'important');
                 if (fxLayer.dataset.fxType === 'sparkle' && _headerFireworksRafId !== null && document.getElementById('header-fireworks-canvas')) {
-                    fxLayer.style.display = 'block';
+                    if (typeof _headerFireworksSyncSize === 'function') {
+                        try { _headerFireworksSyncSize(); } catch (e) {}
+                    }
                     return;
                 }
                 fxLayer.innerHTML = '';
                 fxLayer.dataset.fxType = 'sparkle';
-                fxLayer.style.display = 'block';
                 startHeaderFireworks(fxLayer, headerEl);
             }
         }
@@ -25189,6 +25319,7 @@
         function applyClubAppTheme(themeId) {
             const theme = CLUB_APP_THEMES[themeId] || CLUB_APP_THEMES.schuetzen_gruen;
             if (!theme) return;
+            currentEffectiveClubThemeId = theme.id;
             const headerBgImage = buildClubHeaderBackgroundImage(theme);
             const root = document.documentElement;
             if (root) {
@@ -25206,6 +25337,13 @@
                 headerEl.style.setProperty('background-repeat', 'no-repeat', 'important');
             }
             try { renderHeaderSeasonalEffect(theme.id); } catch (e) {}
+            requestAnimationFrame(() => {
+                try {
+                    if (currentEffectiveClubThemeId === theme.id) {
+                        renderHeaderSeasonalEffect(theme.id);
+                    }
+                } catch (e) {}
+            });
         }
 
         window.applyAppTheme = applyClubAppTheme;
@@ -25257,6 +25395,9 @@
             autoSeasonalThemeEnabled = nextVal;
             const nextOverride = nextVal ? '' : manualThemeOverrideDate;
             manualThemeOverrideDate = nextOverride;
+            const immediateEffectiveId = resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+            applyClubAppTheme(immediateEffectiveId);
+            saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
             const feedbackEl = document.getElementById('admin-theme-feedback');
             try {
                 await db.collection('settings').doc('theme').set({
@@ -25267,6 +25408,7 @@
                 }, { merge: true });
                 const effectiveId = resolveEffectiveClubThemeId(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
                 applyClubAppTheme(effectiveId);
+                saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
                 try { logAdminAudit('Saison-Automatik geändert', nextVal ? 'Weihnachten & Silvester automatisch aktiviert' : 'Saison-Automatik deaktiviert'); } catch (e) {}
                 if (feedbackEl) {
                     feedbackEl.style.color = '#15803d';
@@ -25309,6 +25451,7 @@
                 currentSavedClubThemeId = theme.id;
                 selectedAdminThemeId = theme.id;
                 manualThemeOverrideDate = nextManualOverride;
+                saveClubThemeCache(theme.id, autoSeasonalThemeEnabled, nextManualOverride);
                 applyClubAppTheme(theme.id);
                 renderAdminThemeTiles();
                 try { logAdminAudit('App-Farbdesign geändert', `Farbwelt: ${theme.name} (${theme.id})`); } catch (e) {}
@@ -25334,22 +25477,23 @@
                 clubThemeUnsubscribe = db.collection('settings').doc('theme').onSnapshot((doc) => {
                     if (doc && doc.exists && doc.data()) {
                         const d = doc.data();
-                        const remoteThemeId = String(d.themeId || '').trim();
+                        const remoteThemeId = String(d.themeId || d.activeTheme || '').trim();
                         if (remoteThemeId && CLUB_APP_THEMES[remoteThemeId]) {
                             currentSavedClubThemeId = remoteThemeId;
                             selectedAdminThemeId = remoteThemeId;
                         }
                         autoSeasonalThemeEnabled = Boolean(d.autoSeasonalTheme === true);
                         manualThemeOverrideDate = String(d.manualOverrideDate || '').trim();
-                        const effectiveThemeId = resolveEffectiveClubThemeId(
-                            currentSavedClubThemeId,
-                            autoSeasonalThemeEnabled,
-                            manualThemeOverrideDate
-                        );
-                        applyClubAppTheme(effectiveThemeId);
-                        if (isChairmanSimonLoggedIn()) {
-                            renderAdminThemeTiles();
-                        }
+                        saveClubThemeCache(currentSavedClubThemeId, autoSeasonalThemeEnabled, manualThemeOverrideDate);
+                    }
+                    const effectiveThemeId = resolveEffectiveClubThemeId(
+                        currentSavedClubThemeId,
+                        autoSeasonalThemeEnabled,
+                        manualThemeOverrideDate
+                    );
+                    applyClubAppTheme(effectiveThemeId);
+                    if (isChairmanSimonLoggedIn()) {
+                        renderAdminThemeTiles();
                     }
                 }, () => {});
             } catch (e) {}
@@ -33719,6 +33863,11 @@
             } catch (e) {}
         }
 
+        let demoCashSales = [];
+        let demoInvoices = [];
+        window.demoCashSales = demoCashSales;
+        window.demoInvoices = demoInvoices;
+
         function createJhvDemoFirestore() {
             const makeTs = (ms) => ({
                 toMillis: () => ms,
@@ -33733,6 +33882,18 @@
                 return `${dd}.${mm}.${d.getFullYear()}`;
             };
             const nowMs = Date.now();
+            const shiftStartMs = (typeof getShiftSummaryWindowStart === 'function')
+                ? getShiftSummaryWindowStart(new Date(nowMs)).getTime()
+                : (nowMs - 3600000);
+            const demoCash1Ms = Math.max(shiftStartMs + 60000, nowMs - 2700000);
+            const demoCash2Ms = Math.max(shiftStartMs + 120000, nowMs - 900000);
+            const formatDemoDate = (ms) => new Date(ms).toLocaleDateString('de-AT');
+            const formatDemoTime = (ms) => new Date(ms).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+            const demoCash1Date = formatDemoDate(demoCash1Ms);
+            const demoCash1Time = formatDemoTime(demoCash1Ms);
+            const demoCash2Date = formatDemoDate(demoCash2Ms);
+            const demoCash2Time = formatDemoTime(demoCash2Ms);
+            const todayDeStr = formatDemoDate(nowMs);
             const demoMembers = [
                 'Max Mustermann',
                 'Lukas Muster',
@@ -33760,10 +33921,10 @@
                             : []
                     },
                     inventory: {
-                        bier: 48,
-                        radler: 24,
-                        limo: 30,
-                        mineral: 24,
+                        bier: 12,
+                        radler: 4,
+                        limo: 6,
+                        mineral: 8,
                         wein4: 18,
                         schnaps: 20,
                         hauswuerste: 16,
@@ -33875,19 +34036,19 @@
                 },
                 open_tabs: {
                     'demo-tab-1': {
-                        name: 'Stammtisch (Demo)',
+                        name: 'Stammtisch',
                         openedBy: 'Max Mustermann',
-                        counts: { bier: 2, radler: 1, hauswuerste: 1 },
-                        total: 18.00,
+                        counts: { bier: 4, radler: 2, hauswuerste: 2, schnaps: 2 },
+                        total: 43.00,
                         isDefaultBar: false,
                         createdAt: makeTs(nowMs - 1800000),
                         updatedAt: makeTs(nowMs - 600000)
                     },
                     'demo-tab-2': {
-                        name: 'Tisch 3 – Kameraden (Demo)',
+                        name: 'Tisch 2',
                         openedBy: 'Lukas Muster',
-                        counts: { limo: 2, weingespr: 2, wienerle: 1 },
-                        total: 20.00,
+                        counts: { bier: 2, limo: 2, weingespr: 2, wienerle: 1 },
+                        total: 27.00,
                         isDefaultBar: false,
                         createdAt: makeTs(nowMs - 1200000),
                         updatedAt: makeTs(nowMs - 300000)
@@ -33910,7 +34071,7 @@
                         ],
                         occasion: 'Salut-Ausrückung (JHV-Muster)',
                         location: 'Gaschurn',
-                        issueTime: `${new Date().toLocaleDateString('de-AT')} 18:30`,
+                        issueTime: `${todayDeStr} 18:30`,
                         returnTime: null,
                         status: 'Entnommen',
                         pdfData: '',
@@ -33949,19 +34110,83 @@
                 club_status: {},
                 cash_sales: {
                     'demo-cash-1': {
-                        date: new Date().toLocaleDateString('de-AT'),
-                        time: '18:10',
-                        dateTime: `${new Date().toLocaleDateString('de-AT')} 18:10`,
-                        tabName: 'Schützenstube (Demo)',
+                        date: demoCash1Date,
+                        time: demoCash1Time,
+                        dateTime: `${demoCash1Date} ${demoCash1Time}`,
+                        tabName: 'Schützenstube (Muster)',
+                        bookedBy: 'Max Mustermann',
                         openedBy: 'Max Mustermann',
                         cashier: 'Max Mustermann',
-                        items: [{ label: 'Bier 0,33 lt.', count: 3, price: 3.50, total: 10.50 }],
-                        total: 10.50,
+                        items: [
+                            { key: 'bier', name: 'Bier 0,33 lt.', count: 4, price: 14.00 },
+                            { key: 'hauswuerste', name: 'Paar Hauswürste', count: 2, price: 15.00 },
+                            { key: 'schnaps', name: 'Schnaps 2 cl.', count: 2, price: 7.00 }
+                        ],
+                        total: 36.00,
+                        tip: 2.00,
                         type: 'bar',
-                        createdAt: makeTs(nowMs - 3600000)
+                        createdAt: makeTs(demoCash1Ms)
+                    },
+                    'demo-cash-2': {
+                        date: demoCash2Date,
+                        time: demoCash2Time,
+                        dateTime: `${demoCash2Date} ${demoCash2Time}`,
+                        tabName: 'Direktverkauf (Schank)',
+                        bookedBy: 'Lukas Muster',
+                        openedBy: 'Lukas Muster',
+                        cashier: 'Lukas Muster',
+                        items: [
+                            { key: 'radler', name: 'Radler 0,33 lt.', count: 2, price: 7.00 },
+                            { key: 'limo', name: 'Limo 0,3 lt.', count: 2, price: 6.00 },
+                            { key: 'kaffee', name: 'Kaffee', count: 2, price: 6.00 },
+                            { key: 'luftgewehr', name: 'Luftgewehrschießen', count: 1, price: 8.00 }
+                        ],
+                        total: 27.00,
+                        tip: 1.50,
+                        type: 'bar',
+                        createdAt: makeTs(demoCash2Ms)
                     }
                 },
-                tally_billings: {},
+                tally_billings: {
+                    'demo-inv-1': {
+                        invoiceNum: 'RE-2026-DEMO-01',
+                        date: todayDeStr,
+                        recipientName: 'Musterfirma Montafon GmbH',
+                        recipientAttn: 'z.H. Geschäftsleitung',
+                        recipientAddress: 'Dorfstraße 12',
+                        recipientZipCity: '6793 Gaschurn',
+                        bookedBy: 'Max Mustermann',
+                        openedBy: 'Max Mustermann',
+                        cashier: 'Max Mustermann',
+                        items: [
+                            { key: 'luftgewehr', name: 'Luftgewehrschießen', count: 10, price: 80.00 },
+                            { key: 'bier', name: 'Bier 0,33 lt.', count: 12, price: 42.00 },
+                            { key: 'hauswuerste', name: 'Paar Hauswürste', count: 8, price: 60.00 }
+                        ],
+                        total: 182.00,
+                        type: 'rechnung',
+                        createdAt: makeTs(nowMs - 5400000)
+                    },
+                    'demo-inv-2': {
+                        invoiceNum: 'RE-2026-DEMO-02',
+                        date: todayDeStr,
+                        recipientName: 'Beispiel-Verein Gaschurn',
+                        recipientAttn: 'Obmann Muster',
+                        recipientAddress: 'Schulweg 4',
+                        recipientZipCity: '6794 Partenen',
+                        bookedBy: 'Lukas Muster',
+                        openedBy: 'Lukas Muster',
+                        cashier: 'Lukas Muster',
+                        items: [
+                            { key: 'weingespr', name: 'Wein gespritzt', count: 10, price: 35.00 },
+                            { key: 'limo', name: 'Limo 0,3 lt.', count: 8, price: 24.00 },
+                            { key: 'wienerle', name: 'Paar Wienerle', count: 6, price: 42.00 }
+                        ],
+                        total: 101.00,
+                        type: 'rechnung',
+                        createdAt: makeTs(nowMs - 3000000)
+                    }
+                },
                 audit_logs: {}
             };
 
@@ -34015,7 +34240,7 @@
                 return null;
             };
 
-            const applyFieldValue = (targetObj, keyPath, rawVal) => {
+            const applyFieldValue = (targetObj, keyPath, rawVal, mergeNested = false) => {
                 const parts = String(keyPath).split('.');
                 let cur = targetObj;
                 for (let i = 0; i < parts.length - 1; i++) {
@@ -34049,9 +34274,11 @@
                     return;
                 }
                 if (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal) && typeof rawVal.toMillis !== 'function') {
-                    const cleaned = {};
+                    const cleaned = (mergeNested && cur[leaf] && typeof cur[leaf] === 'object' && !Array.isArray(cur[leaf]))
+                        ? cloneVal(cur[leaf])
+                        : {};
                     for (const k of Object.keys(rawVal)) {
-                        applyFieldValue(cleaned, k, rawVal[k]);
+                        applyFieldValue(cleaned, k, rawVal[k], mergeNested);
                     }
                     cur[leaf] = cleaned;
                     return;
@@ -34064,7 +34291,85 @@
                 return store[colName];
             };
 
+            const getValForSort = (v) => {
+                if (v && typeof v.toMillis === 'function') return v.toMillis();
+                if (typeof v === 'number') return v;
+                if (typeof v === 'string') return v;
+                return 0;
+            };
+
+            const syncDemoMemoryCollections = (changedCol = '') => {
+                try {
+                    const cashCol = ensureCol('cash_sales');
+                    const rawCashEntries = Object.keys(cashCol).map(id => ({
+                        id,
+                        ...cloneVal(cashCol[id])
+                    })).sort((a, b) => getValForSort(b.createdAt) - getValForSort(a.createdAt));
+
+                    demoCashSales = rawCashEntries;
+                    window.demoCashSales = demoCashSales;
+
+                    const normalizedSalesList = [];
+                    const normalizedSalesById = {};
+                    rawCashEntries.forEach(sale => {
+                        const totalNum = Math.round((Number(sale.total) || 0) * 100) / 100;
+                        const tipNum = Math.max(0, Math.round((Number(sale.tip) || 0) * 100) / 100);
+                        const itemsArr = Array.isArray(sale.items) ? sale.items : [];
+                        const itemsSummary = itemsArr.map(it => `${it.count || 0}x ${it.name || it.label || it.key || ''}`).join(', ');
+                        const dateDisplay = sale.dateTime || (sale.date && sale.time ? `${sale.date} ${sale.time}` : (sale.date || ''));
+                        const tabBaseName = sale.tabName || DEFAULT_BAR_TAB_NAME;
+                        const bookedByStr = String(sale.bookedBy || sale.cashier || sale.openedBy || '').trim();
+                        const openedByStr = String(sale.openedBy || '').trim();
+                        const cashierStr = String(sale.cashier || bookedByStr || '').trim();
+                        const bookedByDetailText = bookedByStr
+                            ? (openedByStr && openedByStr !== bookedByStr ? `${bookedByStr} (Deckel: ${openedByStr})` : bookedByStr)
+                            : '';
+                        const entryObj = {
+                            id: sale.id,
+                            dateDisplay,
+                            tabName: tabBaseName,
+                            bookedBy: bookedByStr,
+                            bookedByDetailText,
+                            openedBy: openedByStr,
+                            cashier: cashierStr,
+                            items: itemsArr,
+                            itemsSummary,
+                            fallbackText: String(sale.itemsText || sale.text || sale.description || sale.note || '').trim(),
+                            totalNum,
+                            tipNum
+                        };
+                        normalizedSalesList.push(entryObj);
+                        normalizedSalesById[sale.id] = entryObj;
+                    });
+                    window.cashSalesList = normalizedSalesList;
+                    window.cashSalesById = normalizedSalesById;
+
+                    const invCol = ensureCol('tally_billings');
+                    const rawInvEntries = Object.keys(invCol).map(id => ({
+                        id,
+                        ...cloneVal(invCol[id])
+                    })).sort((a, b) => getValForSort(b.createdAt) - getValForSort(a.createdAt));
+
+                    demoInvoices = rawInvEntries;
+                    window.demoInvoices = demoInvoices;
+                    if (!window.invoicesMap) window.invoicesMap = {};
+                    rawInvEntries.forEach(inv => {
+                        window.invoicesMap[inv.id] = inv;
+                    });
+
+                    if (changedCol === 'cash_sales' || changedCol === 'tally_billings' || changedCol === 'settings') {
+                        const demoAdminHost = document.getElementById('jhv-demo-admin-preview');
+                        if (demoAdminHost && demoAdminHost.innerHTML && typeof renderJhvDemoAdminPreview === 'function') {
+                            renderJhvDemoAdminPreview(_activeJhvDemoAdminSubView || 'home');
+                        }
+                    }
+                } catch (e) {}
+            };
+
             const notifyCol = (colName) => {
+                if (colName === 'cash_sales' || colName === 'tally_billings' || colName === 'settings') {
+                    syncDemoMemoryCollections(colName);
+                }
                 const list = listeners[colName];
                 if (!Array.isArray(list)) return;
                 list.slice().forEach(fn => {
@@ -34081,13 +34386,6 @@
                     exists,
                     data: () => (exists ? cloneVal(raw) : undefined)
                 };
-            };
-
-            const getValForSort = (v) => {
-                if (v && typeof v.toMillis === 'function') return v.toMillis();
-                if (typeof v === 'number') return v;
-                if (typeof v === 'string') return v;
-                return 0;
             };
 
             const buildQuery = (colName, filters = [], orders = [], limitNum = null, limitToLastNum = null) => {
@@ -34163,10 +34461,11 @@
                     get: () => Promise.resolve(makeDocSnap(colName, id)),
                     set: (data, opts) => {
                         const col = ensureCol(colName);
-                        const base = (opts && opts.merge && col[id]) ? cloneVal(col[id]) : {};
+                        const isMerge = Boolean(opts && opts.merge);
+                        const base = (isMerge && col[id]) ? cloneVal(col[id]) : {};
                         if (data && typeof data === 'object') {
                             for (const k of Object.keys(data)) {
-                                applyFieldValue(base, k, data[k]);
+                                applyFieldValue(base, k, data[k], isMerge);
                             }
                         }
                         col[id] = base;
@@ -34178,7 +34477,7 @@
                         const base = col[id] ? cloneVal(col[id]) : {};
                         if (data && typeof data === 'object') {
                             for (const k of Object.keys(data)) {
-                                applyFieldValue(base, k, data[k]);
+                                applyFieldValue(base, k, data[k], false);
                             }
                         }
                         col[id] = base;
@@ -34206,6 +34505,8 @@
                     }
                 };
             };
+
+            syncDemoMemoryCollections();
 
             return {
                 enablePersistence: () => Promise.resolve(),
@@ -34244,6 +34545,7 @@
         let demoShowBar = false;
         let demoShowWeapons = false;
         let demoShowAdmin = false;
+        let _activeJhvDemoAdminSubView = 'home';
 
         function syncJhvDemoToggleChipsUI() {
             const chips = [
@@ -34263,6 +34565,11 @@
             if (!(typeof isJhvDemoMode === 'function' && isJhvDemoMode())) return;
             if (roleKey === 'bar') {
                 demoShowBar = !demoShowBar;
+                if (demoShowBar) {
+                    try { initBarTheme(); } catch (e) {}
+                    try { renderPublicBarMenuItems(); } catch (e) {}
+                    try { renderOpenTabsBar(); } catch (e) {}
+                }
             } else if (roleKey === 'weapons') {
                 demoShowWeapons = !demoShowWeapons;
             } else if (roleKey === 'admin') {
@@ -34327,37 +34634,27 @@
             },
             'inventory': {
                 title: '📦 Lagerbestand (Muster-Vorschau)',
-                subtitle: 'Getränke- und Vereinsbestand auf einen Blick im Schützenhaus prüfen.',
-                rows: [
-                    { left: 'Mohren Spezial 0,5L (Muster)', right: '12 Kisten · OK', accent: '#86efac' },
-                    { left: 'Almdudler 0,33L (Muster)', right: '3 Kisten · Nachbestellen', accent: '#fde047' },
-                    { left: 'Mineralwasser (Muster)', right: '8 Kisten · OK', accent: '#86efac' }
-                ]
+                subtitle: 'Live im Arbeitsspeicher – jeder Bar- oder Rechnungsverkauf im Demo-Schankbuch zieht automatisch exakt 1/20 Kiste pro Flasche ab.',
+                rows: []
             },
             'cash': {
-                title: '💶 Bar-Abrechnungen (Muster-Vorschau)',
-                subtitle: 'Rein fiktive Muster-Zahlen – es werden keinerlei echte Kassen- oder Abrechnungsdaten geladen.',
-                rows: [
-                    { left: 'Muster-Abrechnung (Standabend)', right: '€ 125,00 Muster-Abrechnung', accent: '#86efac' },
-                    { left: 'Muster-Abrechnung (Vereinsabend)', right: '€ 84,50 Muster-Abrechnung', accent: '#86efac' },
-                    { left: 'Muster-Gesamtsumme (Demo)', right: '€ 209,50 (fiktiv)', accent: '#fde047' }
-                ]
+                title: '💶 Bar-Abrechnungen (Demo-Arbeitsspeicher)',
+                subtitle: 'Alle im Demo-Schankbuch kassierten Bar-Belege inkl. Trinkgeld erscheinen hier sofort live – zum Prüfen einfach auf „👁️ Ansehen“ tippen.',
+                rows: []
             },
             'invoices': {
-                title: '🧾 Firmen-Rechnungen (Muster-Vorschau)',
-                subtitle: 'Rechnungen für Firmenfeiern oder Vereine als fertiges PDF erstellen.',
-                rows: [
-                    { left: 'Musterfirma Montafon GmbH', right: '€ 180,00 · Entwurf (Demo)', accent: '#fde047' },
-                    { left: 'Beispiel-Verein Gaschurn', right: '€ 95,00 · Bezahlt (Demo)', accent: '#86efac' }
-                ]
+                title: '🧾 Firmen-Rechnungen (Demo-Arbeitsspeicher)',
+                subtitle: 'Alle im Demo-Schankbuch erstellten Firmen-Rechnungen inkl. PDF-Vorschau (ohne Unterschrift auf dem PDF) & interner Unterschrifts-Prüfung.',
+                rows: []
             },
             'prices': {
                 title: '🍺 Schankbuch-Preise (Muster-Vorschau)',
                 subtitle: 'Getränke- und Speisenpreise für das Schankbuch zentral pflegen.',
                 rows: [
-                    { left: 'Mohren Spezial 0,5L (Muster)', right: '€ 3,80', accent: '#f8fafc' },
-                    { left: 'Almdudler / Limo (Muster)', right: '€ 3,20', accent: '#f8fafc' },
-                    { left: 'Paar Wiener mit Brot (Muster)', right: '€ 4,50', accent: '#f8fafc' }
+                    { left: 'Bier 0,33 lt. / Radler 0,33 lt.', right: '€ 3,50', accent: '#f8fafc' },
+                    { left: 'Limo 0,3 lt. / Kaffee', right: '€ 3,00', accent: '#f8fafc' },
+                    { left: 'Paar Hauswürste / Paar Wienerle', right: '€ 7,50 / € 7,00', accent: '#f8fafc' },
+                    { left: 'Luftgewehrschießen', right: '€ 8,00 / P.', accent: '#fde047' }
                 ]
             },
             'keys': {
@@ -34392,6 +34689,177 @@
             if (!(typeof isJhvDemoMode === 'function' && isJhvDemoMode())) return;
             const host = document.getElementById('jhv-demo-admin-preview');
             if (!host) return;
+            _activeJhvDemoAdminSubView = subViewId || 'home';
+
+            const fmtDemoEur = (val) => '€ ' + (Math.round((Number(val) || 0) * 100) / 100).toFixed(2).replace('.', ',');
+            const liveCashList = Array.isArray(window.cashSalesList) ? window.cashSalesList : [];
+            const liveDemoInvoices = Array.isArray(demoInvoices) ? demoInvoices : [];
+
+            if (subViewId === 'cash') {
+                let sumDrinks = 0;
+                let sumTips = 0;
+                liveCashList.forEach(s => {
+                    sumDrinks = Math.round((sumDrinks + (Number(s.totalNum) || 0)) * 100) / 100;
+                    sumTips = Math.round((sumTips + (Number(s.tipNum) || 0)) * 100) / 100;
+                });
+                const sumGrand = Math.round((sumDrinks + sumTips) * 100) / 100;
+
+                const salesRowsHtml = liveCashList.length === 0
+                    ? '<div style="padding: 12px; text-align: center; color: #94a3b8; font-size: 0.84rem;">Noch keine Demo-Bar-Belege vorhanden.</div>'
+                    : liveCashList.map(sale => {
+                        const safeId = escapeHtml(sale.id);
+                        const tipBadge = sale.tipNum > 0
+                            ? `<div style="font-size: 0.72rem; color: #fde047; font-weight: 800; margin-top: 2px;">+ ${fmtDemoEur(sale.tipNum)} Trinkgeld</div>`
+                            : '';
+                        return `
+                            <div class="jhv-demo-admin-row" onclick="openViewCashSaleModal('${safeId}')" style="cursor: pointer; align-items: center; gap: 10px;">
+                                <div style="flex: 1; min-width: 0; text-align: left;">
+                                    <div style="font-size: 0.85rem; font-weight: 800; color: #ffffff;">💵 ${escapeHtml(sale.tabName || 'Schank')}</div>
+                                    <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${escapeHtml(sale.dateDisplay || 'Heute')} · 👤 ${escapeHtml(sale.bookedByDetailText || sale.bookedBy || 'Max Mustermann')}</div>
+                                    ${sale.itemsSummary ? `<div style="font-size: 0.72rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35;">${escapeHtml(sale.itemsSummary)}</div>` : ''}
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0;">
+                                    <div style="text-align: right;">
+                                        <span style="color: #86efac; font-weight: 900; font-size: 0.92rem;">${fmtDemoEur(sale.totalNum)}</span>
+                                        ${tipBadge}
+                                    </div>
+                                    <button type="button" data-doc-id="${safeId}" onclick="event.stopPropagation(); openViewCashSaleModal(this.dataset.docId)" style="background: rgba(56, 189, 248, 0.18); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 9px; padding: 5px 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap;">👁️ Ansehen</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                host.innerHTML = `
+                    <div class="jhv-demo-admin-shell">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <button type="button" onclick="renderJhvDemoAdminPreview('home')" style="background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;">← Zurück zum Demo-Obmann-Menü</button>
+                            <span class="jhv-demo-admin-badge">🎬 LIVE IM ARBEITSSPEICHER</span>
+                        </div>
+                        <h3 style="margin: 0 0 6px 0; font-size: 1.08rem; font-weight: 900; color: #ffffff;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.cash.title}</h3>
+                        <p style="margin: 0 0 12px 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.cash.subtitle}</p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;">
+                            <div style="background: rgba(22, 163, 74, 0.18); border: 1px solid rgba(134, 239, 172, 0.4); border-radius: 12px; padding: 9px 10px; text-align: center;">
+                                <div style="font-size: 0.68rem; color: #bbf7d0; font-weight: 700;">Soll-Kassa</div>
+                                <div style="font-size: 0.96rem; color: #86efac; font-weight: 900; margin-top: 2px;">${fmtDemoEur(sumGrand)}</div>
+                            </div>
+                            <div style="background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(253, 224, 71, 0.35); border-radius: 12px; padding: 9px 10px; text-align: center;">
+                                <div style="font-size: 0.68rem; color: #fef08a; font-weight: 700;">Trinkgeld</div>
+                                <div style="font-size: 0.96rem; color: #fde047; font-weight: 900; margin-top: 2px;">${fmtDemoEur(sumTips)}</div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 9px 10px; text-align: center;">
+                                <div style="font-size: 0.68rem; color: #cbd5e1; font-weight: 700;">Belege</div>
+                                <div style="font-size: 0.96rem; color: #ffffff; font-weight: 900; margin-top: 2px;">${liveCashList.length}</div>
+                            </div>
+                        </div>
+                        <div class="jhv-demo-admin-subcard">
+                            ${salesRowsHtml}
+                        </div>
+                        <div style="margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.32); font-size: 0.76rem; color: #fef08a; font-weight: 700; line-height: 1.4;">
+                            🔒 Datenschutz aktiv: Alle Belege liegen ausschließlich im Arbeitsspeicher (demoCashSales) – keine echte Datenbank wird verändert.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (subViewId === 'invoices') {
+                let invTotalSum = 0;
+                liveDemoInvoices.forEach(inv => {
+                    invTotalSum = Math.round((invTotalSum + (Number(inv.total) || 0)) * 100) / 100;
+                });
+
+                const invRowsHtml = liveDemoInvoices.length === 0
+                    ? '<div style="padding: 12px; text-align: center; color: #94a3b8; font-size: 0.84rem;">Noch keine Demo-Rechnungen vorhanden.</div>'
+                    : liveDemoInvoices.map(inv => {
+                        const safeId = escapeHtml(inv.id);
+                        const itemsSummary = Array.isArray(inv.items)
+                            ? inv.items.map(it => `${it.count || 0}x ${it.name || it.key || ''}`).join(', ')
+                            : '';
+                        const hasSig = typeof inv.signatureData === 'string' && inv.signatureData.startsWith('data:image/');
+                        const sigBtnHtml = hasSig
+                            ? `<button type="button" data-doc-id="${safeId}" onclick="openInvoiceSignaturePreview(this.dataset.docId)" style="background: rgba(234, 179, 8, 0.18); color: #fef08a; border: 1px solid rgba(253, 224, 71, 0.5); border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">✍️ Unterschrift</button>`
+                            : '';
+                        return `
+                            <div class="jhv-demo-admin-row" style="flex-direction: column; align-items: stretch; gap: 6px;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                                    <div style="min-width: 0; text-align: left;">
+                                        <div style="font-size: 0.86rem; font-weight: 800; color: #ffffff;">🧾 ${escapeHtml(inv.recipientName || 'Kunde')}</div>
+                                        <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${escapeHtml(inv.invoiceNum || 'RE-DEMO')} · ${escapeHtml(inv.date || '')}${hasSig ? ' · ✅ Unterschrieben' : ''}</div>
+                                    </div>
+                                    <span style="color: #93c5fd; font-weight: 900; font-size: 0.92rem; white-space: nowrap;">${fmtDemoEur(inv.total)}</span>
+                                </div>
+                                ${itemsSummary ? `<div style="font-size: 0.72rem; color: #cbd5e1; text-align: left; line-height: 1.35;">${escapeHtml(itemsSummary)}</div>` : ''}
+                                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;">
+                                    <button type="button" data-doc-id="${safeId}" onclick="viewInvoiceModal(this.dataset.docId)" style="background: rgba(59, 130, 246, 0.24); color: #dbeafe; border: 1px solid rgba(147, 197, 253, 0.55); border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">📄 Vorschau</button>
+                                    <button type="button" data-doc-id="${safeId}" onclick="generateInvoicePDF(this.dataset.docId)" style="background: rgba(22, 163, 74, 0.24); color: #dcfce7; border: 1px solid rgba(134, 239, 172, 0.5); border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">📥 PDF</button>
+                                    ${sigBtnHtml}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                host.innerHTML = `
+                    <div class="jhv-demo-admin-shell">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <button type="button" onclick="renderJhvDemoAdminPreview('home')" style="background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;">← Zurück zum Demo-Obmann-Menü</button>
+                            <span class="jhv-demo-admin-badge">🎬 LIVE IM ARBEITSSPEICHER</span>
+                        </div>
+                        <h3 style="margin: 0 0 6px 0; font-size: 1.08rem; font-weight: 900; color: #ffffff;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.invoices.title}</h3>
+                        <p style="margin: 0 0 12px 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.invoices.subtitle}</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+                            <div style="background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(147, 197, 253, 0.4); border-radius: 12px; padding: 9px 10px; text-align: center;">
+                                <div style="font-size: 0.68rem; color: #bfdbfe; font-weight: 700;">Rechnungen gesamt</div>
+                                <div style="font-size: 0.96rem; color: #93c5fd; font-weight: 900; margin-top: 2px;">${fmtDemoEur(invTotalSum)}</div>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 9px 10px; text-align: center;">
+                                <div style="font-size: 0.68rem; color: #cbd5e1; font-weight: 700;">Anzahl</div>
+                                <div style="font-size: 0.96rem; color: #ffffff; font-weight: 900; margin-top: 2px;">${liveDemoInvoices.length}</div>
+                            </div>
+                        </div>
+                        <div class="jhv-demo-admin-subcard">
+                            ${invRowsHtml}
+                        </div>
+                        <div style="margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.32); font-size: 0.76rem; color: #fef08a; font-weight: 700; line-height: 1.4;">
+                            🔒 Datenschutz aktiv: Alle Rechnungen liegen ausschließlich im Arbeitsspeicher (demoInvoices) – auf dem Kunden-PDF erscheint niemals eine Unterschrift.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (subViewId === 'inventory') {
+                const inv = (typeof inventoryData === 'object' && inventoryData) ? inventoryData : { bier: 12, limo: 6, mineral: 8, hauswuerste: 16, wienerle: 14 };
+                const fmtCrates = (val) => {
+                    const num = Math.max(0, Math.round((Number(val) || 0) * 100) / 100);
+                    const bottles = Math.round(num * 20);
+                    return `${num.toFixed(2).replace('.', ',')} Kisten (= ${bottles} Fl. à 20er)`;
+                };
+                const invRows = [
+                    { left: '🍺 Bier Kisten 0,33l', right: fmtCrates(inv.bier), accent: Number(inv.bier) <= 2 ? '#fde047' : '#86efac' },
+                    { left: '🥤 Limo Kisten 0,3l', right: fmtCrates(inv.limo), accent: Number(inv.limo) <= 2 ? '#fde047' : '#86efac' },
+                    { left: '💧 Mineral Kisten', right: fmtCrates(inv.mineral), accent: Number(inv.mineral) <= 2 ? '#fde047' : '#86efac' },
+                    { left: '🌭 Paar Hauswürste', right: `${Math.round(Number(inv.hauswuerste) || 0)} Paar`, accent: '#f8fafc' },
+                    { left: '🌭 Paar Wienerle', right: `${Math.round(Number(inv.wienerle) || 0)} Paar`, accent: '#f8fafc' }
+                ];
+                const rowsHtml = invRows.map(r => `
+                    <div class="jhv-demo-admin-row">
+                        <span style="color: #e2e8f0; font-weight: 700;">${r.left}</span>
+                        <span style="color: ${r.accent}; font-weight: 800; text-align: right;">${r.right}</span>
+                    </div>
+                `).join('');
+                host.innerHTML = `
+                    <div class="jhv-demo-admin-shell">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <button type="button" onclick="renderJhvDemoAdminPreview('home')" style="background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;">← Zurück zum Demo-Obmann-Menü</button>
+                            <span class="jhv-demo-admin-badge">🎬 LIVE IM ARBEITSSPEICHER</span>
+                        </div>
+                        <h3 style="margin: 0 0 6px 0; font-size: 1.08rem; font-weight: 900; color: #ffffff;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.inventory.title}</h3>
+                        <p style="margin: 0 0 12px 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45;">${JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS.inventory.subtitle}</p>
+                        <div class="jhv-demo-admin-subcard">${rowsHtml}</div>
+                    </div>
+                `;
+                return;
+            }
 
             if (subViewId && subViewId !== 'home' && JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS[subViewId]) {
                 const view = JHV_DEMO_ADMIN_PREVIEW_SUBVIEWS[subViewId];
@@ -34419,6 +34887,13 @@
                 `;
                 return;
             }
+
+            let demoCashGrandTotal = 0;
+            liveCashList.forEach(s => {
+                demoCashGrandTotal = Math.round((demoCashGrandTotal + (Number(s.totalNum) || 0) + (Number(s.tipNum) || 0)) * 100) / 100;
+            });
+            const demoCashTileSub = `${fmtDemoEur(demoCashGrandTotal)} · ${liveCashList.length} ${liveCashList.length === 1 ? 'Beleg' : 'Belege'}`;
+            const demoInvTileSub = `${liveDemoInvoices.length} ${liveDemoInvoices.length === 1 ? 'Rechnung' : 'Rechnungen'} (Demo)`;
 
             host.innerHTML = `
                 <div class="jhv-demo-admin-shell">
@@ -34454,7 +34929,7 @@
                         </button>
                         <button type="button" class="jhv-demo-admin-tile" onclick="renderJhvDemoAdminPreview('inventory')">
                             <span class="jhv-demo-admin-tile-title">📦 Lagerbestand</span>
-                            <span class="jhv-demo-admin-tile-sub">Muster-Getränkelager</span>
+                            <span class="jhv-demo-admin-tile-sub">20er-Kisten · Live-Abzug</span>
                         </button>
                     </div>
 
@@ -34462,15 +34937,15 @@
                     <div class="jhv-demo-admin-grid">
                         <button type="button" class="jhv-demo-admin-tile" onclick="renderJhvDemoAdminPreview('cash')">
                             <span class="jhv-demo-admin-tile-title">💶 Bar-Abrechnungen</span>
-                            <span class="jhv-demo-admin-tile-sub">€ 125,00 Muster-Abrechnung</span>
+                            <span class="jhv-demo-admin-tile-sub">${demoCashTileSub}</span>
                         </button>
                         <button type="button" class="jhv-demo-admin-tile" onclick="renderJhvDemoAdminPreview('invoices')">
                             <span class="jhv-demo-admin-tile-title">🧾 Firmen-Rechnungen</span>
-                            <span class="jhv-demo-admin-tile-sub">Musterfirma Montafon</span>
+                            <span class="jhv-demo-admin-tile-sub">${demoInvTileSub}</span>
                         </button>
                         <button type="button" class="jhv-demo-admin-tile" onclick="renderJhvDemoAdminPreview('prices')">
                             <span class="jhv-demo-admin-tile-title">🍺 Schankbuch-Preise</span>
-                            <span class="jhv-demo-admin-tile-sub">Muster-Preisliste</span>
+                            <span class="jhv-demo-admin-tile-sub">Aktuelle Muster-Preisliste</span>
                         </button>
                     </div>
 
@@ -34500,7 +34975,26 @@
             demoShowBar = false;
             demoShowWeapons = false;
             demoShowAdmin = false;
+            _activeJhvDemoAdminSubView = 'home';
+            _jhvDemoBarTheme = 'light';
+
+            try { if (typeof openTabsUnsubscribe === 'function') { openTabsUnsubscribe(); openTabsUnsubscribe = null; } } catch (e) {}
+            try { if (typeof clubBarMenuUnsubscribe === 'function') { clubBarMenuUnsubscribe(); clubBarMenuUnsubscribe = null; } } catch (e) {}
+            hasOpenTabsSnapshotLoaded = false;
+
             db = createJhvDemoFirestore();
+            try {
+                inventoryData = {
+                    bier: 12,
+                    radler: 4,
+                    limo: 6,
+                    mineral: 8,
+                    wein4: 18,
+                    schnaps: 20,
+                    hauswuerste: 16,
+                    wienerle: 14
+                };
+            } catch (e) {}
 
             document.documentElement.classList.add('jhv-demo-mode', 'kbsv-pre-unlocked');
             document.documentElement.classList.remove('kbsv-pre-locked', 'schank-kiosk-mode');
@@ -34513,6 +35007,7 @@
                 lockScreen.style.pointerEvents = 'none';
             }
             try { closeMemberNameSetupModal(); } catch (e) {}
+            try { initBarTheme(); } catch (e) {}
             try { syncJhvDemoToggleChipsUI(); } catch (e) {}
             try { updateFooterMemberIdentity(); } catch (e) {}
             try { updateMemberNavigationMode(); } catch (e) {}
@@ -34521,6 +35016,8 @@
             appDataLoadedAfterUnlock = false;
             await loadAppDataAfterUnlock();
 
+            try { renderPublicBarMenuItems(); } catch (e) {}
+            try { renderOpenTabsBar(); } catch (e) {}
             try { syncJhvDemoToggleChipsUI(); } catch (e) {}
             try { updateMemberNavigationMode(); } catch (e) {}
             try { updateAdminTabVisibility(); } catch (e) {}
@@ -34562,6 +35059,7 @@
             } catch(e) {}
             try { initLargeFontMode(); } catch(e) {}
             try { initBarTheme(); } catch(e) {}
+            try { initClubThemeFromCache(); } catch(e) {}
 
             const runStandardLiveStartup = () => {
                 if (!isSchankKioskMode() && isRecognizedBoardDevice()) {
