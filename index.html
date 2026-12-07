@@ -20859,6 +20859,10 @@
             resetWeaponScanState();
             lockWeaponFormUI();
             showWeaponTimeoutNotice('🔒 Zeitüberschreitung (5 Minuten Inaktivität): Das Waffenbuch wurde aus Sicherheitsgründen wieder gesperrt und zurückgesetzt.');
+            scrollWeaponBookToTop();
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => scrollWeaponBookToTop());
+            }
         }
 
         function resetWeaponAutoLockTimer() {
@@ -20892,6 +20896,38 @@
             isProcessingScan = false;
         }
 
+        function scrollWeaponBookToTop() {
+            try {
+                if (document.activeElement && typeof document.activeElement.blur === 'function' && typeof document.activeElement.closest === 'function' && document.activeElement.closest('#weapon-issue-form')) {
+                    document.activeElement.blur();
+                }
+                const pageWeapons = document.getElementById('page-weapons');
+                const lockOverlay = document.getElementById('weapon-lock-overlay');
+                const formContainer = document.getElementById('weapon-form-container');
+                const formCard = document.getElementById('weapon-form-card');
+
+                if (lockOverlay) lockOverlay.scrollTop = 0;
+                if (formContainer) formContainer.scrollTop = 0;
+                if (formCard) formCard.scrollTop = 0;
+                if (pageWeapons) {
+                    pageWeapons.scrollTop = 0;
+                    let parent = pageWeapons.parentElement;
+                    while (parent && parent !== document.body && parent !== document.documentElement) {
+                        if (parent.scrollTop > 0) parent.scrollTop = 0;
+                        parent = parent.parentElement;
+                    }
+                }
+
+                if (!pageWeapons || pageWeapons.classList.contains('active')) {
+                    try {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } catch (scrollErr) {
+                        window.scrollTo(0, 0);
+                    }
+                }
+            } catch (e) {}
+        }
+
         function lockWeaponFormUI() {
             if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
                 try {
@@ -20915,6 +20951,7 @@
                 const lockOverlay = document.getElementById('weapon-lock-overlay');
                 if (lockOverlay) {
                     lockOverlay.style.display = 'flex';
+                    lockOverlay.scrollTop = 0;
                 }
                 const badge = document.getElementById('scanner-status-badge');
                 if (badge) {
@@ -20950,6 +20987,7 @@
                     resetWeaponScanState();
                     loadWeaponHistory();
                     if (typeof unlockJhvDemoWeaponForm === 'function') unlockJhvDemoWeaponForm();
+                    scrollWeaponBookToTop();
                 } catch (e) {}
                 return;
             }
@@ -20970,10 +21008,7 @@
                 if (returnCard) {
                     returnCard.style.display = 'none';
                 }
-                const pageWeapons = document.getElementById('page-weapons');
-                if (pageWeapons && pageWeapons.classList.contains('active')) {
-                    window.scrollTo(0, 0);
-                }
+                scrollWeaponBookToTop();
             } catch(e) {}
 
             try {
@@ -22095,12 +22130,19 @@
                 );
                 resetWeaponScanState();
                 lockWeaponFormUI();
+                scrollWeaponBookToTop();
+                if (typeof requestAnimationFrame === 'function') {
+                    requestAnimationFrame(() => scrollWeaponBookToTop());
+                }
                 window.__weaponBookLockedAfterReturn = false;
                 try { sessionStorage.removeItem('kbsv_weapon_return_locked'); } catch(e) {}
 
                 loadWeaponHistory();
                 loadAdminWeaponPDFs();
-                showClubAlert('Waffenentnahme erfolgreich erfasst und im Admin-Bereich hinterlegt. Das Waffenbuch wird jetzt wieder gesperrt.', 'Entnahme protokolliert!', 'success');
+                const alertPromise = showClubAlert('Waffenentnahme erfolgreich erfasst und im Admin-Bereich hinterlegt. Das Waffenbuch wird jetzt wieder gesperrt.', 'Entnahme protokolliert!', 'success');
+                if (alertPromise && typeof alertPromise.then === 'function') {
+                    alertPromise.then(() => scrollWeaponBookToTop());
+                }
             } catch (err) {
                 showClubAlert('Fehler beim Speichern: ' + err.message, 'Fehler', 'warning');
             }
