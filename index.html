@@ -1366,7 +1366,7 @@
         #tally-order-list-items .price-item.tally-item-highlight,
         #tally-order-list-items .price-item.is-qty-active {
             display: grid !important;
-            grid-template-columns: 1fr auto 1fr !important;
+            grid-template-columns: minmax(0, 1fr) auto auto !important;
             align-items: center !important;
             gap: 8px !important;
             background: #ffffff;
@@ -1390,18 +1390,20 @@
             flex: 1;
             min-width: 0;
             display: block;
-            line-height: 1.35;
+            line-height: 1.3;
         }
         #tally-order-list-items .tally-item-name {
             font-size: 1.02rem;
             font-weight: 800;
             color: #0f172a;
-            overflow-wrap: break-word;
-            word-break: break-word;
+            word-break: keep-all;
+            overflow-wrap: normal;
+            hyphens: none;
         }
         #tally-order-list-items .tally-item-price,
         #tally-order-list-items .price-item.is-qty-active .tally-item-price {
             display: inline-block;
+            min-width: 78px;
             justify-self: center !important;
             text-align: center !important;
             margin: 0 auto !important;
@@ -5618,13 +5620,318 @@
             cursor: default !important;
         }
 
-        /* --- SMARTPHONE-SCHUTZ: POS-WRAPPER AUF NORMALEM SMARTPHONE KOMPLETT UNSICHTBAR --- */
+        /* --- KASSEN-KARTE „AKTUELLE BESTELLUNG“ (EINHEITLICH FÜR SMARTPHONE & TABLET) --- */
         .kiosk-pos-grid,
         .kiosk-pos-left {
             display: contents;
         }
         .kiosk-pos-right {
-            display: none;
+            display: block;
+            margin-top: 16px;
+            min-width: 0;
+        }
+        #kiosk-live-bon-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
+            box-sizing: border-box;
+        }
+        .kiosk-bon-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+        .kiosk-bon-title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .kiosk-bon-tab-badge {
+            display: inline-flex;
+            align-items: center;
+            max-width: 48%;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            color: #1e40af;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .kiosk-bon-items-wrap {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            min-height: 92px;
+            max-height: 290px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        .kiosk-bon-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 76px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.92rem;
+            font-weight: 700;
+            gap: 6px;
+        }
+        .kiosk-bon-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 2px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .kiosk-bon-row:last-child {
+            border-bottom: none;
+        }
+        .kiosk-bon-row-left {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .kiosk-bon-row-title {
+            font-size: 0.93rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.25;
+            word-break: keep-all;
+            overflow-wrap: normal;
+            hyphens: none;
+        }
+        .kiosk-bon-row-qty {
+            display: inline-block;
+            min-width: 24px;
+            padding: 1px 6px;
+            margin-right: 6px;
+            border-radius: 6px;
+            background: #eab308;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        .kiosk-bon-row-unit {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #64748b;
+            padding-left: 32px;
+        }
+        .kiosk-bon-row-subtotal {
+            font-size: 0.96rem;
+            font-weight: 900;
+            color: #0f172a;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .kiosk-bon-total-box {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.45);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+        }
+        .kiosk-bon-total-label {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        #kiosk-bon-total-price {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .kiosk-bon-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .kiosk-bon-btn {
+            width: 100%;
+            min-height: 50px;
+            border-radius: 12px;
+            padding: 10px 10px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            line-height: 1.2;
+            transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+            touch-action: manipulation;
+            box-sizing: border-box;
+        }
+        .kiosk-bon-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .kiosk-bon-btn-save {
+            background: #f0fdf4;
+            border: 1.5px solid #16a34a;
+            color: #14532d;
+        }
+        .kiosk-bon-btn-split {
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            color: #1e40af;
+        }
+        .kiosk-bon-btn-split:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .kiosk-bon-btn-cash {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border: none;
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 900;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+        }
+        .kiosk-bon-btn-invoice {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border: 1px solid #3b82f6;
+            color: #ffffff;
+        }
+        .kiosk-bon-btn-invoice.is-active {
+            background: #1d4ed8;
+            box-shadow: 0 0 0 2px #fde047;
+        }
+        .kiosk-bon-btn-clear {
+            grid-column: 1 / -1;
+            margin-top: 2px;
+            min-height: 38px;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #b91c1c;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+        body.bar-theme-forest #page-drinks #kiosk-live-bon-card {
+            border-color: #86efac;
+        }
+        body.bar-theme-forest #page-drinks .kiosk-bon-tab-badge {
+            background: #f0fdf4;
+            border-color: #15803d;
+            color: #14532d;
+        }
+        body.bar-theme-forest #page-drinks .kiosk-bon-row-subtotal {
+            color: #14532d;
+        }
+        body.bar-theme-slate #page-drinks #kiosk-live-bon-card {
+            border-top: 4px solid #d97706;
+        }
+        body.bar-theme-slate #page-drinks .kiosk-bon-tab-badge {
+            background: #fffbeb;
+            border-color: #d97706;
+            color: #92400e;
+        }
+        body.bar-theme-slate #page-drinks .kiosk-bon-row-subtotal {
+            color: #b45309;
+        }
+        body.bar-theme-slate #page-drinks .kiosk-bon-btn-save {
+            background: #fffbeb;
+            border-color: #d97706;
+            color: #92400e;
+        }
+        body.bar-theme-night #page-drinks #kiosk-live-bon-card,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) #kiosk-live-bon-card {
+            background: #1e293b;
+            border: 1.5px solid #334155;
+            color: #f8fafc;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-header,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-header {
+            border-bottom-color: #334155;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-title,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-title {
+            color: #f8fafc;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-tab-badge,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-tab-badge {
+            background: #0f172a;
+            border-color: #ca8a04;
+            color: #fde047;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-items-wrap,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-items-wrap {
+            background: #0f172a;
+            border-color: #334155;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-empty,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-empty {
+            color: #94a3b8;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-row,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-row {
+            border-bottom-color: #1e293b;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-row-title,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-row-title {
+            color: #f8fafc;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-row-unit,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-row-unit {
+            color: #94a3b8;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-row-subtotal,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-row-subtotal {
+            color: #fde047;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-btn-save,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-btn-save {
+            background: #334155;
+            border-color: #ca8a04;
+            color: #fde047;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-btn-split,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-btn-split {
+            background: #0f172a;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        body.bar-theme-night #page-drinks .kiosk-bon-btn-clear,
+        body.schank-kiosk-mode:not(.bar-theme-light):not(.bar-theme-forest):not(.bar-theme-slate) .kiosk-bon-btn-clear {
+            background: #291d24;
+            border-color: #f87171;
+            color: #fca5a5;
         }
 
         /* --- TABLET-KIOSK (?mode=bar): ALPIN-NACHT-DESIGN (MITTERNACHTS-SCHIEFER & CHAMPAGNER-GOLD) --- */
@@ -5896,6 +6203,7 @@
                 display: block !important;
                 position: sticky;
                 top: 14px;
+                margin-top: 0;
                 min-width: 0;
                 z-index: 10;
             }
@@ -6062,6 +6370,9 @@
                 font-weight: 800 !important;
                 color: #f8fafc !important;
                 line-height: 1.25 !important;
+                word-break: keep-all !important;
+                overflow-wrap: normal !important;
+                hyphens: none !important;
             }
             body.schank-kiosk-mode #tally-order-list-items .tally-item-price,
             body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active .tally-item-price {
@@ -9633,56 +9944,20 @@
 
                             <div class="strich-category-header" data-category="Luftgewehrschießen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Direct%20Hit.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🎯&lt;/span&gt;';"></span><span>Luftgewehrschießen</span></div>
                             <div class="price-item tally-item-highlight" data-category="Luftgewehrschießen" data-item-id="luftgewehr" onclick="handleKioskTileTap(event, 'luftgewehr')">
-                                <div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🎯</span><div class="tally-item-info"><span class="tally-item-name">Luftgewehrschießen</span></div></div>
-                                <span class="tally-item-price">€ 8,00 / P.</span>
-                                <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr', -1)" aria-label="Luftgewehrschießen minus">−</button><span id="count-luftgewehr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr', 1)" aria-label="Luftgewehrschießen plus">+</button></div>
+                                <div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🎯</span><div class="tally-item-info"><span class="tally-item-name">Luftgewehrschießen (Erwachsene)</span></div></div>
+                                <span class="tally-item-price">€ 8,00</span>
+                                <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr', -1)" aria-label="Luftgewehrschießen (Erwachsene) minus">−</button><span id="count-luftgewehr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr', 1)" aria-label="Luftgewehrschießen (Erwachsene) plus">+</button></div>
+                            </div>
+                            <div class="price-item tally-item-highlight" data-category="Luftgewehrschießen" data-item-id="luftgewehr_jugend" onclick="handleKioskTileTap(event, 'luftgewehr_jugend')">
+                                <div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1; flex-shrink: 0;">🎯</span><div class="tally-item-info"><span class="tally-item-name">Luftgewehrschießen (Jugend / Kinder)</span></div></div>
+                                <span class="tally-item-price">€ 5,00</span>
+                                <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr_jugend', -1)" aria-label="Luftgewehrschießen (Jugend / Kinder) minus">−</button><span id="count-luftgewehr_jugend" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr_jugend', 1)" aria-label="Luftgewehrschießen (Jugend / Kinder) plus">+</button></div>
                             </div>
                         </div>
-
-                        <div id="tally-order-list-total-bar" style="margin-top: 14px; padding-top: 10px; border-top: 2px solid #cbd5e1; display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15em;">
-                            <span>Gesamtbetrag (<span id="total-tab-name" style="color: #15803d;">Direktabrechnung / Bar</span>):</span>
-                            <span id="total-price" style="color: var(--primary-red);">€ 0,00</span>
-                        </div>
-                        <div id="tally-zero-selection-bar">
-                            <button type="button" id="tally-zero-selection-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 Auf 0 setzen</button>
-                        </div>
                     </div>
-
-                    <div id="kiosk-slot-anchor-feedback" style="display: none;" aria-hidden="true"></div>
-                    <div id="schankbuch-save-feedback" style="display: none; margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-weight: 800; font-size: 0.9em; text-align: center;"></div>
-
-                    <div id="tally-cash-checkout-section" style="display: block; margin-top: 14px;">
-                        <div class="tally-cash-checkout-grid">
-                            <button type="button" id="save-cash-sale-btn" onclick="saveCashSale(this)" class="btn btn-green btn-block" style="margin-top: 0; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #166534; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">
-                                💵 Bar bezahlt (Schankkassa speichern)
-                            </button>
-                            <button type="button" id="quick-direct-cash-btn" onclick="saveQuickDirectCashSale(this)" class="btn btn-green" style="display: none; margin-top: 0; padding: 14px 16px; font-size: 1em; font-weight: 900; background: linear-gradient(135deg, #059669 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.30);">
-                                ⚡ Sofort Bar kassieren
-                            </button>
-                            <button type="button" id="split-open-tab-btn" onclick="openSplitTabModal()" class="btn" style="display: none; margin-top: 0; padding: 14px 16px; font-size: 1em; background: #eff6ff; border: 2px solid #93c5fd; color: #1d4ed8; border-radius: 14px; font-weight: 800; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.14);">
-                                ✂️ Getrennt zahlen
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="kiosk-slot-anchor-invoice" style="display: none;" aria-hidden="true"></div>
-                    <div id="tally-invoice-checkout-section" style="display: none; margin-top: 14px; background: #ffffff; padding: 16px; border-radius: 16px; border: 1.5px solid #bfdbfe; border-top: 4px solid #2563eb; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.10);">
-                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 800; line-height: 1.35;">
-                            🧾 Firmen- / Feier-Rechnung erstellen (PDF-Rechnung – keine Barzahlung)
-                        </div>
-                        <div class="form-group"><label>Name / Firma</label><input type="text" class="form-control" id="cust-name" placeholder="z. B. Firma / Verein"></div>
-                        <div class="form-group"><label>Zusatz / z. Hd.</label><input type="text" class="form-control" id="cust-attn" placeholder="z. B. z. Hd. Vorname Nachname"></div>
-                        <div class="form-group"><label>Straße</label><input type="text" class="form-control" id="cust-address" placeholder="Straße & Hausnummer"></div>
-                        <div class="form-group"><label>PLZ & Ort</label><input type="text" class="form-control" id="cust-zipcity" placeholder="PLZ & Ort"></div>
-                        <button type="button" id="save-tally-invoice-btn" onclick="saveTallyBilling(this)" class="btn btn-admin btn-block" style="margin-top: 6px; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
-                            🧾 Als Firmen- / Feier-Rechnung speichern (PDF)
-                        </button>
-                    </div>
-
-                    <button type="button" id="tally-reset-drinks-btn" onclick="confirmResetDrinks()" class="btn btn-danger btn-block" style="margin-top: 22px;">🗑️ Aktuellen Deckel leeren / löschen</button>
                 </div>
 
-                <!-- RECHTE SPALTE: FESTER LIVE-BON & KASSA (EXKLUSIV TABLET-KIOSK >= 820px) -->
+                <!-- KASSEN-KARTE: AKTUELLE BESTELLUNG & LIVE-BON -->
                 <aside id="kiosk-live-bon-aside" class="kiosk-pos-right" aria-label="Aktuelle Bestellung und Live-Bon">
                     <div id="kiosk-live-bon-card">
                         <div class="kiosk-bon-header">
@@ -9695,7 +9970,7 @@
                         <div id="kiosk-bon-items-list" class="kiosk-bon-items-wrap" aria-live="polite">
                             <div class="kiosk-bon-empty">
                                 <span style="font-size: 1.5rem;">🍻</span>
-                                <span>Tippe links auf ein Produkt</span>
+                                <span>Tippe auf ein Produkt</span>
                             </div>
                         </div>
 
@@ -9706,7 +9981,9 @@
 
                         <button type="button" id="kiosk-bon-zero-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 Auf 0 setzen</button>
 
-                        <div id="kiosk-bon-feedback-slot"></div>
+                        <div id="kiosk-bon-feedback-slot">
+                            <div id="schankbuch-save-feedback" style="display: none; margin-bottom: 10px; padding: 11px 14px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-weight: 800; font-size: 0.9em; text-align: center;"></div>
+                        </div>
 
                         <div class="kiosk-bon-actions">
                             <button type="button" id="kiosk-bon-save-tab-btn" class="kiosk-bon-btn kiosk-bon-btn-save" onclick="kioskSaveCurrentTabAction(this)">
@@ -9726,7 +10003,20 @@
                             </button>
                         </div>
 
-                        <div id="kiosk-bon-invoice-slot"></div>
+                        <div id="kiosk-bon-invoice-slot">
+                            <div id="tally-invoice-checkout-section" style="display: none; margin-top: 14px; background: #ffffff; padding: 16px; border-radius: 16px; border: 1.5px solid #bfdbfe; border-top: 4px solid #2563eb; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.10);">
+                                <div style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 800; line-height: 1.35;">
+                                    🧾 Firmen- / Feier-Rechnung erstellen (PDF-Rechnung – keine Barzahlung)
+                                </div>
+                                <div class="form-group"><label>Name / Firma</label><input type="text" class="form-control" id="cust-name" placeholder="z. B. Firma / Verein"></div>
+                                <div class="form-group"><label>Zusatz / z. Hd.</label><input type="text" class="form-control" id="cust-attn" placeholder="z. B. z. Hd. Vorname Nachname"></div>
+                                <div class="form-group"><label>Straße</label><input type="text" class="form-control" id="cust-address" placeholder="Straße & Hausnummer"></div>
+                                <div class="form-group"><label>PLZ & Ort</label><input type="text" class="form-control" id="cust-zipcity" placeholder="PLZ & Ort"></div>
+                                <button type="button" id="save-tally-invoice-btn" onclick="saveTallyBilling(this)" class="btn btn-admin btn-block" style="margin-top: 6px; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                                    🧾 Als Firmen- / Feier-Rechnung speichern (PDF)
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </aside>
             </div>
@@ -9743,17 +10033,6 @@
 
     <!-- WAFFENBUCH -->
     <div id="page-weapons" class="page-content">
-        <div id="scanner-card-issue" class="glass-card glass-card-red" style="border-left-color: #2563eb !important; background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(239,246,255,0.95));">
-            <div class="card-title" style="color: #2563eb;">📷 Tresor QR-Code Scanner (Entnahme)</div>
-            <p style="font-size: 0.85em; color: var(--text-muted); margin-bottom: 12px;">
-                <strong>Wichtig:</strong> Scanne den QR-Code direkt am Waffentresor, um die Waffenentnahme freizuschalten.
-            </p>
-            <button onclick="startQrScanner('issue')" class="btn btn-admin btn-block">📷 QR-Code für Entnahme scannen</button>
-            <div id="reader" style="width: 100%; margin-top: 12px; border-radius: 12px; overflow: hidden; display:none;"></div>
-            <div id="scanner-error-msg" style="display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fee2e2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.82em; font-weight: 700; line-height: 1.4;"></div>
-            <button id="stop-scanner-btn" onclick="stopQrScanner()" class="btn btn-danger btn-block" style="display: none; margin-top: 8px;">Scanner stoppen</button>
-        </div>
-
         <div id="weapon-return-card" style="display: none; background: #f0fdf4; border: 2px solid #16a34a; border-radius: 16px; padding: 14px; margin: 12px 0;">
             <div id="weapon-history-list"></div>
         </div>
@@ -9797,9 +10076,9 @@
                 <button type="button" onclick="hideWeaponTimeoutNotice()" aria-label="Hinweis schließen" style="background: transparent; border: none; color: #991b1b; font-size: 1.05em; font-weight: 800; cursor: pointer; padding: 0 2px; line-height: 1; flex-shrink: 0;">✕</button>
             </div>
 
-            <div id="weapon-form-container" style="position: relative; border-radius: 16px;">
-                <div id="weapon-lock-overlay" style="position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(4px); border-radius: 16px; z-index: 20; padding: 16px;">
-                    <div class="weapon-lock-security-card" style="position: sticky; top: 90px; max-width: 440px; width: 100%; margin: 16px auto; background: #ffffff; border: 1.5px solid #fecdd3; border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); box-sizing: border-box;">
+            <div id="weapon-form-container" style="position: relative; border-radius: 16px; min-height: 660px;">
+                <div id="weapon-lock-overlay" style="position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(4px); border-radius: 16px; z-index: 20; padding: 16px; overflow-y: auto;">
+                    <div id="weapon-lock-security-card" class="weapon-lock-security-card" style="position: sticky; top: 16px; max-width: 440px; width: 100%; margin: 16px auto; background: #ffffff; border: 1.5px solid #fecdd3; border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); box-sizing: border-box;">
                         <div style="width: 54px; height: 54px; margin: 0 auto 14px auto; background: #ffe4e6; border-radius: 16px; display: flex; align-items: center; justify-content: center;" aria-hidden="true">
                             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
@@ -9819,6 +10098,9 @@
                             </svg>
                             <span>Jetzt QR-Code am Tresor scannen</span>
                         </button>
+                        <div id="reader" style="width: 100%; margin-top: 14px; border-radius: 14px; overflow: hidden; display: none;"></div>
+                        <div id="scanner-error-msg" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fee2e2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.82em; font-weight: 700; line-height: 1.4; text-align: left;"></div>
+                        <button type="button" id="stop-scanner-btn" onclick="stopQrScanner()" class="btn btn-danger btn-block" style="display: none; margin-top: 10px;">Scanner stoppen</button>
                     </div>
                 </div>
 
@@ -13004,9 +13286,7 @@
             if (!isSchankKioskMode()) return;
             const isWideTablet = isWideSchankKioskPos();
             const mappings = [
-                { elId: 'tally-open-tabs-card', slotId: 'kiosk-bon-tabs-slot', anchorId: 'kiosk-slot-anchor-tabs' },
-                { elId: 'schankbuch-save-feedback', slotId: 'kiosk-bon-feedback-slot', anchorId: 'kiosk-slot-anchor-feedback' },
-                { elId: 'tally-invoice-checkout-section', slotId: 'kiosk-bon-invoice-slot', anchorId: 'kiosk-slot-anchor-invoice' }
+                { elId: 'tally-open-tabs-card', slotId: 'kiosk-bon-tabs-slot', anchorId: 'kiosk-slot-anchor-tabs' }
             ];
             mappings.forEach(({ elId, slotId, anchorId }) => {
                 const el = document.getElementById(elId);
@@ -13026,11 +13306,7 @@
 
             const leftDuplicateDefaults = [
                 { id: 'tally-mode-switch-row', display: 'grid' },
-                { id: 'tally-active-mode-banner', display: 'block' },
-                { id: 'tally-order-list-total-bar', display: 'flex' },
-                { id: 'tally-zero-selection-bar', display: null },
-                { id: 'tally-cash-checkout-section', display: null },
-                { id: 'tally-reset-drinks-btn', display: '' }
+                { id: 'tally-active-mode-banner', display: 'block' }
             ];
             leftDuplicateDefaults.forEach(({ id, display }) => {
                 const el = document.getElementById(id);
@@ -13048,11 +13324,6 @@
                 }
             });
             if (!isWideTablet) {
-                const cashSection = document.getElementById('tally-cash-checkout-section');
-                if (cashSection) {
-                    const isCashMode = (typeof activeTallyBillingMode === 'undefined' || activeTallyBillingMode !== 'invoice');
-                    cashSection.style.display = isCashMode ? 'block' : 'none';
-                }
                 if (typeof calculateTotal === 'function') {
                     try { calculateTotal(); } catch (e) {}
                 }
@@ -13063,7 +13334,6 @@
         }
 
         function renderSchankKioskLiveBon() {
-            if (!isSchankKioskMode()) return;
             const listEl = document.getElementById('kiosk-bon-items-list');
             const totalEl = document.getElementById('kiosk-bon-total-price');
             const tabBadgeEl = document.getElementById('kiosk-bon-active-tab-badge');
@@ -13116,7 +13386,7 @@
 
             if (listEl) {
                 if (rows.length === 0) {
-                    listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe links auf ein Produkt</span></div>';
+                    listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe auf ein Produkt</span></div>';
                 } else {
                     const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || ''));
                     listEl.innerHTML = rows.map(item => {
@@ -13164,7 +13434,6 @@
         window.handleKioskTileTap = handleKioskTileTap;
 
         async function kioskSaveCurrentTabAction(btnEl) {
-            if (!isSchankKioskMode()) return;
             if (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice') {
                 setTallyBillingMode('cash');
             }
@@ -13205,7 +13474,6 @@
         }
 
         async function kioskDirectBarCashAction(btnEl) {
-            if (!isSchankKioskMode()) return;
             const activeTab = (typeof getActiveOpenTab === 'function') ? getActiveOpenTab() : null;
             const isExistingOpenTab = !!(
                 activeTab &&
@@ -13223,7 +13491,7 @@
         }
 
         async function kioskToggleInvoiceMode(btnEl) {
-            if (!isSchankKioskMode() || typeof setTallyBillingMode !== 'function') return;
+            if (typeof setTallyBillingMode !== 'function') return;
             const isCurrentlyInvoice = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
             if (isCurrentlyInvoice) {
                 const custInput = document.getElementById('cust-name');
@@ -19867,10 +20135,6 @@
                 if (returnCard) {
                     returnCard.style.display = 'none';
                 }
-                const scannerCard = document.getElementById('scanner-card-issue');
-                if (scannerCard) {
-                    scannerCard.style.display = 'block';
-                }
                 const pageWeapons = document.getElementById('page-weapons');
                 if (pageWeapons && pageWeapons.classList.contains('active')) {
                     window.scrollTo(0, 0);
@@ -19959,8 +20223,8 @@
                 errBox.innerText = userMsg;
                 errBox.style.display = 'block';
             }
-            const scannerCard = document.getElementById('scanner-card-issue');
-            const isScannerCardVisible = scannerCard && getComputedStyle(scannerCard).display !== 'none';
+            const lockOverlay = document.getElementById('weapon-lock-overlay');
+            const isScannerCardVisible = lockOverlay && getComputedStyle(lockOverlay).display !== 'none';
             if (!errBox || !isScannerCardVisible) {
                 showClubAlert(userMsg, 'Kamera-Hinweis', 'warning');
             }
@@ -20044,11 +20308,15 @@
             isProcessingScan = false;
             clearScannerError();
 
-            const scannerCard = document.getElementById('scanner-card-issue');
+            const lockOverlay = document.getElementById('weapon-lock-overlay');
+            if (lockOverlay && getComputedStyle(lockOverlay).display === 'none') {
+                lockOverlay.style.display = 'flex';
+            }
+            const scannerCard = document.getElementById('weapon-lock-security-card') || document.getElementById('reader');
             const readerDiv = document.getElementById('reader');
             const stopBtn = document.getElementById('stop-scanner-btn');
             if (scannerCard && typeof scannerCard.scrollIntoView === 'function' && (mode === 'return' || mode === 'issue')) {
-                try { scannerCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+                try { scannerCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
             }
             if (readerDiv) {
                 readerDiv.style.display = 'block';
@@ -21316,13 +21584,15 @@
             { id: 'schnaps', label: 'Schnaps 2 cl.', price: 3.50, category: 'Getränke & Bier', emoji: '🥃' },
             { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heißgetränke & Sonstiges', emoji: '☕' },
             { id: 'tee', label: 'Tee', price: 2.50, category: 'Heißgetränke & Sonstiges', emoji: '🍵' },
-            { id: 'luftgewehr', label: 'Luftgewehrschießen', price: 8.00, category: 'Luftgewehrschießen', emoji: '🎯', suffix: ' / P.', highlight: true }
+            { id: 'luftgewehr', label: 'Luftgewehrschießen (Erwachsene)', price: 8.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true },
+            { id: 'luftgewehr_jugend', label: 'Luftgewehrschießen (Jugend / Kinder)', price: 5.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true }
         ];
         let clubBarMenuItems = DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
         const drinkPrices = {
             hauswuerste: 7.50, wienerle: 7.00, bier: 3.50, radler: 3.50,
             limo: 3.00, mineral: 2.50, wein4: 4.00, wein8: 3.00,
-            weingespr: 3.50, schnaps: 3.50, kaffee: 3.00, tee: 2.50, luftgewehr: 8.00
+            weingespr: 3.50, schnaps: 3.50, kaffee: 3.00, tee: 2.50,
+            luftgewehr: 8.00, luftgewehr_jugend: 5.00
         };
         const drinkLabels = {
             hauswuerste: 'Paar Hauswürste',
@@ -21337,7 +21607,8 @@
             schnaps: 'Schnaps 2 cl.',
             kaffee: 'Kaffee',
             tee: 'Tee',
-            luftgewehr: 'Luftgewehrschießen'
+            luftgewehr: 'Luftgewehrschießen (Erwachsene)',
+            luftgewehr_jugend: 'Luftgewehrschießen (Jugend / Kinder)'
         };
 
         function formatBarPriceEur(val) {
@@ -21754,6 +22025,44 @@
                     };
                 }).filter(Boolean)
                 : DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
+
+            const isAirRifleCategory = (item) => {
+                const cat = String((item && item.category) || '').toLowerCase();
+                const id = String((item && item.id) || '').toLowerCase();
+                const lbl = String((item && item.label) || '').toLowerCase();
+                return cat.includes('luftgewehr') || cat.includes('schieß') || cat.includes('schiess') || id.startsWith('luftgewehr') || lbl.includes('luftgewehr');
+            };
+            const airRifleItems = list.filter(isAirRifleCategory);
+            const hasYouthAirRifle = airRifleItems.some(item => {
+                const lbl = String((item && item.label) || '').toLowerCase();
+                const id = String((item && item.id) || '').toLowerCase();
+                return lbl.includes('jugend') || lbl.includes('kinder') || id.includes('jugend');
+            });
+            if (airRifleItems.length > 0 && !hasYouthAirRifle) {
+                const adultIdx = list.findIndex(item => item.id === 'luftgewehr' || isAirRifleCategory(item));
+                if (adultIdx >= 0) {
+                    const adultItem = list[adultIdx];
+                    const adultLblLower = String(adultItem.label || '').toLowerCase();
+                    if (!adultLblLower.includes('erwachsene')) {
+                        adultItem.label = 'Luftgewehrschießen (Erwachsene)';
+                    }
+                    if (!adultItem.price || adultItem.price <= 0) {
+                        adultItem.price = 8.00;
+                    }
+                    if (String(adultItem.suffix || '').trim() === '/ P.') {
+                        adultItem.suffix = '';
+                    }
+                    list.splice(adultIdx + 1, 0, {
+                        id: 'luftgewehr_jugend',
+                        label: 'Luftgewehrschießen (Jugend / Kinder)',
+                        price: 5.00,
+                        category: adultItem.category || 'Luftgewehrschießen',
+                        emoji: adultItem.emoji || '🎯',
+                        suffix: '',
+                        highlight: true
+                    });
+                }
+            }
 
             clubBarMenuItems = list.length > 0 ? list : DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
             Object.keys(drinkPrices).forEach(k => { delete drinkPrices[k]; });
@@ -35617,7 +35926,7 @@
                             { key: 'radler', name: 'Radler 0,33 lt.', count: 2, price: 7.00 },
                             { key: 'limo', name: 'Limo 0,3 lt.', count: 2, price: 6.00 },
                             { key: 'kaffee', name: 'Kaffee', count: 2, price: 6.00 },
-                            { key: 'luftgewehr', name: 'Luftgewehrschießen', count: 1, price: 8.00 }
+                            { key: 'luftgewehr', name: 'Luftgewehrschießen (Erwachsene)', count: 1, price: 8.00 }
                         ],
                         total: 27.00,
                         tip: 1.50,
@@ -35637,7 +35946,7 @@
                         openedBy: 'Max Mustermann',
                         cashier: 'Max Mustermann',
                         items: [
-                            { key: 'luftgewehr', name: 'Luftgewehrschießen', count: 10, price: 80.00 },
+                            { key: 'luftgewehr', name: 'Luftgewehrschießen (Erwachsene)', count: 10, price: 80.00 },
                             { key: 'bier', name: 'Bier 0,33 lt.', count: 12, price: 42.00 },
                             { key: 'hauswuerste', name: 'Paar Hauswürste', count: 8, price: 60.00 }
                         ],
@@ -36132,7 +36441,8 @@
                     { left: 'Bier 0,33 lt. / Radler 0,33 lt.', right: '€ 3,50', accent: '#f8fafc' },
                     { left: 'Limo 0,3 lt. / Kaffee', right: '€ 3,00', accent: '#f8fafc' },
                     { left: 'Paar Hauswürste / Paar Wienerle', right: '€ 7,50 / € 7,00', accent: '#f8fafc' },
-                    { left: 'Luftgewehrschießen', right: '€ 8,00 / P.', accent: '#fde047' }
+                    { left: 'Luftgewehrschießen (Erwachsene)', right: '€ 8,00', accent: '#fde047' },
+                    { left: 'Luftgewehrschießen (Jugend / Kinder)', right: '€ 5,00', accent: '#fde047' }
                 ]
             },
             'keys': {
