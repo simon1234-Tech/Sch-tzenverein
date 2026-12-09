@@ -1134,6 +1134,22 @@
         .weapon-lock-scan-btn:hover {
             background: #1e40af;
         }
+        .weapon-lock-scan-btn.is-issue-mode {
+            background: #1d63dc !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(29, 99, 220, 0.28) !important;
+        }
+        .weapon-lock-scan-btn.is-issue-mode:hover {
+            background: #1e40af !important;
+        }
+        .weapon-lock-scan-btn.is-return-mode {
+            background: #16a34a !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28) !important;
+        }
+        .weapon-lock-scan-btn.is-return-mode:hover {
+            background: #15803d !important;
+        }
         .weapon-lock-scan-btn:active {
             transform: scale(0.99);
         }
@@ -1368,10 +1384,9 @@
         #tally-order-list-items .price-item,
         #tally-order-list-items .price-item.tally-item-highlight,
         #tally-order-list-items .price-item.is-qty-active {
-            position: relative;
-            display: flex !important;
+            display: grid !important;
+            grid-template-columns: 34px minmax(0, 1fr) 72px auto !important;
             align-items: center !important;
-            justify-content: space-between !important;
             gap: 8px !important;
             background: #ffffff;
             border: 1px solid transparent;
@@ -1405,11 +1420,7 @@
             display: block;
         }
         #tally-order-list-items .tally-item-lead {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            max-width: calc(50% - 44px);
-            min-width: 0;
+            display: contents !important;
         }
         #tally-order-list-items .tally-item-info {
             min-width: 0;
@@ -1417,13 +1428,13 @@
             flex-direction: column;
             align-items: flex-start;
             text-align: left;
-            line-height: 1.2;
+            line-height: 1.22;
         }
         #tally-order-list-items .tally-item-name {
             display: block;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 800;
-            line-height: 1.2;
+            line-height: 1.22;
             color: #0f172a;
             word-break: normal;
             overflow-wrap: break-word;
@@ -1436,34 +1447,37 @@
             align-items: center;
             gap: 6px;
             margin-top: 3px;
+            max-width: 100%;
         }
         #tally-order-list-items .tally-item-price-col {
-            display: contents !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 72px !important;
         }
         #tally-order-list-items .tally-item-price,
         #tally-order-list-items .price-item.is-qty-active .tally-item-price {
-            position: absolute !important;
-            left: 50% !important;
-            top: 50% !important;
-            transform: translate(-50%, -50%) !important;
+            position: static !important;
+            left: auto !important;
+            top: auto !important;
+            transform: none !important;
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
-            min-width: 66px !important;
+            width: 72px !important;
             text-align: center !important;
             margin: 0 !important;
             background: #f1f5f9 !important;
             color: #0f172a !important;
             border: 1px solid #cbd5e1 !important;
             border-radius: 8px !important;
-            padding: 4px 6px !important;
-            font-size: 0.84rem !important;
+            padding: 4px 4px !important;
+            font-size: 0.83rem !important;
             font-weight: 800 !important;
             line-height: 1.2;
             font-variant-numeric: tabular-nums;
             white-space: nowrap !important;
-            z-index: 2 !important;
-            box-sizing: border-box;
+            box-sizing: border-box !important;
         }
         #tally-order-list-items .tally-tariff-badge {
             display: inline-flex;
@@ -1476,6 +1490,8 @@
             border-radius: 999px;
             letter-spacing: 0.02em;
             white-space: nowrap;
+            max-width: 100%;
+            box-sizing: border-box;
         }
         #tally-order-list-items .tally-tariff-badge-adult {
             background: #facc15 !important;
@@ -1490,8 +1506,9 @@
         #tally-order-list-items .counter-controls {
             display: flex !important;
             align-items: center !important;
+            justify-content: flex-end !important;
             gap: 6px !important;
-            margin-left: auto !important;
+            margin-left: 0 !important;
             flex-shrink: 0;
         }
         #tally-order-list-items .tally-item-qty {
@@ -1528,11 +1545,15 @@
             #tally-order-list-items .price-item,
             #tally-order-list-items .price-item.tally-item-highlight,
             #tally-order-list-items .price-item.is-qty-active {
+                display: grid !important;
+                grid-template-columns: 34px minmax(0, 1fr) 72px auto !important;
+                align-items: center !important;
                 gap: 8px !important;
                 padding: 8px 10px !important;
             }
             #tally-order-list-items .tally-item-name {
-                font-size: 0.88rem;
+                font-size: 0.86rem;
+                line-height: 1.22;
             }
             #tally-order-list-items .counter-controls {
                 gap: 6px !important;
@@ -1541,18 +1562,20 @@
         .tally-category-filter-chips {
             position: -webkit-sticky !important;
             position: sticky !important;
-            top: 6px !important;
-            z-index: 35 !important;
+            top: 0px !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 50 !important;
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.97) !important;
-            backdrop-filter: blur(8px) !important;
-            -webkit-backdrop-filter: blur(8px) !important;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
-            padding: 8px 10px;
-            margin-bottom: 10px;
+            background: #ffffff !important;
             border: 1px solid #e2e8f0;
+            border-bottom: 2px solid #e2e8f0 !important;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10) !important;
+            padding: 8px 10px;
+            margin-top: 0 !important;
+            margin-bottom: 10px;
             border-radius: 12px;
         }
         .tally-cat-chip {
@@ -10088,23 +10111,18 @@
                 height: 24px !important;
             }
 
-            /* 3. Kompakte Artikel-Zeilen (Preis-Badge exakt bei 50 % Zeilenmitte) */
+            /* 3. Kompakte Artikel-Zeilen (echtes 4-Spalten-CSS-Grid ohne Überlappung) */
             #page-drinks #tally-order-list-items .price-item,
             #page-drinks #tally-order-list-items .price-item.tally-item-highlight,
             #page-drinks #tally-order-list-items .price-item.is-qty-active {
-                position: relative !important;
-                display: flex !important;
+                display: grid !important;
+                grid-template-columns: 34px minmax(0, 1fr) 72px auto !important;
                 align-items: center !important;
-                justify-content: space-between !important;
-                padding: 8px 10px !important;
                 gap: 8px !important;
+                padding: 8px 10px !important;
             }
             #page-drinks #tally-order-list-items .tally-item-lead {
-                display: flex !important;
-                align-items: center !important;
-                gap: 8px !important;
-                max-width: calc(50% - 44px) !important;
-                min-width: 0 !important;
+                display: contents !important;
             }
             #page-drinks #tally-order-list-items .bar-row-visual-icon {
                 width: 34px !important;
@@ -10119,8 +10137,10 @@
                 object-fit: contain !important;
             }
             #page-drinks #tally-order-list-items .tally-item-name {
-                font-size: 0.88rem !important;
-                line-height: 1.2 !important;
+                font-weight: 800 !important;
+                font-size: 0.86rem !important;
+                line-height: 1.22 !important;
+                color: #0f172a !important;
                 min-width: 0 !important;
                 word-break: normal !important;
                 overflow-wrap: break-word !important;
@@ -10130,29 +10150,38 @@
                 margin-top: 3px !important;
             }
             #page-drinks #tally-order-list-items .tally-item-price-col {
-                display: contents !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 72px !important;
             }
             #page-drinks #tally-order-list-items .tally-item-price,
             #page-drinks #tally-order-list-items .price-item.is-qty-active .tally-item-price {
-                position: absolute !important;
-                left: 50% !important;
-                top: 50% !important;
-                transform: translate(-50%, -50%) !important;
-                min-width: 66px !important;
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                transform: none !important;
+                width: 72px !important;
                 text-align: center !important;
-                font-size: 0.84rem !important;
-                font-weight: 800 !important;
-                padding: 4px 6px !important;
+                background: #f1f5f9 !important;
+                border: 1px solid #cbd5e1 !important;
                 border-radius: 8px !important;
+                padding: 4px 4px !important;
+                font-size: 0.83rem !important;
+                font-weight: 800 !important;
+                color: #0f172a !important;
                 white-space: nowrap !important;
-                z-index: 2 !important;
+                box-sizing: border-box !important;
             }
             #page-drinks #tally-order-list-items .tally-tariff-badge {
                 font-size: 0.66rem !important;
                 padding: 1px 6px !important;
             }
             #page-drinks #tally-order-list-items .counter-controls {
-                margin-left: auto !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                margin-left: 0 !important;
                 flex-shrink: 0 !important;
                 gap: 6px !important;
             }
@@ -10254,32 +10283,46 @@
         }
 
         /* --- STICKY KATEGORIE-FILTER-BOX IM SCHANKBUCH (LIVE, KIOSK & JHV-DEMO) --- */
+        html,
+        body {
+            overflow: visible;
+        }
         html body #page-drinks,
         html body #page-drinks > .glass-card,
         html body #page-drinks .kiosk-pos-grid,
         html body #page-drinks .kiosk-pos-left,
-        html body #page-drinks #tally-order-list-card {
+        html body #page-drinks #tally-order-list-card,
+        html body #bar-section,
+        html body .main-content,
+        html body #app,
+        html body main {
             overflow: visible !important;
         }
         html body #page-drinks > .glass-card {
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
+            transform: none !important;
         }
         html body #page-drinks #tally-category-filter-chips,
         html body #page-drinks .tally-category-filter-chips,
         html body.schank-kiosk-mode #page-drinks #tally-category-filter-chips,
-        html body.schank-kiosk-mode.bar-theme-light #page-drinks #tally-category-filter-chips {
+        html body.schank-kiosk-mode.bar-theme-light #page-drinks #tally-category-filter-chips,
+        html body.jhv-demo-mode #page-drinks #tally-category-filter-chips {
             position: -webkit-sticky !important;
             position: sticky !important;
-            top: 6px !important;
-            z-index: 35 !important;
-            background: rgba(255, 255, 255, 0.97) !important;
-            backdrop-filter: blur(8px) !important;
-            -webkit-backdrop-filter: blur(8px) !important;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+            top: 0px !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 50 !important;
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
             border: 1px solid #e2e8f0 !important;
+            border-bottom: 2px solid #e2e8f0 !important;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10) !important;
             border-radius: 12px !important;
             padding: 8px 10px !important;
+            margin-top: 0 !important;
             margin-bottom: 10px !important;
         }
 
@@ -11011,6 +11054,28 @@
 
                 <!-- KASSEN-KARTE: AKTUELLE BESTELLUNG & LIVE-BON -->
                 <aside id="kiosk-live-bon-aside" class="kiosk-pos-right" aria-label="Aktuelle Bestellung und Live-Bon">
+                    <!-- VERANSTALTUNGSPAUSCHALE / UNKOSTENBEITRAG (DAUERHAFT IN BAR- & RECHNUNGS-MODUS SICHTBAR) -->
+                    <div id="tally-flat-fee-card" style="display: block; background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 5px solid #eab308; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <div style="font-size: 0.92rem; font-weight: 900; color: #0f172a; line-height: 1.25;">🏠 Veranstaltungspauschale / Unkostenbeitrag</div>
+                            <span id="tally-flat-fee-active-badge" style="display: none; background: #fef9c3; color: #854d0e; border: 1.5px solid #eab308; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 900; white-space: nowrap;">+ € 0,00</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+                            <button type="button" id="tally-flat-fee-type-veranstaltung" onclick="setTallyFlatFeeType('veranstaltung')" aria-pressed="true" style="padding: 7px 8px; border-radius: 10px; border: 1.5px solid #eab308; background: #fefce8; color: #0f172a; font-size: 0.76rem; font-weight: 800; line-height: 1.2; cursor: pointer; font-family: inherit; text-align: center; touch-action: manipulation;">Veranstaltungspauschale Schützenhaus</button>
+                            <button type="button" id="tally-flat-fee-type-unkosten" onclick="setTallyFlatFeeType('unkosten')" aria-pressed="false" style="padding: 7px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.76rem; font-weight: 700; line-height: 1.2; cursor: pointer; font-family: inherit; text-align: center; touch-action: manipulation;">Unkostenbeitrag Schützenhaus</button>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+                            <button type="button" class="tally-flat-fee-quick-btn" data-fee-amount="50" onclick="setTallyFlatFeeQuickAmount(50)" style="flex: 1 1 56px; min-height: 34px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">€ 50</button>
+                            <button type="button" class="tally-flat-fee-quick-btn" data-fee-amount="100" onclick="setTallyFlatFeeQuickAmount(100)" style="flex: 1 1 56px; min-height: 34px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">€ 100</button>
+                            <button type="button" class="tally-flat-fee-quick-btn" data-fee-amount="150" onclick="setTallyFlatFeeQuickAmount(150)" style="flex: 1 1 56px; min-height: 34px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">€ 150</button>
+                            <button type="button" class="tally-flat-fee-quick-btn" data-fee-amount="200" onclick="setTallyFlatFeeQuickAmount(200)" style="flex: 1 1 56px; min-height: 34px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">€ 200</button>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <input type="text" id="tally-flat-fee-amount" inputmode="decimal" autocomplete="off" placeholder="Freier Betrag in € (z. B. 80,00)" oninput="onTallyFlatFeeInput(this.value)" style="flex: 1; min-width: 0; min-height: 38px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-weight: 700; font-family: inherit; box-sizing: border-box;">
+                            <button type="button" id="tally-flat-fee-clear-btn" onclick="clearTallyFlatFee()" style="display: none; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 7px 11px; border-radius: 10px; border: 1.5px solid #fca5a5; background: #fef2f2; color: #b91c1c; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; touch-action: manipulation;">🧹 Entfernen</button>
+                        </div>
+                    </div>
+
                     <div id="kiosk-live-bon-card">
                         <div class="kiosk-bon-header">
                             <h2 class="kiosk-bon-title">Aktuelle Bestellung</h2>
@@ -11086,10 +11151,6 @@
 
     <!-- WAFFENBUCH -->
     <div id="page-weapons" class="page-content">
-        <div id="weapon-return-card" style="display: none; background: #f0fdf4; border: 2px solid #16a34a; border-radius: 16px; padding: 14px; margin: 12px 0;">
-            <div id="weapon-history-list"></div>
-        </div>
-
         <div id="weapon-form-card" class="glass-card glass-card-red" style="border-left-color: #b91c1c !important; transition: all 0.3s;">
             <div class="card-title" style="color: #b91c1c; font-size: 1.2em;">
                 <span style="display: inline-flex; align-items: center; gap: 8px;">
@@ -11141,15 +11202,12 @@
                         </div>
                         <div style="color: #e11d48; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; line-height: 1.2;">GESPERRT</div>
                         <div style="color: #0f172a; font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; line-height: 1.3;">Tresor-Scan erforderlich</div>
-                        <p style="color: #64748b; font-size: 0.92rem; line-height: 1.55; margin: 0 0 22px 0; font-weight: 500;">
+                        <p style="color: #64748b; font-size: 0.92rem; line-height: 1.55; margin: 0 0 18px 0; font-weight: 500;">
                             Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weight: 800;">ZVR-624291509</strong> rechtssicher zu erfassen, scanne bitte den QR-Code direkt am Waffenschrank.
                         </p>
-                        <button type="button" class="weapon-lock-scan-btn" onclick="startQrScanner('issue')">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;">
-                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                                <circle cx="12" cy="13" r="4"/>
-                            </svg>
-                            <span>Jetzt QR-Code am Tresor scannen</span>
+                        <div id="weapon-lock-open-badge" style="display: none; margin: 0 0 14px 0; padding: 10px 14px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-size: 0.9rem; font-weight: 800; line-height: 1.35;"></div>
+                        <button type="button" id="weapon-lock-scan-btn" class="weapon-lock-scan-btn is-issue-mode" onclick="handleWeaponSecurityCardScanClick()">
+                            <span id="weapon-lock-scan-btn-label">📷 Jetzt QR-Code am Tresor scannen</span>
                         </button>
                         <div id="scanner-error-msg" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fee2e2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.82em; font-weight: 700; line-height: 1.4; text-align: left;"></div>
                     </div>
@@ -11178,9 +11236,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label>4. Anlass / Grund der Ausrückung</label>
-                        <div id="weapon-occasion-chips" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px 0;"></div>
-                        <input type="text" class="form-control" id="weapon-occasion" required value="Salutausrückung" placeholder="z.B. Fronleichnam Prozession / Begräbnis" oninput="syncWeaponOccasionChips()">
+                        <label for="weapon-reason-select">4. Anlass / Grund der Ausrückung</label>
+                        <select id="weapon-reason-select" onchange="onWeaponReasonSelectChange()" style="width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid #cbd5e1; background: #ffffff; font-size: 0.95rem; font-weight: 700; color: #0f172a; font-family: inherit; box-sizing: border-box;">
+                            <option value="Salutausrückung">Salutausrückung</option>
+                            <option value="__custom__">✏️ Anderer Anlass (frei eingeben)...</option>
+                        </select>
+                        <input type="text" class="form-control" id="weapon-occasion" value="Salutausrückung" placeholder="Anderen Anlass frei eingeben (z.B. Fronleichnam / Begräbnis)" style="display: none; margin-top: 8px;">
                     </div>
 
                     <div class="form-group">
@@ -14705,6 +14766,18 @@
                     }
                 }
             }
+            const flatFeeEntry = (typeof getTallyFlatFeeEntry === 'function') ? getTallyFlatFeeEntry() : null;
+            if (flatFeeEntry && flatFeeEntry.price > 0) {
+                total += flatFeeEntry.price;
+                openItemSum += 1;
+                rows.push({
+                    key: flatFeeEntry.key,
+                    name: flatFeeEntry.name,
+                    qty: 1,
+                    unitPrice: flatFeeEntry.price,
+                    lineTotal: flatFeeEntry.price
+                });
+            }
             total = Math.round(total * 100) / 100;
 
             if (totalEl) {
@@ -14987,20 +15060,48 @@
             schankKioskExitPromptOpen = false;
         }
 
-        function submitKioskExitAuthModal() {
-            if (!isSchankKioskMode()) return;
+        let schankKioskExitInFlight = false;
+
+        async function submitKioskExitAuthModal() {
+            if (!isSchankKioskMode() || schankKioskExitInFlight) return;
+            schankKioskExitInFlight = true;
+            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+            }
             closeKioskExitAuthModal();
             try { closeBarTeamModal(); } catch (e) {}
-            try { localStorage.removeItem(SCHANK_BAR_TEAM_STORAGE_KEY); } catch (e) {}
-            try { localStorage.removeItem(SCHANK_KIOSK_STORAGE_KEY); } catch (e) {}
-            let targetUrl = window.location.pathname || './index.html';
+            const keysToClear = [
+                'kbsv_club_pin',
+                'kb_sv_unlocked',
+                SCHANK_BAR_TEAM_STORAGE_KEY,
+                'kb_sv_bar_team',
+                'kb_sv_member_name',
+                'kbsv_member_name',
+                'kbsv_verified_admin_member',
+                'kb_sv_is_board_device',
+                'kb_sv_board_name',
+                'kb_sv_open_admin_after_reload'
+            ];
             try {
-                const nextUrl = new URL(window.location.href);
-                nextUrl.searchParams.delete('mode');
-                nextUrl.hash = '';
-                targetUrl = nextUrl.pathname + (nextUrl.search ? nextUrl.search : '');
+                if (typeof CLUB_PIN_STORAGE_KEY === 'string' && CLUB_PIN_STORAGE_KEY) {
+                    keysToClear.push(CLUB_PIN_STORAGE_KEY);
+                }
             } catch (e) {}
-            window.location.replace(targetUrl);
+            keysToClear.forEach((key) => {
+                try { localStorage.removeItem(key); } catch (e) {}
+            });
+            try { sessionStorage.clear(); } catch (e) {}
+            try { localStorage.setItem(SCHANK_KIOSK_STORAGE_KEY, '1'); } catch (e) {}
+            try {
+                if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function' && firebase.auth().currentUser) {
+                    await Promise.race([
+                        firebase.auth().signOut(),
+                        new Promise((resolve) => setTimeout(resolve, 1500))
+                    ]);
+                }
+            } catch (e) {}
+            window.location.href = window.location.pathname + '?mode=bar';
         }
 
         function promptExitSchankKioskMode() {
@@ -15107,9 +15208,7 @@
                 try { populateWeaponMemberSelects(); } catch(e) {}
                 try { collapseWeaponReserveList(); } catch(e) {}
                 try { if (typeof ensureWeaponOccasionEventChipsLoaded === 'function') ensureWeaponOccasionEventChipsLoaded(); } catch(e) {}
-                if (typeof isJhvDemoMode === 'function' && isJhvDemoMode() && typeof unlockJhvDemoWeaponForm === 'function') {
-                    try { unlockJhvDemoWeaponForm(); } catch(e) {}
-                }
+                try { if (typeof loadWeaponHistory === 'function') loadWeaponHistory(); } catch(e) {}
             } else if (tabId === 'events') {
                 if (!officialActiveMembers || officialActiveMembers.length === 0) {
                     officialActiveMembers = [...DEFAULT_ACTIVE_MEMBERS];
@@ -18835,7 +18934,7 @@
 
                     const namesLineHtml = isClosedNext
                         ? `<div style="font-size: 0.94rem; color: #64748b; font-weight: 700; margin-top: 4px;">Kein Schankbetrieb an diesem Termin</div>`
-                        : `<div style="font-size: 0.96rem; color: #334155; font-weight: 600; margin-top: 4px; line-height: 1.45;">${formatDutyNamesInlineHtml(nextDienst.names, activeMemberName, isOwnNext)}</div>`;
+                        : `<div><span class="next-duty-names-pill" style="display: inline-block; margin-top: 6px; background: #facc15 !important; color: #0f172a !important; border: 1.5px solid #eab308 !important; border-radius: 999px !important; padding: 5px 14px !important; font-weight: 900 !important; font-size: 0.92rem !important; letter-spacing: 0.01em; line-height: 1.35; max-width: 100%; word-break: break-word;">${escapeHtml(formatDutyNamesInlineText(nextDienst.names))}</span></div>`;
 
                     const ownHeroPill = isOwnNext
                         ? `<span style="display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #eab308; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; vertical-align: middle;">⭐ Dein Dienst</span>`
@@ -19651,123 +19750,6 @@
             return altDesc;
         }
 
-        function buildEventIcsContent(ev) {
-            if (!ev) return '';
-            let baseDate = (typeof parseEventDateSafe === 'function') ? parseEventDateSafe(ev.date) : null;
-            if (!baseDate || isNaN(baseDate.getTime())) {
-                baseDate = parseLocalDate(ev.date);
-            }
-            if (!baseDate || isNaN(baseDate.getTime())) return '';
-            baseDate = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), 0, 0, 0);
-
-            const title = String(ev.title || 'Vereinstermin').trim();
-            const venue = resolveEventVenueText(ev);
-            const extraDesc = (ev.location && ev.description && String(ev.description).trim() !== venue)
-                ? String(ev.description).trim()
-                : '';
-            const clubOrg = 'KB & SV Gaschurn-Partenen (Kameradschaftsbund & Schützenverein Gaschurn-Partenen)';
-            const descParts = [];
-            if (venue) descParts.push(`Ort: ${venue}`);
-            if (extraDesc) descParts.push(extraDesc);
-            descParts.push(`Verein: ${clubOrg}`);
-            const fullDesc = descParts.join(' | ');
-
-            const timeWindow = extractEventTimeWindow(ev);
-            const dateStr = formatIcsDateParts(baseDate);
-            const uid = `kbsv-event-${String(ev.id || dateStr).replace(/[^a-zA-Z0-9_-]/g, '')}@kbsv-gaschurn.at`;
-            const dtStamp = formatIcsUtcStamp(new Date());
-
-            const lines = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//KBSV Gaschurn-Partenen//Vereins-App//DE',
-                'CALSCALE:GREGORIAN',
-                'METHOD:PUBLISH'
-            ];
-
-            if (timeWindow) {
-                lines.push(
-                    'BEGIN:VTIMEZONE',
-                    'TZID:Europe/Vienna',
-                    'BEGIN:STANDARD',
-                    'DTSTART:19701025T030000',
-                    'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
-                    'TZOFFSETFROM:+0200',
-                    'TZOFFSETTO:+0100',
-                    'TZNAME:CET',
-                    'END:STANDARD',
-                    'BEGIN:DAYLIGHT',
-                    'DTSTART:19700329T020000',
-                    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
-                    'TZOFFSETFROM:+0100',
-                    'TZOFFSETTO:+0200',
-                    'TZNAME:CEST',
-                    'END:DAYLIGHT',
-                    'END:VTIMEZONE'
-                );
-            }
-
-            lines.push('BEGIN:VEVENT');
-            lines.push(`UID:${uid}`);
-            lines.push(`DTSTAMP:${dtStamp}`);
-
-            if (timeWindow) {
-                const startTime = `${String(timeWindow.startHour).padStart(2, '0')}${String(timeWindow.startMin).padStart(2, '0')}00`;
-                const endTime = `${String(timeWindow.endHour).padStart(2, '0')}${String(timeWindow.endMin).padStart(2, '0')}00`;
-                lines.push(`DTSTART;TZID=Europe/Vienna:${dateStr}T${startTime}`);
-                lines.push(`DTEND;TZID=Europe/Vienna:${dateStr}T${endTime}`);
-            } else {
-                const nextDay = new Date(baseDate.getTime());
-                nextDay.setDate(nextDay.getDate() + 1);
-                lines.push(`DTSTART;VALUE=DATE:${dateStr}`);
-                lines.push(`DTEND;VALUE=DATE:${formatIcsDateParts(nextDay)}`);
-            }
-
-            lines.push(`SUMMARY:${escapeIcsText(title + ' – KB & SV Gaschurn-Partenen')}`);
-            lines.push(`DESCRIPTION:${escapeIcsText(fullDesc)}`);
-            if (venue) {
-                lines.push(`LOCATION:${escapeIcsText(venue)}`);
-            }
-            lines.push('END:VEVENT');
-            lines.push('END:VCALENDAR');
-            return lines.join('\r\n');
-        }
-
-        function downloadEventIcs(eventId) {
-            const ev = loadedEventsById[String(eventId || '')];
-            if (!ev) {
-                alert("Termindaten für den Kalender-Export konnten nicht geladen werden.");
-                return;
-            }
-            const icsContent = buildEventIcsContent(ev);
-            if (!icsContent) {
-                alert("Das Datum dieses Termins konnte nicht in eine Kalenderdatei umgewandelt werden.");
-                return;
-            }
-            const slugTitle = String(ev.title || 'termin')
-                .toLowerCase()
-                .replace(/[^a-z0-9äöüß]+/gi, '-')
-                .replace(/^-+|-+$/g, '')
-                .slice(0, 40) || 'termin';
-            const fileName = `kbsv-${slugTitle}.ics`;
-            try {
-                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = fileName;
-                link.style.display = 'none';
-                document.body.appendChild(link);
-                link.click();
-                setTimeout(() => {
-                    try { document.body.removeChild(link); } catch (e) {}
-                    try { URL.revokeObjectURL(url); } catch (e) {}
-                }, 1000);
-            } catch (err) {
-                alert("Kalenderdatei konnte nicht heruntergeladen werden: " + (err && err.message ? err.message : String(err)));
-            }
-        }
-
         const eventVotePendingIds = new Set();
 
         async function toggleEventVote(eventId, voteMode, memberName) {
@@ -20010,9 +19992,6 @@
                             ${countsSummaryHtml}
                             ${namesLinesHtml}
                         </div>
-                        <div style="display: flex; justify-content: flex-end; margin-top: 9px;">
-                            <button type="button" data-ev-id="${safeEvId}" onclick="downloadEventIcs(this.dataset.evId)" class="event-ics-compact-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; min-height: 38px; border-radius: 10px; background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit;">📅 In Kalender speichern (.ics)</button>
-                        </div>
                     </div>
                 </div>
             `;
@@ -20095,7 +20074,6 @@
         function buildNextEventHeroHtml(ev) {
             const parsedDateTime = splitEventDateAndTime(ev.date, ev.time);
             const calInfo = formatCalendarSheetEventInfo(ev, parsedDateTime);
-            const safeEvId = escapeHtml(ev.id);
             const safeEvTitle = escapeHtml(ev.title);
             const rawVenue = resolveEventVenueText(ev);
             const safeEvDesc = escapeHtml(rawVenue || 'Kein Ort angegeben');
@@ -20110,7 +20088,6 @@
                     <div style="font-size: 1.42rem; font-weight: 900; color: #0f172a; margin: 0 0 8px 0; line-height: 1.22; word-break: break-word;">${safeEvTitle}</div>
                     <div style="font-size: 0.96rem; font-weight: 800; color: #15803d; margin-bottom: 4px; line-height: 1.35;">📅 ${escapeHtml(calInfo.heroDateTimeLine)}</div>
                     <div style="font-size: 0.92rem; font-weight: 600; color: #334155; line-height: 1.35;">📍 ${safeEvDesc}</div>
-                    <button type="button" data-ev-id="${safeEvId}" onclick="downloadEventIcs(this.dataset.evId)" class="event-hero-ics-btn" style="margin-top: 14px; width: 100%; min-height: 44px; padding: 11px 16px; border-radius: 12px; background: #16a34a; color: #ffffff; border: none; font-size: 0.92rem; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">📅 In Kalender speichern (.ics)</button>
                 </div>
             `;
         }
@@ -21514,13 +21491,6 @@
         }
 
         function lockWeaponFormUI() {
-            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
-                try {
-                    document.querySelectorAll('input[name="weapons"]').forEach(cb => { cb.checked = false; });
-                    if (typeof unlockJhvDemoWeaponForm === 'function') unlockJhvDemoWeaponForm();
-                } catch (e) {}
-                return;
-            }
             revokeWeaponVaultUnlock();
             try {
                 const formCard = document.getElementById('weapon-form-card');
@@ -21543,8 +21513,16 @@
                     badge.style.background = '#dc2626';
                     badge.innerText = 'GESPERRT (Tresor-Scan erforderlich)';
                 }
+                const reasonSelect = document.getElementById('weapon-reason-select');
+                if (reasonSelect) {
+                    reasonSelect.value = 'Salutausrückung';
+                }
                 const occInput = document.getElementById('weapon-occasion');
-                if (occInput) occInput.value = 'Salutausrückung';
+                if (occInput) {
+                    occInput.value = 'Salutausrückung';
+                    occInput.style.display = 'none';
+                    occInput.required = false;
+                }
                 const locInput = document.getElementById('weapon-location');
                 if (locInput) locInput.value = 'Gaschurn';
                 try { syncWeaponLocationChips('Gaschurn'); } catch(e) {}
@@ -21563,19 +21541,15 @@
                     cb.checked = false;
                 });
                 try { collapseWeaponReserveList(); } catch(e) {}
+                try {
+                    if (typeof updateWeaponSecurityCardState === 'function') {
+                        updateWeaponSecurityCardState(weaponOpenIssuesList);
+                    }
+                } catch(e) {}
             } catch(e) {}
         }
 
         function lockWeaponBookAfterReturn() {
-            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
-                try {
-                    resetWeaponScanState();
-                    loadWeaponHistory();
-                    if (typeof unlockJhvDemoWeaponForm === 'function') unlockJhvDemoWeaponForm();
-                    scrollWeaponBookToTop();
-                } catch (e) {}
-                return;
-            }
             resetWeaponScanState();
             revokeWeaponVaultUnlock();
             window.__weaponBookLockedAfterReturn = true;
@@ -21585,15 +21559,11 @@
             lockWeaponFormUI();
 
             try {
-                const historyList = document.getElementById('weapon-history-list');
-                const returnCard = document.getElementById('weapon-return-card') || (historyList ? historyList.closest('.glass-card') : null);
-                if (historyList) {
-                    historyList.innerHTML = '';
-                }
-                if (returnCard) {
-                    returnCard.style.display = 'none';
-                }
+                loadWeaponHistory();
                 scrollWeaponBookToTop();
+                if (typeof requestAnimationFrame === 'function') {
+                    requestAnimationFrame(() => scrollWeaponBookToTop());
+                }
             } catch(e) {}
 
             try {
@@ -21952,41 +21922,12 @@
 
         const BASE_WEAPON_LOCATIONS = ['Gaschurn', 'Partenen', 'Gaschurn / Partenen'];
 
-        function collectWeaponLocationOptions(rawEvents) {
-            const seen = new Set();
-            const result = [];
-            const pushUnique = (val) => {
-                const clean = String(val || '').trim();
-                if (!clean) return;
-                const key = clean.toLowerCase();
-                if (seen.has(key)) return;
-                seen.add(key);
-                result.push(clean);
-            };
-            BASE_WEAPON_LOCATIONS.forEach(pushUnique);
-            const list = Array.isArray(rawEvents) ? rawEvents.filter(Boolean) : [];
-            list.forEach(ev => {
-                pushUnique(ev.location || ev.ort || '');
-            });
-            return result;
-        }
-
-        function renderWeaponLocationChips(explicitEventsList) {
+        function renderWeaponLocationChips() {
             const container = document.getElementById('weapon-location-chips');
             if (!container) return;
 
-            let sourceEvents = [];
-            if (Array.isArray(explicitEventsList)) {
-                sourceEvents = explicitEventsList;
-            } else if (typeof loadedEventsById === 'object' && loadedEventsById && Object.keys(loadedEventsById).length > 0) {
-                sourceEvents = Object.values(loadedEventsById).filter(Boolean);
-            } else if (Array.isArray(weaponOccasionEventsCache) && weaponOccasionEventsCache.length > 0) {
-                sourceEvents = weaponOccasionEventsCache;
-            }
-
-            const locations = collectWeaponLocationOptions(sourceEvents);
             container.innerHTML = '';
-            locations.forEach(locName => {
+            BASE_WEAPON_LOCATIONS.forEach(locName => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'weapon-location-chip';
@@ -22005,9 +21946,19 @@
         function syncWeaponLocationChips(explicitValue) {
             const locInput = document.getElementById('weapon-location');
             const currentVal = String(explicitValue !== undefined ? explicitValue : (locInput ? locInput.value : '')).trim().toLowerCase();
+            const hasGaschurn = currentVal.includes('gaschurn');
+            const hasPartenen = currentVal.includes('partenen');
+            let matchedChip = '';
+            if (hasGaschurn && hasPartenen) {
+                matchedChip = 'gaschurn / partenen';
+            } else if (hasPartenen) {
+                matchedChip = 'partenen';
+            } else if (hasGaschurn) {
+                matchedChip = 'gaschurn';
+            }
             document.querySelectorAll('#weapon-location-chips .weapon-location-chip').forEach(btn => {
                 const chipVal = String(btn.dataset.location || '').trim().toLowerCase();
-                const isActive = chipVal !== '' && chipVal === currentVal;
+                const isActive = chipVal !== '' && (matchedChip ? chipVal === matchedChip : chipVal === currentVal);
                 btn.style.background = isActive ? '#dcfce7' : '#ffffff';
                 btn.style.borderColor = isActive ? '#16a34a' : '#cbd5e1';
                 btn.style.color = isActive ? '#166534' : '#0f172a';
@@ -22105,33 +22056,45 @@
             });
             past.sort((a, b) => b.parsedDate - a.parsedDate);
 
-            return [...upcoming, ...past.slice(0, 2)];
+            return [...upcoming, ...past];
         }
 
-        function syncWeaponOccasionChips(explicitValue) {
+        function onWeaponReasonSelectChange() {
+            const selectEl = document.getElementById('weapon-reason-select');
             const occInput = document.getElementById('weapon-occasion');
-            const currentVal = String(explicitValue !== undefined ? explicitValue : (occInput ? occInput.value : '')).trim().toLowerCase();
-            document.querySelectorAll('#weapon-occasion-chips .weapon-occasion-chip').forEach(btn => {
-                const chipVal = String(btn.dataset.occasion || '').trim().toLowerCase();
-                const isActive = chipVal !== '' && chipVal === currentVal;
-                btn.style.background = isActive ? '#dcfce7' : '#f8fafc';
-                btn.style.borderColor = isActive ? '#16a34a' : '#cbd5e1';
-                btn.style.color = isActive ? '#166534' : '#0f172a';
-                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-            });
-        }
+            if (!selectEl) return;
 
-        function selectWeaponOccasionChip(occasionValue, eventLocation) {
-            const occInput = document.getElementById('weapon-occasion');
-            const cleanOccasion = String(occasionValue || '').trim();
-            if (occInput) {
-                occInput.value = cleanOccasion;
-            }
-            syncWeaponOccasionChips(cleanOccasion);
+            const selectedVal = String(selectEl.value || '').trim();
+            const selectedOpt = selectEl.options[selectEl.selectedIndex] || null;
 
-            const cleanLocation = String(eventLocation || '').trim();
-            if (cleanLocation) {
-                selectWeaponLocationChip(cleanLocation);
+            if (selectedVal === '__custom__') {
+                if (occInput) {
+                    const currentText = String(occInput.value || '').trim();
+                    const matchesPresetOption = Array.from(selectEl.options).some(
+                        opt => opt.value !== '__custom__' && String(opt.value || '').trim() === currentText
+                    );
+                    if (!currentText || currentText === 'Salutausrückung' || matchesPresetOption) {
+                        occInput.value = '';
+                    }
+                    occInput.style.display = 'block';
+                    occInput.required = true;
+                    try { occInput.focus(); } catch(e) {}
+                }
+            } else {
+                const cleanReason = selectedVal || 'Salutausrückung';
+                if (occInput) {
+                    occInput.value = cleanReason;
+                    occInput.style.display = 'none';
+                    occInput.required = false;
+                }
+                const eventLocation = String((selectedOpt && selectedOpt.dataset && selectedOpt.dataset.location) || '').trim();
+                if (eventLocation) {
+                    const locInput = document.getElementById('weapon-location');
+                    if (locInput) {
+                        locInput.value = eventLocation;
+                    }
+                    syncWeaponLocationChips(eventLocation);
+                }
             }
 
             if (typeof isWeaponVaultUnlocked === 'function' && isWeaponVaultUnlocked()) {
@@ -22139,9 +22102,24 @@
             }
         }
 
+        function syncWeaponOccasionChips() {
+            const selectEl = document.getElementById('weapon-reason-select');
+            const occInput = document.getElementById('weapon-occasion');
+            if (!selectEl || !occInput) return;
+            if (selectEl.value === '__custom__') {
+                occInput.style.display = 'block';
+                occInput.required = true;
+            } else {
+                occInput.value = String(selectEl.value || 'Salutausrückung').trim() || 'Salutausrückung';
+                occInput.style.display = 'none';
+                occInput.required = false;
+            }
+        }
+
         function renderWeaponOccasionEventChips(explicitEventsList) {
-            const container = document.getElementById('weapon-occasion-chips');
-            if (!container) return;
+            const selectEl = document.getElementById('weapon-reason-select');
+            const occInput = document.getElementById('weapon-occasion');
+            if (!selectEl) return;
 
             let sourceEvents = null;
             if (Array.isArray(explicitEventsList)) {
@@ -22154,54 +22132,51 @@
                 sourceEvents = weaponOccasionEventsCache;
             }
 
+            const prevSelectedValue = String(selectEl.value || 'Salutausrückung');
             const sortedEvents = buildSortedWeaponOccasionEvents(sourceEvents || []);
-            container.innerHTML = '';
+            selectEl.innerHTML = '';
 
-            if (sortedEvents.length > 0) {
-                sortedEvents.forEach(ev => {
-                    const shortDate = formatWeaponEventShortDate(ev);
-                    const fullDate = formatWeaponEventFullDate(ev);
-                    const chipLabel = shortDate ? `📅 ${ev.title} (${shortDate})` : `📅 ${ev.title}`;
-                    const occasionText = fullDate ? `${ev.title} (${fullDate})` : ev.title;
-                    const resolvedLoc = resolveWeaponEventLocation(ev);
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = 'Salutausrückung';
+            defaultOpt.textContent = 'Salutausrückung';
+            defaultOpt.dataset.location = '';
+            selectEl.appendChild(defaultOpt);
 
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'weapon-occasion-chip';
-                    btn.dataset.occasion = occasionText;
-                    btn.dataset.location = resolvedLoc;
-                    btn.setAttribute('aria-pressed', 'false');
-                    btn.textContent = chipLabel;
-                    btn.style.cssText = 'background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.25; font-family: inherit;';
-                    btn.addEventListener('click', () => {
-                        selectWeaponOccasionChip(occasionText, resolvedLoc);
-                    });
-                    container.appendChild(btn);
-                });
-            } else {
-                const fallbackChips = [
-                    'Salutausrückung',
-                    'Beerdigung / Begräbnis',
-                    'Kirchgang / Prozession'
-                ];
-                fallbackChips.forEach(label => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'weapon-occasion-chip';
-                    btn.dataset.occasion = label;
-                    btn.dataset.location = '';
-                    btn.setAttribute('aria-pressed', 'false');
-                    btn.textContent = label;
-                    btn.style.cssText = 'background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.25; font-family: inherit;';
-                    btn.addEventListener('click', () => {
-                        selectWeaponOccasionChip(label, '');
-                    });
-                    container.appendChild(btn);
-                });
+            sortedEvents.forEach(ev => {
+                const shortDate = formatWeaponEventShortDate(ev);
+                const optLabel = shortDate ? `📅 ${ev.title} (${shortDate})` : `📅 ${ev.title}`;
+                const occasionText = shortDate ? `${ev.title} (${shortDate})` : ev.title;
+                const resolvedLoc = resolveWeaponEventLocation(ev);
+
+                const opt = document.createElement('option');
+                opt.value = occasionText;
+                opt.textContent = optLabel;
+                opt.dataset.location = resolvedLoc;
+                if (ev.id) opt.dataset.eventId = String(ev.id);
+                selectEl.appendChild(opt);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = '__custom__';
+            customOpt.textContent = '✏️ Anderer Anlass (frei eingeben)...';
+            customOpt.dataset.location = '';
+            selectEl.appendChild(customOpt);
+
+            const hasPrevOption = Array.from(selectEl.options).some(opt => opt.value === prevSelectedValue);
+            selectEl.value = hasPrevOption ? prevSelectedValue : 'Salutausrückung';
+
+            if (occInput) {
+                if (selectEl.value === '__custom__') {
+                    occInput.style.display = 'block';
+                    occInput.required = true;
+                } else {
+                    occInput.value = selectEl.value || 'Salutausrückung';
+                    occInput.style.display = 'none';
+                    occInput.required = false;
+                }
             }
 
-            syncWeaponOccasionChips();
-            renderWeaponLocationChips(sourceEvents || []);
+            renderWeaponLocationChips();
         }
 
         async function ensureWeaponOccasionEventChipsLoaded() {
@@ -22642,11 +22617,29 @@
             try {
                 const primaryEl = document.getElementById('weapon-member-primary');
                 const secondaryEl = document.getElementById('weapon-member-secondary');
+                const reasonSelectEl = document.getElementById('weapon-reason-select');
                 const occasionEl = document.getElementById('weapon-occasion');
                 const locationEl = document.getElementById('weapon-location');
                 const primaryName = primaryEl ? primaryEl.value : '';
                 const secondaryName = secondaryEl ? secondaryEl.value : '';
-                const occasion = occasionEl ? occasionEl.value : '';
+                let occasion = '';
+                if (reasonSelectEl) {
+                    if (reasonSelectEl.value === '__custom__') {
+                        occasion = String(occasionEl ? occasionEl.value : '').trim();
+                        if (!occasion) {
+                            showClubAlert('Bitte gib einen Anlass für die Ausrückung ein!', 'Anlass fehlt', 'warning');
+                            if (occasionEl) {
+                                occasionEl.style.display = 'block';
+                                try { occasionEl.focus(); } catch(err) {}
+                            }
+                            return;
+                        }
+                    } else {
+                        occasion = String(reasonSelectEl.value || '').trim() || 'Salutausrückung';
+                    }
+                } else {
+                    occasion = String(occasionEl ? occasionEl.value : '').trim();
+                }
                 const location = locationEl ? locationEl.value : '';
 
                 const checkboxes = document.querySelectorAll('input[name="weapons"]:checked');
@@ -22792,7 +22785,10 @@
                 isSavingWeaponReturn = false;
                 lockWeaponBookAfterReturn();
                 loadAdminWeaponPDFs();
-                showClubAlert('Tresor-Scan erfolgreich! Die Rückgabe wurde protokolliert und im Admin-Bereich gespeichert.', 'Rückgabe abgeschlossen!', 'success');
+                const returnAlertPromise = showClubAlert('Tresor-Scan erfolgreich! Die Rückgabe wurde protokolliert und im Admin-Bereich gespeichert.', 'Rückgabe abgeschlossen!', 'success');
+                if (returnAlertPromise && typeof returnAlertPromise.then === 'function') {
+                    returnAlertPromise.then(() => scrollWeaponBookToTop());
+                }
             } catch (err) {
                 isSavingWeaponReturn = false;
                 resetWeaponScanState();
@@ -22800,72 +22796,138 @@
             }
         }
 
-        async function loadWeaponHistory() {
-            const container = document.getElementById('weapon-history-list');
-            if (!container) return;
+        let weaponOpenIssuesList = [];
+        let weaponOpenIssuesUnsubscribe = null;
+        let weaponOpenIssuesListenerDbRef = null;
 
-            const returnCard = document.getElementById('weapon-return-card') || container.closest('.glass-card');
-            let sessionLocked = false;
-            try { sessionLocked = sessionStorage.getItem('kbsv_weapon_return_locked') === '1'; } catch(e) {}
-            if (window.__weaponBookLockedAfterReturn || sessionLocked) {
-                container.innerHTML = '';
-                if (returnCard) returnCard.style.display = 'none';
+        function extractOpenWeaponDocsFromSnapshot(snapshot) {
+            const openDocs = [];
+            if (!snapshot) return openDocs;
+            snapshot.forEach(doc => {
+                const data = doc.data() || {};
+                if (String(data.status || '').trim() === 'Entnommen') {
+                    openDocs.push({ id: doc.id, data });
+                }
+            });
+            openDocs.sort((a, b) => {
+                const at = a.data && a.data.createdAt && typeof a.data.createdAt.toMillis === 'function' ? a.data.createdAt.toMillis() : 0;
+                const bt = b.data && b.data.createdAt && typeof b.data.createdAt.toMillis === 'function' ? b.data.createdAt.toMillis() : 0;
+                return bt - at;
+            });
+            return openDocs;
+        }
+
+        function updateWeaponSecurityCardState(openDocs) {
+            const list = Array.isArray(openDocs) ? openDocs : [];
+            weaponOpenIssuesList = list;
+
+            const cardEl = document.getElementById('weapon-lock-security-card');
+            const badgeEl = document.getElementById('weapon-lock-open-badge');
+            const btnEl = document.getElementById('weapon-lock-scan-btn');
+            const labelEl = document.getElementById('weapon-lock-scan-btn-label');
+
+            if (list.length > 0) {
+                const totalWeapons = list.reduce((sum, entry) => {
+                    const arr = entry && entry.data && Array.isArray(entry.data.selectedWeapons) ? entry.data.selectedWeapons : [];
+                    return sum + arr.length;
+                }, 0) || list.length;
+                const waffenWord = totalWeapons === 1 ? 'Waffe' : 'Waffen';
+
+                if (badgeEl) {
+                    badgeEl.textContent = `📦 Offene Ausrückung: ${totalWeapons} ${waffenWord} entnommen`;
+                    badgeEl.style.display = 'block';
+                }
+                if (cardEl) {
+                    cardEl.style.borderColor = '#86efac';
+                }
+                if (btnEl) {
+                    btnEl.classList.remove('is-issue-mode');
+                    btnEl.classList.add('is-return-mode');
+                    btnEl.dataset.openRecordId = String(list[0].id || '');
+                    btnEl.style.setProperty('background', '#16a34a', 'important');
+                    btnEl.style.setProperty('color', '#ffffff', 'important');
+                    btnEl.style.setProperty('box-shadow', '0 6px 18px rgba(22, 163, 74, 0.28)', 'important');
+                }
+                if (labelEl) {
+                    labelEl.textContent = '📷 QR-Code scannen & Waffe(n) zurückbringen';
+                }
+            } else {
+                if (badgeEl) {
+                    badgeEl.textContent = '';
+                    badgeEl.style.display = 'none';
+                }
+                if (cardEl) {
+                    cardEl.style.borderColor = '#fecdd3';
+                }
+                if (btnEl) {
+                    btnEl.classList.remove('is-return-mode');
+                    btnEl.classList.add('is-issue-mode');
+                    btnEl.dataset.openRecordId = '';
+                    btnEl.style.setProperty('background', '#1d63dc', 'important');
+                    btnEl.style.setProperty('color', '#ffffff', 'important');
+                    btnEl.style.setProperty('box-shadow', '0 6px 18px rgba(29, 99, 220, 0.28)', 'important');
+                }
+                if (labelEl) {
+                    labelEl.textContent = '📷 Jetzt QR-Code am Tresor scannen';
+                }
+            }
+        }
+
+        function handleWeaponSecurityCardScanClick() {
+            const hasOpenIssue = Array.isArray(weaponOpenIssuesList) && weaponOpenIssuesList.length > 0;
+            const targetRecordId = hasOpenIssue ? String(weaponOpenIssuesList[0].id || '').trim() : '';
+
+            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
+                if (hasOpenIssue && targetRecordId) {
+                    weaponVaultUnlockedUntil = Date.now() + 3600000;
+                    weaponVaultScanToken = 'JHV-DEMO-UNLOCKED';
+                    weaponSessionUnlocked = true;
+                    executeReturnProcess(targetRecordId);
+                } else if (typeof unlockJhvDemoWeaponForm === 'function') {
+                    unlockJhvDemoWeaponForm();
+                }
                 return;
             }
 
+            if (hasOpenIssue && targetRecordId) {
+                startQrScanner('return', targetRecordId);
+            } else {
+                startQrScanner('issue');
+            }
+        }
+
+        function startWeaponOpenIssuesListener() {
+            if (typeof db === 'undefined' || !db || typeof db.collection !== 'function') return;
+            if (weaponOpenIssuesUnsubscribe && weaponOpenIssuesListenerDbRef === db) return;
+            if (weaponOpenIssuesUnsubscribe) {
+                try { weaponOpenIssuesUnsubscribe(); } catch (e) {}
+                weaponOpenIssuesUnsubscribe = null;
+            }
+            weaponOpenIssuesListenerDbRef = db;
+            try {
+                const queryRef = db.collection("weapon_log").where("status", "==", "Entnommen");
+                if (queryRef && typeof queryRef.onSnapshot === 'function') {
+                    weaponOpenIssuesUnsubscribe = queryRef.onSnapshot(
+                        (snapshot) => {
+                            updateWeaponSecurityCardState(extractOpenWeaponDocsFromSnapshot(snapshot));
+                        },
+                        () => {}
+                    );
+                }
+            } catch (e) {}
+        }
+
+        async function loadWeaponHistory() {
+            startWeaponOpenIssuesListener();
+            if (typeof db === 'undefined' || !db || typeof db.collection !== 'function') {
+                updateWeaponSecurityCardState([]);
+                return;
+            }
             try {
                 const snapshot = await db.collection("weapon_log").where("status", "==", "Entnommen").get();
-                if (snapshot.empty) {
-                    container.innerHTML = '';
-                    if (returnCard) returnCard.style.display = 'none';
-                    return;
-                }
-
-                const openDocs = [];
-                snapshot.forEach(doc => {
-                    openDocs.push({ id: doc.id, data: doc.data() || {} });
-                });
-
-                if (openDocs.length === 0) {
-                    container.innerHTML = '';
-                    if (returnCard) returnCard.style.display = 'none';
-                    return;
-                }
-
-                let html = '';
-                if (openDocs.length === 1) {
-                    const entry = openDocs[0];
-                    const w = entry.data;
-                    const count = Array.isArray(w.selectedWeapons) ? w.selectedWeapons.length : 0;
-                    const waffenLabel = count === 1 ? '1 Waffe entnommen' : `${count} Waffen entnommen`;
-                    html = `
-                        <div style="font-size: 0.9rem; font-weight: 800; color: #166534; margin-bottom: 10px; line-height: 1.35;">📦 Offene Ausrückung bereit zur Rückgabe (${waffenLabel})</div>
-                        <button type="button" data-doc-id="${escapeHtml(entry.id)}" onclick="promptReturnWeapon(this.dataset.docId)" style="width: 100%; min-height: 50px; border-radius: 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; font-weight: 800; font-size: 1rem; border: none; padding: 12px 16px; cursor: pointer; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);">📷 QR-Code scannen &amp; Waffe(n) zurückbringen</button>
-                    `;
-                } else {
-                    const totalWeapons = openDocs.reduce((sum, entry) => sum + (Array.isArray(entry.data.selectedWeapons) ? entry.data.selectedWeapons.length : 0), 0);
-                    html += `<div style="font-size: 0.9rem; font-weight: 800; color: #166534; margin-bottom: 10px; line-height: 1.35;">📦 ${openDocs.length} offene Ausrückungen bereit zur Rückgabe (${totalWeapons} Waffen entnommen)</div>`;
-                    openDocs.forEach((entry, idx) => {
-                        const w = entry.data;
-                        const count = Array.isArray(w.selectedWeapons) ? w.selectedWeapons.length : 0;
-                        const waffenLabel = count === 1 ? '1 Waffe' : `${count} Waffen`;
-                        const occasionText = String(w.occasion || 'Ausrückung').trim();
-                        const timeText = String(w.issueTime || '').trim();
-                        const metaLine = [occasionText, timeText].filter(Boolean).join(' · ');
-                        html += `
-                            <div style="${idx > 0 ? 'margin-top: 10px; padding-top: 10px; border-top: 1px solid #bbf7d0;' : ''}">
-                                <div style="font-size: 0.82rem; font-weight: 700; color: #15803d; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(metaLine)} (${waffenLabel})</div>
-                                <button type="button" data-doc-id="${escapeHtml(entry.id)}" onclick="promptReturnWeapon(this.dataset.docId)" style="width: 100%; min-height: 50px; border-radius: 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; font-weight: 800; font-size: 1rem; border: none; padding: 12px 16px; cursor: pointer; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);">📷 QR-Code scannen &amp; Waffe(n) zurückbringen</button>
-                            </div>
-                        `;
-                    });
-                }
-
-                container.innerHTML = html;
-                if (returnCard) returnCard.style.display = 'block';
+                updateWeaponSecurityCardState(extractOpenWeaponDocsFromSnapshot(snapshot));
             } catch (e) {
-                container.innerHTML = '';
-                if (returnCard) returnCard.style.display = 'none';
+                updateWeaponSecurityCardState([]);
             }
         }
 
@@ -24668,9 +24730,116 @@
             }
         }
 
+        const TALLY_FLAT_FEE_KEY = 'event_flat_fee';
+        const TALLY_FLAT_FEE_LABELS = {
+            veranstaltung: 'Veranstaltungspauschale Schützenhaus',
+            unkosten: 'Unkostenbeitrag Schützenhaus'
+        };
+        const tallyFlatFeeState = {
+            type: 'veranstaltung',
+            amount: 0
+        };
+
+        function getTallyFlatFeeAmount() {
+            const num = Number(tallyFlatFeeState.amount);
+            return (Number.isFinite(num) && num > 0) ? Math.round(num * 100) / 100 : 0;
+        }
+
+        function getTallyFlatFeeEntry() {
+            const amount = getTallyFlatFeeAmount();
+            if (amount <= 0) return null;
+            const label = TALLY_FLAT_FEE_LABELS[tallyFlatFeeState.type] || TALLY_FLAT_FEE_LABELS.veranstaltung;
+            return {
+                key: TALLY_FLAT_FEE_KEY,
+                name: label,
+                count: 1,
+                price: amount
+            };
+        }
+
+        function syncTallyFlatFeeUI() {
+            const amount = getTallyFlatFeeAmount();
+            const badgeEl = document.getElementById('tally-flat-fee-active-badge');
+            const clearBtn = document.getElementById('tally-flat-fee-clear-btn');
+            const cardEl = document.getElementById('tally-flat-fee-card');
+            if (cardEl) {
+                cardEl.style.display = 'block';
+                cardEl.style.borderColor = amount > 0 ? '#eab308' : '#e2e8f0';
+            }
+            if (badgeEl) {
+                if (amount > 0) {
+                    badgeEl.textContent = '+ € ' + amount.toFixed(2).replace('.', ',');
+                    badgeEl.style.display = 'inline-block';
+                } else {
+                    badgeEl.style.display = 'none';
+                }
+            }
+            if (clearBtn) {
+                clearBtn.style.display = amount > 0 ? 'inline-flex' : 'none';
+            }
+            ['veranstaltung', 'unkosten'].forEach((typeKey) => {
+                const btn = document.getElementById('tally-flat-fee-type-' + typeKey);
+                if (!btn) return;
+                const isSelected = tallyFlatFeeState.type === typeKey;
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                btn.style.border = isSelected ? '1.5px solid #eab308' : '1.5px solid #cbd5e1';
+                btn.style.background = isSelected ? '#fefce8' : '#f8fafc';
+                btn.style.color = isSelected ? '#0f172a' : '#334155';
+                btn.style.fontWeight = isSelected ? '800' : '700';
+            });
+            document.querySelectorAll('.tally-flat-fee-quick-btn').forEach((btn) => {
+                const btnVal = Number(btn.getAttribute('data-fee-amount') || 0);
+                const isMatch = amount > 0 && Math.abs(amount - btnVal) < 0.005;
+                btn.style.border = isMatch ? '1.5px solid #16a34a' : '1.5px solid #cbd5e1';
+                btn.style.background = isMatch ? '#dcfce7' : '#f8fafc';
+                btn.style.color = isMatch ? '#166534' : '#0f172a';
+            });
+        }
+
+        function setTallyFlatFeeType(typeKey) {
+            tallyFlatFeeState.type = (typeKey === 'unkosten') ? 'unkosten' : 'veranstaltung';
+            syncTallyFlatFeeUI();
+            calculateTotal();
+        }
+
+        function setTallyFlatFeeQuickAmount(val) {
+            const num = Math.max(0, Math.round((Number(val) || 0) * 100) / 100);
+            tallyFlatFeeState.amount = num;
+            const inputEl = document.getElementById('tally-flat-fee-amount');
+            if (inputEl) {
+                inputEl.value = num > 0 ? num.toFixed(2).replace('.', ',') : '';
+            }
+            syncTallyFlatFeeUI();
+            calculateTotal();
+        }
+
+        function onTallyFlatFeeInput(rawVal) {
+            const cleaned = String(rawVal || '').replace(/[^0-9.,]/g, '').replace(',', '.');
+            const parsed = parseFloat(cleaned);
+            tallyFlatFeeState.amount = (Number.isFinite(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+            syncTallyFlatFeeUI();
+            calculateTotal();
+        }
+
+        function clearTallyFlatFee(skipRecalc) {
+            tallyFlatFeeState.amount = 0;
+            const inputEl = document.getElementById('tally-flat-fee-amount');
+            if (inputEl) inputEl.value = '';
+            syncTallyFlatFeeUI();
+            if (!skipRecalc) {
+                calculateTotal();
+            }
+        }
+
+        window.setTallyFlatFeeType = setTallyFlatFeeType;
+        window.setTallyFlatFeeQuickAmount = setTallyFlatFeeQuickAmount;
+        window.onTallyFlatFeeInput = onTallyFlatFeeInput;
+        window.clearTallyFlatFee = clearTallyFlatFee;
+
         function calculateTotal() {
             let total = 0;
             for (let k in drinkCounts) { total += (Number(drinkCounts[k]) || 0) * drinkPrices[k]; }
+            total += getTallyFlatFeeAmount();
             total = Math.round(total * 100) / 100;
             const totalEl = document.getElementById('total-price');
             if (totalEl) totalEl.innerText = '€ ' + total.toFixed(2).replace('.', ',');
@@ -24839,24 +25008,28 @@
             if (isCashSaleInFlight) return;
             const activeTab = getActiveOpenTab();
             const countsCopy = normalizeDrinkCounts(activeTab.counts);
-            const total = computeCountsTotal(countsCopy);
+            const flatFeeEntry = getTallyFlatFeeEntry();
+            const total = Math.round((computeCountsTotal(countsCopy) + (flatFeeEntry ? flatFeeEntry.price : 0)) * 100) / 100;
             if (total <= 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
                     title: 'Keine Produkte gewählt',
-                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> auf dem Deckel auswählen!'
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> oder eine <strong>Pauschale</strong> auf dem Deckel auswählen!'
                 });
                 return;
             }
 
             const itemsArray = buildItemsArrayFromCounts(countsCopy);
+            if (flatFeeEntry) {
+                itemsArray.push(flatFeeEntry);
+            }
             if (!itemsArray || itemsArray.length === 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
                     title: 'Keine Produkte gewählt',
-                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> auf dem Deckel auswählen!'
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> oder eine <strong>Pauschale</strong> auf dem Deckel auswählen!'
                 });
                 return;
             }
@@ -24907,6 +25080,7 @@
             try {
                 await db.collection("cash_sales").add(cashSaleObj);
                 await deductInventoryFromCounts(countsCopy);
+                clearTallyFlatFee(true);
                 await closeSettledOpenTab(activeTab.id);
 
                 ['cust-name', 'cust-attn', 'cust-address', 'cust-zipcity'].forEach(id => {
@@ -25178,24 +25352,28 @@
             if (isCashSaleInFlight) return;
             const activeTab = getActiveOpenTab();
             const countsCopy = normalizeDrinkCounts(drinkCounts);
-            const total = computeCountsTotal(countsCopy);
+            const flatFeeEntry = getTallyFlatFeeEntry();
+            const total = Math.round((computeCountsTotal(countsCopy) + (flatFeeEntry ? flatFeeEntry.price : 0)) * 100) / 100;
             if (total <= 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
                     title: 'Keine Produkte gewählt',
-                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> auswählen!'
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> oder eine <strong>Pauschale</strong> auswählen!'
                 });
                 return;
             }
 
             const itemsArray = buildItemsArrayFromCounts(countsCopy);
+            if (flatFeeEntry) {
+                itemsArray.push(flatFeeEntry);
+            }
             if (!itemsArray || itemsArray.length === 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
                     title: 'Keine Produkte gewählt',
-                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> auswählen!'
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> oder eine <strong>Pauschale</strong> auswählen!'
                 });
                 return;
             }
@@ -25241,6 +25419,7 @@
             try {
                 await db.collection("cash_sales").add(cashSaleObj);
                 await deductInventoryFromCounts(countsCopy);
+                clearTallyFlatFee(true);
                 if (activeTab && activeTab.id) {
                     await closeSettledOpenTab(activeTab.id);
                 } else {
@@ -25304,7 +25483,7 @@
                 }
             }
             const hideForWideKiosk = (typeof isWideSchankKioskPos === 'function' && isWideSchankKioskPos());
-            const shouldShow = !hideForWideKiosk && isExistingOpenTab && openItemSum > 0;
+            const shouldShow = !hideForWideKiosk && isExistingOpenTab && (openItemSum > 0 || getTallyFlatFeeAmount() > 0);
             if (hideForWideKiosk) {
                 btn.style.setProperty('display', 'none', 'important');
             } else {
@@ -25381,6 +25560,7 @@
                     try { db.collection("open_tabs").doc(DEFAULT_BAR_TAB_DOC_ID).delete().catch(() => {}); } catch (e) {}
                 }
             }
+            clearTallyFlatFee(true);
             applyCountsToDrinkUI(emptyCounts);
             renderOpenTabsBar();
             saveOpenTabsLocalBackup();
@@ -25674,7 +25854,7 @@
                 const splitQty = Math.max(0, Math.min(openQty, parseInt(_splitTabState.splitCounts[entry.key], 10) || 0));
                 _splitTabState.splitCounts[entry.key] = splitQty;
 
-                const unitPrice = Number(drinkPrices[entry.key] || 0);
+                const unitPrice = entry.isFlatFee ? Number(entry.unitPrice || 0) : Number(drinkPrices[entry.key] || 0);
                 splitTotal += splitQty * unitPrice;
                 openTotal += openQty * unitPrice;
 
@@ -25762,6 +25942,18 @@
                 }
             }
 
+            const splitFlatFeeEntry = getTallyFlatFeeEntry();
+            if (splitFlatFeeEntry && splitFlatFeeEntry.price > 0) {
+                entries.push({
+                    key: splitFlatFeeEntry.key,
+                    label: splitFlatFeeEntry.name,
+                    openQty: 1,
+                    unitPrice: splitFlatFeeEntry.price,
+                    isFlatFee: true
+                });
+                splitCounts[splitFlatFeeEntry.key] = 0;
+            }
+
             if (entries.length === 0) {
                 await showClubAlert({
                     icon: '⚠️',
@@ -25801,17 +25993,30 @@
 
             const splitCountsCopy = createEmptyDrinkCounts();
             let selectedCountSum = 0;
+            let splitFlatFeeItem = null;
             _splitTabState.entries.forEach(entry => {
                 const openQty = Math.max(0, parseInt(entry.openQty, 10) || 0);
                 const chosen = Math.max(0, Math.min(openQty, parseInt(_splitTabState.splitCounts[entry.key], 10) || 0));
                 if (chosen > 0) {
-                    splitCountsCopy[entry.key] = chosen;
+                    if (entry.isFlatFee) {
+                        splitFlatFeeItem = {
+                            key: entry.key,
+                            name: entry.label,
+                            count: 1,
+                            price: Math.round((Number(entry.unitPrice) || 0) * 100) / 100
+                        };
+                    } else {
+                        splitCountsCopy[entry.key] = chosen;
+                    }
                     selectedCountSum += chosen;
                 }
             });
 
-            const splitTotal = computeCountsTotal(splitCountsCopy);
+            const splitTotal = Math.round((computeCountsTotal(splitCountsCopy) + (splitFlatFeeItem ? splitFlatFeeItem.price : 0)) * 100) / 100;
             const splitItemsArray = buildItemsArrayFromCounts(splitCountsCopy);
+            if (splitFlatFeeItem) {
+                splitItemsArray.push(splitFlatFeeItem);
+            }
 
             if (selectedCountSum <= 0 || splitTotal <= 0 || !splitItemsArray || splitItemsArray.length === 0) {
                 setSplitTabError('⚠️ Bitte zuerst mindestens 1 Artikel für die Teilzahlung auswählen!');
@@ -25894,10 +26099,14 @@
                     remainingItemSum += nextQty;
                 }
 
-                const remainingTotal = computeCountsTotal(remainingCounts);
+                if (splitFlatFeeItem) {
+                    clearTallyFlatFee(true);
+                }
+                const remainingFlatFee = getTallyFlatFeeAmount();
+                const remainingTotal = Math.round((computeCountsTotal(remainingCounts) + remainingFlatFee) * 100) / 100;
                 let tabFullyClosed = false;
 
-                if (remainingItemSum <= 0) {
+                if (remainingItemSum <= 0 && remainingFlatFee <= 0) {
                     tabFullyClosed = true;
                     await closeSettledOpenTab(tabId);
                 } else {
@@ -25989,13 +26198,14 @@
             if (isTallyBillingInFlight) return;
             const activeTab = getActiveOpenTab();
             const countsCopy = normalizeDrinkCounts(activeTab.counts);
-            const total = computeCountsTotal(countsCopy);
+            const flatFeeEntry = getTallyFlatFeeEntry();
+            const total = Math.round((computeCountsTotal(countsCopy) + (flatFeeEntry ? flatFeeEntry.price : 0)) * 100) / 100;
             if (total <= 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
                     title: 'Keine Produkte gewählt',
-                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> für die Rechnung auswählen!'
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Produkt</strong> oder eine <strong>Pauschale</strong> für die Rechnung auswählen!'
                 });
                 return;
             }
@@ -26012,6 +26222,9 @@
             const clientZipCity = custZipEl ? custZipEl.value.trim() : "";
 
             const itemsArray = buildItemsArrayFromCounts(countsCopy);
+            if (flatFeeEntry) {
+                itemsArray.push(flatFeeEntry);
+            }
             const invoiceConfirmResult = await openInvoiceConfirm({
                 recipientName: clientName,
                 recipientAttn: clientAttn,
@@ -26070,6 +26283,7 @@
                 window.invoicesMap[docRef.id] = invoiceObj;
 
                 await deductInventoryFromCounts(countsCopy);
+                clearTallyFlatFee(true);
                 await closeSettledOpenTab(activeTab.id);
 
                 if (custNameEl) custNameEl.value = '';
@@ -38899,7 +39113,8 @@
             try { syncJhvDemoToggleChipsUI(); } catch (e) {}
             try { updateMemberNavigationMode(); } catch (e) {}
             try { updateAdminTabVisibility(); } catch (e) {}
-            try { unlockJhvDemoWeaponForm(); } catch (e) {}
+            try { lockWeaponFormUI(); } catch (e) {}
+            try { loadWeaponHistory(); } catch (e) {}
             try { switchTab('news'); } catch (e) {}
             return true;
         }
