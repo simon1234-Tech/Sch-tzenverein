@@ -1357,6 +1357,7 @@
             display: flex;
             flex-direction: column;
             gap: 0;
+            padding-bottom: 20px;
         }
         #tally-order-list-items > .strich-category-header {
             margin: 14px 0 4px 0;
@@ -1367,18 +1368,25 @@
         #tally-order-list-items .price-item,
         #tally-order-list-items .price-item.tally-item-highlight,
         #tally-order-list-items .price-item.is-qty-active {
-            display: grid !important;
-            grid-template-columns: 34px minmax(0, 1fr) 74px auto !important;
+            position: relative;
+            display: flex !important;
             align-items: center !important;
+            justify-content: space-between !important;
             gap: 8px !important;
             background: #ffffff;
-            border: none;
+            border: 1px solid transparent;
             border-bottom: 1px solid #e2e8f0;
             border-left: 3px solid #86efac;
             border-radius: 0;
             padding: 8px 10px !important;
             box-shadow: none;
             box-sizing: border-box;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
+        }
+        #tally-order-list-items .price-item.is-qty-active {
+            background: #f0fdf4 !important;
+            border-color: #4ade80 !important;
+            border-left: 3px solid #4ade80 !important;
         }
         #tally-order-list-items .bar-row-visual-icon {
             width: 34px;
@@ -1397,7 +1405,11 @@
             display: block;
         }
         #tally-order-list-items .tally-item-lead {
-            display: contents;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: calc(50% - 44px);
+            min-width: 0;
         }
         #tally-order-list-items .tally-item-info {
             min-width: 0;
@@ -1426,20 +1438,18 @@
             margin-top: 3px;
         }
         #tally-order-list-items .tally-item-price-col {
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            width: 74px;
-            min-width: 74px;
-            flex-shrink: 0;
+            display: contents !important;
         }
         #tally-order-list-items .tally-item-price,
         #tally-order-list-items .price-item.is-qty-active .tally-item-price {
-            position: static !important;
+            position: absolute !important;
+            left: 50% !important;
+            top: 50% !important;
+            transform: translate(-50%, -50%) !important;
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
-            min-width: 68px !important;
+            min-width: 66px !important;
             text-align: center !important;
             margin: 0 !important;
             background: #f1f5f9 !important;
@@ -1452,6 +1462,7 @@
             line-height: 1.2;
             font-variant-numeric: tabular-nums;
             white-space: nowrap !important;
+            z-index: 2 !important;
             box-sizing: border-box;
         }
         #tally-order-list-items .tally-tariff-badge {
@@ -1480,17 +1491,21 @@
             display: flex !important;
             align-items: center !important;
             gap: 6px !important;
+            margin-left: auto !important;
             flex-shrink: 0;
         }
-        #tally-order-list-items .tally-item-qty,
-        #tally-order-list-items .price-item.is-qty-active .tally-item-qty,
-        #tally-order-list-items .tally-item-qty.is-qty-active {
+        #tally-order-list-items .tally-item-qty {
             min-width: 24px;
             text-align: center;
             font-weight: 800;
             font-size: 1rem;
             color: #0f172a;
             line-height: 1;
+        }
+        #tally-order-list-items .price-item.is-qty-active .tally-item-qty,
+        #tally-order-list-items .tally-item-qty.is-qty-active {
+            color: #15803d !important;
+            font-weight: 900 !important;
         }
         #tally-order-list-items .counter-btn,
         #tally-order-list-items .counter-btn.counter-btn-minus,
@@ -1524,20 +1539,28 @@
             }
         }
         .tally-category-filter-chips {
+            position: sticky;
+            top: 0;
+            z-index: 20;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 6px;
+            background: rgba(243, 246, 250, 0.96);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 8px 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
         }
         .tally-cat-chip {
-            min-height: 38px;
-            padding: 7px 12px;
+            min-height: 36px;
+            padding: 6px 11px;
             border-radius: 10px;
             border: 1.5px solid #cbd5e1;
-            background: #f8fafc;
-            color: #1e293b;
-            font-size: 0.85rem;
-            font-weight: 800;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 700;
             line-height: 1.2;
             font-family: inherit;
             cursor: pointer;
@@ -1551,10 +1574,11 @@
             transform: scale(0.96);
         }
         .tally-cat-chip.is-active {
-            background: #15803d;
-            border-color: #166534;
+            background: #0f172a;
+            border-color: #0f172a;
             color: #ffffff;
-            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.26);
+            font-weight: 800;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
         }
         .tally-cash-checkout-grid {
             display: flex;
@@ -5744,47 +5768,52 @@
         }
         .kiosk-pos-right {
             display: block;
-            margin-top: 16px;
+            position: sticky;
+            bottom: calc(64px + env(safe-area-inset-bottom));
+            z-index: 25;
+            margin-top: 12px;
             min-width: 0;
         }
         #kiosk-live-bon-card {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
+            border-top: 2px solid #cbd5e1;
             color: #0f172a;
-            border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.10);
             box-sizing: border-box;
         }
         .kiosk-bon-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-            border-bottom: 1.5px solid #e2e8f0;
+            gap: 8px;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
         }
         .kiosk-bon-title {
             margin: 0;
-            font-size: 1.12rem;
+            font-size: 0.94rem;
             font-weight: 900;
             color: #0f172a;
             letter-spacing: -0.01em;
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
         .kiosk-bon-tab-badge {
             display: inline-block;
             vertical-align: middle;
             max-width: 170px;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
             background: #eff6ff;
             border: 1.5px solid #93c5fd;
             color: #1e40af;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
@@ -5793,33 +5822,36 @@
         }
         .kiosk-bon-items-wrap {
             background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            min-height: 92px;
-            max-height: 290px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 5px 8px;
+            margin-bottom: 6px;
+            min-height: 0;
+            max-height: 76px;
             overflow-y: auto;
             box-sizing: border-box;
+        }
+        .kiosk-bon-items-wrap.is-empty {
+            display: none;
         }
         .kiosk-bon-empty {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 76px;
+            min-height: 52px;
             text-align: center;
             color: #64748b;
-            font-size: 0.92rem;
+            font-size: 0.86rem;
             font-weight: 700;
-            gap: 6px;
+            gap: 4px;
         }
         .kiosk-bon-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 7px 2px;
+            gap: 8px;
+            padding: 4px 2px;
             border-bottom: 1px solid #e2e8f0;
         }
         .kiosk-bon-row:last-child {
@@ -5832,60 +5864,68 @@
             gap: 1px;
         }
         .kiosk-bon-row-title {
-            font-size: 0.93rem;
+            font-size: 0.84rem;
             font-weight: 800;
             color: #0f172a;
-            line-height: 1.25;
+            line-height: 1.2;
             word-break: keep-all;
             overflow-wrap: normal;
             hyphens: none;
         }
         .kiosk-bon-row-qty {
             display: inline-block;
-            min-width: 24px;
-            padding: 1px 6px;
-            margin-right: 6px;
+            min-width: 22px;
+            padding: 1px 5px;
+            margin-right: 5px;
             border-radius: 6px;
             background: #eab308;
             color: #0f172a;
             font-weight: 900;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             text-align: center;
         }
         .kiosk-bon-row-unit {
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #64748b;
-            padding-left: 32px;
+            padding-left: 28px;
         }
         .kiosk-bon-row-subtotal {
-            font-size: 0.96rem;
+            font-size: 0.86rem;
             font-weight: 900;
             color: #0f172a;
             white-space: nowrap;
             flex-shrink: 0;
             font-variant-numeric: tabular-nums;
         }
+        .kiosk-bon-summary-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+            margin-bottom: 7px;
+        }
         .kiosk-bon-total-box {
+            flex: 1 1 auto;
+            min-width: 0;
             background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
             color: #ffffff;
             border: 1.5px solid rgba(253, 224, 71, 0.45);
-            border-radius: 12px;
-            padding: 12px 16px;
+            border-radius: 10px;
+            padding: 7px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+            gap: 10px;
+            margin-bottom: 0;
+            box-shadow: 0 3px 12px rgba(22, 163, 74, 0.28);
         }
         .kiosk-bon-total-label {
-            font-size: 1.1rem;
+            font-size: 0.94rem;
             font-weight: 800;
             color: #ffffff;
         }
         #kiosk-bon-total-price {
-            font-size: 1.45rem;
+            font-size: 1.2rem;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: -0.02em;
@@ -5895,21 +5935,21 @@
         .kiosk-bon-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 6px;
         }
         .kiosk-bon-btn {
             width: 100%;
-            min-height: 50px;
-            border-radius: 12px;
-            padding: 10px 10px;
-            font-size: 0.92rem;
+            min-height: 38px;
+            border-radius: 10px;
+            padding: 7px 8px;
+            font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
             font-family: inherit;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             text-align: center;
             line-height: 1.2;
             transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
@@ -5937,14 +5977,17 @@
             background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
             border: none;
             color: #ffffff;
-            font-size: 0.96rem;
+            font-size: 0.9rem;
             font-weight: 900;
-            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+            min-height: 40px;
+            box-shadow: 0 3px 12px rgba(22, 163, 74, 0.30);
+            order: -1;
         }
         .kiosk-bon-btn-invoice {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             border: 1px solid #3b82f6;
             color: #ffffff;
+            min-height: 40px;
         }
         .kiosk-bon-btn-invoice.is-active {
             background: #1d4ed8;
@@ -5952,12 +5995,13 @@
         }
         .kiosk-bon-btn-clear {
             grid-column: 1 / -1;
-            margin-top: 2px;
-            min-height: 38px;
+            margin-top: 1px;
+            min-height: 32px;
+            padding: 5px 8px;
             background: #fef2f2;
             border: 1.5px solid #fca5a5;
             color: #b91c1c;
-            font-size: 0.84rem;
+            font-size: 0.78rem;
             font-weight: 800;
         }
         body.bar-theme-forest #page-drinks #kiosk-live-bon-card {
@@ -6321,6 +6365,7 @@
                 display: block !important;
                 position: sticky;
                 top: 14px;
+                bottom: auto !important;
                 margin-top: 0;
                 min-width: 0;
                 z-index: 10;
@@ -6508,11 +6553,14 @@
             body.schank-kiosk-mode #tally-order-list-items .tally-item-price,
             body.schank-kiosk-mode #tally-order-list-items .price-item.is-qty-active .tally-item-price {
                 position: static !important;
+                left: auto !important;
+                top: auto !important;
+                transform: none !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 margin: 0 !important;
-                min-width: 68px !important;
+                min-width: 66px !important;
                 background: #0f172a !important;
                 border: 1.5px solid #ca8a04 !important;
                 border-radius: 8px !important;
@@ -6530,6 +6578,7 @@
                 display: flex !important;
                 align-items: center !important;
                 justify-content: flex-end !important;
+                margin-left: 0 !important;
                 border-top: 1px solid #334155 !important;
                 padding: 8px 0 0 0 !important;
                 gap: 6px !important;
@@ -6631,7 +6680,13 @@
                 overflow-y: auto;
                 padding-right: 2px;
             }
-            body.schank-kiosk-mode .kiosk-bon-items-wrap {
+            body.schank-kiosk-mode .kiosk-bon-items-wrap,
+            body.schank-kiosk-mode .kiosk-bon-items-wrap.is-empty {
+                display: block !important;
+                min-height: 92px;
+                max-height: 290px;
+                padding: 10px 12px;
+                margin-bottom: 12px;
                 background: #0f172a;
                 border: 1.5px solid #334155;
                 border-radius: 12px;
@@ -7291,16 +7346,17 @@
             color: #14532d !important;
         }
         body.schank-kiosk-mode.bar-theme-light .tally-cat-chip {
-            background: #f8fafc !important;
+            background: #ffffff !important;
             border: 1.5px solid #cbd5e1 !important;
-            color: #1e293b !important;
+            color: #334155 !important;
             box-shadow: none !important;
         }
         body.schank-kiosk-mode.bar-theme-light .tally-cat-chip.is-active {
-            background: #15803d !important;
-            border-color: #166534 !important;
+            background: #0f172a !important;
+            border-color: #0f172a !important;
             color: #ffffff !important;
-            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.26) !important;
+            font-weight: 800 !important;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22) !important;
         }
         body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .strich-category-header {
             background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
@@ -7322,8 +7378,8 @@
         }
         body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .price-item.is-qty-active {
             background: #f0fdf4 !important;
-            border: 1.5px solid #16a34a !important;
-            border-left: 3px solid #16a34a !important;
+            border: 1.5px solid #4ade80 !important;
+            border-left: 3px solid #4ade80 !important;
             box-shadow: 0 4px 12px rgba(22, 163, 74, 0.14) !important;
         }
         body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .tally-item-name {
@@ -7340,9 +7396,13 @@
             border: 1.5px solid #cbd5e1 !important;
             color: #991b1b !important;
         }
-        body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .tally-item-qty,
-        body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .price-item.is-qty-active .tally-item-qty {
+        body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .tally-item-qty {
             color: #0f172a !important;
+        }
+        body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .price-item.is-qty-active .tally-item-qty,
+        body.schank-kiosk-mode.bar-theme-light #tally-order-list-items .tally-item-qty.is-qty-active {
+            color: #15803d !important;
+            font-weight: 900 !important;
         }
         body.schank-kiosk-mode.bar-theme-light .open-tab-btn:not(.active),
         body.schank-kiosk-mode.bar-theme-forest .open-tab-btn:not(.active),
@@ -8401,9 +8461,12 @@
         }
         #kiosk-bon-zero-btn {
             display: none;
-            width: 100%;
-            margin-top: -6px;
-            margin-bottom: 10px;
+            width: auto;
+            margin: 0;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         #manage-open-tab-btn {
             display: none;
@@ -9818,26 +9881,18 @@
         }
 
         /* --- LUFTGEWEHRSCHIESSEN: FARB-BADGES & ZEILENHINTERGRUND (ERWACHSENE / JUGEND & KINDER) --- */
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult.tally-item-highlight[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult.is-qty-active[data-category][data-item-id],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-adult[data-category][data-item-id],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-adult.is-qty-active[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr"][data-category],
-        html body #page-drinks #tally-order-list-items .price-item.is-qty-active[data-item-id="luftgewehr"][data-category],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr"][data-category],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.is-qty-active[data-item-id="luftgewehr"][data-category] {
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult:not(.is-qty-active)[data-category][data-item-id],
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult.tally-item-highlight:not(.is-qty-active)[data-category][data-item-id],
+        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-adult:not(.is-qty-active)[data-category][data-item-id],
+        html body #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr"][data-category],
+        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr"][data-category] {
             background: #fefce8 !important;
         }
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth.tally-item-highlight[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth.is-qty-active[data-category][data-item-id],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-youth[data-category][data-item-id],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-youth.is-qty-active[data-category][data-item-id],
-        html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr_jugend"][data-category],
-        html body #page-drinks #tally-order-list-items .price-item.is-qty-active[data-item-id="luftgewehr_jugend"][data-category],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr_jugend"][data-category],
-        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.is-qty-active[data-item-id="luftgewehr_jugend"][data-category] {
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth:not(.is-qty-active)[data-category][data-item-id],
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth.tally-item-highlight:not(.is-qty-active)[data-category][data-item-id],
+        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item.air-rifle-youth:not(.is-qty-active)[data-category][data-item-id],
+        html body #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr_jugend"][data-category],
+        html body.schank-kiosk-mode #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr_jugend"][data-category] {
             background: #eff6ff !important;
         }
         html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult[data-category][data-item-id] .tally-item-price,
@@ -9865,16 +9920,23 @@
             border: 1.5px solid #1d4ed8 !important;
         }
         html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult[data-category][data-item-id] .tally-item-name,
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult[data-category][data-item-id] .tally-item-qty,
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult.is-qty-active[data-category][data-item-id] .tally-item-qty,
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-adult:not(.is-qty-active)[data-category][data-item-id] .tally-item-qty,
         html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth[data-category][data-item-id] .tally-item-name,
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth[data-category][data-item-id] .tally-item-qty,
-        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth.is-qty-active[data-category][data-item-id] .tally-item-qty,
+        html body #page-drinks #tally-order-list-items .price-item.air-rifle-youth:not(.is-qty-active)[data-category][data-item-id] .tally-item-qty,
         html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr"][data-category] .tally-item-name,
-        html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr"][data-category] .tally-item-qty,
+        html body #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr"][data-category] .tally-item-qty,
         html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr_jugend"][data-category] .tally-item-name,
-        html body #page-drinks #tally-order-list-items .price-item[data-item-id="luftgewehr_jugend"][data-category] .tally-item-qty {
+        html body #page-drinks #tally-order-list-items .price-item:not(.is-qty-active)[data-item-id="luftgewehr_jugend"][data-category] .tally-item-qty {
             color: #0f172a !important;
+        }
+        html body #page-drinks #tally-order-list-items .price-item.is-qty-active[data-category][data-item-id] {
+            background: #f0fdf4 !important;
+            border-color: #4ade80 !important;
+            border-left: 3px solid #4ade80 !important;
+        }
+        html body #page-drinks #tally-order-list-items .price-item.is-qty-active[data-category][data-item-id] .tally-item-qty {
+            color: #15803d !important;
+            font-weight: 900 !important;
         }
         #kiosk-bon-active-tab-badge {
             white-space: nowrap !important;
@@ -9894,13 +9956,9 @@
         #kiosk-live-bon-card .kiosk-bon-actions.is-mode-invoice #kiosk-bon-split-btn {
             display: none !important;
         }
-        #kiosk-live-bon-card .kiosk-bon-actions.is-mode-invoice #kiosk-bon-save-tab-btn,
-        #kiosk-live-bon-card .kiosk-bon-actions.is-mode-invoice #kiosk-bon-invoice-btn {
-            grid-column: 1 / -1 !important;
-            width: 100% !important;
-        }
         #kiosk-live-bon-card .kiosk-bon-actions.is-mode-invoice #kiosk-bon-invoice-btn {
             display: flex !important;
+            order: -1;
         }
 
         /* --- SCHANKBUCH SMARTPHONE-KOMPAKT-ANSICHT (NUR <= 600px; TABLETS & PC UNVERÄNDERT) --- */
@@ -9979,9 +10037,10 @@
                 border-radius: 10px !important;
             }
 
-            /* 2. Kategorie-Header & Schnellfilter-Pills */
+            /* 2. Kategorie-Header & Klebrige Schnellfilter-Pills */
             #page-drinks .tally-category-filter-chips {
-                gap: 6px !important;
+                gap: 5px !important;
+                padding: 8px 0 !important;
                 margin-bottom: 8px !important;
             }
             #page-drinks .tally-cat-chip {
@@ -10011,15 +10070,23 @@
                 height: 24px !important;
             }
 
-            /* 3. Kompakte Artikel-Zeilen (4-Spalten-Grid mit mittiger Preis-Spalte) */
+            /* 3. Kompakte Artikel-Zeilen (Preis-Badge exakt bei 50 % Zeilenmitte) */
             #page-drinks #tally-order-list-items .price-item,
             #page-drinks #tally-order-list-items .price-item.tally-item-highlight,
             #page-drinks #tally-order-list-items .price-item.is-qty-active {
-                display: grid !important;
-                grid-template-columns: 34px minmax(0, 1fr) 74px auto !important;
+                position: relative !important;
+                display: flex !important;
                 align-items: center !important;
+                justify-content: space-between !important;
                 padding: 8px 10px !important;
                 gap: 8px !important;
+            }
+            #page-drinks #tally-order-list-items .tally-item-lead {
+                display: flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                max-width: calc(50% - 44px) !important;
+                min-width: 0 !important;
             }
             #page-drinks #tally-order-list-items .bar-row-visual-icon {
                 width: 34px !important;
@@ -10045,27 +10112,30 @@
                 margin-top: 3px !important;
             }
             #page-drinks #tally-order-list-items .tally-item-price-col {
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-                width: 74px !important;
-                min-width: 74px !important;
+                display: contents !important;
             }
             #page-drinks #tally-order-list-items .tally-item-price,
             #page-drinks #tally-order-list-items .price-item.is-qty-active .tally-item-price {
-                min-width: 68px !important;
+                position: absolute !important;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                min-width: 66px !important;
                 text-align: center !important;
                 font-size: 0.84rem !important;
                 font-weight: 800 !important;
                 padding: 4px 6px !important;
                 border-radius: 8px !important;
                 white-space: nowrap !important;
+                z-index: 2 !important;
             }
             #page-drinks #tally-order-list-items .tally-tariff-badge {
                 font-size: 0.66rem !important;
                 padding: 1px 6px !important;
             }
             #page-drinks #tally-order-list-items .counter-controls {
+                margin-left: auto !important;
+                flex-shrink: 0 !important;
                 gap: 6px !important;
             }
             #page-drinks #tally-order-list-items .tally-item-qty,
@@ -10082,70 +10152,82 @@
                 font-size: 0.92rem !important;
             }
 
-            /* 4. Kompakte "Aktuelle Bestellung"-Karte */
+            /* 4. Kompakte, fixierte "Aktuelle Bestellung"-Leiste über der unteren App-Navigation */
             #page-drinks .kiosk-pos-right {
+                position: sticky !important;
+                bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+                z-index: 25 !important;
                 margin-top: 10px !important;
             }
+            #page-drinks #kiosk-live-bon-card {
+                padding: 9px 10px !important;
+                margin-bottom: 0 !important;
+                border-top: 2px solid #cbd5e1 !important;
+                box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.10) !important;
+            }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-header {
-                gap: 8px !important;
-                padding-bottom: 7px !important;
-                margin-bottom: 8px !important;
+                gap: 6px !important;
+                padding-bottom: 5px !important;
+                margin-bottom: 6px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-title {
-                font-size: 0.96rem !important;
+                font-size: 0.88rem !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-tab-badge {
-                padding: 3px 8px !important;
-                font-size: 0.72rem !important;
+                padding: 2px 8px !important;
+                font-size: 0.7rem !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-items-wrap {
-                padding: 7px 9px !important;
-                margin-bottom: 8px !important;
-                min-height: 64px !important;
-                max-height: 220px !important;
-            }
-            #page-drinks #kiosk-live-bon-card .kiosk-bon-empty {
-                min-height: 52px !important;
-                font-size: 0.84rem !important;
-                gap: 4px !important;
+                padding: 5px 8px !important;
+                margin-bottom: 6px !important;
+                min-height: 0 !important;
+                max-height: 70px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-row {
-                padding: 5px 2px !important;
-                gap: 8px !important;
+                padding: 3px 2px !important;
+                gap: 6px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-row-title,
             #page-drinks #kiosk-live-bon-card .kiosk-bon-row-subtotal {
-                font-size: 0.85rem !important;
+                font-size: 0.8rem !important;
+            }
+            #page-drinks #kiosk-live-bon-card .kiosk-bon-summary-row {
+                margin-bottom: 6px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-total-box {
-                padding: 9px 12px !important;
-                margin-bottom: 8px !important;
+                padding: 6px 10px !important;
+                margin-bottom: 0 !important;
                 border-radius: 10px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-total-label {
-                font-size: 0.95rem !important;
+                font-size: 0.88rem !important;
             }
             #page-drinks #kiosk-live-bon-card #kiosk-bon-total-price {
-                font-size: 1.2rem !important;
+                font-size: 1.1rem !important;
             }
             #page-drinks #kiosk-live-bon-card #kiosk-bon-zero-btn {
-                padding: 7px 10px !important;
-                font-size: 0.82rem !important;
-                margin-bottom: 8px !important;
+                padding: 5px 9px !important;
+                font-size: 0.76rem !important;
+                margin: 0 !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-actions {
-                gap: 6px !important;
+                gap: 5px !important;
             }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-btn {
-                min-height: 40px !important;
-                padding: 9px 10px !important;
-                font-size: 0.86rem !important;
+                min-height: 36px !important;
+                padding: 6px 8px !important;
+                font-size: 0.8rem !important;
                 border-radius: 10px !important;
             }
+            #page-drinks #kiosk-live-bon-card .kiosk-bon-btn-cash,
+            #page-drinks #kiosk-live-bon-card .kiosk-bon-btn-invoice {
+                min-height: 38px !important;
+                font-size: 0.86rem !important;
+            }
             #page-drinks #kiosk-live-bon-card .kiosk-bon-btn-clear {
-                min-height: 34px !important;
-                padding: 7px 10px !important;
-                font-size: 0.8rem !important;
+                min-height: 30px !important;
+                padding: 4px 8px !important;
+                font-size: 0.74rem !important;
             }
         }
 
@@ -10756,14 +10838,6 @@
                 <button type="button" id="kiosk-bar-team-edit-btn" onclick="openBarTeamModal(true)" aria-label="Schankdienst-Team ändern" title="Schankdienst-Team ändern">✏</button>
             </div>
 
-            <div id="bar-theme-switcher-bar" class="bar-theme-switcher-bar" role="group" aria-label="Farbdesign im Schankbuch">
-                <span class="bar-theme-switcher-label">🎨 Design:</span>
-                <button type="button" class="bar-theme-btn is-active" data-bar-theme="light" aria-pressed="true" onclick="setBarTheme('light')">☀️ Hell</button>
-                <button type="button" class="bar-theme-btn" data-bar-theme="night" aria-pressed="false" onclick="setBarTheme('night')">🌌 Alpin-Nacht</button>
-                <button type="button" class="bar-theme-btn" data-bar-theme="forest" aria-pressed="false" onclick="setBarTheme('forest')">🌲 Tannengrün</button>
-                <button type="button" class="bar-theme-btn" data-bar-theme="slate" aria-pressed="false" onclick="setBarTheme('slate')">⛰️ Schiefer-Gold</button>
-            </div>
-
             <div class="bar-shift-summary-row">
                 <button type="button" id="bar-shift-summary-btn" onclick="openShiftSummaryModal()">📊 Heutige Schicht-Summe</button>
             </div>
@@ -10779,10 +10853,6 @@
                             <span style="font-size: 0.96rem; line-height: 1.2;">🧾 Firmen-Rechnung</span>
                             <span style="font-size: 0.76rem; font-weight: 600; opacity: 0.88; line-height: 1.2;">Vereine, Firmen &amp; Feiern</span>
                         </button>
-                    </div>
-
-                    <div id="tally-active-mode-banner" style="margin-bottom: 14px; padding: 10px 12px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-weight: 800; font-size: 0.88rem; text-align: center;">
-                        ✅ Aktiver Modus: Bar-Abrechnung (Schankkassa)
                     </div>
 
                     <div id="kiosk-slot-anchor-tabs" style="display: none;" aria-hidden="true"></div>
@@ -10805,6 +10875,7 @@
 
                     <div id="tally-order-list-card">
                         <div id="tally-category-filter-chips" class="tally-category-filter-chips" role="tablist" aria-label="Kategorie-Filter">
+                            <button type="button" class="tally-cat-chip is-active" data-category="ALL" role="tab" aria-selected="true" onclick="selectTallyCategoryFilter('ALL')">📋 Alle</button>
                             <button type="button" class="tally-cat-chip" data-category="Speisen" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🌭 Speisen</button>
                             <button type="button" class="tally-cat-chip" data-category="Getränke &amp; Bier" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🍺 Getränke &amp; Bier</button>
                             <button type="button" class="tally-cat-chip" data-category="Sekt, Aperol &amp; Säfte" role="tab" aria-selected="false" onclick="selectTallyCategoryFilter(this.dataset.category)">🥂 Sekt, Aperol &amp; Säfte</button>
@@ -10813,54 +10884,72 @@
                         </div>
                         <div id="tally-order-list-items">
                             <div class="strich-category-header" data-category="Speisen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Dog.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🌭&lt;/span&gt;';"></span><span>Speisen</span></div>
-                            <div class="price-item" data-category="Speisen" data-item-id="hauswuerste" onclick="handleKioskTileTap(event, 'hauswuerste')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Hauswürste</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 7,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('hauswuerste', -1)" aria-label="Paar Hauswürste minus">−</button><span id="count-hauswuerste" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('hauswuerste', 1)" aria-label="Paar Hauswürste plus">+</button></div></div>
-                            <div class="price-item" data-category="Speisen" data-item-id="wienerle" onclick="handleKioskTileTap(event, 'wienerle')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Wienerle</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 7,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wienerle', -1)" aria-label="Paar Wienerle minus">−</button><span id="count-wienerle" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wienerle', 1)" aria-label="Paar Wienerle plus">+</button></div></div>
+                            <div class="price-item" data-category="Speisen" data-item-id="hauswuerste" onclick="handleKioskTileTap(event, 'hauswuerste')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Hauswürste</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 7,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('hauswuerste', -1)" aria-label="Paar Hauswürste minus">−</button><span id="count-hauswuerste" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('hauswuerste', 1)" aria-label="Paar Hauswürste plus">+</button></div></div>
+                            <div class="price-item" data-category="Speisen" data-item-id="wienerle" onclick="handleKioskTileTap(event, 'wienerle')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🌭</span><div class="tally-item-info"><span class="tally-item-name">Paar Wienerle</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 7,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wienerle', -1)" aria-label="Paar Wienerle minus">−</button><span id="count-wienerle" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wienerle', 1)" aria-label="Paar Wienerle plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Getränke &amp; Bier"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Beer%20Mug.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🍺&lt;/span&gt;';"></span><span>Getränke &amp; Bier</span></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="bier" onclick="handleKioskTileTap(event, 'bier')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Bier 0,33 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('bier', -1)" aria-label="Bier minus">−</button><span id="count-bier" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('bier', 1)" aria-label="Bier plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="radler" onclick="handleKioskTileTap(event, 'radler')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Radler 0,33 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('radler', -1)" aria-label="Radler minus">−</button><span id="count-radler" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('radler', 1)" aria-label="Radler plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="limo" onclick="handleKioskTileTap(event, 'limo')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Limo 0,3 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('limo', -1)" aria-label="Limo minus">−</button><span id="count-limo" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('limo', 1)" aria-label="Limo plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="mineral" onclick="handleKioskTileTap(event, 'mineral')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Mineral 1/4 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 2,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('mineral', -1)" aria-label="Mineral minus">−</button><span id="count-mineral" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('mineral', 1)" aria-label="Mineral plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein4" onclick="handleKioskTileTap(event, 'wein4')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/4 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 4,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein4', -1)" aria-label="Wein 1/4 minus">−</button><span id="count-wein4" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein4', 1)" aria-label="Wein 1/4 plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein8" onclick="handleKioskTileTap(event, 'wein8')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/8 lt.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein8', -1)" aria-label="Wein 1/8 minus">−</button><span id="count-wein8" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein8', 1)" aria-label="Wein 1/8 plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="weingespr" onclick="handleKioskTileTap(event, 'weingespr')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein gespritzt</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('weingespr', -1)" aria-label="Wein gespritzt minus">−</button><span id="count-weingespr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('weingespr', 1)" aria-label="Wein gespritzt plus">+</button></div></div>
-                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="schnaps" onclick="handleKioskTileTap(event, 'schnaps')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Schnaps 2 cl.</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('schnaps', -1)" aria-label="Schnaps minus">−</button><span id="count-schnaps" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('schnaps', 1)" aria-label="Schnaps plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="bier" onclick="handleKioskTileTap(event, 'bier')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Bier 0,33 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('bier', -1)" aria-label="Bier minus">−</button><span id="count-bier" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('bier', 1)" aria-label="Bier plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="radler" onclick="handleKioskTileTap(event, 'radler')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍺</span><div class="tally-item-info"><span class="tally-item-name">Radler 0,33 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('radler', -1)" aria-label="Radler minus">−</button><span id="count-radler" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('radler', 1)" aria-label="Radler plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="limo" onclick="handleKioskTileTap(event, 'limo')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Limo 0,3 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('limo', -1)" aria-label="Limo minus">−</button><span id="count-limo" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('limo', 1)" aria-label="Limo plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="mineral" onclick="handleKioskTileTap(event, 'mineral')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Mineral 1/4 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 2,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('mineral', -1)" aria-label="Mineral minus">−</button><span id="count-mineral" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('mineral', 1)" aria-label="Mineral plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein4" onclick="handleKioskTileTap(event, 'wein4')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/4 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 4,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein4', -1)" aria-label="Wein 1/4 minus">−</button><span id="count-wein4" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein4', 1)" aria-label="Wein 1/4 plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="wein8" onclick="handleKioskTileTap(event, 'wein8')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein 1/8 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('wein8', -1)" aria-label="Wein 1/8 minus">−</button><span id="count-wein8" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('wein8', 1)" aria-label="Wein 1/8 plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="weingespr" onclick="handleKioskTileTap(event, 'weingespr')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Wein gespritzt</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('weingespr', -1)" aria-label="Wein gespritzt minus">−</button><span id="count-weingespr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('weingespr', 1)" aria-label="Wein gespritzt plus">+</button></div></div>
+                            <div class="price-item" data-category="Getränke &amp; Bier" data-item-id="schnaps" onclick="handleKioskTileTap(event, 'schnaps')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍷</span><div class="tally-item-info"><span class="tally-item-name">Schnaps 2 cl</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('schnaps', -1)" aria-label="Schnaps minus">−</button><span id="count-schnaps" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('schnaps', 1)" aria-label="Schnaps plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Sekt, Aperol &amp; Säfte"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Clinking%20Glasses.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🥂&lt;/span&gt;';"></span><span>Sekt, Aperol &amp; Säfte</span></div>
-                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="sekt_flasche" onclick="handleKioskTileTap(event, 'sekt_flasche')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Sekt 0,75 lt. (Flasche)</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 25,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('sekt_flasche', -1)" aria-label="Sekt 0,75 lt. (Flasche) minus">−</button><span id="count-sekt_flasche" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('sekt_flasche', 1)" aria-label="Sekt 0,75 lt. (Flasche) plus">+</button></div></div>
-                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="sekt_glas" onclick="handleKioskTileTap(event, 'sekt_glas')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🥂</span><div class="tally-item-info"><span class="tally-item-name">Sekt (Glas)</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 5,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('sekt_glas', -1)" aria-label="Sekt (Glas) minus">−</button><span id="count-sekt_glas" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('sekt_glas', 1)" aria-label="Sekt (Glas) plus">+</button></div></div>
-                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="aperol_spritz" onclick="handleKioskTileTap(event, 'aperol_spritz')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍹</span><div class="tally-item-info"><span class="tally-item-name">Aperol Spritz</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 8,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('aperol_spritz', -1)" aria-label="Aperol Spritz minus">−</button><span id="count-aperol_spritz" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('aperol_spritz', 1)" aria-label="Aperol Spritz plus">+</button></div></div>
-                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="orangensaft_liter" onclick="handleKioskTileTap(event, 'orangensaft_liter')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🧃</span><div class="tally-item-info"><span class="tally-item-name">Orangensaft 1 Liter</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 6,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('orangensaft_liter', -1)" aria-label="Orangensaft 1 Liter minus">−</button><span id="count-orangensaft_liter" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('orangensaft_liter', 1)" aria-label="Orangensaft 1 Liter plus">+</button></div></div>
-                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="orangensaft_glas" onclick="handleKioskTileTap(event, 'orangensaft_glas')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🥤</span><div class="tally-item-info"><span class="tally-item-name">Orangensaft (Glas)</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('orangensaft_glas', -1)" aria-label="Orangensaft (Glas) minus">−</button><span id="count-orangensaft_glas" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('orangensaft_glas', 1)" aria-label="Orangensaft (Glas) plus">+</button></div></div>
+                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="sekt_flasche" onclick="handleKioskTileTap(event, 'sekt_flasche')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍾</span><div class="tally-item-info"><span class="tally-item-name">Sekt 0,75 l (Flasche)</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 25,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('sekt_flasche', -1)" aria-label="Sekt 0,75 l (Flasche) minus">−</button><span id="count-sekt_flasche" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('sekt_flasche', 1)" aria-label="Sekt 0,75 l (Flasche) plus">+</button></div></div>
+                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="sekt_glas" onclick="handleKioskTileTap(event, 'sekt_glas')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🥂</span><div class="tally-item-info"><span class="tally-item-name">Sekt (Glas)</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 5,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('sekt_glas', -1)" aria-label="Sekt (Glas) minus">−</button><span id="count-sekt_glas" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('sekt_glas', 1)" aria-label="Sekt (Glas) plus">+</button></div></div>
+                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="aperol_spritz" onclick="handleKioskTileTap(event, 'aperol_spritz')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🍹</span><div class="tally-item-info"><span class="tally-item-name">Aperol Spritz</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 8,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('aperol_spritz', -1)" aria-label="Aperol Spritz minus">−</button><span id="count-aperol_spritz" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('aperol_spritz', 1)" aria-label="Aperol Spritz plus">+</button></div></div>
+                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="orangensaft_liter" onclick="handleKioskTileTap(event, 'orangensaft_liter')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🧃</span><div class="tally-item-info"><span class="tally-item-name">Orangensaft 1 l</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 6,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('orangensaft_liter', -1)" aria-label="Orangensaft 1 l minus">−</button><span id="count-orangensaft_liter" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('orangensaft_liter', 1)" aria-label="Orangensaft 1 l plus">+</button></div></div>
+                            <div class="price-item" data-category="Sekt, Aperol &amp; Säfte" data-item-id="orangensaft_glas" onclick="handleKioskTileTap(event, 'orangensaft_glas')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🥤</span><div class="tally-item-info"><span class="tally-item-name">Orangensaft (Glas)</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('orangensaft_glas', -1)" aria-label="Orangensaft (Glas) minus">−</button><span id="count-orangensaft_glas" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('orangensaft_glas', 1)" aria-label="Orangensaft (Glas) plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Heißgetränke &amp; Sonstiges"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Hot%20Beverage.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;☕&lt;/span&gt;';"></span><span>Heißgetränke &amp; Sonstiges</span></div>
-                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="kaffee" onclick="handleKioskTileTap(event, 'kaffee')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
-                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="tee" onclick="handleKioskTileTap(event, 'tee')"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span></div><div class="tally-item-price-col"><span class="tally-item-price">€ 2,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
+                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="kaffee" onclick="handleKioskTileTap(event, 'kaffee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Kaffee</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 3,00</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('kaffee', -1)" aria-label="Kaffee minus">−</button><span id="count-kaffee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('kaffee', 1)" aria-label="Kaffee plus">+</button></div></div>
+                            <div class="price-item" data-category="Heißgetränke &amp; Sonstiges" data-item-id="tee" onclick="handleKioskTileTap(event, 'tee')"><div class="tally-item-lead"><span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">☕</span><div class="tally-item-info"><span class="tally-item-name">Tee</span></div></div><div class="tally-item-price-col"><span class="tally-item-price">€ 2,50</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('tee', -1)" aria-label="Tee minus">−</button><span id="count-tee" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('tee', 1)" aria-label="Tee plus">+</button></div></div>
 
                             <div class="strich-category-header" data-category="Luftgewehrschießen"><span class="bar-cat-visual-badge" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); flex-shrink: 0;"><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Direct%20Hit.png" alt="" loading="lazy" decoding="async" style="width: 38px; height: 38px; object-fit: contain; display: block;" onerror="this.onerror=null;this.outerHTML='&lt;span style=&quot;font-size:1.55rem;line-height:1;&quot;&gt;🎯&lt;/span&gt;';"></span><span>Luftgewehrschießen</span></div>
                             <div class="price-item tally-item-highlight air-rifle-adult" data-category="Luftgewehrschießen" data-item-id="luftgewehr" onclick="handleKioskTileTap(event, 'luftgewehr')">
-                                <span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🎯</span>
-                                <div class="tally-item-info">
-                                    <span class="tally-item-name">Luftgewehrschießen</span>
-                                    <div class="tally-item-meta-row"><span class="tally-tariff-badge tally-tariff-badge-adult">ERWACHSENE</span></div>
+                                <div class="tally-item-lead">
+                                    <span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🎯</span>
+                                    <div class="tally-item-info">
+                                        <span class="tally-item-name">Luftgewehrschießen</span>
+                                        <div class="tally-item-meta-row"><span class="tally-tariff-badge tally-tariff-badge-adult">ERWACHSENE</span></div>
+                                    </div>
                                 </div>
                                 <div class="tally-item-price-col"><span class="tally-item-price">€ 8,00</span></div>
                                 <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr', -1)" aria-label="Luftgewehrschießen (Erwachsene) minus">−</button><span id="count-luftgewehr" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr', 1)" aria-label="Luftgewehrschießen (Erwachsene) plus">+</button></div>
                             </div>
                             <div class="price-item tally-item-highlight air-rifle-youth" data-category="Luftgewehrschießen" data-item-id="luftgewehr_jugend" onclick="handleKioskTileTap(event, 'luftgewehr_jugend')">
-                                <span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🎯</span>
-                                <div class="tally-item-info">
-                                    <span class="tally-item-name">Luftgewehrschießen</span>
-                                    <div class="tally-item-meta-row"><span class="tally-tariff-badge tally-tariff-badge-youth">JUGEND / KINDER</span></div>
+                                <div class="tally-item-lead">
+                                    <span class="bar-row-visual-icon" data-qty-badge="0×" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">🎯</span>
+                                    <div class="tally-item-info">
+                                        <span class="tally-item-name">Luftgewehrschießen</span>
+                                        <div class="tally-item-meta-row"><span class="tally-tariff-badge tally-tariff-badge-youth">JUGEND / KINDER</span></div>
+                                    </div>
                                 </div>
                                 <div class="tally-item-price-col"><span class="tally-item-price">€ 5,00</span></div>
                                 <div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('luftgewehr_jugend', -1)" aria-label="Luftgewehrschießen (Jugend / Kinder) minus">−</button><span id="count-luftgewehr_jugend" class="tally-item-qty">0</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('luftgewehr_jugend', 1)" aria-label="Luftgewehrschießen (Jugend / Kinder) plus">+</button></div>
                             </div>
                         </div>
                     </div>
+
+                    <div id="kiosk-slot-anchor-invoice" style="display: none;" aria-hidden="true"></div>
+                    <div id="tally-invoice-checkout-section" style="display: none; margin-top: 12px; margin-bottom: 12px; background: #ffffff; padding: 14px; border-radius: 16px; border: 1.5px solid #bfdbfe; border-top: 4px solid #2563eb; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.10);">
+                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 800; line-height: 1.35;">
+                            🧾 Firmen- / Feier-Rechnung erstellen (PDF-Rechnung – keine Barzahlung)
+                        </div>
+                        <div class="form-group"><label>Name / Firma</label><input type="text" class="form-control" id="cust-name" placeholder="z. B. Firma / Verein"></div>
+                        <div class="form-group"><label>Zusatz / z. Hd.</label><input type="text" class="form-control" id="cust-attn" placeholder="z. B. z. Hd. Vorname Nachname"></div>
+                        <div class="form-group"><label>Straße</label><input type="text" class="form-control" id="cust-address" placeholder="Straße & Hausnummer"></div>
+                        <div class="form-group"><label>PLZ & Ort</label><input type="text" class="form-control" id="cust-zipcity" placeholder="PLZ & Ort"></div>
+                        <button type="button" id="save-tally-invoice-btn" onclick="saveTallyBilling(this)" class="btn btn-admin btn-block" style="margin-top: 6px; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                            🧾 Als Firmen- / Feier-Rechnung speichern (PDF)
+                        </button>
+                    </div>
                 </div>
 
-                <!-- KASSEN-KARTE: AKTUELLE BESTELLUNG & LIVE-BON -->
+                <!-- KASSEN-KARTE: KOMPAKTE FIXIERTE AKTUELLE BESTELLUNG & LIVE-BON -->
                 <aside id="kiosk-live-bon-aside" class="kiosk-pos-right" aria-label="Aktuelle Bestellung und Live-Bon">
                     <div id="kiosk-live-bon-card">
                         <div class="kiosk-bon-header">
@@ -10870,22 +10959,23 @@
 
                         <div id="kiosk-bon-tabs-slot"></div>
 
-                        <div id="kiosk-bon-items-list" class="kiosk-bon-items-wrap" aria-live="polite">
+                        <div id="kiosk-bon-items-list" class="kiosk-bon-items-wrap is-empty" aria-live="polite">
                             <div class="kiosk-bon-empty">
                                 <span style="font-size: 1.5rem;">🍻</span>
                                 <span>Tippe auf ein Produkt</span>
                             </div>
                         </div>
 
-                        <div class="kiosk-bon-total-box">
-                            <span class="kiosk-bon-total-label">Gesamt:</span>
-                            <span id="kiosk-bon-total-price">€ 0,00</span>
+                        <div class="kiosk-bon-summary-row">
+                            <div class="kiosk-bon-total-box">
+                                <span class="kiosk-bon-total-label">Gesamt:</span>
+                                <span id="kiosk-bon-total-price">€ 0,00</span>
+                            </div>
+                            <button type="button" id="kiosk-bon-zero-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 0 setzen</button>
                         </div>
 
-                        <button type="button" id="kiosk-bon-zero-btn" onclick="resetUnsavedDrinkSelectionToZero()">🧹 Auf 0 setzen</button>
-
                         <div id="kiosk-bon-feedback-slot">
-                            <div id="schankbuch-save-feedback" style="display: none; margin-bottom: 10px; padding: 11px 14px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-weight: 800; font-size: 0.9em; text-align: center;"></div>
+                            <div id="schankbuch-save-feedback" style="display: none; margin-bottom: 8px; padding: 9px 12px; border-radius: 10px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-weight: 800; font-size: 0.86em; text-align: center;"></div>
                         </div>
 
                         <div class="kiosk-bon-actions is-mode-cash">
@@ -10901,25 +10991,12 @@
                             <button type="button" id="kiosk-bon-invoice-btn" class="kiosk-bon-btn kiosk-bon-btn-invoice" onclick="kioskToggleInvoiceMode(this)">
                                 🧾 Rechnung
                             </button>
-                            <button type="button" id="kiosk-bon-clear-btn" class="kiosk-bon-btn kiosk-bon-btn-clear" onclick="confirmResetDrinks()">
+                            <button type="button" id="kiosk-bon-clear-btn" class="kiosk-bon-btn kiosk-bon-btn-clear" onclick="confirmResetDrinks()" style="display: none;">
                                 🗑️ Aktuellen Deckel leeren / löschen
                             </button>
                         </div>
 
-                        <div id="kiosk-bon-invoice-slot">
-                            <div id="tally-invoice-checkout-section" style="display: none; margin-top: 14px; background: #ffffff; padding: 16px; border-radius: 16px; border: 1.5px solid #bfdbfe; border-top: 4px solid #2563eb; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.10);">
-                                <div style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 800; line-height: 1.35;">
-                                    🧾 Firmen- / Feier-Rechnung erstellen (PDF-Rechnung – keine Barzahlung)
-                                </div>
-                                <div class="form-group"><label>Name / Firma</label><input type="text" class="form-control" id="cust-name" placeholder="z. B. Firma / Verein"></div>
-                                <div class="form-group"><label>Zusatz / z. Hd.</label><input type="text" class="form-control" id="cust-attn" placeholder="z. B. z. Hd. Vorname Nachname"></div>
-                                <div class="form-group"><label>Straße</label><input type="text" class="form-control" id="cust-address" placeholder="Straße & Hausnummer"></div>
-                                <div class="form-group"><label>PLZ & Ort</label><input type="text" class="form-control" id="cust-zipcity" placeholder="PLZ & Ort"></div>
-                                <button type="button" id="save-tally-invoice-btn" onclick="saveTallyBilling(this)" class="btn btn-admin btn-block" style="margin-top: 6px; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
-                                    🧾 Als Firmen- / Feier-Rechnung speichern (PDF)
-                                </button>
-                            </div>
-                        </div>
+                        <div id="kiosk-bon-invoice-slot"></div>
                     </div>
                 </aside>
             </div>
@@ -14464,7 +14541,8 @@
             if (!isSchankKioskMode()) return;
             const isWideTablet = isWideSchankKioskPos();
             const mappings = [
-                { elId: 'tally-open-tabs-card', slotId: 'kiosk-bon-tabs-slot', anchorId: 'kiosk-slot-anchor-tabs' }
+                { elId: 'tally-open-tabs-card', slotId: 'kiosk-bon-tabs-slot', anchorId: 'kiosk-slot-anchor-tabs' },
+                { elId: 'tally-invoice-checkout-section', slotId: 'kiosk-bon-invoice-slot', anchorId: 'kiosk-slot-anchor-invoice' }
             ];
             mappings.forEach(({ elId, slotId, anchorId }) => {
                 const el = document.getElementById(elId);
@@ -14483,8 +14561,7 @@
             });
 
             const leftDuplicateDefaults = [
-                { id: 'tally-mode-switch-row', display: 'grid' },
-                { id: 'tally-active-mode-banner', display: 'block' }
+                { id: 'tally-mode-switch-row', display: 'grid' }
             ];
             leftDuplicateDefaults.forEach(({ id, display }) => {
                 const el = document.getElementById(id);
@@ -14563,6 +14640,7 @@
             }
 
             if (listEl) {
+                listEl.classList.toggle('is-empty', rows.length === 0);
                 if (rows.length === 0) {
                     listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe auf ein Produkt</span></div>';
                 } else {
@@ -14590,6 +14668,7 @@
             const actionsEl = document.querySelector('#kiosk-live-bon-card .kiosk-bon-actions');
             const saveTabBtn = document.getElementById('kiosk-bon-save-tab-btn');
             const cashBtn = document.getElementById('kiosk-bon-direct-cash-btn');
+            const clearBtn = document.getElementById('kiosk-bon-clear-btn');
             if (actionsEl) {
                 actionsEl.classList.toggle('is-mode-invoice', isInvoiceMode);
                 actionsEl.classList.toggle('is-mode-cash', !isInvoiceMode);
@@ -14597,13 +14676,8 @@
 
             if (saveTabBtn) {
                 saveTabBtn.style.setProperty('display', 'flex', 'important');
-                if (isInvoiceMode) {
-                    saveTabBtn.style.setProperty('grid-column', '1 / -1', 'important');
-                    saveTabBtn.style.setProperty('width', '100%', 'important');
-                } else {
-                    saveTabBtn.style.removeProperty('grid-column');
-                    saveTabBtn.style.removeProperty('width');
-                }
+                saveTabBtn.style.removeProperty('grid-column');
+                saveTabBtn.style.removeProperty('width');
             }
 
             if (splitBtn) {
@@ -14631,11 +14705,16 @@
                 invoiceBtn.textContent = '🧾 Rechnung';
                 if (isInvoiceMode) {
                     invoiceBtn.style.setProperty('display', 'flex', 'important');
-                    invoiceBtn.style.setProperty('grid-column', '1 / -1', 'important');
-                    invoiceBtn.style.setProperty('width', '100%', 'important');
+                    invoiceBtn.style.removeProperty('grid-column');
+                    invoiceBtn.style.removeProperty('width');
                 } else {
                     invoiceBtn.style.setProperty('display', 'none', 'important');
                 }
+            }
+
+            if (clearBtn) {
+                const showClearBtn = isExistingOpenTab || openItemSum > 0;
+                clearBtn.style.display = showClearBtn ? 'flex' : 'none';
             }
 
             ['tally-cash-checkout-section', 'save-cash-sale-btn', 'quick-direct-cash-btn'].forEach((legacyId) => {
@@ -14727,16 +14806,26 @@
                     renderSchankKioskLiveBon();
                     return;
                 }
+                const invSec = document.getElementById('tally-invoice-checkout-section');
+                if (invSec) {
+                    invSec.style.display = 'block';
+                    try { invSec.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+                }
+                if (custInput) {
+                    setTimeout(() => { try { custInput.focus(); } catch (e) {} }, 120);
+                }
+                return;
             }
-            const nextMode = isCurrentlyInvoice ? 'cash' : 'invoice';
-            setTallyBillingMode(nextMode);
+            setTallyBillingMode('invoice');
             syncSchankKioskPosSlots();
             renderSchankKioskLiveBon();
-            if (nextMode === 'invoice') {
-                const custInput = document.getElementById('cust-name');
-                if (custInput) {
-                    setTimeout(() => { try { custInput.focus(); } catch (e) {} }, 60);
-                }
+            const invSec = document.getElementById('tally-invoice-checkout-section');
+            if (invSec) {
+                try { invSec.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+            const custInput = document.getElementById('cust-name');
+            if (custInput) {
+                setTimeout(() => { try { custInput.focus(); } catch (e) {} }, 120);
             }
         }
 
@@ -14775,58 +14864,33 @@
         let _jhvDemoBarTheme = 'light';
 
         function resolveSavedBarTheme() {
-            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
-                return BAR_THEME_VALID_KEYS.includes(_jhvDemoBarTheme) ? _jhvDemoBarTheme : 'light';
-            }
-            try {
-                const stored = String(localStorage.getItem(BAR_THEME_STORAGE_KEY) || '').trim().toLowerCase();
-                if (BAR_THEME_VALID_KEYS.includes(stored)) {
-                    return stored;
-                }
-            } catch (e) {}
-            try {
-                if (typeof isSchankKioskMode === 'function' && isSchankKioskMode()) {
-                    return 'night';
-                }
-            } catch (e) {}
+            _jhvDemoBarTheme = 'light';
+            try { localStorage.removeItem(BAR_THEME_STORAGE_KEY); } catch (e) {}
             return 'light';
         }
 
         function applyBarTheme(themeKey, persist = false) {
-            const normalized = String(themeKey || '').trim().toLowerCase();
-            const resolved = BAR_THEME_VALID_KEYS.includes(normalized) ? normalized : 'light';
+            const resolved = 'light';
             const themeClasses = BAR_THEME_VALID_KEYS.map(k => `bar-theme-${k}`);
+            _jhvDemoBarTheme = resolved;
+            try { localStorage.removeItem(BAR_THEME_STORAGE_KEY); } catch (e) {}
             try {
                 if (document.documentElement) {
                     document.documentElement.classList.remove(...themeClasses);
-                    document.documentElement.classList.add(`bar-theme-${resolved}`);
+                    document.documentElement.classList.add('bar-theme-light');
                 }
             } catch (e) {}
             try {
                 if (document.body) {
                     document.body.classList.remove(...themeClasses);
-                    document.body.classList.add(`bar-theme-${resolved}`);
+                    document.body.classList.add('bar-theme-light');
                 }
             } catch (e) {}
-            try {
-                document.querySelectorAll('#bar-theme-switcher-bar .bar-theme-btn').forEach(btn => {
-                    const isActive = btn.getAttribute('data-bar-theme') === resolved;
-                    btn.classList.toggle('is-active', isActive);
-                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-                });
-            } catch (e) {}
-            if (persist) {
-                if (typeof isJhvDemoMode === 'function' && isJhvDemoMode()) {
-                    _jhvDemoBarTheme = resolved;
-                } else {
-                    try { localStorage.setItem(BAR_THEME_STORAGE_KEY, resolved); } catch (e) {}
-                }
-            }
             return resolved;
         }
 
         function setBarTheme(themeKey) {
-            return applyBarTheme(themeKey, true);
+            return applyBarTheme('light', false);
         }
 
         function initBarTheme() {
@@ -23222,18 +23286,18 @@
         const DEFAULT_BAR_MENU_ITEMS = [
             { id: 'hauswuerste', label: 'Paar Hauswürste', price: 7.50, category: 'Speisen', emoji: '🌭' },
             { id: 'wienerle', label: 'Paar Wienerle', price: 7.00, category: 'Speisen', emoji: '🌭' },
-            { id: 'bier', label: 'Bier 0,33 lt.', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
-            { id: 'radler', label: 'Radler 0,33 lt.', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
-            { id: 'limo', label: 'Limo 0,3 lt.', price: 3.00, category: 'Getränke & Bier', emoji: '🥤' },
-            { id: 'mineral', label: 'Mineral 1/4 lt.', price: 2.50, category: 'Getränke & Bier', emoji: '💧' },
-            { id: 'wein4', label: 'Wein 1/4 lt.', price: 4.00, category: 'Getränke & Bier', emoji: '🍷' },
-            { id: 'wein8', label: 'Wein 1/8 lt.', price: 3.00, category: 'Getränke & Bier', emoji: '🍷' },
+            { id: 'bier', label: 'Bier 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
+            { id: 'radler', label: 'Radler 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
+            { id: 'limo', label: 'Limo 0,3 l', price: 3.00, category: 'Getränke & Bier', emoji: '🥤' },
+            { id: 'mineral', label: 'Mineral 1/4 l', price: 2.50, category: 'Getränke & Bier', emoji: '💧' },
+            { id: 'wein4', label: 'Wein 1/4 l', price: 4.00, category: 'Getränke & Bier', emoji: '🍷' },
+            { id: 'wein8', label: 'Wein 1/8 l', price: 3.00, category: 'Getränke & Bier', emoji: '🍷' },
             { id: 'weingespr', label: 'Wein gespritzt', price: 3.50, category: 'Getränke & Bier', emoji: '🍷' },
-            { id: 'schnaps', label: 'Schnaps 2 cl.', price: 3.50, category: 'Getränke & Bier', emoji: '🥃' },
-            { id: 'sekt_flasche', label: 'Sekt 0,75 lt. (Flasche)', price: 25.00, category: 'Sekt, Aperol & Säfte', emoji: '🍾' },
+            { id: 'schnaps', label: 'Schnaps 2 cl', price: 3.50, category: 'Getränke & Bier', emoji: '🥃' },
+            { id: 'sekt_flasche', label: 'Sekt 0,75 l (Flasche)', price: 25.00, category: 'Sekt, Aperol & Säfte', emoji: '🍾' },
             { id: 'sekt_glas', label: 'Sekt (Glas)', price: 5.00, category: 'Sekt, Aperol & Säfte', emoji: '🥂' },
             { id: 'aperol_spritz', label: 'Aperol Spritz', price: 8.00, category: 'Sekt, Aperol & Säfte', emoji: '🍹' },
-            { id: 'orangensaft_liter', label: 'Orangensaft 1 Liter', price: 6.00, category: 'Sekt, Aperol & Säfte', emoji: '🧃' },
+            { id: 'orangensaft_liter', label: 'Orangensaft 1 l', price: 6.00, category: 'Sekt, Aperol & Säfte', emoji: '🧃' },
             { id: 'orangensaft_glas', label: 'Orangensaft (Glas)', price: 3.00, category: 'Sekt, Aperol & Säfte', emoji: '🥤' },
             { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heißgetränke & Sonstiges', emoji: '☕' },
             { id: 'tee', label: 'Tee', price: 2.50, category: 'Heißgetränke & Sonstiges', emoji: '🍵' },
@@ -23252,18 +23316,18 @@
         const drinkLabels = {
             hauswuerste: 'Paar Hauswürste',
             wienerle: 'Paar Wienerle',
-            bier: 'Bier 0,33 lt.',
-            radler: 'Radler 0,33 lt.',
-            limo: 'Limo 0,3 lt.',
-            mineral: 'Mineral 1/4 lt.',
-            wein4: 'Wein 1/4 lt.',
-            wein8: 'Wein 1/8 lt.',
+            bier: 'Bier 0,33 l',
+            radler: 'Radler 0,33 l',
+            limo: 'Limo 0,3 l',
+            mineral: 'Mineral 1/4 l',
+            wein4: 'Wein 1/4 l',
+            wein8: 'Wein 1/8 l',
             weingespr: 'Wein gespritzt',
-            schnaps: 'Schnaps 2 cl.',
-            sekt_flasche: 'Sekt 0,75 lt. (Flasche)',
+            schnaps: 'Schnaps 2 cl',
+            sekt_flasche: 'Sekt 0,75 l (Flasche)',
             sekt_glas: 'Sekt (Glas)',
             aperol_spritz: 'Aperol Spritz',
-            orangensaft_liter: 'Orangensaft 1 Liter',
+            orangensaft_liter: 'Orangensaft 1 l',
             orangensaft_glas: 'Orangensaft (Glas)',
             kaffee: 'Kaffee',
             tee: 'Tee',
@@ -23592,7 +23656,8 @@
                 activeTallyCategoryFilter = 'ALL';
             }
             const isKioskPos = (typeof isSchankKioskMode === 'function' && isSchankKioskMode());
-            let chipsHtml = '';
+            const isAllSelected = activeTallyCategoryFilter === 'ALL';
+            let chipsHtml = `<button type="button" class="tally-cat-chip${isAllSelected ? ' is-active' : ''}" data-category="ALL" role="tab" aria-selected="${isAllSelected ? 'true' : 'false'}" onclick="selectTallyCategoryFilter('ALL')">📋 Alle</button>`;
             availableCats.forEach(({ cat, items }) => {
                 const isSelected = activeTallyCategoryFilter === cat;
                 const safeCat = escapeHtml(cat);
@@ -23695,7 +23760,7 @@
                     if (qty > 0) rowClasses.push('is-qty-active');
                     const qtyClasses = qty > 0 ? 'tally-item-qty is-qty-active' : 'tally-item-qty';
                     const tariffRowHtml = tariffBadgeHtml ? `<div class="tally-item-meta-row">${tariffBadgeHtml}</div>` : '';
-                    html += `<div class="${rowClasses.join(' ')}" data-category="${safeCat}" data-item-id="${safeId}" onclick="handleKioskTileTap(event, '${safeId}')">${rowVisualHtml}<div class="tally-item-info"><span class="tally-item-name">${displayTitle}</span>${tariffRowHtml}</div><div class="tally-item-price-col"><span class="tally-item-price">${priceText}</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('${safeId}', -1)" aria-label="${safeLabel} minus">−</button><span id="count-${safeId}" class="${qtyClasses}">${qty}</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('${safeId}', 1)" aria-label="${safeLabel} plus">+</button></div></div>`;
+                    html += `<div class="${rowClasses.join(' ')}" data-category="${safeCat}" data-item-id="${safeId}" onclick="handleKioskTileTap(event, '${safeId}')"><div class="tally-item-lead">${rowVisualHtml}<div class="tally-item-info"><span class="tally-item-name">${displayTitle}</span>${tariffRowHtml}</div></div><div class="tally-item-price-col"><span class="tally-item-price">${priceText}</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('${safeId}', -1)" aria-label="${safeLabel} minus">−</button><span id="count-${safeId}" class="${qtyClasses}">${qty}</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('${safeId}', 1)" aria-label="${safeLabel} plus">+</button></div></div>`;
                 });
             });
             container.innerHTML = html;
@@ -23717,7 +23782,11 @@
             const list = Array.isArray(rawItems) && rawItems.length > 0
                 ? rawItems.map(it => {
                     const id = String((it && it.id) || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-                    const label = String((it && it.label) || '').trim();
+                    const rawLabel = String((it && it.label) || '').trim();
+                    const label = rawLabel
+                        .replace(/\b(\d+(?:[.,]\d+)?|\d+\/\d+)\s*lt\./gi, '$1 l')
+                        .replace(/\b(\d+(?:[.,]\d+)?)\s*cl\./gi, '$1 cl')
+                        .replace(/\bOrangensaft\s+1\s+Liter\b/gi, 'Orangensaft 1 l');
                     const price = Math.max(0, Math.round((Number(it && it.price) || 0) * 100) / 100);
                     if (!id || !label) return null;
                     const def = DEFAULT_BAR_MENU_ITEMS.find(d => d.id === id);
@@ -24578,20 +24647,6 @@
                     invoiceBtn.style.border = '1.5px solid #93c5fd';
                     invoiceBtn.style.fontWeight = '800';
                     invoiceBtn.style.boxShadow = 'none';
-                }
-            }
-
-            if (banner) {
-                if (isCash) {
-                    banner.innerText = '✅ Aktiver Modus: Bar-Abrechnung (Schankkassa)';
-                    banner.style.background = '#dcfce7';
-                    banner.style.border = '1.5px solid #86efac';
-                    banner.style.color = '#166534';
-                } else {
-                    banner.innerText = '🧾 Aktiver Modus: Firmen- / Feier-Rechnung erstellen';
-                    banner.style.background = '#dbeafe';
-                    banner.style.border = '1.5px solid #93c5fd';
-                    banner.style.color = '#1e40af';
                 }
             }
 
@@ -37771,9 +37826,9 @@
                         openedBy: 'Max Mustermann',
                         cashier: 'Max Mustermann',
                         items: [
-                            { key: 'bier', name: 'Bier 0,33 lt.', count: 4, price: 14.00 },
+                            { key: 'bier', name: 'Bier 0,33 l', count: 4, price: 14.00 },
                             { key: 'hauswuerste', name: 'Paar Hauswürste', count: 2, price: 15.00 },
-                            { key: 'schnaps', name: 'Schnaps 2 cl.', count: 2, price: 7.00 }
+                            { key: 'schnaps', name: 'Schnaps 2 cl', count: 2, price: 7.00 }
                         ],
                         total: 36.00,
                         tip: 2.00,
@@ -37789,8 +37844,8 @@
                         openedBy: 'Lukas Muster',
                         cashier: 'Lukas Muster',
                         items: [
-                            { key: 'radler', name: 'Radler 0,33 lt.', count: 2, price: 7.00 },
-                            { key: 'limo', name: 'Limo 0,3 lt.', count: 2, price: 6.00 },
+                            { key: 'radler', name: 'Radler 0,33 l', count: 2, price: 7.00 },
+                            { key: 'limo', name: 'Limo 0,3 l', count: 2, price: 6.00 },
                             { key: 'kaffee', name: 'Kaffee', count: 2, price: 6.00 },
                             { key: 'luftgewehr', name: 'Luftgewehrschießen (Erwachsene)', count: 1, price: 8.00 }
                         ],
@@ -37813,7 +37868,7 @@
                         cashier: 'Max Mustermann',
                         items: [
                             { key: 'luftgewehr', name: 'Luftgewehrschießen (Erwachsene)', count: 10, price: 80.00 },
-                            { key: 'bier', name: 'Bier 0,33 lt.', count: 12, price: 42.00 },
+                            { key: 'bier', name: 'Bier 0,33 l', count: 12, price: 42.00 },
                             { key: 'hauswuerste', name: 'Paar Hauswürste', count: 8, price: 60.00 }
                         ],
                         total: 182.00,
@@ -37832,7 +37887,7 @@
                         cashier: 'Lukas Muster',
                         items: [
                             { key: 'weingespr', name: 'Wein gespritzt', count: 10, price: 35.00 },
-                            { key: 'limo', name: 'Limo 0,3 lt.', count: 8, price: 24.00 },
+                            { key: 'limo', name: 'Limo 0,3 l', count: 8, price: 24.00 },
                             { key: 'wienerle', name: 'Paar Wienerle', count: 6, price: 42.00 }
                         ],
                         total: 101.00,
@@ -38304,11 +38359,11 @@
                 title: '🍺 Schankbuch-Preise (Muster-Vorschau)',
                 subtitle: 'Getränke- und Speisenpreise für das Schankbuch zentral pflegen.',
                 rows: [
-                    { left: 'Bier 0,33 lt. / Radler 0,33 lt.', right: '€ 3,50', accent: '#f8fafc' },
-                    { left: 'Limo 0,3 lt. / Kaffee', right: '€ 3,00', accent: '#f8fafc' },
-                    { left: 'Sekt 0,75 lt. (Flasche) / Sekt (Glas)', right: '€ 25,00 / € 5,00', accent: '#f8fafc' },
+                    { left: 'Bier 0,33 l / Radler 0,33 l', right: '€ 3,50', accent: '#f8fafc' },
+                    { left: 'Limo 0,3 l / Kaffee', right: '€ 3,00', accent: '#f8fafc' },
+                    { left: 'Sekt 0,75 l (Flasche) / Sekt (Glas)', right: '€ 25,00 / € 5,00', accent: '#f8fafc' },
                     { left: 'Aperol Spritz', right: '€ 8,00', accent: '#f8fafc' },
-                    { left: 'Orangensaft 1 Liter / Orangensaft (Glas)', right: '€ 6,00 / € 3,00', accent: '#f8fafc' },
+                    { left: 'Orangensaft 1 l / Orangensaft (Glas)', right: '€ 6,00 / € 3,00', accent: '#f8fafc' },
                     { left: 'Paar Hauswürste / Paar Wienerle', right: '€ 7,50 / € 7,00', accent: '#f8fafc' },
                     { left: 'Luftgewehrschießen', right: '€ 8,00', rowBg: '#fefce8', leftColor: '#0f172a', priceBadge: true, pillText: 'ERWACHSENE', pillBg: '#facc15', pillColor: '#0f172a', pillBorder: '1.5px solid #eab308' },
                     { left: 'Luftgewehrschießen', right: '€ 5,00', rowBg: '#eff6ff', leftColor: '#0f172a', priceBadge: true, pillText: 'JUGEND / KINDER', pillBg: '#2563eb', pillColor: '#ffffff', pillBorder: '1.5px solid #1d4ed8' }
