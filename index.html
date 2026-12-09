@@ -329,8 +329,10 @@
         } else {
           if (isSchankKioskMode()) {
             document.documentElement.classList.add('schank-kiosk-mode');
-            localStorage.setItem('kb_sv_member_name', 'Schankdienst (Tablet)');
-            localStorage.setItem('kbsv_member_name', 'Schankdienst (Tablet)');
+            const savedBarTeam = (localStorage.getItem('kb_sv_bar_team') || '').trim();
+            const kioskIdentity = savedBarTeam || 'Schankdienst (Tablet)';
+            localStorage.setItem('kb_sv_member_name', kioskIdentity);
+            localStorage.setItem('kbsv_member_name', kioskIdentity);
           }
           if (localStorage.getItem('kbsv_club_pin')) {
             document.documentElement.classList.add('kbsv-pre-unlocked');
@@ -5650,6 +5652,70 @@
         body.schank-kiosk-mode:not(.app-locked) #exit-schank-kiosk-btn {
             display: inline-flex !important;
         }
+        #kiosk-bar-team-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1.5px solid rgba(234, 179, 8, 0.55);
+            color: #fefce8;
+            box-sizing: border-box;
+        }
+        body.schank-kiosk-mode:not(.app-locked) #kiosk-bar-team-bar {
+            display: flex !important;
+        }
+        body.bar-theme-light #kiosk-bar-team-bar {
+            background: #fefce8;
+            border-color: #eab308;
+            color: #0f172a;
+        }
+        body.bar-theme-forest #kiosk-bar-team-bar {
+            background: rgba(234, 179, 8, 0.16);
+            border-color: rgba(234, 179, 8, 0.65);
+            color: #fefce8;
+        }
+        body.bar-theme-slate #kiosk-bar-team-bar {
+            background: rgba(234, 179, 8, 0.15);
+            border-color: rgba(234, 179, 8, 0.6);
+            color: #f8fafc;
+        }
+        #kiosk-bar-team-label {
+            font-size: 0.94rem;
+            font-weight: 800;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+        #kiosk-bar-team-edit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(234, 179, 8, 0.75);
+            color: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-family: inherit;
+            touch-action: manipulation;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        body.bar-theme-light #kiosk-bar-team-edit-btn {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #ca8a04;
+        }
+        #kiosk-bar-team-edit-btn:active {
+            transform: scale(0.95);
+        }
         body.schank-kiosk-mode #app-header-crest-btn.has-active-status {
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
             cursor: default !important;
@@ -7723,6 +7789,111 @@
             text-align: center;
             box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
             box-sizing: border-box;
+        }
+        #kiosk-bar-team-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10105;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        body.app-locked #kiosk-bar-team-modal {
+            display: none !important;
+            pointer-events: none !important;
+        }
+        #kiosk-bar-team-modal .kiosk-bar-team-card {
+            background: #ffffff;
+            border: 3px solid #eab308;
+            border-radius: 24px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 18px 18px 18px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            box-sizing: border-box;
+            color: #0f172a;
+        }
+        #kiosk-bar-team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+            gap: 9px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 2px 6px 2px;
+            margin: 10px 0 12px 0;
+            flex: 1 1 auto;
+            min-height: 120px;
+        }
+        .bar-team-member-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 50px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            color: #0f172a;
+            font-size: 0.94rem;
+            font-weight: 800;
+            line-height: 1.25;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            box-sizing: border-box;
+            transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+        }
+        .bar-team-member-card:active {
+            transform: scale(0.98);
+        }
+        .bar-team-member-card input[type="checkbox"] {
+            width: 21px;
+            height: 21px;
+            margin: 0;
+            accent-color: #16a34a;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .bar-team-member-card.is-selected {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+        }
+        #kiosk-bar-team-start-btn {
+            width: 100%;
+            min-height: 54px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border: 2px solid #eab308;
+            font-size: 1.04rem;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.30);
+            touch-action: manipulation;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+        #kiosk-bar-team-start-btn:disabled {
+            background: #94a3b8;
+            border-color: #cbd5e1;
+            box-shadow: none;
+            opacity: 0.72;
+            cursor: not-allowed;
+        }
+        #kiosk-bar-team-start-btn:not(:disabled):active {
+            transform: scale(0.985);
         }
 
         /* --- JHV-DEMO-MODUS BANNER (EXKLUSIV FÜR OBMANN SIMON) --- */
@@ -10466,6 +10637,11 @@
         <div class="glass-card glass-card-blue">
             <div class="card-title" style="color: #2563eb;">🍻 Schankbuch & Preisliste</div>
 
+            <div id="kiosk-bar-team-bar" role="region" aria-label="Aktives Schankdienst-Team">
+                <span id="kiosk-bar-team-label">👥 Dienst: Noch nicht gewählt</span>
+                <button type="button" id="kiosk-bar-team-edit-btn" onclick="openBarTeamModal(true)" aria-label="Schankdienst-Team ändern" title="Schankdienst-Team ändern">✏</button>
+            </div>
+
             <div id="bar-theme-switcher-bar" class="bar-theme-switcher-bar" role="group" aria-label="Farbdesign im Schankbuch">
                 <span class="bar-theme-switcher-label">🎨 Design:</span>
                 <button type="button" class="bar-theme-btn is-active" data-bar-theme="light" aria-pressed="true" onclick="setBarTheme('light')">☀️ Hell</button>
@@ -12728,20 +12904,36 @@
         </div>
     </div>
 
-    <!-- OBMANN-PASSWORT-SCHUTZ FÜR „SCHANKBUCH BEENDEN“ -->
+    <!-- BESTÄTIGUNG FÜR „SCHANKBUCH BEENDEN“ (OHNE PASSWORT) -->
     <div id="kiosk-exit-auth-modal" role="dialog" aria-modal="true" aria-labelledby="kiosk-exit-auth-title">
         <div class="kiosk-exit-auth-card modal-anim">
-            <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #fef2f2; border: 2px solid #fca5a5;">🔐</div>
-            <h3 id="kiosk-exit-auth-title" style="font-size: 1.38rem; font-weight: 900; color: #0f172a; margin: 0 0 8px 0; line-height: 1.25;">Schankbuch beenden</h3>
-            <p style="font-size: 0.95rem; font-weight: 600; color: #475569; margin: 0 0 16px 0; line-height: 1.45;">
-                Zum Schutz vor versehentlichem Abmelden ist das <strong>Obmann-Passwort</strong> erforderlich.
+            <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #fef2f2; border: 2px solid #fca5a5;">🚪</div>
+            <h3 id="kiosk-exit-auth-title" style="font-size: 1.38rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.25;">Schankbuch beenden</h3>
+            <p style="font-size: 0.98rem; font-weight: 700; color: #334155; margin: 0 0 20px 0; line-height: 1.45;">
+                Möchtest du den Schankdienst auf diesem Tablet jetzt beenden?
             </p>
-            <input type="password" id="kiosk-exit-password-input" class="form-control" autocomplete="current-password" placeholder="Obmann-Passwort eingeben..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitKioskExitAuthModal(); }" style="width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 14px; font-size: 1.02rem; font-weight: 700; text-align: center; margin-bottom: 10px; box-sizing: border-box;">
-            <div id="kiosk-exit-auth-error" style="display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 12px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 0.88rem; font-weight: 800; line-height: 1.35;"></div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;">
-                <button type="button" id="kiosk-exit-cancel-btn" onclick="closeKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; font-size: 0.98rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">✕ Abbrechen</button>
-                <button type="button" id="kiosk-exit-confirm-btn" onclick="submitKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #ffffff; border: 2px solid #eab308; font-size: 0.98rem; font-weight: 900; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(185, 28, 28, 0.30); touch-action: manipulation;">🚪 Beenden</button>
+            <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 6px;">
+                <button type="button" id="kiosk-exit-cancel-btn" onclick="closeKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; font-size: 0.96rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">✕ Abbrechen</button>
+                <button type="button" id="kiosk-exit-confirm-btn" onclick="submitKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #ffffff; border: 2px solid #eab308; font-size: 0.95rem; font-weight: 900; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(185, 28, 28, 0.30); touch-action: manipulation; padding: 8px 10px;">🚪 Ja, Schankdienst beenden</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MEHRFACH-NAMENSAUSWAHL FÜR SCHANK-TABLET (?mode=bar) -->
+    <div id="kiosk-bar-team-modal" role="dialog" aria-modal="true" aria-labelledby="kiosk-bar-team-title">
+        <div class="kiosk-bar-team-card modal-anim">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px;">
+                <h3 id="kiosk-bar-team-title" style="font-size: 1.28rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.25;">🍺 Wer macht heute Schankdienst?</h3>
+                <button type="button" id="kiosk-bar-team-cancel-btn" onclick="closeBarTeamModal()" aria-label="Abbrechen" style="display: none; min-width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; font-size: 1rem; font-weight: 900; cursor: pointer; font-family: inherit; touch-action: manipulation;">✕</button>
+            </div>
+            <p style="font-size: 0.9rem; font-weight: 600; color: #475569; margin: 0 0 6px 0; line-height: 1.35;">
+                Wähle eine oder mehrere Personen für diese Schicht aus.
+            </p>
+            <div id="kiosk-bar-team-grid" role="group" aria-label="Aktive Vereinsmitglieder"></div>
+            <div id="kiosk-bar-team-preview" style="font-size: 0.88rem; font-weight: 800; color: #1e293b; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; line-height: 1.35;">
+                Bitte mindestens 1 Person auswählen
+            </div>
+            <button type="button" id="kiosk-bar-team-start-btn" onclick="confirmBarTeamSelection()" disabled>✅ Schankdienst starten</button>
         </div>
     </div>
 
@@ -13877,14 +14069,193 @@
         });
 
         const SCHANK_KIOSK_STORAGE_KEY = 'kb_sv_kiosk_schank';
+        const SCHANK_BAR_TEAM_STORAGE_KEY = 'kb_sv_bar_team';
         const SCHANK_KIOSK_MEMBER_NAME = 'Schankdienst (Tablet)';
         let schankKioskExitPromptOpen = false;
+        let _barTeamModalOpen = false;
+        let _barTeamModalAllowCancel = false;
+        let _barTeamSelectedSet = new Set();
+
+        function getSavedBarTeamString() {
+            try {
+                return String(localStorage.getItem(SCHANK_BAR_TEAM_STORAGE_KEY) || '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getSavedBarTeamArray() {
+            const raw = getSavedBarTeamString();
+            if (!raw) return [];
+            return raw.split(',').map(s => s.trim()).filter(Boolean);
+        }
+
+        function updateBarTeamDisplayUI() {
+            const labelEl = document.getElementById('kiosk-bar-team-label');
+            if (!labelEl) return;
+            const teamStr = getSavedBarTeamString();
+            labelEl.textContent = teamStr ? `👥 Dienst: ${teamStr}` : '👥 Dienst: Noch nicht gewählt';
+        }
 
         function ensureSchankKioskIdentity() {
             if (!isSchankKioskMode()) return;
-            try { localStorage.setItem('kb_sv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
-            try { localStorage.setItem('kbsv_member_name', SCHANK_KIOSK_MEMBER_NAME); } catch (e) {}
+            const resolvedIdentity = getSavedBarTeamString() || SCHANK_KIOSK_MEMBER_NAME;
+            try { localStorage.setItem('kb_sv_member_name', resolvedIdentity); } catch (e) {}
+            try { localStorage.setItem('kbsv_member_name', resolvedIdentity); } catch (e) {}
+            try { updateBarTeamDisplayUI(); } catch (e) {}
         }
+
+        function getActiveMembersForBarTeamPicker() {
+            const baseList = (typeof officialActiveMembers !== 'undefined' && Array.isArray(officialActiveMembers) && officialActiveMembers.length > 0)
+                ? officialActiveMembers
+                : ((typeof DEFAULT_ACTIVE_MEMBERS !== 'undefined' && Array.isArray(DEFAULT_ACTIVE_MEMBERS)) ? DEFAULT_ACTIVE_MEMBERS : []);
+            const seen = new Set();
+            const result = [];
+            baseList.forEach(item => {
+                const name = String(item || '').trim().replace(/\s+/g, ' ');
+                if (!name) return;
+                const key = name.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    result.push(name);
+                }
+            });
+            return result.sort((a, b) => a.localeCompare(b, 'de'));
+        }
+
+        function syncBarTeamModalSelectionUI() {
+            const selectedNames = Array.from(_barTeamSelectedSet);
+            const previewEl = document.getElementById('kiosk-bar-team-preview');
+            const startBtn = document.getElementById('kiosk-bar-team-start-btn');
+            if (previewEl) {
+                if (selectedNames.length > 0) {
+                    previewEl.textContent = `👥 Ausgewählt (${selectedNames.length}): ${selectedNames.join(', ')}`;
+                    previewEl.style.background = '#dcfce7';
+                    previewEl.style.borderColor = '#86efac';
+                    previewEl.style.color = '#14532d';
+                } else {
+                    previewEl.textContent = 'Bitte mindestens 1 Person auswählen';
+                    previewEl.style.background = '#f8fafc';
+                    previewEl.style.borderColor = '#e2e8f0';
+                    previewEl.style.color = '#475569';
+                }
+            }
+            if (startBtn) {
+                startBtn.disabled = selectedNames.length === 0;
+            }
+        }
+
+        function renderBarTeamPickerGrid() {
+            const gridEl = document.getElementById('kiosk-bar-team-grid');
+            if (!gridEl) return;
+            const members = getActiveMembersForBarTeamPicker();
+            if (members.length === 0) {
+                gridEl.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 24px 12px; color: #64748b; font-weight: 700; font-size: 0.94rem;">⏳ Lade aktive Vereinsmitglieder...</div>';
+                syncBarTeamModalSelectionUI();
+                return;
+            }
+            const selectedLower = new Set(Array.from(_barTeamSelectedSet).map(n => n.toLowerCase()));
+            const rebuiltSelected = new Set();
+            members.forEach(name => {
+                if (selectedLower.has(name.toLowerCase())) {
+                    rebuiltSelected.add(name);
+                }
+            });
+            _barTeamSelectedSet = rebuiltSelected;
+
+            gridEl.innerHTML = members.map(name => {
+                const isSelected = _barTeamSelectedSet.has(name);
+                return `<label class="bar-team-member-card${isSelected ? ' is-selected' : ''}">`
+                    + `<input type="checkbox" value="${escapeHtml(name)}"${isSelected ? ' checked' : ''} onchange="toggleBarTeamMemberCheckbox(this)">`
+                    + `<span>${escapeHtml(name)}</span>`
+                    + `</label>`;
+            }).join('');
+            syncBarTeamModalSelectionUI();
+        }
+
+        function toggleBarTeamMemberCheckbox(checkboxEl) {
+            if (!checkboxEl) return;
+            const name = String(checkboxEl.value || '').trim();
+            if (!name) return;
+            if (checkboxEl.checked) {
+                _barTeamSelectedSet.add(name);
+            } else {
+                _barTeamSelectedSet.delete(name);
+            }
+            const cardEl = checkboxEl.closest('.bar-team-member-card');
+            if (cardEl) {
+                cardEl.classList.toggle('is-selected', checkboxEl.checked);
+            }
+            syncBarTeamModalSelectionUI();
+        }
+
+        function openBarTeamModal(allowCancel = false) {
+            if (!isSchankKioskMode()) return;
+            if (document.body && document.body.classList.contains('app-locked')) return;
+            const modal = document.getElementById('kiosk-bar-team-modal');
+            if (!modal) return;
+            _barTeamModalOpen = true;
+            _barTeamModalAllowCancel = Boolean(allowCancel && getSavedBarTeamString());
+            _barTeamSelectedSet = new Set(getSavedBarTeamArray());
+
+            const cancelBtn = document.getElementById('kiosk-bar-team-cancel-btn');
+            if (cancelBtn) {
+                cancelBtn.style.display = _barTeamModalAllowCancel ? 'inline-flex' : 'none';
+                cancelBtn.style.alignItems = 'center';
+                cancelBtn.style.justifyContent = 'center';
+            }
+
+            renderBarTeamPickerGrid();
+            if (getActiveMembersForBarTeamPicker().length === 0 && typeof loadMembersFromFirestore === 'function') {
+                try { loadMembersFromFirestore(); } catch (e) {}
+            }
+            modal.style.display = 'flex';
+            modal.style.pointerEvents = 'auto';
+        }
+
+        function closeBarTeamModal() {
+            const modal = document.getElementById('kiosk-bar-team-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+            }
+            _barTeamModalOpen = false;
+            _barTeamModalAllowCancel = false;
+        }
+
+        function confirmBarTeamSelection() {
+            const selectedNames = Array.from(_barTeamSelectedSet).map(s => String(s || '').trim()).filter(Boolean);
+            if (selectedNames.length === 0) return;
+            const combinedTeam = selectedNames.join(', ');
+            try { localStorage.setItem(SCHANK_BAR_TEAM_STORAGE_KEY, combinedTeam); } catch (e) {}
+            ensureSchankKioskIdentity();
+            updateBarTeamDisplayUI();
+            closeBarTeamModal();
+            try {
+                if (typeof showSchankbuchFeedback === 'function') {
+                    showSchankbuchFeedback(`Schankdienst gestartet: ${combinedTeam}`);
+                }
+            } catch (e) {}
+        }
+
+        function ensureBarTeamSelectedForKiosk() {
+            if (!isSchankKioskMode()) return;
+            if (document.body && document.body.classList.contains('app-locked')) return;
+            updateBarTeamDisplayUI();
+            if (!getSavedBarTeamString() && !_barTeamModalOpen) {
+                openBarTeamModal(false);
+            }
+        }
+
+        function refreshBarTeamPickerListIfOpen() {
+            if (!_barTeamModalOpen) return;
+            renderBarTeamPickerGrid();
+        }
+
+        window.openBarTeamModal = openBarTeamModal;
+        window.closeBarTeamModal = closeBarTeamModal;
+        window.toggleBarTeamMemberCheckbox = toggleBarTeamMemberCheckbox;
+        window.confirmBarTeamSelection = confirmBarTeamSelection;
 
         function updateKioskNetworkBadge() {
             const badgeEl = document.getElementById('kiosk-network-badge');
@@ -14211,11 +14582,13 @@
             try { if (document.body) document.body.classList.add('schank-kiosk-mode'); } catch (e) {}
             try { initBarTheme(); } catch (e) {}
             try { updateKioskNetworkBadge(); } catch (e) {}
+            try { updateBarTeamDisplayUI(); } catch (e) {}
             try { if (typeof closeMemberNameSetupModal === 'function') closeMemberNameSetupModal(); } catch (e) {}
             try { if (typeof closeChatDrawer === 'function') closeChatDrawer(); } catch (e) {}
             try { initSchankKioskPosLayout(); } catch (e) {}
             if (document.body && !document.body.classList.contains('app-locked')) {
                 switchTab('schank');
+                try { ensureBarTeamSelectedForKiosk(); } catch (e) {}
             }
         }
 
@@ -14287,145 +14660,38 @@
             window.initBarTheme = initBarTheme;
         } catch (e) {}
 
-        let kioskExitVerifyInFlight = false;
-
-        async function verifyObmannPasswordForKioskExit(password) {
-            const cleanPw = String(password || '');
-            if (!cleanPw) {
-                return { ok: false, message: 'Bitte zuerst das Obmann-Passwort eingeben.' };
-            }
-            if (typeof firebase === 'undefined' || !firebase || typeof firebase.initializeApp !== 'function') {
-                return { ok: false, message: 'Authentifizierung derzeit nicht verfügbar.' };
-            }
-            const verifyAppName = 'kioskExitObmannVerify';
-            let secondaryApp = null;
-            try {
-                secondaryApp = (Array.isArray(firebase.apps) && firebase.apps.find(a => a && a.name === verifyAppName))
-                    || firebase.initializeApp(firebaseConfig, verifyAppName);
-                const secondaryAuth = secondaryApp.auth();
-                await secondaryAuth.signInWithEmailAndPassword('admin+simon@kb-sv-gaschurn.at', cleanPw);
-                try { await secondaryAuth.signOut(); } catch (e) {}
-                return { ok: true };
-            } catch (err) {
-                const code = String(err && err.code ? err.code : '');
-                if (code === 'auth/network-request-failed') {
-                    return { ok: false, message: 'Keine Internetverbindung zur Passwortprüfung.' };
-                }
-                if (code === 'auth/too-many-requests') {
-                    return { ok: false, message: 'Zu viele Fehlversuche. Bitte kurz warten und erneut versuchen.' };
-                }
-                return { ok: false, message: 'Falsches Obmann-Passwort! Das Schankbuch bleibt geöffnet.' };
-            } finally {
-                if (secondaryApp && typeof secondaryApp.delete === 'function') {
-                    try { await secondaryApp.delete(); } catch (e) {}
-                }
-            }
-        }
-
         function closeKioskExitAuthModal() {
             const modal = document.getElementById('kiosk-exit-auth-modal');
-            const inputEl = document.getElementById('kiosk-exit-password-input');
-            const errEl = document.getElementById('kiosk-exit-auth-error');
-            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
             if (modal) {
                 modal.style.display = 'none';
                 modal.style.pointerEvents = 'none';
             }
-            if (inputEl) inputEl.value = '';
-            if (errEl) {
-                errEl.style.display = 'none';
-                errEl.textContent = '';
-            }
-            if (confirmBtn) {
-                confirmBtn.disabled = false;
-                confirmBtn.textContent = '🚪 Beenden';
-            }
             schankKioskExitPromptOpen = false;
-            kioskExitVerifyInFlight = false;
         }
 
-        async function submitKioskExitAuthModal() {
-            if (!isSchankKioskMode() || kioskExitVerifyInFlight) return;
-            const inputEl = document.getElementById('kiosk-exit-password-input');
-            const errEl = document.getElementById('kiosk-exit-auth-error');
-            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
-            const password = inputEl ? inputEl.value : '';
-
-            if (!password) {
-                if (errEl) {
-                    errEl.textContent = 'Bitte zuerst das Obmann-Passwort eingeben.';
-                    errEl.style.display = 'block';
-                }
-                if (inputEl) { try { inputEl.focus(); } catch (e) {} }
-                return;
-            }
-
-            kioskExitVerifyInFlight = true;
-            if (errEl) {
-                errEl.style.display = 'none';
-                errEl.textContent = '';
-            }
-            if (confirmBtn) {
-                confirmBtn.disabled = true;
-                confirmBtn.textContent = '⏳ Prüfe...';
-            }
-
+        function submitKioskExitAuthModal() {
+            if (!isSchankKioskMode()) return;
+            closeKioskExitAuthModal();
+            try { closeBarTeamModal(); } catch (e) {}
+            try { localStorage.removeItem(SCHANK_BAR_TEAM_STORAGE_KEY); } catch (e) {}
+            try { localStorage.removeItem(SCHANK_KIOSK_STORAGE_KEY); } catch (e) {}
+            let targetUrl = window.location.pathname || './index.html';
             try {
-                const result = await verifyObmannPasswordForKioskExit(password);
-                if (!result || !result.ok) {
-                    if (errEl) {
-                        errEl.textContent = (result && result.message) || 'Falsches Obmann-Passwort!';
-                        errEl.style.display = 'block';
-                    }
-                    if (inputEl) {
-                        inputEl.value = '';
-                        try { inputEl.focus(); } catch (e) {}
-                    }
-                    return;
-                }
-
-                closeKioskExitAuthModal();
-                try { localStorage.setItem(SCHANK_KIOSK_STORAGE_KEY, '1'); } catch (e) {}
-                try { localStorage.removeItem('kb_sv_unlocked'); } catch (e) {}
-                try { localStorage.removeItem(CLUB_PIN_STORAGE_KEY); } catch (e) {}
-                try { localStorage.removeItem('kbsv_club_pin'); } catch (e) {}
-                try {
-                    if (typeof firebase !== 'undefined' && firebase && typeof firebase.auth === 'function') {
-                        await firebase.auth().signOut();
-                    }
-                } catch (e) {}
-                window.location.reload();
-            } finally {
-                kioskExitVerifyInFlight = false;
-                if (confirmBtn) {
-                    confirmBtn.disabled = false;
-                    confirmBtn.textContent = '🚪 Beenden';
-                }
-            }
+                const nextUrl = new URL(window.location.href);
+                nextUrl.searchParams.delete('mode');
+                nextUrl.hash = '';
+                targetUrl = nextUrl.pathname + (nextUrl.search ? nextUrl.search : '');
+            } catch (e) {}
+            window.location.replace(targetUrl);
         }
 
         function promptExitSchankKioskMode() {
             if (!isSchankKioskMode() || schankKioskExitPromptOpen) return;
             const modal = document.getElementById('kiosk-exit-auth-modal');
-            const inputEl = document.getElementById('kiosk-exit-password-input');
-            const errEl = document.getElementById('kiosk-exit-auth-error');
-            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
             if (!modal) return;
             schankKioskExitPromptOpen = true;
-            if (inputEl) inputEl.value = '';
-            if (errEl) {
-                errEl.style.display = 'none';
-                errEl.textContent = '';
-            }
-            if (confirmBtn) {
-                confirmBtn.disabled = false;
-                confirmBtn.textContent = '🚪 Beenden';
-            }
             modal.style.display = 'flex';
             modal.style.pointerEvents = 'auto';
-            setTimeout(() => {
-                if (inputEl) { try { inputEl.focus(); } catch (e) {} }
-            }, 60);
         }
 
         window.closeKioskExitAuthModal = closeKioskExitAuthModal;
@@ -16067,6 +16333,7 @@
             try { updateMemberNavigationMode(); } catch(e) {}
             try { updateAdminTabVisibility(); } catch(e) {}
             try { if (typeof updateAdminCockpitKpis === 'function') updateAdminCockpitKpis(); } catch(e) {}
+            try { if (typeof refreshBarTeamPickerListIfOpen === 'function') refreshBarTeamPickerListIfOpen(); } catch(e) {}
         }
 
         async function loadMembersFromFirestore() {
@@ -23602,7 +23869,11 @@
 
             try {
                 if (tab.isVirtualDefault) {
-                    const openedBy = String(tab.openedBy || getBarServiceMemberName()).trim() || 'Unbekannt';
+                    const activeBarService = getBarServiceMemberName();
+                    const rawOpenedBy = String(tab.openedBy || '').trim();
+                    const openedBy = (!rawOpenedBy || (isSchankKioskMode() && rawOpenedBy === SCHANK_KIOSK_MEMBER_NAME && getSavedBarTeamString()))
+                        ? activeBarService
+                        : rawOpenedBy;
                     tab.openedBy = openedBy;
                     const countsInc = {};
                     for (const k in nonZeroDeltas) {
@@ -23611,6 +23882,8 @@
                     const payload = {
                         name: tab.name,
                         openedBy: openedBy,
+                        servedBy: activeBarService,
+                        cashier: activeBarService,
                         counts: countsInc,
                         total: firebase.firestore.FieldValue.increment(totalDelta),
                         isDefaultBar: !!tab.isDefaultBar,
@@ -23626,6 +23899,11 @@
                     const updatePayload = {
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     };
+                    if (isSchankKioskMode() && getSavedBarTeamString()) {
+                        const teamStr = getSavedBarTeamString();
+                        updatePayload.servedBy = teamStr;
+                        updatePayload.cashier = teamStr;
+                    }
                     for (const k in nonZeroDeltas) {
                         updatePayload['counts.' + k] = firebase.firestore.FieldValue.increment(nonZeroDeltas[k]);
                     }
@@ -23687,6 +23965,8 @@
             const createPromise = newDocRef.set({
                 name: newTab.name,
                 openedBy: openedByMember,
+                servedBy: openedByMember,
+                cashier: openedByMember,
                 counts: newTab.counts,
                 total: 0,
                 isDefaultBar: false,
@@ -24116,7 +24396,7 @@
             }
             if (isSchankKioskMode()) {
                 ensureSchankKioskIdentity();
-                return SCHANK_KIOSK_MEMBER_NAME;
+                return getSavedBarTeamString() || SCHANK_KIOSK_MEMBER_NAME;
             }
             try {
                 return String(localStorage.getItem('kbsv_member_name') || localStorage.getItem('kb_sv_member_name') || '').trim() || 'Unbekannt';
@@ -24187,7 +24467,10 @@
             const selectedTip = Number(rawTip.toFixed(2));
 
             const currentMemberName = getBarServiceMemberName();
-            const tabOpenedBy = String(activeTab && activeTab.openedBy ? activeTab.openedBy : currentMemberName).trim() || currentMemberName;
+            const rawTabOpenedBy = String(activeTab && activeTab.openedBy ? activeTab.openedBy : '').trim();
+            const tabOpenedBy = (!rawTabOpenedBy || (isSchankKioskMode() && rawTabOpenedBy === SCHANK_KIOSK_MEMBER_NAME && getSavedBarTeamString()))
+                ? currentMemberName
+                : rawTabOpenedBy;
             const now = new Date();
             const dateStr = now.toLocaleDateString('de-AT');
             const timeStr = now.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
@@ -24200,6 +24483,7 @@
                 bookedBy: currentMemberName,
                 openedBy: tabOpenedBy,
                 cashier: currentMemberName,
+                servedBy: currentMemberName,
                 items: itemsArray,
                 total: total,
                 tip: Number(selectedTip.toFixed(2)),
@@ -24533,6 +24817,7 @@
                 bookedBy: currentMemberName,
                 openedBy: currentMemberName,
                 cashier: currentMemberName,
+                servedBy: currentMemberName,
                 items: itemsArray,
                 total: total,
                 tip: Number(selectedTip.toFixed(2)),
@@ -25163,8 +25448,9 @@
                 dateTime: `${dateStr} ${timeStr}`,
                 tabName: splitDeckelTitle,
                 bookedBy: currentMemberName,
-                openedBy: tabOpenedBy,
+                openedBy: (isSchankKioskMode() && tabOpenedBy === SCHANK_KIOSK_MEMBER_NAME && getSavedBarTeamString()) ? currentMemberName : tabOpenedBy,
                 cashier: currentMemberName,
+                servedBy: currentMemberName,
                 items: splitItemsArray,
                 total: splitTotal,
                 tip: Number(selectedTip.toFixed(2)),
@@ -25210,6 +25496,8 @@
                     const updatePayload = {
                         counts: remainingCounts,
                         total: remainingTotal,
+                        servedBy: currentMemberName,
+                        cashier: currentMemberName,
                         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     };
                     try {
@@ -25218,6 +25506,8 @@
                         await db.collection("open_tabs").doc(tabId).set({
                             name: tabName,
                             openedBy: tabOpenedBy,
+                            servedBy: currentMemberName,
+                            cashier: currentMemberName,
                             counts: remainingCounts,
                             total: remainingTotal,
                             isDefaultBar: false,
@@ -25335,7 +25625,10 @@
                 : new Date().toISOString();
 
             const currentMemberName = getBarServiceMemberName();
-            const tabOpenedBy = String(activeTab && activeTab.openedBy ? activeTab.openedBy : currentMemberName).trim() || currentMemberName;
+            const rawTabOpenedBy = String(activeTab && activeTab.openedBy ? activeTab.openedBy : '').trim();
+            const tabOpenedBy = (!rawTabOpenedBy || (isSchankKioskMode() && rawTabOpenedBy === SCHANK_KIOSK_MEMBER_NAME && getSavedBarTeamString()))
+                ? currentMemberName
+                : rawTabOpenedBy;
             const todayStr = new Date().toISOString().slice(0,10).replace(/-/g,'');
             const invoiceObj = {
                 invoiceNum: "RE-" + new Date().getFullYear() + "-" + todayStr.slice(4) + "-" + Math.floor(10 + Math.random() * 90),
@@ -25347,6 +25640,7 @@
                 bookedBy: currentMemberName,
                 openedBy: tabOpenedBy,
                 cashier: currentMemberName,
+                servedBy: currentMemberName,
                 total: total,
                 items: itemsArray,
                 type: 'rechnung',
@@ -36743,25 +37037,34 @@
         async function checkForServiceWorkerUpdate() {
             if (!('serviceWorker' in navigator) || !navigator.serviceWorker) return;
             try {
-                let primaryReg = null;
+                const seenRegs = new Set();
                 if (typeof navigator.serviceWorker.getRegistration === 'function') {
-                    primaryReg = await navigator.serviceWorker.getRegistration();
-                }
-                if (primaryReg) {
-                    attachRegistrationUpdateWatcher(primaryReg);
-                    if (typeof primaryReg.update === 'function') {
-                        primaryReg.update().catch(() => {});
+                    const primaryReg = await navigator.serviceWorker.getRegistration();
+                    if (primaryReg) {
+                        seenRegs.add(primaryReg);
+                        attachRegistrationUpdateWatcher(primaryReg);
+                        if (typeof primaryReg.update === 'function') {
+                            primaryReg.update().catch(() => {});
+                        }
                     }
-                } else if (typeof navigator.serviceWorker.getRegistrations === 'function') {
+                }
+                if (typeof navigator.serviceWorker.getRegistrations === 'function') {
                     const regs = await navigator.serviceWorker.getRegistrations();
                     (Array.isArray(regs) ? regs : []).forEach(reg => {
+                        if (!reg || seenRegs.has(reg)) return;
+                        seenRegs.add(reg);
                         attachRegistrationUpdateWatcher(reg);
-                        if (reg && typeof reg.update === 'function') {
+                        if (typeof reg.update === 'function') {
                             reg.update().catch(() => {});
                         }
                     });
                 }
             } catch (e) {}
+        }
+
+        function checkForAppUpdateNow() {
+            checkForLiveAppUpdate();
+            checkForServiceWorkerUpdate();
         }
 
         function setupAppUpdateNotifier() {
@@ -36770,15 +37073,38 @@
 
             flushPendingAppUpdateUI();
 
-            // 1) Live-HTML-Fingerabdruck-Prüfung: 3s nach Start, beim Zurückkehren aus dem Hintergrund & alle 2 Minuten
-            setTimeout(() => {
-                checkForLiveAppUpdate();
-            }, 3000);
+            if ('serviceWorker' in navigator && navigator.serviceWorker) {
+                try {
+                    if (typeof navigator.serviceWorker.addEventListener === 'function') {
+                        navigator.serviceWorker.addEventListener('controllerchange', () => {
+                            if (appUpdateReloading) return;
+                            if (isAppUnlockedForUpdateUI()) {
+                                try {
+                                    if (sessionStorage.getItem('kb_sv_just_updated') === '1') {
+                                        sessionStorage.removeItem('kb_sv_just_updated');
+                                    }
+                                } catch (e) {}
+                                showAppUpdatedToast();
+                            } else {
+                                try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
+                            }
+                        });
+                    }
+                } catch (e) {}
+            }
+
+            // Sofortige Versionsprüfung (0 ms) beim Laden, beim Wieder-Öffnen & alle 60 Sekunden
+            checkForAppUpdateNow();
 
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
-                    checkForLiveAppUpdate();
-                    checkForServiceWorkerUpdate();
+                    checkForAppUpdateNow();
+                }
+            });
+
+            window.addEventListener('pageshow', (event) => {
+                if (event && event.persisted) {
+                    checkForAppUpdateNow();
                 }
             });
 
@@ -36787,31 +37113,9 @@
             }
             liveAppUpdateIntervalId = setInterval(() => {
                 if (document.visibilityState !== 'hidden') {
-                    checkForLiveAppUpdate();
+                    checkForAppUpdateNow();
                 }
-            }, 120000);
-
-            if (!('serviceWorker' in navigator) || !navigator.serviceWorker) return;
-
-            try {
-                if (typeof navigator.serviceWorker.addEventListener === 'function') {
-                    navigator.serviceWorker.addEventListener('controllerchange', () => {
-                        if (appUpdateReloading) return;
-                        if (isAppUnlockedForUpdateUI()) {
-                            try {
-                                if (sessionStorage.getItem('kb_sv_just_updated') === '1') {
-                                    sessionStorage.removeItem('kb_sv_just_updated');
-                                }
-                            } catch (e) {}
-                            showAppUpdatedToast();
-                        } else {
-                            try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
-                        }
-                    });
-                }
-            } catch (e) {}
-
-            checkForServiceWorkerUpdate();
+            }, 60000);
         }
 
         // =========================================================================
