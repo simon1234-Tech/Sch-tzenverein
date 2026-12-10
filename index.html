@@ -23792,7 +23792,7 @@
         const DEFAULT_BAR_MENU_ITEMS = [
             { id: 'hauswuerste', label: 'Paar Hauswürste', price: 7.50, category: 'Speisen', emoji: '🌭', hidden: false },
             { id: 'wienerle', label: 'Paar Wienerle', price: 7.00, category: 'Speisen', emoji: '🌭', hidden: false },
-            { id: 'kuchen', label: 'Kuchen (Stück)', price: 3.00, category: 'Speisen', emoji: '🍰', imageUrl: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Shortcake.png', hidden: true },
+            { id: 'kuchen', label: 'Ganzer Kuchen', price: 16.00, category: 'Speisen', emoji: '🍰', imageUrl: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Shortcake.png', hidden: true },
             { id: 'obstsalat', label: 'Obstsalat', price: 4.00, category: 'Speisen', emoji: '🥣', imageUrl: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Bowl%20with%20Spoon.png', hidden: true },
             { id: 'bier', label: 'Bier 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺', hidden: false },
             { id: 'radler', label: 'Radler 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺', hidden: false },
@@ -23814,7 +23814,7 @@
         ];
         let clubBarMenuItems = DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
         const drinkPrices = {
-            hauswuerste: 7.50, wienerle: 7.00, kuchen: 3.00, obstsalat: 4.00,
+            hauswuerste: 7.50, wienerle: 7.00, kuchen: 16.00, obstsalat: 4.00,
             bier: 3.50, radler: 3.50,
             limo: 3.00, mineral: 2.50, wein4: 4.00, wein8: 3.00,
             weingespr: 3.50, schnaps: 3.50, sekt_flasche: 25.00, sekt_glas: 5.00,
@@ -23825,7 +23825,7 @@
         const drinkLabels = {
             hauswuerste: 'Paar Hauswürste',
             wienerle: 'Paar Wienerle',
-            kuchen: 'Kuchen (Stück)',
+            kuchen: 'Ganzer Kuchen',
             obstsalat: 'Obstsalat',
             bier: 'Bier 0,33 l',
             radler: 'Radler 0,33 l',
@@ -24318,6 +24318,8 @@
         }
 
         function applyBarMenuSnapshot(rawItems) {
+            const WHOLE_CAKE_IMAGE_URL = 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Shortcake.png';
+            let didMigrateLegacyCakeItem = false;
             const list = Array.isArray(rawItems) && rawItems.length > 0
                 ? rawItems.map(it => {
                     const id = String((it && it.id) || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -24334,17 +24336,29 @@
                     const hasExplicitHidden = (it && typeof it.hidden === 'boolean');
                     const resolvedHidden = hasExplicitHidden ? it.hidden : Boolean(def && def.hidden);
                     const resolvedImageUrl = String((it && it.imageUrl) || (def && def.imageUrl) || '').trim();
+                    const idLower = id.toLowerCase();
+                    const labelLower = label.toLowerCase();
+                    const isLegacyCakeEntry =
+                        labelLower === 'kuchen (stück)' ||
+                        labelLower === 'kuchen (stueck)' ||
+                        ((idLower === 'kuchen' || labelLower === 'kuchen') && Math.abs(price - 3.00) < 0.005);
+                    if (isLegacyCakeEntry) {
+                        didMigrateLegacyCakeItem = true;
+                    }
+                    const finalLabel = isLegacyCakeEntry ? 'Ganzer Kuchen' : label;
+                    const finalPrice = isLegacyCakeEntry ? 16.00 : price;
+                    const finalImageUrl = isLegacyCakeEntry ? WHOLE_CAKE_IMAGE_URL : resolvedImageUrl;
                     const mappedItem = {
                         id,
-                        label,
-                        price,
+                        label: finalLabel,
+                        price: finalPrice,
                         category: normalizedCategory,
                         emoji: String((it && it.emoji) || (def && def.emoji) || '🍺').trim(),
                         suffix: (it && it.suffix) || (def && def.suffix) || '',
                         highlight: Boolean((it && it.highlight) || (def && def.highlight)),
                         hidden: resolvedHidden
                     };
-                    if (resolvedImageUrl) mappedItem.imageUrl = resolvedImageUrl;
+                    if (finalImageUrl) mappedItem.imageUrl = finalImageUrl;
                     return mappedItem;
                 }).filter(Boolean)
                 : DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
@@ -24485,6 +24499,7 @@
             });
             renderPublicBarMenuItems();
             try { if (typeof renderChairmanBarMenuManager === 'function') renderChairmanBarMenuManager(); } catch (e) {}
+            return didMigrateLegacyCakeItem;
         }
 
         function createEmptyDrinkCounts() {
@@ -30163,12 +30178,26 @@
             removeChairmanUnifiedMember(name);
         }
 
+        let hasAutoMigratedWholeCakeMenu = false;
         function initBarMenuRealtimeListener() {
             if (clubBarMenuUnsubscribe) return;
             try {
                 clubBarMenuUnsubscribe = db.collection('settings').doc('bar_menu').onSnapshot((doc) => {
                     if (doc && doc.exists && doc.data() && Array.isArray(doc.data().items)) {
-                        applyBarMenuSnapshot(doc.data().items);
+                        const migratedCake = applyBarMenuSnapshot(doc.data().items);
+                        const isDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+                        if (migratedCake && !hasAutoMigratedWholeCakeMenu && !isDemo && typeof isChairmanSimonLoggedIn === 'function' && isChairmanSimonLoggedIn()) {
+                            hasAutoMigratedWholeCakeMenu = true;
+                            try {
+                                db.collection('settings').doc('bar_menu').set({
+                                    items: clubBarMenuItems,
+                                    updatedBy: 'Simon',
+                                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                                }, { merge: true }).catch(() => { hasAutoMigratedWholeCakeMenu = false; });
+                            } catch (e) {
+                                hasAutoMigratedWholeCakeMenu = false;
+                            }
+                        }
                     } else {
                         applyBarMenuSnapshot(DEFAULT_BAR_MENU_ITEMS);
                     }
