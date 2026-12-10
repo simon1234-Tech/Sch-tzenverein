@@ -6,6 +6,32 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Vereins-App - KB &amp; SV Gaschurn-Partenen</title>
+    <script>
+      try {
+        document.documentElement.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+        localStorage.removeItem('kb_sv_bar_theme');
+        if (
+          window.location.search.includes('mode=bar') ||
+          window.location.search.includes('mode=schank') ||
+          localStorage.getItem('kb_sv_kiosk_schank') === '1'
+        ) {
+          document.documentElement.classList.add('bar-kiosk-light', 'bar-theme-light');
+        } else {
+          document.documentElement.classList.add('bar-theme-light');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html.bar-kiosk-light,
+      html.bar-kiosk-light body,
+      html.schank-kiosk-mode,
+      html.schank-kiosk-mode body,
+      #bar-section,
+      .bar-container {
+        background-color: #f3f6fa !important;
+        color: #0f172a !important;
+      }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bibliotheken für PDF-Export & Emoji (nicht-blockierend geladen; html5-qrcode wird erst im Waffenbuch nachgeladen) -->
@@ -328,7 +354,8 @@
           document.documentElement.classList.remove('kbsv-pre-locked', 'schank-kiosk-mode');
         } else {
           if (isSchankKioskMode()) {
-            document.documentElement.classList.add('schank-kiosk-mode');
+            document.documentElement.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+            document.documentElement.classList.add('schank-kiosk-mode', 'bar-kiosk-light', 'bar-theme-light');
             const savedBarTeam = (localStorage.getItem('kb_sv_bar_team') || '').trim();
             const kioskIdentity = savedBarTeam || 'Schankdienst (Tablet)';
             localStorage.setItem('kb_sv_member_name', kioskIdentity);
@@ -5483,15 +5510,80 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 10px;
             padding: 9px 12px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             margin-bottom: 8px;
+            transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .chairman-bar-menu-row.is-hidden {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            opacity: 0.72;
         }
         .chairman-bar-menu-row:last-child {
             margin-bottom: 0;
+        }
+        .bar-visibility-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+        .bar-visibility-badge.is-visible {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .bar-visibility-badge.is-hidden {
+            background: #e2e8f0;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .bar-visibility-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 44px;
+            height: 26px;
+            padding: 0;
+            border: none;
+            border-radius: 999px;
+            background: #94a3b8;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            touch-action: manipulation;
+        }
+        .bar-visibility-switch.is-on {
+            background: #16a34a;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.28);
+        }
+        .bar-visibility-switch-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+            transition: transform 0.2s ease;
+            pointer-events: none;
+        }
+        .bar-visibility-switch.is-on .bar-visibility-switch-thumb {
+            transform: translateX(18px);
+        }
+        body.bar-pauschale-disabled #tally-flat-fee-card {
+            display: none !important;
         }
         .chairman-bar-price-input {
             width: 88px;
@@ -6123,13 +6215,13 @@
             color: #fca5a5;
         }
 
-        /* --- TABLET-KIOSK (?mode=bar): ALPIN-NACHT-DESIGN (MITTERNACHTS-SCHIEFER & CHAMPAGNER-GOLD) --- */
+        /* --- TABLET-KIOSK (?mode=bar): HELLER INITIAL-HINTERGRUND (KEIN DUNKLES AUFBLITZEN) --- */
         html.schank-kiosk-mode,
         body.schank-kiosk-mode {
-            background: #0b1120 !important;
-            background-color: #0b1120 !important;
+            background: #f3f6fa !important;
+            background-color: #f3f6fa !important;
             background-image: none !important;
-            color: #f8fafc !important;
+            color: #0f172a !important;
         }
         html.schank-kiosk-mode .app-header,
         html.schank-kiosk-mode[data-club-theme] .app-header,
@@ -7291,10 +7383,12 @@
         }
 
         /* --- TABLET-KIOSK (?mode=bar) FARBDESIGN-UMSCHALTUNG (HELL / TANNENGRÜN / SCHIEFER-GOLD) --- */
+        html.bar-kiosk-light,
+        html.bar-kiosk-light body,
         html.schank-kiosk-mode.bar-theme-light,
         body.schank-kiosk-mode.bar-theme-light {
-            background: #f8fafc !important;
-            background-color: #f8fafc !important;
+            background: #f3f6fa !important;
+            background-color: #f3f6fa !important;
             color: #0f172a !important;
         }
         html.schank-kiosk-mode.bar-theme-light .app-header,
@@ -10645,9 +10739,13 @@
                 document.body.classList.add('jhv-demo-mode');
                 document.body.classList.remove('app-locked', 'schank-kiosk-mode');
             } else {
+                document.documentElement.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                document.body.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                document.documentElement.classList.add('bar-theme-light');
+                document.body.classList.add('bar-theme-light');
                 if (typeof isSchankKioskMode === 'function' && isSchankKioskMode()) {
-                    document.documentElement.classList.add('schank-kiosk-mode');
-                    document.body.classList.add('schank-kiosk-mode');
+                    document.documentElement.classList.add('schank-kiosk-mode', 'bar-kiosk-light', 'bar-theme-light');
+                    document.body.classList.add('schank-kiosk-mode', 'bar-kiosk-light', 'bar-theme-light');
                 }
                 if (localStorage.getItem('kbsv_club_pin')) {
                     document.documentElement.classList.add('kbsv-pre-unlocked');
@@ -11015,8 +11113,8 @@
 
                 <!-- KASSEN-KARTE: AKTUELLE BESTELLUNG & LIVE-BON -->
                 <aside id="kiosk-live-bon-aside" class="kiosk-pos-right" aria-label="Aktuelle Bestellung und Live-Bon">
-                    <!-- VERANSTALTUNGSPAUSCHALE / UNKOSTENBEITRAG (DAUERHAFT IN BAR- & RECHNUNGS-MODUS SICHTBAR) -->
-                    <div id="tally-flat-fee-card" style="display: block; background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 5px solid #eab308; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+                    <!-- VERANSTALTUNGSPAUSCHALE / UNKOSTENBEITRAG (PER ADMIN-SCHALTER settings/bar_pauschale STEUERBAR) -->
+                    <div id="tally-flat-fee-card" style="display: none; background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 5px solid #eab308; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                             <div style="font-size: 0.92rem; font-weight: 900; color: #0f172a; line-height: 1.25;">🏠 Veranstaltungspauschale / Unkostenbeitrag</div>
                             <span id="tally-flat-fee-active-badge" style="display: none; background: #fef9c3; color: #854d0e; border: 1.5px solid #eab308; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 900; white-space: nowrap;">+ € 0,00</span>
@@ -11896,11 +11994,25 @@
                             <!-- SEKTION 3: SCHANK-PREISE -->
                             <div class="chairman-acc-section" id="sec-bar" role="tabpanel">
                                 <div class="chairman-sub-block" id="chairman-bar-menu-card">
+                                    <!-- OPTIONS-KARTE: VERANSTALTUNGSPAUSCHALE EIN-/AUSBLENDEN -->
+                                    <div id="chairman-bar-pauschale-card" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                                        <div style="min-width: 0; flex: 1;">
+                                            <div style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">🏠 Veranstaltungspauschale / Unkostenbeitrag</div>
+                                            <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Im Schankbuch (Bar &amp; Rechnung) ein- oder ausblenden</div>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                                            <span id="chairman-bar-pauschale-badge" class="bar-visibility-badge is-hidden">🙈 Ausgeblendet</span>
+                                            <button type="button" role="switch" aria-checked="false" id="chairman-bar-pauschale-switch" class="bar-visibility-switch" onclick="toggleChairmanBarPauschaleEnabled()" title="Veranstaltungspauschale im Schankbuch einblenden" aria-label="Veranstaltungspauschale / Unkostenbeitrag im Schankbuch ein- oder ausblenden">
+                                                <span class="bar-visibility-switch-thumb"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+
                                     <!-- KARTE 3a: BESTEHENDE ARTIKEL & PREISE -->
                                     <div class="chairman-subcard">
                                         <div class="chairman-subcard-title"><span>💶 Bestehende Artikel &amp; Preise</span></div>
                                         <p class="chairman-subcard-desc">
-                                            Passe Preise in Echtzeit an (<code>settings/bar_menu</code>) – links der Artikel, rechts der Preis in €.
+                                            Passe Preise und Sichtbarkeit in Echtzeit an (<code>settings/bar_menu</code>) – schalte jeden Artikel flexibel im Schankbuch ein oder aus.
                                         </p>
                                         <div id="chairman-bar-menu-list" style="margin-bottom: 12px;"></div>
                                         <button type="button" id="chairman-bar-menu-save-btn" onclick="saveChairmanBarMenuPrices()" class="btn admin-btn-save btn-block" style="margin-top: 0;">
@@ -12417,7 +12529,7 @@
                 <div id="push-status-hint" style="display: none; margin: 0 0 10px 0; padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; line-height: 1.4; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; text-align: center;"></div>
 
                 <div id="member-help-guide-container" style="display: none; margin-top: 6px;">
-                <div class="member-help-card" data-speech="Anmeldung und Namens-Schutz. Einmalig den geheimen Vereins-Code eingeben, ohne nervige Extra-Checkbox. Nach 5 Fehlversuchen greift automatisch eine 5-Minuten-Sicherheitssperre. Danach wählst du einmalig deinen eigenen Namen aus. Dieser wird fest für dein Smartphone reserviert, damit sich niemand doppelt unter deinem Namen anmelden kann. Bei einem Handywechsel gibt Obmann Simon deinen Namen jederzeit wieder frei." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="Anmeldung und Namens-Schutz. Einmalig den geheimen Vereins-Code eingeben, ganz ohne Extra-Checkbox. Nach 5 Fehlversuchen greift automatisch eine 5-Minuten-Sicherheitssperre. Danach den eigenen Namen auswählen. Dieser wird fest für dein Smartphone reserviert. Bei Handywechsel gibt Obmann Simon den Namen wieder frei." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">🔐</span>
@@ -12426,12 +12538,12 @@
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Einmalig den geheimen <strong>Vereins-Code</strong> eingeben – ganz ohne nervige Extra-Checkbox (nach 5 Fehlversuchen greift automatisch eine <strong>5-Minuten-Sicherheitssperre</strong>).</div>
-                        <div>• Danach den eigenen Namen auswählen: Dieser wird fest für dein Smartphone reserviert, damit sich niemand doppelt unter deinem Namen anmelden kann <em>(bei Handywechsel gibt Obmann Simon den Namen wieder frei)</em>.</div>
+                        <div>• Einmalig den geheimen <strong>Vereins-Code</strong> eingeben – ganz ohne Extra-Checkbox (nach 5 Fehlversuchen greift automatisch eine <strong>5-Minuten-Sicherheitssperre</strong>).</div>
+                        <div>• Danach den eigenen Namen auswählen: Dieser wird fest für dein Smartphone reserviert <em>(bei Handywechsel gibt Obmann Simon den Namen wieder frei)</em>.</div>
                     </div>
                 </div>
 
-                <div class="member-help-card" data-speech="Lesehilfe und 24-Stunden-Status. Über Schrift groß oben auf der Startseite lässt sich die Schrift dauerhaft vergrößern. Neuigkeiten können über das Lautsprecher-Symbol laut vorgelesen werden, und ein grüner Ring rund ums Vereinswappen zeigt aktuelle 24-Stunden-Fotos aus dem Vereinsleben." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="Lesehilfe und 24-Stunden-Status. Über Schrift groß oben auf der Startseite lässt sich die Schrift dauerhaft vergrößern. Neuigkeiten können über das Lautsprecher-Symbol laut vorgelesen werden, und ein grüner Ring ums Vereinswappen zeigt aktuelle 24-Stunden-Fotos aus dem Vereinsleben." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">🔍</span>
@@ -12440,40 +12552,39 @@
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Über <strong>🔍 Schrift groß</strong> oben auf der Startseite lässt sich die Schrift dauerhaft vergrößern; Neuigkeiten können über <strong>🔊</strong> bequem laut vorgelesen werden.</div>
+                        <div>• Über <strong>🔍 Schrift groß</strong> oben auf der Startseite lässt sich die Schrift dauerhaft vergrößern; Neuigkeiten können über <strong>🔊</strong> laut vorgelesen werden.</div>
                         <div>• Ein <strong>grüner Ring ums Vereinswappen</strong> zeigt aktuelle <strong>24-Stunden-Fotos</strong> aus dem Vereinsleben – einfach antippen zum Ansehen.</div>
                     </div>
                 </div>
 
-                <div class="member-help-card" data-speech="News, Vereins-Chat und Push-Nachrichten. Neuigkeiten kannst du mit Gefällt mir liken. Im Vereins-Chat schreibst du direkt mit Kameraden und kannst Fotos, Sprachnachrichten, PDFs oder Umfragen teilen. Über Push aktivieren erhältst du wichtige Vereins-Erinnerungen direkt aufs Handy." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="News, Vereins-Chat und Zurück-Taste. Neuigkeiten liken und im Vereins-Chat mit Kameraden schreiben sowie Fotos, Sprachnachrichten, PDFs oder Umfragen teilen. Mit dem Zurück-Pfeil des Handys schließt du den Chat sicher und kehrst direkt auf die Startseite zurück. Über Push aktivieren erhältst du wichtige Vereins-Infos aufs Handy." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">💬</span>
-                            <div style="font-size: 0.96rem; font-weight: 800; color: #0f172a; line-height: 1.25;">News, Vereins-Chat &amp; Push</div>
+                            <div style="font-size: 0.96rem; font-weight: 800; color: #0f172a; line-height: 1.25;">News, Vereins-Chat &amp; Zurück-Taste</div>
                         </div>
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Neuigkeiten mit einem Tipp liken (<strong>👍</strong>) und im <strong>Vereins-Chat</strong> mit Kameraden schreiben sowie <strong>Fotos, Sprachnachrichten, PDFs oder Umfragen</strong> teilen.</div>
-                        <div>• Über <strong>🔔 Push aktivieren</strong> erhältst du wichtige Vereins-Mitteilungen und Erinnerungen direkt aufs Smartphone <em>(am besten die App über „Auf Handy speichern“ zum Home-Bildschirm hinzufügen)</em>.</div>
+                        <div>• Neuigkeiten liken (<strong>👍</strong>) und im <strong>Vereins-Chat</strong> mit Kameraden schreiben sowie Fotos, Sprachnachrichten, PDFs oder Umfragen teilen.</div>
+                        <div>• Mit dem <strong>Zurück-Pfeil des Handys</strong> schließt du den Chat sicher und kehrst direkt auf die Startseite zurück. Über <strong>🔔 Push aktivieren</strong> erhältst du wichtige Vereins-Infos aufs Handy.</div>
                     </div>
                 </div>
 
-                <div class="member-help-card" data-speech="Termine und Kalender-Export. Bei Terminen kannst du mit einem Tipp auf Zugesagt, Vielleicht oder Absage rückmelden und jeden Termin über In Kalender speichern direkt in deinen Handy-Kalender übernehmen." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="Termine und Rückmeldung. Bei Terminen mit einem Tipp auf Zugesagt, Vielleicht oder Absage direkt rückmelden und sofort sehen, wer aller dabei ist." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">📅</span>
-                            <div style="font-size: 0.96rem; font-weight: 800; color: #0f172a; line-height: 1.25;">Termine &amp; Kalender-Export</div>
+                            <div style="font-size: 0.96rem; font-weight: 800; color: #0f172a; line-height: 1.25;">Termine &amp; Rückmeldung</div>
                         </div>
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Bei Terminen mit einem Tipp auf <strong>✓ Zugesagt</strong>, <strong>? Vielleicht</strong> oder <strong>✕ Absage</strong> direkt rückmelden.</div>
-                        <div>• Jeden Termin über <strong>📅 In Kalender speichern (.ics)</strong> mit einem Klick direkt in den eigenen Handy-Kalender übernehmen.</div>
+                        <div>• Bei Terminen mit einem Tipp auf <strong>✓ Zugesagt</strong>, <strong>? Vielleicht</strong> oder <strong>✕ Absage</strong> direkt rückmelden und sofort sehen, wer aller dabei ist.</div>
                     </div>
                 </div>
 
-                <div class="member-help-card" data-speech="Dienstplan und Dienst-Tausch. Alle 5 Teams tragen ihre festen Dienstplan-Farben. Deine eigenen Schankdienste leuchten automatisch golden als Dein Dienst auf und lassen sich über Tausch anfragen direkt per Textvorlage im Chat oder über WhatsApp zum Tauschen anbieten." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="Dienstplan und Dienst-Tausch. Alle 5 Teams tragen ihre festen Dienstplan-Farben. Auf der Karte Nächster Dienst leuchten die eingeteilten Namen gut sichtbar gelb auf, und deine eigenen Schankdienste sind golden als Dein Dienst hervorgehoben, inklusive Tausch anfragen." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">🗓️</span>
@@ -12482,12 +12593,12 @@
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Alle <strong>5 Teams</strong> tragen ihre festen Dienstplan-Farben; deine eigenen Schankdienste leuchten automatisch <strong>golden (⭐ Dein Dienst)</strong> auf.</div>
-                        <div>• Über <strong>🔄 Tausch anfragen</strong> kannst du deinen Dienst direkt per fertiger Textvorlage im Vereins-Chat oder über WhatsApp zum Tauschen anbieten.</div>
+                        <div>• Alle <strong>5 Teams</strong> tragen ihre festen Dienstplan-Farben; auf der Karte <strong>„NÄCHSTER DIENST“</strong> leuchten die eingeteilten Namen gut sichtbar <strong>gelb</strong> auf.</div>
+                        <div>• Deine eigenen Schankdienste sind <strong>golden (⭐ Dein Dienst)</strong> hervorgehoben (inklusive <strong>🔄 Tausch anfragen</strong>).</div>
                     </div>
                 </div>
 
-                <div class="member-help-card" data-speech="Digitales Waffenbuch mit Tresor-Scan. Zum Entnehmen von Salutwaffen im Waffenbuch auf Jetzt QR-Code am Tresor scannen tippen. Die Kamera öffnet sich zentriert in der Bildschirmmitte. Anlass und Ort lassen sich direkt aus den gespeicherten Vereinsterminen antippen und nach der Ausrückung wieder zurückbuchen. Nach 5 Minuten Inaktivität sperrt sich das Waffenbuch automatisch aus Sicherheitsgründen." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
+                <div class="member-help-card" data-speech="Digitales Waffenbuch mit Tresor-Scan. Zum Entnehmen von Salutwaffen im Waffenbuch auf Jetzt QR-Code am Tresor scannen tippen. Die Kamera öffnet sich zentriert in der Bildschirmmitte. Anlass und Ort direkt aus den gespeicherten Vereinsterminen wählen und nach der Ausrückung wieder zurückbuchen. Der Scanner-Button wechselt bei offenen Entnahmen automatisch auf Grün zum Zurückbringen, und nach 5 Minuten Inaktivität greift eine automatische Sicherheits-Sperre." style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: all 0.25s;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;">
                             <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #f0fdf4; display: inline-flex; align-items: center; justify-content: center; font-size: 0.96rem; flex-shrink: 0;">🎯</span>
@@ -12496,8 +12607,8 @@
                         <button type="button" class="member-help-card-speak-btn" onclick="speakSingleMemberHelpCard(this)" title="Diese Karte vorlesen" aria-label="Diese Karte vorlesen" style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;">🔊</button>
                     </div>
                     <div style="font-size: 0.88rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                        <div>• Zum Entnehmen von Salutwaffen im Waffenbuch auf <strong>📷 Jetzt QR-Code am Tresor scannen</strong> tippen (die Kamera öffnet sich übersichtlich zentriert in der Bildschirmmitte).</div>
-                        <div>• <strong>Anlass</strong> und <strong>Ort</strong> direkt über die Schnellauswahl-Chips aus den gespeicherten Vereinsterminen antippen und die Waffen nach der Ausrückung wieder zurückbuchen (automatische Sicherheits-Sperre nach <strong>5 Minuten Inaktivität</strong>).</div>
+                        <div>• Zum Entnehmen von Salutwaffen im Waffenbuch auf <strong>📷 Jetzt QR-Code am Tresor scannen</strong> tippen (Kamera öffnet sich zentriert in der Bildschirmmitte), <strong>Anlass und Ort</strong> direkt aus den gespeicherten Vereinsterminen wählen und nach der Ausrückung wieder zurückbuchen.</div>
+                        <div>• Der Scanner-Button wechselt bei offenen Entnahmen automatisch auf <strong>Grün</strong> zum Zurückbringen; automatische Sicherheits-Sperre nach <strong>5 Minuten Inaktivität</strong>.</div>
                     </div>
                 </div>
                 </div>
@@ -12529,56 +12640,52 @@
                 <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #991b1b; border-radius: 12px; padding: 12px 14px; color: #1e293b; break-inside: avoid; page-break-inside: avoid;">
                     <div style="font-weight: 800; color: #991b1b; margin-bottom: 6px;">1. 🔐 Vorstands-Login &amp; Obmann-Steuerzentrale</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div><strong>Berechtigte Vorstands-Konten:</strong> Anmeldung über den aufgeräumten Vorstands-Login für <strong>Simon Schweighofer</strong> (Obmann), <strong>Heimo Stocker</strong> (Obmann-Stv.), <strong>Karin Stocker</strong> (Kassierin) und <strong>Sabrina Kinzl</strong> (Schriftführerin) mit Option <em>„Auf diesem Gerät angemeldet bleiben“</em> sowie automatischer <strong>5-Minuten-Inaktivitätssperre</strong> im offenen Admin-Menü.</div>
-                        <div><strong>5 klare Bereiche in der Steuerzentrale:</strong> <em>Betrieb &amp; Kasse</em>, <em>Termine &amp; Team</em>, <em>Kommunikation</em>, <em>Vereinsakten &amp; Protokolle</em> sowie <em>System &amp; Werkzeuge</em> – inklusive direkter Klick-Kennzahlen oben und <strong>🔄 Cache leeren</strong> im Footer.</div>
+                        <div>Anmeldung über den Vorstands-Login für <strong>Simon Schweighofer</strong> (Obmann), <strong>Heimo Stocker</strong> (Obmann-Stv.), <strong>Karin Stocker</strong> (Kassierin) und <strong>Sabrina Kinzl</strong> (Schriftführerin) mit <em>„Auf diesem Gerät angemeldet bleiben“</em> und <strong>5-Minuten-Inaktivitätssperre</strong> im offenen Admin-Menü.</div>
+                        <div>5 klare Bereiche (<em>Betrieb &amp; Kasse</em>, <em>Termine &amp; Team</em>, <em>Kommunikation</em>, <em>Vereinsakten &amp; Protokolle</em>, <em>System &amp; Werkzeuge</em>) inklusive Klick-Kennzahlen und <strong>🔄 Cache leeren</strong> im Footer.</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #16a34a; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
-                    <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">2. 🍺 Schankbuch, Bar-Kassa &amp; Firmen-Rechnungen (<code>?mode=bar</code>)</div>
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div><strong>Saubere Modus-Trennung:</strong> Im Modus <strong>💵 Bar-Abrechnung</strong> stehen <em>Deckel speichern</em>, <em>✂ Getrennt zahlen</em>, <em>🔀 Tisch umbenennen / zusammenlegen</em> und <em>💵 Bar kassieren</em> (mit Wechselgeld- &amp; Trinkgeld-Rechner sowie automatischem <strong>20er-Kisten-Lagerabzug</strong>) bereit; im Modus <strong>🧾 Firmen-Rechnung</strong> erfolgt der Abschluss mit <strong>Pflicht-Unterschrift des Bestellers</strong> und sofortigem PDF-Export.</div>
-                        <div><strong>Luftgewehrschießen (2 klare Tarife):</strong> <strong>Erwachsene (€ 8,00 – gelbes Badge)</strong> und <strong>Jugend / Kinder (€ 5,00 – blaues Badge)</strong> sind farblich unverwechselbar getrennt.</div>
-                        <div><strong>Schank-Tablet Kiosk-Modus (<code>?mode=bar</code>):</strong> Betreibt das Schank-Tablet im geschlossenen Vollbild-Schankmodus ohne sonstige App-Bereiche – Beenden ist ausschließlich mit dem <strong>Obmann-Passwort</strong> möglich.</div>
+                    <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">2. 🍺 Schankbuch, Schank-Tablet (<code>?mode=bar</code>) &amp; Firmen-Rechnungen</div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <div><strong>Schank-Tablet Start &amp; Feierabend-Schutz:</strong> Beim Entsperren des Schank-Tablets wählt das Schankteam seine Namen aus (<strong>„🍺 Wer macht heute Schankdienst?“</strong>), damit auf allen Belegen und Rechnungen nachvollziehbar ist, wer Dienst hatte. Beendet wird der Schankdienst über <strong>🚪 Schankbuch beenden</strong> mit einem <strong>5-Sekunden-Sicherheits-Countdown</strong> (ohne Obmann-Passwort) – offene, noch nicht kassierte Artikel werden dabei automatisch als <strong>Restbetrag-Deckel</strong> gesichert und das Tablet kehrt wieder auf den Sperrbildschirm zurück.</div>
+                        <div><strong>Sortiment, Pauschale &amp; Tarife:</strong> Übersichtliche Abteilungen (<em>Speisen</em>, <em>Getränke &amp; Bier</em>, <em>Sekt, Aperol &amp; Säfte</em>, <em>Heißgetränke &amp; Sonstiges</em>, <em>Luftgewehrschießen</em> mit <strong>Erwachsene € 8,00 [Gelb]</strong> und <strong>Jugend / Kinder € 5,00 [Blau]</strong>). Unter <em>Schankbuch-Preise</em> lässt sich jeder Artikel (z. B. <em>Kuchen</em> oder <em>Obstsalat</em>) sowie die <strong>🏠 Veranstaltungspauschale / Unkostenbeitrag</strong> per Ein-/Aus-Schalter aktivieren oder ausblenden.</div>
+                        <div><strong>Abrechnung:</strong> Saubere Trennung zwischen <strong>💵 Bar-Abrechnung</strong> (mit <em>Deckel speichern</em>, <em>✂ Getrennt zahlen</em>, <em>🔀 Tisch umbenennen / zusammenlegen</em>, <em>Wechselgeld- &amp; Trinkgeld-Rechner</em> und automatischem <em>20er-Kisten-Lagerabzug</em>) und <strong>🧾 Firmen-Rechnung</strong> (mit Pflicht-Unterschrift des Bestellers und PDF-Export).</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
                     <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">3. 🎯 Schießstand-Abrechnung (<code>?mode=shooting</code>)</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div>Eigene Stand-Kassa für den Schützenhaus-PC mit sauber getrennter Abrechnung (<code>shooting_sales</code>), offenen Schützen-Karten und übersichtlicher Auswertung direkt unter <strong>Bar-Abrechnungen</strong>.</div>
+                        <div>Eigene Stand-Kassa für den Schützenhaus-PC mit getrennter Abrechnung (<code>shooting_sales</code>), offenen Schützen-Karten und Auswertung unter <em>Bar-Abrechnungen</em>.</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e40af; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
                     <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">4. 👥 Mitglieder, Namens-Freigabe &amp; Spickzettel</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div><strong>Rechte &amp; Namens-Freigabe:</strong> Unter <em>Mitglieder &amp; Rechte</em> werden individuelle Freigaben (<em>Schankbuch</em>, <em>Waffenwart</em>, <em>Admin</em>) verwaltet; bei einem Handywechsel lassen sich reservierte Mitgliedernamen jederzeit mit <strong>🔓 Freigeben</strong> wieder entsperren.</div>
-                        <div><strong>Ausdrucke &amp; QR-Codes:</strong> Unter <em>Zugangscode &amp; QR-Codes</em> können der <strong>A4-Spickzettel für Mitglieder (JHV)</strong> sowie der offizielle <strong>Tresor-QR-Code</strong> direkt ausgedruckt werden.</div>
+                        <div>Rechte (<em>Schankbuch</em>, <em>Waffenwart</em>, <em>Admin</em>) verwalten, bei Handywechsel reservierte Namen mit <strong>🔓 Freigeben</strong> entsperren und unter <em>Zugangscode &amp; QR-Codes</em> den <strong>A4-Spickzettel für Mitglieder (JHV)</strong> sowie den <strong>Tresor-QR-Code</strong> ausdrucken.</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #d97706; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
                     <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">5. 📰 News, Termine, 24h-Status &amp; Chat-Sperre</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div><strong>News &amp; Termine verwalten:</strong> Neuigkeiten und Vereinstermine veröffentlichen oder bearbeiten; eingeloggte Vorstände können News-Bilder direkt bei jedem Beitrag einzeln über <strong>🖼️🗑️ Bild entfernen</strong> oder ganze Beiträge löschen.</div>
-                        <div><strong>24h-Status, Eilmeldungen &amp; Chat-Sperre:</strong> 24-Stunden-Status-Fotos mit automatischer Schnell-Komprimierung hochladen, Startseiten-Eilmeldungen schalten und die <strong>Chat-Sperre</strong> direkt per Kippschalter in der Steuerzentrale aktivieren.</div>
+                        <div>News &amp; Termine veröffentlichen (News-Bilder lassen sich bei jedem Beitrag einzeln über <strong>🖼🗑 Bild entfernen</strong> löschen), 24h-Status-Fotos hochladen, Eilmeldungen schalten und die <strong>Chat-Sperre</strong> per Kippschalter aktivieren.</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #8a181c; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
                     <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">6. 📋 Behördenkonformes Waffenbuch &amp; Schlüsselliste</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div>Abgeschlossene Entnahme- &amp; Rückgabeprotokolle (<strong>Kat. C</strong>) werden als sachliches, behördenkonformes <strong>DIN-A4-Protokoll (<code>jsPDF</code> / Druck)</strong> mit offiziellem Briefkopf (<code>ZVR 624291509</code>), getrennten Entnahme- &amp; Rückgabe-Zeitstempeln, vollständiger <strong>ZWR-Nummer</strong>, Verwahrungsbestätigung und Unterschriftszeilen exportiert.</div>
-                        <div><strong>Zugriffsschutz:</strong> Einsicht in abgeschlossene Protokolle, vollständige ZWR-Nummern und PDF-Export sind serverseitig und in der App ausschließlich für <strong>Obmann Simon</strong> freigeschaltet.</div>
+                        <div>Abgeschlossene Protokolle (<strong>Kat. C</strong>) werden als sachliches DIN-A4-Behördenprotokoll (<code>ZVR 624291509</code>) mit getrennten Zeitstempeln, vollständiger ZWR-Nummer und Unterschriftszeilen exportiert (Einsicht &amp; PDF-Export exklusiv für <strong>Obmann Simon</strong>).</div>
                     </div>
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #7c3aed; border-radius: 12px; padding: 12px 14px; break-inside: avoid; page-break-inside: avoid;">
-                    <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">7. 🎄 Saison-Automatik, Backup &amp; JHV-Demo-Modus (<code>?demo=jhv</code>)</div>
+                    <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">7. 🎄 Saison-Automatik, Backup, Update-Hinweise &amp; JHV-Demo (<code>?demo=jhv</code>)</div>
                     <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div><strong>Saison-Themes &amp; Backup:</strong> Automatischer Wechsel auf das <strong>Weihnachts-Theme (1.–26. Dez.)</strong> und das <strong>Silvester-Theme (27. Dez.–6. Jän.)</strong> sowie monatliches <strong>JSON- &amp; PDF-Backup</strong> (inklusive Jahresabschluss-Archiv).</div>
-                        <div><strong>JHV-Demo-Modus (<code>?demo=jhv</code>):</strong> Gesicherte Beamer-Vorführung komplett im Arbeitsspeicher mit Musterdaten – Schankbuch, Waffenbuch und Obmann-Menü lassen sich live testen, ohne echte Vereinsdaten zu verändern.</div>
+                        <div>Automatische Weihnachts- (1.–26. Dez.) &amp; Silvester-Themes (27. Dez.–6. Jän.), monatliches JSON-/PDF-Backup, automatische Update-Popups mit Versionsnummer und Änderungsliste sowie der gesicherte <strong>JHV-Demo-Modus (<code>?demo=jhv</code>)</strong> für Beamer-Vorführungen.</div>
                     </div>
                 </div>
 
@@ -13216,9 +13323,10 @@
         <div class="kiosk-exit-auth-card modal-anim">
             <div style="width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: #fef2f2; border: 2px solid #fca5a5;">🚪</div>
             <h3 id="kiosk-exit-auth-title" style="font-size: 1.38rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.25;">Schankbuch beenden</h3>
-            <p style="font-size: 0.98rem; font-weight: 700; color: #334155; margin: 0 0 20px 0; line-height: 1.45;">
+            <p style="font-size: 0.98rem; font-weight: 700; color: #334155; margin: 0 0 18px 0; line-height: 1.45;">
                 Möchtest du den Schankdienst auf diesem Tablet jetzt beenden?
             </p>
+            <div id="kiosk-exit-open-order-warning" style="display: none; margin: -4px 0 18px 0; padding: 12px 14px; border-radius: 13px; background: #fffbeb; border: 2px solid #f59e0b; color: #92400e; font-size: 0.88rem; font-weight: 800; line-height: 1.45; text-align: left;"></div>
             <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 6px;">
                 <button type="button" id="kiosk-exit-cancel-btn" onclick="closeKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; font-size: 0.96rem; font-weight: 800; cursor: pointer; font-family: inherit; touch-action: manipulation;">✕ Abbrechen</button>
                 <button type="button" id="kiosk-exit-confirm-btn" onclick="submitKioskExitAuthModal()" style="min-height: 54px; border-radius: 14px; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #ffffff; border: 2px solid #eab308; font-size: 0.95rem; font-weight: 900; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(185, 28, 28, 0.30); touch-action: manipulation; padding: 8px 10px;">🚪 Ja, Schankdienst beenden</button>
@@ -15000,8 +15108,16 @@
         function applySchankKioskMode() {
             if (!isSchankKioskMode()) return;
             ensureSchankKioskIdentity();
-            try { document.documentElement.classList.add('schank-kiosk-mode'); } catch (e) {}
-            try { if (document.body) document.body.classList.add('schank-kiosk-mode'); } catch (e) {}
+            try {
+                document.documentElement.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                document.documentElement.classList.add('schank-kiosk-mode', 'bar-kiosk-light', 'bar-theme-light');
+            } catch (e) {}
+            try {
+                if (document.body) {
+                    document.body.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                    document.body.classList.add('schank-kiosk-mode', 'bar-kiosk-light', 'bar-theme-light');
+                }
+            } catch (e) {}
             try { initBarTheme(); } catch (e) {}
             try { updateKioskNetworkBadge(); } catch (e) {}
             try { updateBarTeamDisplayUI(); } catch (e) {}
@@ -15027,17 +15143,18 @@
         function applyBarTheme(themeKey, persist = false) {
             const resolved = 'light';
             const themeClasses = BAR_THEME_VALID_KEYS.map(k => `bar-theme-${k}`);
+            const darkClasses = ['theme-dark', 'alpin-nacht', 'dark'];
             _jhvDemoBarTheme = resolved;
             try { localStorage.removeItem(BAR_THEME_STORAGE_KEY); } catch (e) {}
             try {
                 if (document.documentElement) {
-                    document.documentElement.classList.remove(...themeClasses);
+                    document.documentElement.classList.remove(...themeClasses, ...darkClasses);
                     document.documentElement.classList.add('bar-theme-light');
                 }
             } catch (e) {}
             try {
                 if (document.body) {
-                    document.body.classList.remove(...themeClasses);
+                    document.body.classList.remove(...themeClasses, ...darkClasses);
                     document.body.classList.add('bar-theme-light');
                 }
             } catch (e) {}
@@ -15057,11 +15174,181 @@
             window.initBarTheme = initBarTheme;
         } catch (e) {}
 
+        let kioskExitCountdownTimer = null;
+        let kioskExitCountdownRemaining = 0;
+
+        function clearKioskExitCountdownTimer() {
+            if (kioskExitCountdownTimer !== null) {
+                clearInterval(kioskExitCountdownTimer);
+                kioskExitCountdownTimer = null;
+            }
+            kioskExitCountdownRemaining = 0;
+        }
+
+        function getKioskExitOpenCartSnapshot() {
+            const countsCopy = {};
+            let drinksTotal = 0;
+            if (typeof drinkCounts === 'object' && drinkCounts) {
+                Object.keys(drinkCounts).forEach((k) => {
+                    const qty = Math.max(0, Math.floor(Number(drinkCounts[k]) || 0));
+                    if (qty > 0) {
+                        countsCopy[k] = qty;
+                        const unitPrice = (typeof drinkPrices === 'object' && drinkPrices && Number.isFinite(Number(drinkPrices[k])))
+                            ? Number(drinkPrices[k])
+                            : 0;
+                        drinksTotal += qty * unitPrice;
+                    }
+                });
+            }
+            const flatFeeEntry = (typeof getTallyFlatFeeEntry === 'function') ? getTallyFlatFeeEntry() : null;
+            const flatFeeAmount = (flatFeeEntry && Number(flatFeeEntry.price) > 0)
+                ? Math.round(Number(flatFeeEntry.price) * 100) / 100
+                : 0;
+            const currentTotal = Math.round((drinksTotal + flatFeeAmount) * 100) / 100;
+            const activeTab = (typeof getActiveOpenTab === 'function') ? getActiveOpenTab() : null;
+            const defaultDocId = (typeof DEFAULT_BAR_TAB_DOC_ID !== 'undefined') ? DEFAULT_BAR_TAB_DOC_ID : 'default_bar';
+            const isExistingNamedTab = Boolean(
+                activeTab &&
+                !activeTab.isDefaultBar &&
+                !activeTab.isVirtualDefault &&
+                activeTab.id &&
+                activeTab.id !== defaultDocId
+            );
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const timeStr = `${hh}:${mm}`;
+            const restbetragTabName = `Restbetrag (${timeStr} Uhr)`;
+            const amountFormatted = currentTotal.toFixed(2).replace('.', ',');
+            return {
+                currentTotal,
+                amountFormatted,
+                countsCopy,
+                flatFeeEntry,
+                flatFeeAmount,
+                activeTab,
+                isExistingNamedTab,
+                timeStr,
+                restbetragTabName,
+                defaultDocId
+            };
+        }
+
+        async function saveUnsavedKioskOrderToOpenTabs() {
+            const cartSnap = getKioskExitOpenCartSnapshot();
+            if (cartSnap.currentTotal <= 0) return false;
+            if (typeof db === 'undefined' || !db || typeof db.collection !== 'function') return false;
+
+            const barServiceName = (typeof getBarServiceMemberName === 'function')
+                ? getBarServiceMemberName()
+                : (getSavedBarTeamString() || SCHANK_KIOSK_MEMBER_NAME);
+
+            const itemsArray = [];
+            Object.keys(cartSnap.countsCopy).forEach((k) => {
+                const qty = cartSnap.countsCopy[k];
+                const unitPrice = (typeof drinkPrices === 'object' && drinkPrices && Number.isFinite(Number(drinkPrices[k])))
+                    ? Number(drinkPrices[k])
+                    : 0;
+                const label = (typeof drinkNames === 'object' && drinkNames && drinkNames[k]) ? drinkNames[k] : k;
+                itemsArray.push({
+                    key: k,
+                    name: label,
+                    count: qty,
+                    price: Math.round(qty * unitPrice * 100) / 100
+                });
+            });
+            let flatFeePayload = null;
+            if (cartSnap.flatFeeEntry && cartSnap.flatFeeAmount > 0) {
+                itemsArray.push(cartSnap.flatFeeEntry);
+                flatFeePayload = {
+                    key: cartSnap.flatFeeEntry.key,
+                    type: (typeof tallyFlatFeeState === 'object' && tallyFlatFeeState && tallyFlatFeeState.type)
+                        ? tallyFlatFeeState.type
+                        : 'veranstaltung',
+                    name: cartSnap.flatFeeEntry.name,
+                    amount: cartSnap.flatFeeAmount
+                };
+            }
+
+            const activeTabId = (cartSnap.activeTab && cartSnap.activeTab.id) ? cartSnap.activeTab.id : cartSnap.defaultDocId;
+            if (typeof pendingTabSyncTimers === 'object' && pendingTabSyncTimers && pendingTabSyncTimers[activeTabId]) {
+                try { clearTimeout(pendingTabSyncTimers[activeTabId]); } catch (e) {}
+                delete pendingTabSyncTimers[activeTabId];
+            }
+            if (typeof pendingTabDeltas === 'object' && pendingTabDeltas && pendingTabDeltas[activeTabId]) {
+                delete pendingTabDeltas[activeTabId];
+            }
+            if (typeof pendingCreatePromises === 'object' && pendingCreatePromises && pendingCreatePromises[activeTabId]) {
+                try { await pendingCreatePromises[activeTabId]; } catch (e) {}
+            }
+
+            const serverTs = firebase.firestore.FieldValue.serverTimestamp();
+            if (cartSnap.isExistingNamedTab) {
+                const updateDoc = {
+                    counts: cartSnap.countsCopy,
+                    total: cartSnap.currentTotal,
+                    servedBy: barServiceName,
+                    cashier: barServiceName,
+                    items: itemsArray,
+                    autoSavedOnExit: true,
+                    updatedAt: serverTs
+                };
+                if (flatFeePayload) {
+                    updateDoc.flatFee = flatFeePayload;
+                    updateDoc.flatFeeAmount = cartSnap.flatFeeAmount;
+                    updateDoc.flatFeeLabel = flatFeePayload.name;
+                }
+                await db.collection('open_tabs').doc(cartSnap.activeTab.id).set(updateDoc, { merge: true });
+                return true;
+            }
+
+            const newTabDoc = {
+                name: cartSnap.restbetragTabName,
+                openedBy: barServiceName,
+                servedBy: barServiceName,
+                cashier: barServiceName,
+                counts: cartSnap.countsCopy,
+                items: itemsArray,
+                total: cartSnap.currentTotal,
+                isDefaultBar: false,
+                autoSavedOnExit: true,
+                createdAt: serverTs,
+                updatedAt: serverTs
+            };
+            if (flatFeePayload) {
+                newTabDoc.flatFee = flatFeePayload;
+                newTabDoc.flatFeeAmount = cartSnap.flatFeeAmount;
+                newTabDoc.flatFeeLabel = flatFeePayload.name;
+            }
+            await db.collection('open_tabs').add(newTabDoc);
+            try {
+                await db.collection('open_tabs').doc(cartSnap.defaultDocId).delete();
+            } catch (e) {}
+            return true;
+        }
+
         function closeKioskExitAuthModal() {
+            clearKioskExitCountdownTimer();
             const modal = document.getElementById('kiosk-exit-auth-modal');
             if (modal) {
                 modal.style.display = 'none';
                 modal.style.pointerEvents = 'none';
+            }
+            const warnEl = document.getElementById('kiosk-exit-open-order-warning');
+            if (warnEl) {
+                warnEl.textContent = '';
+                warnEl.style.display = 'none';
+            }
+            const cancelBtn = document.getElementById('kiosk-exit-cancel-btn');
+            if (cancelBtn) {
+                cancelBtn.disabled = false;
+            }
+            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.style.opacity = '0.5';
+                confirmBtn.style.cursor = 'not-allowed';
+                confirmBtn.textContent = '⏳ Bitte warten (5 s)...';
             }
             schankKioskExitPromptOpen = false;
         }
@@ -15069,11 +15356,27 @@
         let schankKioskExitInFlight = false;
 
         async function submitKioskExitAuthModal() {
-            if (!isSchankKioskMode() || schankKioskExitInFlight) return;
+            if (!isSchankKioskMode() || schankKioskExitInFlight || kioskExitCountdownRemaining > 0) return;
             schankKioskExitInFlight = true;
+            clearKioskExitCountdownTimer();
             const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
+            const cancelBtn = document.getElementById('kiosk-exit-cancel-btn');
+            const openSnap = getKioskExitOpenCartSnapshot();
+            if (cancelBtn) {
+                cancelBtn.disabled = true;
+            }
             if (confirmBtn) {
                 confirmBtn.disabled = true;
+                confirmBtn.style.opacity = '0.75';
+                confirmBtn.style.cursor = 'wait';
+                if (openSnap.currentTotal > 0) {
+                    confirmBtn.textContent = '💾 Sicherung läuft...';
+                }
+            }
+            if (openSnap.currentTotal > 0) {
+                try {
+                    await saveUnsavedKioskOrderToOpenTabs();
+                } catch (e) {}
             }
             closeKioskExitAuthModal();
             try { closeBarTeamModal(); } catch (e) {}
@@ -15114,9 +15417,61 @@
             if (!isSchankKioskMode() || schankKioskExitPromptOpen) return;
             const modal = document.getElementById('kiosk-exit-auth-modal');
             if (!modal) return;
+            clearKioskExitCountdownTimer();
             schankKioskExitPromptOpen = true;
+            kioskExitCountdownRemaining = 5;
+
+            const cartSnap = getKioskExitOpenCartSnapshot();
+            const warnEl = document.getElementById('kiosk-exit-open-order-warning');
+            if (warnEl) {
+                if (cartSnap.currentTotal > 0) {
+                    if (cartSnap.isExistingNamedTab) {
+                        warnEl.textContent = `⚠️ Achtung: Es sind noch Artikel im Wert von € ${cartSnap.amountFormatted} auf dem offenen Deckel „${cartSnap.activeTab.name}“ nicht abgerechnet! Beim Beenden wird dieser Stand automatisch gesichert, damit nichts verloren geht.`;
+                    } else {
+                        warnEl.textContent = `⚠️ Achtung: Es sind noch Artikel im Wert von € ${cartSnap.amountFormatted} nicht abgerechnet! Beim Beenden werden diese automatisch als offener Deckel („Restbetrag (${cartSnap.timeStr} Uhr)“) gesichert, damit nichts verloren geht.`;
+                    }
+                    warnEl.style.display = 'block';
+                } else {
+                    warnEl.textContent = '';
+                    warnEl.style.display = 'none';
+                }
+            }
+
+            const cancelBtn = document.getElementById('kiosk-exit-cancel-btn');
+            if (cancelBtn) {
+                cancelBtn.disabled = false;
+            }
+            const confirmBtn = document.getElementById('kiosk-exit-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.style.opacity = '0.5';
+                confirmBtn.style.cursor = 'not-allowed';
+                confirmBtn.textContent = '⏳ Bitte warten (5 s)...';
+            }
+
             modal.style.display = 'flex';
             modal.style.pointerEvents = 'auto';
+
+            kioskExitCountdownTimer = setInterval(() => {
+                kioskExitCountdownRemaining -= 1;
+                const btn = document.getElementById('kiosk-exit-confirm-btn');
+                if (kioskExitCountdownRemaining > 0) {
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.style.opacity = '0.5';
+                        btn.style.cursor = 'not-allowed';
+                        btn.textContent = `⏳ Bitte warten (${kioskExitCountdownRemaining} s)...`;
+                    }
+                } else {
+                    clearKioskExitCountdownTimer();
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                        btn.style.cursor = 'pointer';
+                        btn.textContent = '🚪 Ja, Schankdienst beenden';
+                    }
+                }
+            }, 1000);
         }
 
         window.closeKioskExitAuthModal = closeKioskExitAuthModal;
@@ -15201,6 +15556,13 @@
             const targetNav = document.getElementById('nav-' + tabId);
             if(targetPage) targetPage.classList.add('active');
             if(targetNav) targetNav.classList.add('active');
+            if (tabId === 'drinks') {
+                try {
+                    document.documentElement.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                    if (document.body) document.body.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                    if (targetPage) targetPage.classList.remove('theme-dark', 'alpin-nacht', 'dark', 'bar-theme-night');
+                } catch (e) {}
+            }
             updateAppFooterVisibility(tabId);
             if (tabId === 'news') {
                 adminLoginFlowActive = false;
@@ -23428,29 +23790,32 @@
 
         // --- SCHANKBUCH & OFFENE DECKEL ---
         const DEFAULT_BAR_MENU_ITEMS = [
-            { id: 'hauswuerste', label: 'Paar Hauswürste', price: 7.50, category: 'Speisen', emoji: '🌭' },
-            { id: 'wienerle', label: 'Paar Wienerle', price: 7.00, category: 'Speisen', emoji: '🌭' },
-            { id: 'bier', label: 'Bier 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
-            { id: 'radler', label: 'Radler 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺' },
-            { id: 'limo', label: 'Limo 0,3 l', price: 3.00, category: 'Getränke & Bier', emoji: '🥤' },
-            { id: 'mineral', label: 'Mineral 1/4 l', price: 2.50, category: 'Getränke & Bier', emoji: '💧' },
-            { id: 'wein4', label: 'Wein 1/4 l', price: 4.00, category: 'Getränke & Bier', emoji: '🍷' },
-            { id: 'wein8', label: 'Wein 1/8 l', price: 3.00, category: 'Getränke & Bier', emoji: '🍷' },
-            { id: 'weingespr', label: 'Wein gespritzt', price: 3.50, category: 'Getränke & Bier', emoji: '🍷' },
-            { id: 'schnaps', label: 'Schnaps 2 cl', price: 3.50, category: 'Getränke & Bier', emoji: '🥃' },
-            { id: 'sekt_flasche', label: 'Sekt 0,75 l (Flasche)', price: 25.00, category: 'Sekt, Aperol & Säfte', emoji: '🍾' },
-            { id: 'sekt_glas', label: 'Sekt (Glas)', price: 5.00, category: 'Sekt, Aperol & Säfte', emoji: '🥂' },
-            { id: 'aperol_spritz', label: 'Aperol Spritz', price: 8.00, category: 'Sekt, Aperol & Säfte', emoji: '🍹' },
-            { id: 'orangensaft_liter', label: 'Orangensaft 1 l', price: 6.00, category: 'Sekt, Aperol & Säfte', emoji: '🧃' },
-            { id: 'orangensaft_glas', label: 'Orangensaft (Glas)', price: 3.00, category: 'Sekt, Aperol & Säfte', emoji: '🥤' },
-            { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heißgetränke & Sonstiges', emoji: '☕' },
-            { id: 'tee', label: 'Tee', price: 2.50, category: 'Heißgetränke & Sonstiges', emoji: '🍵' },
-            { id: 'luftgewehr', label: 'Luftgewehrschießen (Erwachsene)', price: 8.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true },
-            { id: 'luftgewehr_jugend', label: 'Luftgewehrschießen (Jugend / Kinder)', price: 5.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true }
+            { id: 'hauswuerste', label: 'Paar Hauswürste', price: 7.50, category: 'Speisen', emoji: '🌭', hidden: false },
+            { id: 'wienerle', label: 'Paar Wienerle', price: 7.00, category: 'Speisen', emoji: '🌭', hidden: false },
+            { id: 'kuchen', label: 'Kuchen (Stück)', price: 3.00, category: 'Speisen', emoji: '🍰', imageUrl: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Shortcake.png', hidden: true },
+            { id: 'obstsalat', label: 'Obstsalat', price: 4.00, category: 'Speisen', emoji: '🥣', imageUrl: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Bowl%20with%20Spoon.png', hidden: true },
+            { id: 'bier', label: 'Bier 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺', hidden: false },
+            { id: 'radler', label: 'Radler 0,33 l', price: 3.50, category: 'Getränke & Bier', emoji: '🍺', hidden: false },
+            { id: 'limo', label: 'Limo 0,3 l', price: 3.00, category: 'Getränke & Bier', emoji: '🥤', hidden: false },
+            { id: 'mineral', label: 'Mineral 1/4 l', price: 2.50, category: 'Getränke & Bier', emoji: '💧', hidden: false },
+            { id: 'wein4', label: 'Wein 1/4 l', price: 4.00, category: 'Getränke & Bier', emoji: '🍷', hidden: false },
+            { id: 'wein8', label: 'Wein 1/8 l', price: 3.00, category: 'Getränke & Bier', emoji: '🍷', hidden: false },
+            { id: 'weingespr', label: 'Wein gespritzt', price: 3.50, category: 'Getränke & Bier', emoji: '🍷', hidden: false },
+            { id: 'schnaps', label: 'Schnaps 2 cl', price: 3.50, category: 'Getränke & Bier', emoji: '🥃', hidden: false },
+            { id: 'sekt_flasche', label: 'Sekt 0,75 l (Flasche)', price: 25.00, category: 'Sekt, Aperol & Säfte', emoji: '🍾', hidden: false },
+            { id: 'sekt_glas', label: 'Sekt (Glas)', price: 5.00, category: 'Sekt, Aperol & Säfte', emoji: '🥂', hidden: false },
+            { id: 'aperol_spritz', label: 'Aperol Spritz', price: 8.00, category: 'Sekt, Aperol & Säfte', emoji: '🍹', hidden: false },
+            { id: 'orangensaft_liter', label: 'Orangensaft 1 l', price: 6.00, category: 'Sekt, Aperol & Säfte', emoji: '🧃', hidden: false },
+            { id: 'orangensaft_glas', label: 'Orangensaft (Glas)', price: 3.00, category: 'Sekt, Aperol & Säfte', emoji: '🥤', hidden: false },
+            { id: 'kaffee', label: 'Kaffee', price: 3.00, category: 'Heißgetränke & Sonstiges', emoji: '☕', hidden: false },
+            { id: 'tee', label: 'Tee', price: 2.50, category: 'Heißgetränke & Sonstiges', emoji: '🍵', hidden: false },
+            { id: 'luftgewehr', label: 'Luftgewehrschießen (Erwachsene)', price: 8.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true, hidden: false },
+            { id: 'luftgewehr_jugend', label: 'Luftgewehrschießen (Jugend / Kinder)', price: 5.00, category: 'Luftgewehrschießen', emoji: '🎯', highlight: true, hidden: false }
         ];
         let clubBarMenuItems = DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
         const drinkPrices = {
-            hauswuerste: 7.50, wienerle: 7.00, bier: 3.50, radler: 3.50,
+            hauswuerste: 7.50, wienerle: 7.00, kuchen: 3.00, obstsalat: 4.00,
+            bier: 3.50, radler: 3.50,
             limo: 3.00, mineral: 2.50, wein4: 4.00, wein8: 3.00,
             weingespr: 3.50, schnaps: 3.50, sekt_flasche: 25.00, sekt_glas: 5.00,
             aperol_spritz: 8.00, orangensaft_liter: 6.00, orangensaft_glas: 3.00,
@@ -23460,6 +23825,8 @@
         const drinkLabels = {
             hauswuerste: 'Paar Hauswürste',
             wienerle: 'Paar Wienerle',
+            kuchen: 'Kuchen (Stück)',
+            obstsalat: 'Obstsalat',
             bier: 'Bier 0,33 l',
             radler: 'Radler 0,33 l',
             limo: 'Limo 0,3 l',
@@ -23574,10 +23941,14 @@
             aperol_spritz: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="42" cy="17" r="8" fill="#f97316" stroke="#ea580c" stroke-width="1.4"/><circle cx="42" cy="17" r="5.5" fill="#fed7aa"/><path d="M19 13 L45 13 L43 27 C42.2 35 37.6 40 32 40 C26.4 40 21.8 35 21 27 Z" fill="#ffedd5" fill-opacity="0.86" stroke="#94a3b8" stroke-width="1.6"/><path d="M20.8 20 L43.2 20 L41.9 27 C41.3 34 37 38.6 32 38.6 C27 38.6 22.7 34 22.1 27 Z" fill="#f97316"/><path d="M32 40 L32 56 M22 57.5 L42 57.5" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/></svg>`,
             orangensaft_liter: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M21 16 L43 16 L46 23 L46 57 C46 58.8 44.6 60 42.8 60 L21.2 60 C19.4 60 18 58.8 18 57 L18 23 Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.6"/><path d="M21 16 L24 9 L40 9 L43 16 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="1.4"/><circle cx="32" cy="40" r="9.5" fill="#f97316" stroke="#fff7ed" stroke-width="2"/><path d="M32 29 C35 26 39 27 38 30" fill="#16a34a"/></svg>`,
             orangensaft_glas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M36 6 L44 6 L34 24" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 18 L44 18 L41 56 C40.7 58 39 59.5 37 59.5 L27 59.5 C25 59.5 23.3 58 23 56 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/><path d="M21.4 25 L42.6 25 L40.1 55.5 C39.9 57.2 38.6 58.2 36.8 58.2 L27.2 58.2 C25.4 58.2 24.1 57.2 23.9 55.5 Z" fill="#f97316"/></svg>`,
+            kuchen: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M10 34 L52 24 L54 50 L10 50 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 34 L52 24 L52 31 L10 40 Z" fill="#ffffff"/><path d="M10 41 L53 33 L53 38 L10 45 Z" fill="#f43f5e"/><circle cx="34" cy="21" r="6" fill="#e11d48" stroke="#9f1239" stroke-width="1.4"/><path d="M34 15 C36 11 40 11 41 14" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/></svg>`,
+            obstsalat: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="24" cy="28" r="7" fill="#ef4444"/><circle cx="35" cy="25" r="7" fill="#f59e0b"/><circle cx="43" cy="29" r="6.5" fill="#22c55e"/><circle cx="30" cy="31" r="6" fill="#a855f7"/><path d="M10 33 L54 33 C53 47 44 55 32 55 C20 55 11 47 10 33 Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/><path d="M16 39 L48 39" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/></svg>`,
             luftgewehr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#dc2626" stroke="#991b1b" stroke-width="1.8"/><circle cx="32" cy="32" r="20" fill="#ffffff"/><circle cx="32" cy="32" r="14" fill="#dc2626"/><circle cx="32" cy="32" r="8" fill="#ffffff"/><circle cx="32" cy="32" r="3.8" fill="#dc2626"/><path d="M32 32 L54 10" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/><path d="M51 7 L58 6 L56 13 L50 14 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="1"/></svg>`
         };
 
         const BAR_ITEM_3D_URLS = {
+            kuchen: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Shortcake.png',
+            obstsalat: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Bowl%20with%20Spoon.png',
             bier: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Beer%20Mug.png',
             sekt_flasche: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Bottle%20with%20Popping%20Cork.png',
             sekt_glas: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Food/Clinking%20Glasses.png',
@@ -23611,12 +23982,25 @@
 
         window.applyBarItemIconFallback = applyBarItemIconFallback;
 
-        function getBarItemIcon(itemName, categoryName) {
+        function getBarItemIcon(itemName, categoryName, customImageUrl) {
             const name = String(itemName || '').toLowerCase();
             const cat = String(categoryName || '').toLowerCase();
             let key = 'bier';
 
             if (
+                name.includes('kuchen') ||
+                name.includes('torte') ||
+                name.includes('strudel') ||
+                name.includes('muffin')
+            ) {
+                key = 'kuchen';
+            } else if (
+                name.includes('obstsalat') ||
+                name.includes('fruchtsalat') ||
+                name.includes('salat')
+            ) {
+                key = 'obstsalat';
+            } else if (
                 name.includes('hauswurst') ||
                 name.includes('hauswürst') ||
                 name.includes('hauswuerst') ||
@@ -23733,9 +24117,12 @@
                 key = 'luftgewehr';
             }
 
-            const primarySrc = Object.prototype.hasOwnProperty.call(BAR_ITEM_3D_URLS, key)
-                ? BAR_ITEM_3D_URLS[key]
-                : getBarItemSvgDataUri(key);
+            const cleanCustomUrl = String(customImageUrl || '').trim();
+            const safeCustomUrl = /^https?:\/\//i.test(cleanCustomUrl) ? escapeHtml(cleanCustomUrl) : '';
+            const primarySrc = safeCustomUrl
+                || (Object.prototype.hasOwnProperty.call(BAR_ITEM_3D_URLS, key)
+                    ? BAR_ITEM_3D_URLS[key]
+                    : getBarItemSvgDataUri(key));
 
             return `<img src="${primarySrc}" alt="" loading="lazy" decoding="async" style="width: 34px; height: 34px; object-fit: contain; border-radius: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18)); display: block;" onerror="window.applyBarItemIconFallback && window.applyBarItemIconFallback(this, '${key}')">`;
         }
@@ -23873,6 +24260,7 @@
             const grouped = new Map();
             categoryOrder.forEach(c => grouped.set(c, []));
             clubBarMenuItems.forEach(item => {
+                if (!item || item.hidden === true) return;
                 const cat = String(item.category || 'Getränke & Bier').trim() || 'Getränke & Bier';
                 if (!grouped.has(cat)) grouped.set(cat, []);
                 grouped.get(cat).push(item);
@@ -23887,7 +24275,7 @@
                 items.forEach(item => {
                     const safeId = escapeHtml(item.id);
                     const safeLabel = escapeHtml(item.label);
-                    const itemIcon = getBarItemIcon(item.label, cat);
+                    const itemIcon = getBarItemIcon(item.label, cat, item.imageUrl);
                     const suffix = item.suffix ? escapeHtml(item.suffix) : '';
                     const priceText = formatBarPriceEur(item.price) + suffix;
                     const qty = (typeof drinkCounts === 'object' && drinkCounts && drinkCounts[item.id]) ? Number(drinkCounts[item.id]) : 0;
@@ -23914,7 +24302,7 @@
                     html += `<div class="${rowClasses.join(' ')}" data-category="${safeCat}" data-item-id="${safeId}" onclick="handleKioskTileTap(event, '${safeId}')"><div class="tally-item-lead">${rowVisualHtml}<div class="tally-item-info"><span class="tally-item-name">${displayTitle}</span>${tariffRowHtml}</div></div><div class="tally-item-price-col"><span class="tally-item-price">${priceText}</span></div><div class="counter-controls"><button type="button" class="counter-btn counter-btn-minus" onclick="event.stopPropagation(); changeCount('${safeId}', -1)" aria-label="${safeLabel} minus">−</button><span id="count-${safeId}" class="${qtyClasses}">${qty}</span><button type="button" class="counter-btn counter-btn-plus" onclick="event.stopPropagation(); changeCount('${safeId}', 1)" aria-label="${safeLabel} plus">+</button></div></div>`;
                 });
             });
-            container.innerHTML = html;
+            container.innerHTML = html || '<div style="padding: 16px; text-align: center; color: #64748b; font-size: 0.88rem; font-weight: 700;">Aktuell sind keine Artikel im Schankbuch aktiviert.</div>';
             try {
                 if (typeof getActiveOpenTab === 'function' && typeof applyCountsToDrinkUI === 'function') {
                     const activeTab = getActiveOpenTab();
@@ -23943,15 +24331,21 @@
                     const def = DEFAULT_BAR_MENU_ITEMS.find(d => d.id === id);
                     const rawCategory = String((it && it.category) || (def && def.category) || 'Getränke & Bier').trim();
                     const normalizedCategory = rawCategory.replace(/Heissgetränke/g, 'Heißgetränke').replace(/heissgetränke/g, 'heißgetränke');
-                    return {
+                    const hasExplicitHidden = (it && typeof it.hidden === 'boolean');
+                    const resolvedHidden = hasExplicitHidden ? it.hidden : Boolean(def && def.hidden);
+                    const resolvedImageUrl = String((it && it.imageUrl) || (def && def.imageUrl) || '').trim();
+                    const mappedItem = {
                         id,
                         label,
                         price,
                         category: normalizedCategory,
                         emoji: String((it && it.emoji) || (def && def.emoji) || '🍺').trim(),
                         suffix: (it && it.suffix) || (def && def.suffix) || '',
-                        highlight: Boolean((it && it.highlight) || (def && def.highlight))
+                        highlight: Boolean((it && it.highlight) || (def && def.highlight)),
+                        hidden: resolvedHidden
                     };
+                    if (resolvedImageUrl) mappedItem.imageUrl = resolvedImageUrl;
+                    return mappedItem;
                 }).filter(Boolean)
                 : DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }));
 
@@ -24038,6 +24432,44 @@
                     list.splice(insertAfterIdx + 1, 0, ...missingRequiredDrinks);
                 } else {
                     list.push(...missingRequiredDrinks);
+                }
+            }
+
+            const REQUIRED_OPTIONAL_FOOD_IDS = ['kuchen', 'obstsalat'];
+            const REQUIRED_OPTIONAL_FOOD_DEFS = REQUIRED_OPTIONAL_FOOD_IDS
+                .map(reqId => DEFAULT_BAR_MENU_ITEMS.find(d => d.id === reqId))
+                .filter(Boolean);
+            const missingOptionalFoods = REQUIRED_OPTIONAL_FOOD_DEFS.filter(def => {
+                const defIdLower = def.id.toLowerCase();
+                const defLabelLower = def.label.trim().toLowerCase();
+                return !list.some(item => {
+                    const idL = String((item && item.id) || '').trim().toLowerCase();
+                    const lblL = String((item && item.label) || '').trim().toLowerCase();
+                    return idL === defIdLower || lblL === defLabelLower;
+                });
+            }).map(def => ({
+                id: def.id,
+                label: def.label,
+                price: def.price,
+                category: def.category || 'Speisen',
+                emoji: def.emoji || '🍰',
+                imageUrl: def.imageUrl || '',
+                suffix: def.suffix || '',
+                highlight: Boolean(def.highlight),
+                hidden: true
+            }));
+            if (missingOptionalFoods.length > 0) {
+                let lastFoodIdx = -1;
+                for (let i = 0; i < list.length; i++) {
+                    const catLower = String((list[i] && list[i].category) || '').trim().toLowerCase();
+                    if (catLower === 'speisen') {
+                        lastFoodIdx = i;
+                    }
+                }
+                if (lastFoodIdx >= 0) {
+                    list.splice(lastFoodIdx + 1, 0, ...missingOptionalFoods);
+                } else {
+                    list.unshift(...missingOptionalFoods);
                 }
             }
 
@@ -24747,6 +25179,7 @@
         };
 
         function getTallyFlatFeeAmount() {
+            if (typeof isBarPauschaleEnabled !== 'undefined' && !isBarPauschaleEnabled) return 0;
             const num = Number(tallyFlatFeeState.amount);
             return (Number.isFinite(num) && num > 0) ? Math.round(num * 100) / 100 : 0;
         }
@@ -24764,13 +25197,19 @@
         }
 
         function syncTallyFlatFeeUI() {
-            const amount = getTallyFlatFeeAmount();
+            const isEnabled = (typeof isBarPauschaleEnabled !== 'undefined') ? Boolean(isBarPauschaleEnabled) : false;
+            const amount = isEnabled ? getTallyFlatFeeAmount() : 0;
             const badgeEl = document.getElementById('tally-flat-fee-active-badge');
             const clearBtn = document.getElementById('tally-flat-fee-clear-btn');
             const cardEl = document.getElementById('tally-flat-fee-card');
             if (cardEl) {
-                cardEl.style.display = 'block';
-                cardEl.style.borderColor = amount > 0 ? '#eab308' : '#e2e8f0';
+                if (isEnabled) {
+                    cardEl.style.removeProperty('display');
+                    cardEl.style.display = 'block';
+                    cardEl.style.borderColor = amount > 0 ? '#eab308' : '#e2e8f0';
+                } else {
+                    cardEl.style.setProperty('display', 'none', 'important');
+                }
             }
             if (badgeEl) {
                 if (amount > 0) {
@@ -27346,6 +27785,7 @@
                 try { initClubBannerRealtimeListener(); } catch(e) {}
                 try { initClubMembersRealtimeListener(); } catch(e) {}
                 try { initBarMenuRealtimeListener(); } catch(e) {}
+                try { initBarPauschaleRealtimeListener(); } catch(e) {}
                 try { initChatLockRealtimeListener(); } catch(e) {}
                 try { initDutyPlanRealtimeListener(); } catch(e) {}
                 try { initOpenTabsListener(); } catch(e) {}
@@ -27898,6 +28338,10 @@
             if (clubBarMenuUnsubscribe) {
                 try { clubBarMenuUnsubscribe(); } catch(e) {}
                 clubBarMenuUnsubscribe = null;
+            }
+            if (clubBarPauschaleUnsubscribe) {
+                try { clubBarPauschaleUnsubscribe(); } catch(e) {}
+                clubBarPauschaleUnsubscribe = null;
             }
             if (clubChatLockUnsubscribe) {
                 try { clubChatLockUnsubscribe(); } catch(e) {}
@@ -29273,6 +29717,8 @@
         let clubBannerUnsubscribe = null;
         let clubMembersUnsubscribe = null;
         let clubBarMenuUnsubscribe = null;
+        let clubBarPauschaleUnsubscribe = null;
+        let isBarPauschaleEnabled = false;
         let clubChatLockUnsubscribe = null;
         let currentEmergencyBannerState = { text: '', active: false };
         window.isClubChatLocked = false;
@@ -29730,7 +30176,117 @@
             } catch (e) {}
         }
 
+        function renderChairmanBarPauschaleToggleUI() {
+            const isEnabled = Boolean(isBarPauschaleEnabled);
+            const badgeEl = document.getElementById('chairman-bar-pauschale-badge');
+            const switchEl = document.getElementById('chairman-bar-pauschale-switch');
+            if (badgeEl) {
+                badgeEl.className = isEnabled ? 'bar-visibility-badge is-visible' : 'bar-visibility-badge is-hidden';
+                badgeEl.textContent = isEnabled ? '👁️ Aktiv' : '🙈 Ausgeblendet';
+            }
+            if (switchEl) {
+                switchEl.classList.toggle('is-on', isEnabled);
+                switchEl.setAttribute('aria-checked', isEnabled ? 'true' : 'false');
+                switchEl.title = isEnabled
+                    ? 'Veranstaltungspauschale im Schankbuch ausblenden'
+                    : 'Veranstaltungspauschale im Schankbuch einblenden';
+            }
+        }
+
+        function applyBarPauschaleSetting(enabled) {
+            const nextEnabled = Boolean(enabled === true);
+            isBarPauschaleEnabled = nextEnabled;
+            window.isBarPauschaleEnabled = nextEnabled;
+            if (document.body) {
+                document.body.classList.toggle('bar-pauschale-disabled', !nextEnabled);
+            }
+            const cardEl = document.getElementById('tally-flat-fee-card');
+            if (cardEl) {
+                if (nextEnabled) {
+                    cardEl.style.removeProperty('display');
+                    cardEl.style.display = 'block';
+                } else {
+                    cardEl.style.setProperty('display', 'none', 'important');
+                }
+            }
+            if (!nextEnabled) {
+                if (typeof clearTallyFlatFee === 'function') {
+                    clearTallyFlatFee(false);
+                } else {
+                    if (typeof tallyFlatFeeState === 'object' && tallyFlatFeeState) {
+                        tallyFlatFeeState.amount = 0;
+                    }
+                    const inputEl = document.getElementById('tally-flat-fee-amount');
+                    if (inputEl) inputEl.value = '';
+                    if (typeof calculateTotal === 'function') calculateTotal();
+                }
+            } else if (typeof syncTallyFlatFeeUI === 'function') {
+                syncTallyFlatFeeUI();
+            }
+            renderChairmanBarPauschaleToggleUI();
+            if (typeof isJhvDemoMode === 'function' && isJhvDemoMode() && typeof renderJhvDemoAdminPreview === 'function' && typeof _activeJhvDemoAdminSubView !== 'undefined' && _activeJhvDemoAdminSubView === 'prices') {
+                renderJhvDemoAdminPreview('prices');
+            }
+        }
+
+        function initBarPauschaleRealtimeListener() {
+            if (clubBarPauschaleUnsubscribe) return;
+            try {
+                clubBarPauschaleUnsubscribe = db.collection('settings').doc('bar_pauschale').onSnapshot((doc) => {
+                    const enabled = Boolean(doc && doc.exists && doc.data() && doc.data().enabled === true);
+                    applyBarPauschaleSetting(enabled);
+                }, () => {
+                    applyBarPauschaleSetting(false);
+                });
+            } catch (e) {
+                applyBarPauschaleSetting(false);
+            }
+        }
+
+        async function toggleChairmanBarPauschaleEnabled() {
+            const isDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!isChairmanSimonLoggedIn() && !isDemo) return;
+            const nextEnabled = !Boolean(isBarPauschaleEnabled);
+            const feedbackEl = document.getElementById('chairman-bar-menu-feedback');
+            try {
+                applyBarPauschaleSetting(nextEnabled);
+                await db.collection('settings').doc('bar_pauschale').set({
+                    enabled: nextEnabled,
+                    updatedBy: isDemo ? 'JHV-Demo' : 'Simon',
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                const toastMsg = nextEnabled
+                    ? '✅ Veranstaltungspauschale im Schankbuch aktiviert'
+                    : '🙈 Veranstaltungspauschale ausgeblendet';
+                if (typeof showAdminCockpitToast === 'function') {
+                    showAdminCockpitToast(toastMsg, nextEnabled ? 'success' : 'info');
+                }
+                if (!isDemo) {
+                    try {
+                        logAdminAudit(
+                            nextEnabled ? 'Veranstaltungspauschale aktiviert' : 'Veranstaltungspauschale ausgeblendet',
+                            'settings/bar_pauschale'
+                        );
+                    } catch (e) {}
+                }
+                if (feedbackEl) {
+                    feedbackEl.style.color = nextEnabled ? '#15803d' : '#475569';
+                    feedbackEl.textContent = toastMsg;
+                    feedbackEl.style.display = 'block';
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.style.color = '#b91c1c';
+                    feedbackEl.textContent = '❌ Fehler beim Speichern der Veranstaltungspauschale: ' + (err && err.message ? err.message : err);
+                    feedbackEl.style.display = 'block';
+                }
+            }
+        }
+
+        window.toggleChairmanBarPauschaleEnabled = toggleChairmanBarPauschaleEnabled;
+
         function renderChairmanBarMenuManager() {
+            renderChairmanBarPauschaleToggleUI();
             const listEl = document.getElementById('chairman-bar-menu-list');
             if (!listEl) return;
             if (!isChairmanSimonLoggedIn()) {
@@ -29739,19 +30295,32 @@
             }
             listEl.innerHTML = clubBarMenuItems.map(item => {
                 const safeId = escapeHtml(item.id);
+                const isHidden = Boolean(item.hidden === true);
                 const isCustom = !DEFAULT_BAR_MENU_ITEMS.some(d => d.id === item.id);
                 const removeBtn = isCustom
                     ? `<button type="button" class="chairman-chip-remove-btn" data-bar-item-id="${safeId}" onclick="removeChairmanBarMenuItem(this.dataset.barItemId)" title="Artikel entfernen" aria-label="Artikel entfernen">✕</button>`
                     : '';
+                const badgeClass = isHidden ? 'bar-visibility-badge is-hidden' : 'bar-visibility-badge is-visible';
+                const badgeText = isHidden ? '🙈 Ausgeblendet' : '👁️ Sichtbar';
+                const switchClass = isHidden ? 'bar-visibility-switch' : 'bar-visibility-switch is-on';
+                const switchTitle = isHidden ? 'Im Schankbuch einblenden' : 'Im Schankbuch ausblenden';
                 return `
-                    <div class="chairman-bar-menu-row">
-                        <div style="min-width: 0; flex: 1;">
+                    <div class="chairman-bar-menu-row${isHidden ? ' is-hidden' : ''}">
+                        <div style="min-width: 145px; flex: 1;">
                             <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">${escapeHtml(item.emoji || '🍺')} ${escapeHtml(item.label)}</div>
-                            <div style="font-size: 0.72rem; color: #64748b; font-weight: 600;">${escapeHtml(item.category || 'Getränke & Bier')}</div>
+                            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px;">
+                                <span style="font-size: 0.72rem; color: #64748b; font-weight: 600;">${escapeHtml(item.category || 'Getränke & Bier')}</span>
+                                <span class="${badgeClass}">${badgeText}</span>
+                            </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-                            <span style="font-weight: 800; color: #475569; font-size: 0.86rem;">€</span>
-                            <input type="number" step="0.10" min="0" class="chairman-bar-price-input" data-bar-price-id="${safeId}" value="${Number(item.price || 0).toFixed(2)}">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                            <button type="button" role="switch" aria-checked="${isHidden ? 'false' : 'true'}" class="${switchClass}" data-bar-toggle-id="${safeId}" onclick="toggleChairmanBarMenuItemVisibility(this.dataset.barToggleId)" title="${switchTitle}" aria-label="${escapeHtml(item.label)}: ${switchTitle}">
+                                <span class="bar-visibility-switch-thumb"></span>
+                            </button>
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                <span style="font-weight: 800; color: #475569; font-size: 0.86rem;">€</span>
+                                <input type="number" step="0.10" min="0" class="chairman-bar-price-input" data-bar-price-id="${safeId}" value="${Number(item.price || 0).toFixed(2)}">
+                            </div>
                             ${removeBtn}
                         </div>
                     </div>
@@ -29759,6 +30328,73 @@
             }).join('');
             updateChairmanTileStatuses();
         }
+
+        async function toggleChairmanBarMenuItemVisibility(itemId) {
+            const isDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!isChairmanSimonLoggedIn() && !isDemo) return;
+            const targetId = String(itemId || '').trim();
+            if (!targetId) return;
+            const targetItem = clubBarMenuItems.find(i => i.id === targetId);
+            if (!targetItem) return;
+
+            const nextHidden = !Boolean(targetItem.hidden === true);
+            const listEl = document.getElementById('chairman-bar-menu-list');
+            const feedbackEl = document.getElementById('chairman-bar-menu-feedback');
+            const priceMap = {};
+            if (listEl) {
+                listEl.querySelectorAll('.chairman-bar-price-input').forEach(inp => {
+                    const id = String(inp.dataset.barPriceId || '').trim();
+                    const parsed = parseFloat(String(inp.value || '0').replace(',', '.'));
+                    if (id && !isNaN(parsed) && parsed >= 0) {
+                        priceMap[id] = Math.round(parsed * 100) / 100;
+                    }
+                });
+            }
+
+            const updatedItems = clubBarMenuItems.map(item => ({
+                ...item,
+                price: (item.id in priceMap) ? priceMap[item.id] : item.price,
+                hidden: item.id === targetId ? nextHidden : Boolean(item.hidden === true)
+            }));
+
+            try {
+                applyBarMenuSnapshot(updatedItems);
+                await db.collection('settings').doc('bar_menu').set({
+                    items: updatedItems,
+                    updatedBy: isDemo ? 'JHV-Demo' : 'Simon',
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                const toastMsg = nextHidden
+                    ? '🙈 Artikel im Schankbuch ausgeblendet'
+                    : '✅ Artikel im Schankbuch aktiviert';
+                if (typeof showAdminCockpitToast === 'function') {
+                    showAdminCockpitToast(toastMsg, nextHidden ? 'info' : 'success');
+                }
+                if (!isDemo) {
+                    try {
+                        logAdminAudit(
+                            nextHidden ? 'Schankbuch-Artikel ausgeblendet' : 'Schankbuch-Artikel aktiviert',
+                            targetItem.label
+                        );
+                    } catch (e) {}
+                }
+                if (feedbackEl) {
+                    feedbackEl.style.color = nextHidden ? '#475569' : '#15803d';
+                    feedbackEl.textContent = `${toastMsg} (${targetItem.label})`;
+                    feedbackEl.style.display = 'block';
+                }
+                if (isDemo && typeof renderJhvDemoAdminPreview === 'function' && _activeJhvDemoAdminSubView === 'prices') {
+                    renderJhvDemoAdminPreview('prices');
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.style.color = '#b91c1c';
+                    feedbackEl.textContent = '❌ Fehler beim Umschalten der Sichtbarkeit: ' + (err && err.message ? err.message : err);
+                    feedbackEl.style.display = 'block';
+                }
+            }
+        }
+        window.toggleChairmanBarMenuItemVisibility = toggleChairmanBarMenuItemVisibility;
 
         async function saveChairmanBarMenuPrices() {
             if (!isChairmanSimonLoggedIn()) return;
@@ -29776,7 +30412,8 @@
             });
             const updatedItems = clubBarMenuItems.map(item => ({
                 ...item,
-                price: (item.id in priceMap) ? priceMap[item.id] : item.price
+                price: (item.id in priceMap) ? priceMap[item.id] : item.price,
+                hidden: Boolean(item.hidden === true)
             }));
             try {
                 await db.collection('settings').doc('bar_menu').set({
@@ -29800,6 +30437,72 @@
             }
         }
 
+        function getAutoProductImage(name, category) {
+            const BASE = 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/';
+            const n = String(name || '').toLowerCase();
+            const c = String(category || '').toLowerCase();
+            const hasAny = (keywords) => keywords.some(kw => n.includes(kw));
+
+            if (hasAny(['bier', 'weizen', 'radler', 'pfiff'])) {
+                return BASE + 'Food/Beer%20Mug.png';
+            }
+            if (hasAny(['tee', 'punsch', 'glühwein', 'gluehwein'])) {
+                return BASE + 'Food/Teacup%20Without%20Handle.png';
+            }
+            if (hasAny(['wein', 'gespritzt', 'spritzer', 'rotwein', 'weißwein', 'weisswein'])) {
+                return BASE + 'Food/Wine%20Glass.png';
+            }
+            if (hasAny(['sekt', 'prosecco', 'champagner'])) {
+                return BASE + 'Food/Clinking%20Glasses.png';
+            }
+            if (hasAny(['aperol', 'cocktail', 'hugo', 'spritz'])) {
+                return BASE + 'Food/Tropical%20Drink.png';
+            }
+            if (hasAny(['schnaps', 'obstler', 'jägermeister', 'jaegermeister', 'likör', 'likoer', 'whisky', 'rum'])) {
+                return BASE + 'Food/Tumbler%20Glass.png';
+            }
+            if (hasAny(['kaffee', 'espresso', 'cappuccino', 'melange'])) {
+                return BASE + 'Food/Hot%20Beverage.png';
+            }
+            if (hasAny(['saft', 'apfelsaft', 'orangensaft', 'skiwasser', 'holler'])) {
+                return BASE + 'Food/Beverage%20Box.png';
+            }
+            if (hasAny(['cola', 'limo', 'fanta', 'sprite', 'almdudler', 'wasser', 'mineral'])) {
+                return BASE + 'Food/Cup%20with%20Straw.png';
+            }
+            if (hasAny(['schnitzel', 'steak', 'fleisch', 'hendl', 'braten'])) {
+                return BASE + 'Food/Cut%20of%20Meat.png';
+            }
+            if (hasAny(['wurst', 'würstl', 'wuerstl', 'wiener', 'frankfurter', 'käsekrainer', 'kaesekrainer', 'hotdog'])) {
+                return BASE + 'Food/Hot%20Dog.png';
+            }
+            if (hasAny(['brezel', 'breze', 'laugen'])) {
+                return BASE + 'Food/Pretzel.png';
+            }
+            if (hasAny(['pommes'])) {
+                return BASE + 'Food/French%20Fries.png';
+            }
+            if (hasAny(['toast', 'sandwich', 'brot', 'semmel', 'weckerl'])) {
+                return BASE + 'Food/Sandwich.png';
+            }
+            if (hasAny(['kuchen', 'torte', 'strudel', 'muffin'])) {
+                return BASE + 'Food/Shortcake.png';
+            }
+            if (hasAny(['obst', 'salat'])) {
+                return BASE + 'Food/Bowl%20with%20Spoon.png';
+            }
+            if (hasAny(['schießen', 'schiessen', 'munition', 'scheibe', 'gewehr'])) {
+                return BASE + 'Activities/Direct%20Hit.png';
+            }
+
+            if (c.includes('speise')) return BASE + 'Food/Cutlery.png';
+            if (c.includes('sekt') || c.includes('aperol')) return BASE + 'Food/Clinking%20Glasses.png';
+            if (c.includes('heiß') || c.includes('heiss')) return BASE + 'Food/Hot%20Beverage.png';
+            if (c.includes('luftgewehr') || c.includes('schieß') || c.includes('schiess')) return BASE + 'Activities/Direct%20Hit.png';
+            return BASE + 'Food/Beer%20Mug.png';
+        }
+        window.getAutoProductImage = getAutoProductImage;
+
         async function addChairmanBarMenuItem() {
             if (!isChairmanSimonLoggedIn()) return;
             const nameEl = document.getElementById('chairman-new-bar-item-name');
@@ -29820,9 +30523,10 @@
             const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'artikel';
             const id = `custom_${slug}_${Date.now().toString(36)}`;
             const emojiMap = { 'Speisen': '🍽️', 'Getränke & Bier': '🍺', 'Sekt, Aperol & Säfte': '🥂', 'Heißgetränke & Sonstiges': '☕', 'Luftgewehrschießen': '🎯' };
+            const autoImageUrl = getAutoProductImage(label, category);
             const updatedItems = [
                 ...clubBarMenuItems,
-                { id, label, price: Math.round(price * 100) / 100, category, emoji: emojiMap[category] || '🍺', suffix: '', highlight: false }
+                { id, label, price: Math.round(price * 100) / 100, category, emoji: emojiMap[category] || '🍺', imageUrl: autoImageUrl, suffix: '', highlight: false, hidden: false }
             ];
             try {
                 await db.collection('settings').doc('bar_menu').set({
@@ -38026,6 +38730,9 @@
                             ? DEFAULT_BAR_MENU_ITEMS.map(item => ({ ...item }))
                             : []
                     },
+                    bar_pauschale: {
+                        enabled: false
+                    },
                     inventory: {
                         bier: 12,
                         radler: 4,
@@ -38987,6 +39694,71 @@
                 return;
             }
 
+            if (subViewId === 'prices') {
+                const demoMenuRowsHtml = (Array.isArray(clubBarMenuItems) ? clubBarMenuItems : []).map(item => {
+                    const safeId = escapeHtml(item.id);
+                    const isHidden = Boolean(item.hidden === true);
+                    const badgeClass = isHidden ? 'bar-visibility-badge is-hidden' : 'bar-visibility-badge is-visible';
+                    const badgeText = isHidden ? '🙈 Ausgeblendet' : '👁️ Sichtbar';
+                    const switchClass = isHidden ? 'bar-visibility-switch' : 'bar-visibility-switch is-on';
+                    const switchTitle = isHidden ? 'Im Demo-Schankbuch einblenden' : 'Im Demo-Schankbuch ausblenden';
+                    const rowStyle = isHidden
+                        ? 'opacity: 0.62; background: rgba(15, 23, 42, 0.42); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; align-items: center; gap: 10px;'
+                        : 'background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; align-items: center; gap: 10px;';
+                    return `
+                        <div class="jhv-demo-admin-row" style="${rowStyle}">
+                            <div style="min-width: 0; flex: 1; text-align: left;">
+                                <div style="font-size: 0.85rem; font-weight: 800; color: #ffffff;">${escapeHtml(item.emoji || '🍺')} ${escapeHtml(item.label)}</div>
+                                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px;">
+                                    <span style="font-size: 0.72rem; color: #cbd5e1; font-weight: 600;">${escapeHtml(item.category || 'Getränke & Bier')}</span>
+                                    <span class="${badgeClass}">${badgeText}</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                                <span style="color: #fde047; font-weight: 900; font-size: 0.86rem; white-space: nowrap;">${fmtDemoEur(item.price)}</span>
+                                <button type="button" role="switch" aria-checked="${isHidden ? 'false' : 'true'}" class="${switchClass}" data-bar-toggle-id="${safeId}" onclick="toggleChairmanBarMenuItemVisibility(this.dataset.barToggleId)" title="${switchTitle}" aria-label="${escapeHtml(item.label)}: ${switchTitle}">
+                                    <span class="bar-visibility-switch-thumb"></span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                const pauschaleEnabled = Boolean(typeof isBarPauschaleEnabled !== 'undefined' && isBarPauschaleEnabled);
+                const pauschaleBadgeClass = pauschaleEnabled ? 'bar-visibility-badge is-visible' : 'bar-visibility-badge is-hidden';
+                const pauschaleBadgeText = pauschaleEnabled ? '👁️ Aktiv' : '🙈 Ausgeblendet';
+                const pauschaleSwitchClass = pauschaleEnabled ? 'bar-visibility-switch is-on' : 'bar-visibility-switch';
+                const pauschaleSwitchTitle = pauschaleEnabled
+                    ? 'Veranstaltungspauschale im Schankbuch ausblenden'
+                    : 'Veranstaltungspauschale im Schankbuch einblenden';
+                host.innerHTML = `
+                    <div class="jhv-demo-admin-shell">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            <button type="button" onclick="renderJhvDemoAdminPreview('home')" style="background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 7px 12px; font-weight: 800; font-size: 0.8rem; cursor: pointer; font-family: inherit;">← Zurück zum Demo-Obmann-Menü</button>
+                            <span class="jhv-demo-admin-badge">🎬 LIVE IM ARBEITSSPEICHER</span>
+                        </div>
+                        <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;">
+                            <div style="min-width: 0; flex: 1;">
+                                <div style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">🏠 Veranstaltungspauschale / Unkostenbeitrag</div>
+                                <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Im Schankbuch (Bar &amp; Rechnung) ein- oder ausblenden</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                                <span class="${pauschaleBadgeClass}">${pauschaleBadgeText}</span>
+                                <button type="button" role="switch" aria-checked="${pauschaleEnabled ? 'true' : 'false'}" class="${pauschaleSwitchClass}" onclick="toggleChairmanBarPauschaleEnabled()" title="${pauschaleSwitchTitle}" aria-label="Veranstaltungspauschale / Unkostenbeitrag im Demo-Schankbuch ein- oder ausblenden">
+                                    <span class="bar-visibility-switch-thumb"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <h3 style="margin: 0 0 6px 0; font-size: 1.08rem; font-weight: 900; color: #ffffff;">💶 Bestehende Artikel &amp; Preise (Demo)</h3>
+                        <p style="margin: 0 0 12px 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45;">Schalte jeden Artikel per Kippschalter live im JHV-Demo-Schankbuch ein oder aus (inkl. Kuchen &amp; Obstsalat).</p>
+                        <div class="jhv-demo-admin-subcard">${demoMenuRowsHtml}</div>
+                        <div style="margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.32); font-size: 0.76rem; color: #fef08a; font-weight: 700; line-height: 1.4;">
+                            🔒 Datenschutz aktiv: Alle Umschaltungen wirken sofort im Demo-Schankbuch im Arbeitsspeicher – die echte Datenbank bleibt unberührt.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
             if (subViewId === 'weaponlog') {
                 host.innerHTML = `
                     <div class="jhv-demo-admin-shell">
@@ -39188,6 +39960,7 @@
 
             try { if (typeof openTabsUnsubscribe === 'function') { openTabsUnsubscribe(); openTabsUnsubscribe = null; } } catch (e) {}
             try { if (typeof clubBarMenuUnsubscribe === 'function') { clubBarMenuUnsubscribe(); clubBarMenuUnsubscribe = null; } } catch (e) {}
+            try { if (typeof clubBarPauschaleUnsubscribe === 'function') { clubBarPauschaleUnsubscribe(); clubBarPauschaleUnsubscribe = null; } } catch (e) {}
             hasOpenTabsSnapshotLoaded = false;
 
             db = createJhvDemoFirestore();
@@ -39237,6 +40010,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            try { if (typeof applyBarPauschaleSetting === 'function') applyBarPauschaleSetting(false); } catch (e) {}
             try { if (typeof setTallyBillingMode === 'function') setTallyBillingMode(typeof activeTallyBillingMode !== 'undefined' ? activeTallyBillingMode : 'cash'); } catch (e) {}
             let shouldOpenAdminAfterReload = false;
             try {
