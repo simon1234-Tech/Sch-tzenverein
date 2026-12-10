@@ -11781,7 +11781,7 @@
 
                     <!-- SCHLANKER ADMIN-FOOTER -->
                     <div class="admin-cockpit-footer" role="contentinfo">
-                        <span class="admin-cockpit-footer-version">KB &amp; SV App v2.7.0</span>
+                        <span class="admin-cockpit-footer-version">KB &amp; SV App v2.7.1</span>
                         <button type="button" id="admin-clean-reload-btn" class="admin-cockpit-cache-pill-btn" onclick="forceCleanAppReload(this)">
                             <span class="admin-cache-spin-icon" aria-hidden="true">🔄</span>
                             <span class="admin-cache-btn-label">Cache leeren</span>
@@ -12923,15 +12923,15 @@
         <div class="modal-anim" style="background: #ffffff; border: 2.5px solid #eab308; border-radius: 24px; max-width: 390px; width: 100%; padding: 26px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); box-sizing: border-box;">
             <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; font-size: 1.75rem; line-height: 1; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);" aria-hidden="true">✨</div>
             <h3 id="app-update-modal-title" style="font-size: 1.28rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.3;">Neue App-Version verfügbar!</h3>
-            <div id="app-update-version-badge" style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 4px 0 10px 0;">Update v2.7.0</div>
+            <div id="app-update-version-badge" style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 4px 0 10px 0;">Update v2.7.1</div>
             <p style="font-size: 0.98rem; color: #334155; line-height: 1.45; margin: 4px 0 10px 0;">Die Vereins-App wurde vom Obmann aktualisiert. Tippe jetzt auf Aktualisieren, um den neuesten Stand zu laden (dein Name &amp; Zugang bleiben gespeichert).</p>
             <div id="app-update-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px 0; text-align: left;">
-                <div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.86rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v2.7.0 aktualisiert:</div>
+                <div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.86rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v2.7.1 aktualisiert:</div>
                 <div id="app-update-highlights-list" style="font-size: 0.83rem; line-height: 1.45; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-                    <div>🥂 Neue Schankbuch-Abteilung „Sekt, Aperol &amp; Säfte“ &amp; Veranstaltungspauschale</div>
-                    <div>💶 Übersichtliche Preis-Spalte &amp; feste Kategorie-Filter im Schankbuch</div>
-                    <div>🎯 Waffenbuch: Termin-Auswahl beim Entnehmen, automatische Ort-Übernahme &amp; grüner Rückgabe-Scanner</div>
-                    <div>📋 Dienstplan: Gelbe Namens-Hervorhebung beim nächsten Dienst &amp; saubere Termin-Karten</div>
+                    <div>🎁 Neu im Schankbuch: Helfer- / Gratis-Deckel (Eigenverbrauch ohne Kassa)</div>
+                    <div>📊 Neu: Schicht-Übersicht &amp; Abend-Kassensturz für die Kassa</div>
+                    <div>🍰 Neu: Ganzer Kuchen (€ 16,00) &amp; Obstsalat ein-/ausschaltbar</div>
+                    <div>📱 Verbessert: Zurück-Taste im Chat &amp; schnelleres Update-Popup</div>
                 </div>
             </div>
             <button type="button" id="app-update-now-btn" onclick="applyAppUpdateNow()" style="width: 100%; min-height: 52px; border-radius: 16px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; font-size: 1.06rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; font-family: inherit; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);">🔄 Jetzt aktualisieren</button>
@@ -12940,7 +12940,17 @@
     </div>
 
     <!-- BESTÄTIGUNGS-POPUP NACH ERFOLGREICHEM APP-UPDATE -->
-    <div id="app-updated-toast" role="status" aria-live="polite" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.96); z-index: 10060; display: none; opacity: 0; pointer-events: none; background: #0f172a; color: #ffffff; border: 2px solid #eab308; border-radius: 18px; padding: 16px 22px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); font-size: 0.96rem; font-weight: 800; text-align: center; max-width: calc(100vw - 40px); line-height: 1.35; transition: opacity 0.3s ease, transform 0.3s ease;">✅ App ist auf dem neuesten Stand!</div>
+    <div id="app-updated-toast" role="dialog" aria-modal="true" aria-labelledby="app-updated-toast-title" onclick="if (event && event.target === this) closeAppUpdatedToast();" style="position: fixed; inset: 0; z-index: 10096; display: none; opacity: 0; pointer-events: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity 0.25s ease;">
+        <div id="app-updated-toast-card" style="background: #ffffff; color: #0f172a; border: 2.5px solid #16a34a; border-radius: 22px; max-width: 390px; width: 100%; padding: 22px 20px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); text-align: center; box-sizing: border-box; transform: scale(0.96); transition: transform 0.25s ease;">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; font-size: 1.55rem; line-height: 1; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);" aria-hidden="true">✅</div>
+            <h3 id="app-updated-toast-title" style="font-size: 1.16rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.3;">✅ App erfolgreich aktualisiert auf v2.7.1</h3>
+            <div id="app-updated-toast-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 0 0 16px 0; text-align: left;">
+                <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Was ist neu:</div>
+                <div id="app-updated-toast-list" style="font-size: 0.84rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 6px;"></div>
+            </div>
+            <button type="button" id="app-updated-toast-close-btn" onclick="closeAppUpdatedToast()" style="width: 100%; min-height: 48px; border-radius: 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.26);">👍 Super, weiter!</button>
+        </div>
+    </div>
 
     <!-- 24-STUNDEN-VEREINSSTATUS VOLLBILD-BETRACHTER -->
     <div id="club-status-viewer" role="dialog" aria-modal="true" aria-label="24-Stunden-Vereinsstatus" aria-hidden="true">
@@ -13849,12 +13859,13 @@
 
     <!-- JAVASCRIPT LOGIK -->
     <script>
-        const APP_VERSION = 'v2.7.0';
+        // WICHTIG FÜR ALLE KÜNFTIGEN ÄNDERUNGEN: Bei jedem Update APP_VERSION hochzählen und APP_UPDATE_HIGHLIGHTS auf die neuesten Änderungen anpassen!
+        const APP_VERSION = 'v2.7.1';
         const APP_UPDATE_HIGHLIGHTS = [
-            "🥂 Neue Schankbuch-Abteilung „Sekt, Aperol & Säfte“ & Veranstaltungspauschale",
-            "💶 Übersichtliche Preis-Spalte & feste Kategorie-Filter im Schankbuch",
-            "🎯 Waffenbuch: Termin-Auswahl beim Entnehmen, automatische Ort-Übernahme & grüner Rückgabe-Scanner",
-            "📋 Dienstplan: Gelbe Namens-Hervorhebung beim nächsten Dienst & saubere Termin-Karten"
+            "🎁 Neu im Schankbuch: Helfer- / Gratis-Deckel (Eigenverbrauch ohne Kassa)",
+            "📊 Neu: Schicht-Übersicht & Abend-Kassensturz für die Kassa",
+            "🍰 Neu: Ganzer Kuchen (€ 16,00) & Obstsalat ein-/ausschaltbar",
+            "📱 Verbessert: Zurück-Taste im Chat & schnelleres Update-Popup"
         ];
 
         const __nativeBrowserAlert = (typeof window !== 'undefined' && typeof window.alert === 'function')
@@ -15706,13 +15717,21 @@
                 targetBtn.disabled = true;
                 targetBtn.textContent = '⏳ Lädt neu...';
             }
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
+            try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
             try {
                 if ('caches' in window) {
                     const keys = await caches.keys();
-                    await Promise.all(keys.map(k => caches.delete(k)));
+                    await Promise.all(keys.map(k => caches.delete(k).catch(() => {})));
                 }
             } catch (e) {}
-            window.location.reload();
+            try {
+                const freshUrl = new URL(window.location.pathname + window.location.search, window.location.origin);
+                freshUrl.searchParams.set('_v', String(Date.now()));
+                window.location.href = freshUrl.pathname + freshUrl.search;
+                return;
+            } catch (e) {}
+            window.location.href = window.location.pathname + window.location.search;
         }
 
         function bindSchankKioskBadgeExit() {
@@ -21547,7 +21566,7 @@
                     const headerActionsHtml = isChairman ? `
                         <div class="chairman-only-key-action" style="display: flex; gap: 6px; flex-shrink: 0;">
                             <button type="button" class="btn admin-btn-edit" style="padding: 6px 10px !important; font-size: 0.78rem !important; margin-top: 0;" onclick="startEditKeyListItem(${idx})">✏️ Bearbeiten</button>
-                            <button type="button" class="btn admin-btn-delete" style="padding: 6px 10px !important; font-size: 0.78rem !important; margin-top: 0;" onclick="deleteKeyListItem(${idx})">🗑️ Entfernen</button>
+                            <button type="button" class="btn admin-btn-delete" style="padding: 6px 10px !important; font-size: 0.78rem !important; margin-top: 0;" onclick="deleteKeyListItem(${idx})">������️ Entfernen</button>
                         </div>
                     ` : '';
                     cardsHtml += `
@@ -33681,6 +33700,8 @@
         try { updateKioskNetworkBadge(); } catch (e) {}
 
         async function forceRefreshApp() {
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
+            try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
             try {
                 if ('caches' in window && caches && typeof caches.keys === 'function') {
                     const keys = await caches.keys();
@@ -33690,17 +33711,24 @@
             try {
                 if ('serviceWorker' in navigator && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
                     const regs = await navigator.serviceWorker.getRegistrations();
-                    await Promise.all(regs.map(r => (r && typeof r.update === 'function') ? r.update().catch(() => {}) : Promise.resolve()));
+                    await Promise.all(regs.map(r => {
+                        try {
+                            if (r && r.waiting && typeof r.waiting.postMessage === 'function') {
+                                r.waiting.postMessage({ type: 'SKIP_WAITING' });
+                            }
+                        } catch (err) {}
+                        return (r && typeof r.update === 'function') ? r.update().catch(() => {}) : Promise.resolve();
+                    }));
                 }
             } catch (e) {}
             try {
-                const url = new URL(window.location.href);
-                url.searchParams.set('_refresh', String(Date.now()));
-                window.location.replace(url.toString());
+                const url = new URL(window.location.pathname + window.location.search, window.location.origin);
+                url.searchParams.set('_v', String(Date.now()));
+                window.location.href = url.pathname + url.search;
                 return;
             } catch (e) {}
             try {
-                window.location.reload(true);
+                window.location.href = window.location.pathname + window.location.search;
             } catch (e2) {
                 window.location.reload();
             }
@@ -33710,6 +33738,9 @@
         async function forceCleanAppReload(triggerBtn) {
             if (isForceCleanAppReloadRunning) return;
             isForceCleanAppReloadRunning = true;
+
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
+            try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
 
             let isSlimPill = false;
             if (triggerBtn && typeof triggerBtn === 'object') {
@@ -33738,10 +33769,20 @@
                     if (typeof navigator.serviceWorker.getRegistrations === 'function') {
                         const regs = await navigator.serviceWorker.getRegistrations();
                         await Promise.all(
-                            regs.map(reg => (reg && typeof reg.update === 'function') ? reg.update().catch(() => {}) : Promise.resolve())
+                            regs.map(reg => {
+                                try {
+                                    if (reg && reg.waiting && typeof reg.waiting.postMessage === 'function') {
+                                        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                                    }
+                                } catch (err) {}
+                                return (reg && typeof reg.update === 'function') ? reg.update().catch(() => {}) : Promise.resolve();
+                            })
                         );
                     } else if (typeof navigator.serviceWorker.getRegistration === 'function') {
                         const reg = await navigator.serviceWorker.getRegistration();
+                        if (reg && reg.waiting && typeof reg.waiting.postMessage === 'function') {
+                            try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (err) {}
+                        }
                         if (reg && typeof reg.update === 'function') {
                             await reg.update().catch(() => {});
                         }
@@ -33755,16 +33796,20 @@
             }
 
             try {
-                const url = new URL(window.location.href);
-                url.searchParams.set('v', String(Date.now()));
-                window.location.replace(url.toString());
+                const url = new URL(window.location.pathname + window.location.search, window.location.origin);
+                url.searchParams.set('_v', String(Date.now()));
+                window.location.href = url.pathname + url.search;
                 return;
             } catch (e) {}
 
             try {
-                window.location.reload();
+                window.location.href = window.location.pathname + window.location.search;
             } catch (e2) {
-                isForceCleanAppReloadRunning = false;
+                try {
+                    window.location.reload();
+                } catch (e3) {
+                    isForceCleanAppReloadRunning = false;
+                }
             }
         }
 
@@ -39029,7 +39074,7 @@
                 (customVersion && String(customVersion).trim()) ||
                 (pendingAppUpdateVersion && String(pendingAppUpdateVersion).trim()) ||
                 APP_VERSION ||
-                'v2.7.0'
+                'v2.7.1'
             ).trim();
 
             const badgeEl = document.getElementById('app-update-version-badge');
@@ -39184,34 +39229,73 @@
             modal.style.pointerEvents = 'none';
         }
 
-        function showAppUpdatedToast() {
-            if (!isAppUnlockedForUpdateUI()) return;
+        function closeAppUpdatedToast() {
             const toast = document.getElementById('app-updated-toast');
             if (!toast) return;
             if (appUpdatedToastHideTimer) { clearTimeout(appUpdatedToastHideTimer); appUpdatedToastHideTimer = null; }
             if (appUpdatedToastClearTimer) { clearTimeout(appUpdatedToastClearTimer); appUpdatedToastClearTimer = null; }
-            toast.style.display = 'block';
+            const card = document.getElementById('app-updated-toast-card');
             toast.style.opacity = '0';
-            toast.style.transform = 'translate(-50%, -50%) scale(0.96)';
+            toast.style.pointerEvents = 'none';
+            if (card) card.style.transform = 'scale(0.96)';
+            appUpdatedToastClearTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 260);
+        }
+
+        function showAppUpdatedToast() {
+            if (!isAppUnlockedForUpdateUI()) return;
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
+            const toast = document.getElementById('app-updated-toast');
+            if (!toast) return;
+            if (appUpdatedToastHideTimer) { clearTimeout(appUpdatedToastHideTimer); appUpdatedToastHideTimer = null; }
+            if (appUpdatedToastClearTimer) { clearTimeout(appUpdatedToastClearTimer); appUpdatedToastClearTimer = null; }
+
+            const currentVersion = String(APP_VERSION || 'v2.7.1').trim();
+            const titleEl = document.getElementById('app-updated-toast-title');
+            if (titleEl) {
+                titleEl.textContent = `✅ App erfolgreich aktualisiert auf ${currentVersion}`;
+            }
+
+            const highlightsBox = document.getElementById('app-updated-toast-highlights-box');
+            const listEl = document.getElementById('app-updated-toast-list');
+            const freshItems = Array.isArray(APP_UPDATE_HIGHLIGHTS)
+                ? APP_UPDATE_HIGHLIGHTS.map(entry => String(entry || '').trim()).filter(Boolean)
+                : [];
+            if (listEl) {
+                listEl.textContent = '';
+                freshItems.forEach(text => {
+                    const line = document.createElement('div');
+                    line.style.fontSize = '0.84rem';
+                    line.style.lineHeight = '1.48';
+                    line.style.color = '#334155';
+                    line.textContent = text;
+                    listEl.appendChild(line);
+                });
+            }
+            if (highlightsBox) {
+                highlightsBox.style.display = freshItems.length > 0 ? 'block' : 'none';
+            }
+
+            const card = document.getElementById('app-updated-toast-card');
+            toast.style.display = 'flex';
+            toast.style.pointerEvents = 'auto';
+            toast.style.opacity = '0';
+            if (card) card.style.transform = 'scale(0.96)';
+
             const reveal = () => {
                 toast.style.opacity = '1';
-                toast.style.transform = 'translate(-50%, -50%) scale(1)';
+                if (card) card.style.transform = 'scale(1)';
             };
             if (typeof requestAnimationFrame === 'function') {
                 requestAnimationFrame(() => requestAnimationFrame(reveal));
             } else {
                 setTimeout(reveal, 16);
             }
-            appUpdatedToastHideTimer = setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translate(-50%, -50%) scale(0.96)';
-                appUpdatedToastClearTimer = setTimeout(() => {
-                    toast.style.display = 'none';
-                }, 320);
-            }, 3000);
         }
 
         function flushPendingAppUpdateUI() {
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
             if (!isAppUnlockedForUpdateUI()) return;
             try {
                 if (sessionStorage.getItem('kb_sv_just_updated') === '1') {
@@ -39232,6 +39316,7 @@
                 btn.disabled = true;
                 btn.textContent = '⏳ Aktualisiere...';
             }
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
             try { sessionStorage.setItem('kb_sv_just_updated', '1'); } catch (e) {}
             try {
                 if (appUpdateWaitingWorker && typeof appUpdateWaitingWorker.postMessage === 'function') {
@@ -39252,7 +39337,17 @@
                 }
             } catch (e) {}
             setTimeout(() => {
-                try { window.location.reload(); } catch (e) {}
+                try {
+                    const freshUrl = new URL(window.location.pathname + window.location.search, window.location.origin);
+                    freshUrl.searchParams.set('_v', String(Date.now()));
+                    window.location.href = freshUrl.pathname + freshUrl.search;
+                    return;
+                } catch (e) {}
+                try {
+                    window.location.href = window.location.pathname + window.location.search;
+                } catch (e2) {
+                    try { window.location.reload(); } catch (e3) {}
+                }
             }, 120);
         }
 
@@ -39312,6 +39407,20 @@
         function setupAppUpdateNotifier() {
             if (appUpdateNotifierInitialized) return;
             appUpdateNotifierInitialized = true;
+
+            try { localStorage.removeItem('kb_sv_update_notes'); } catch (e) {}
+            try {
+                const currentUrl = new URL(window.location.href);
+                if (currentUrl.searchParams.has('_v') || currentUrl.searchParams.has('_refresh') || currentUrl.searchParams.has('v')) {
+                    currentUrl.searchParams.delete('_v');
+                    currentUrl.searchParams.delete('_refresh');
+                    currentUrl.searchParams.delete('v');
+                    const cleanPath = currentUrl.pathname + (currentUrl.searchParams.toString() ? '?' + currentUrl.searchParams.toString() : '') + currentUrl.hash;
+                    if (window.history && typeof window.history.replaceState === 'function') {
+                        window.history.replaceState(null, '', cleanPath);
+                    }
+                }
+            } catch (e) {}
 
             try {
                 document.querySelectorAll('.admin-cockpit-footer-version').forEach(el => {
