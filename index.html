@@ -1423,7 +1423,19 @@
             padding: 8px 10px !important;
             box-shadow: none;
             box-sizing: border-box;
-            transition: background-color 0.14s ease, border-color 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+        }
+        #tally-order-list-items .price-item:active,
+        #tally-order-list-items .price-item.is-row-tapped {
+            transform: scale(0.985);
+        }
+        #tally-order-list-items .price-item.is-row-tapped {
+            box-shadow: inset 0 0 0 2px rgba(22, 163, 74, 0.32) !important;
         }
         #tally-order-list-items .price-item.is-qty-active {
             background: #f0fdf4 !important;
@@ -10648,6 +10660,103 @@
                 break-inside: avoid !important;
             }
         }
+
+        /* --- HELFER / GRATIS (EIGENVERBRAUCH) & ABEND-KASSENSTURZ MODAL --- */
+        #kiosk-bon-active-tab-badge.is-free-consumption {
+            background: #f5f3ff !important;
+            color: #5b21b6 !important;
+            border: 1.5px solid #c4b5fd !important;
+        }
+        #kiosk-bon-direct-cash-btn.is-free-consumption {
+            background: #7c3aed !important;
+            background-image: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+            color: #ffffff !important;
+            border: 1.5px solid #5b21b6 !important;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.30) !important;
+        }
+        #bar-evening-closing-btn:hover {
+            background: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+        }
+        #bar-evening-closing-btn:active {
+            transform: scale(0.99);
+        }
+        #evening-closing-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10125;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+        #evening-closing-modal .evening-closing-card {
+            max-width: 520px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            color: #0f172a;
+            box-sizing: border-box;
+        }
+        #evening-closing-modal .evening-closing-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-bottom: 3px solid #22c55e;
+            text-align: left;
+        }
+        #evening-closing-modal .evening-closing-body {
+            padding: 16px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #evening-closing-modal .closing-field-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        #evening-closing-modal .closing-field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+        #evening-closing-modal .closing-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.96rem;
+            font-weight: 800;
+            font-family: inherit;
+        }
+        #evening-closing-modal .closing-input:focus {
+            outline: none;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+        }
+        #evening-closing-modal .closing-result-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 2px solid #22c55e;
+            border-radius: 16px;
+            padding: 13px 14px;
+            text-align: center;
+        }
     </style>
 </head>
 <body class="app-locked">
@@ -11195,6 +11304,10 @@
                             </div>
                         </div>
                     </div>
+
+                    <button type="button" id="bar-evening-closing-btn" onclick="openEveningClosingModal()" style="width: 100%; margin-top: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #334155; border-radius: 12px; padding: 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px; touch-action: manipulation;">
+                        📊 Schicht-Übersicht &amp; Abend-Kassensturz
+                    </button>
                 </aside>
             </div>
         </div>
@@ -13438,6 +13551,61 @@
         </div>
     </div>
 
+    <!-- ABEND-KASSENSTURZ MODAL (WECHSELGELD, BAR-EINNAHMEN & AUSLAGEN) -->
+    <div id="evening-closing-modal" role="dialog" aria-modal="true" aria-labelledby="evening-closing-title" onclick="if (event.target === this) closeEveningClosingModal();">
+        <div class="evening-closing-card modal-anim">
+            <div class="evening-closing-header">
+                <div style="font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #86efac; margin-bottom: 3px;">SCHANKDIENST · FEIERABEND-ABSCHLUSS</div>
+                <h3 id="evening-closing-title" style="margin: 0; font-size: 1.2rem; font-weight: 900; color: #ffffff;">📊 Abend-Kassensturz</h3>
+                <div id="evening-closing-period" style="font-size: 0.78rem; color: #cbd5e1; font-weight: 600; margin-top: 3px;">Lade heutige Bar-Einnahmen...</div>
+            </div>
+            <div class="evening-closing-body">
+                <div id="evening-closing-status" role="status" aria-live="polite" style="display: none; padding: 9px 12px; border-radius: 11px; font-size: 0.82rem; font-weight: 700;"></div>
+
+                <div id="evening-closing-open-tabs-warning" role="alert" style="display: none; padding: 9px 12px; border-radius: 11px; background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; font-size: 0.82rem; font-weight: 800;"></div>
+
+                <div class="closing-field-box">
+                    <label for="closing-opening-float" class="closing-field-label">💰 Wechselgeld am Schichtbeginn (€)</label>
+                    <input type="text" id="closing-opening-float" class="closing-input" inputmode="decimal" autocomplete="off" placeholder="z. B. 100,00" oninput="recalcEveningClosingTotals()">
+                </div>
+
+                <div class="closing-field-box" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f0fdf4; border-color: #bbf7d0;">
+                    <div>
+                        <div style="font-size: 0.82rem; font-weight: 800; color: #166534;">+ Heutige Bar-Einnahmen (€)</div>
+                        <div id="closing-bar-receipts-meta" style="font-size: 0.74rem; color: #475569; font-weight: 700; margin-top: 2px;">0 Bar-Belege heute</div>
+                    </div>
+                    <div id="closing-bar-revenue-display" style="font-size: 1.12rem; font-weight: 900; color: #15803d; white-space: nowrap;">€ 0,00</div>
+                </div>
+
+                <div class="closing-field-box">
+                    <label class="closing-field-label">🧾 − Barauslagen (€) &amp; Grund</label>
+                    <div style="display: grid; grid-template-columns: 116px 1fr; gap: 8px;">
+                        <input type="text" id="closing-expenses-amount" class="closing-input" inputmode="decimal" autocomplete="off" placeholder="z. B. 12,50" oninput="recalcEveningClosingTotals()">
+                        <input type="text" id="closing-expenses-reason" class="closing-input" style="font-weight: 700; font-size: 0.88rem;" autocomplete="off" placeholder="Grund (z. B. Semmeln Bäcker)">
+                    </div>
+                </div>
+
+                <div class="closing-result-box">
+                    <div style="font-size: 0.76rem; font-weight: 800; color: #166534; text-transform: uppercase; letter-spacing: 0.04em;">Start + Bar − Auslagen</div>
+                    <div id="closing-expected-cash-total" style="font-size: 1.28rem; font-weight: 900; color: #14532d; margin-top: 3px; line-height: 1.25;">Soll-Bargeld in der Kassa: € 0,00</div>
+                    <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; font-weight: 800; color: #854d0e;">
+                        <span id="closing-tips-separate-display" style="background: #fef9c3; border: 1px solid #fde047; border-radius: 999px; padding: 3px 10px;">🪙 Bisherige Trinkgelder (getrennt): € 0,00</span>
+                    </div>
+                    <div id="closing-free-consumption-info" style="display: none; margin-top: 7px; font-size: 0.75rem; font-weight: 700; color: #5b21b6; background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 4px 8px;"></div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 2px;">
+                    <button type="button" id="closing-save-pdf-btn" onclick="saveEveningClosingAndPdf(this)" style="width: 100%; padding: 13px 14px; border-radius: 13px; border: 1.5px solid #15803d; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; font-weight: 900; font-size: 0.9rem; cursor: pointer; font-family: inherit; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">
+                        📄 Kassensturz speichern / als PDF für Kassierin
+                    </button>
+                    <button type="button" onclick="closeEveningClosingModal()" style="width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 800; font-size: 0.86rem; cursor: pointer; font-family: inherit;">
+                        ✕ Schließen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- GROßES BAR-ZAHLUNGS-POPUP MIT WECHSELGELD-RECHNER -->
     <div id="bar-cash-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="bar-cash-confirm-title" aria-describedby="bar-cash-meta">
         <div class="bar-cash-confirm-card modal-anim">
@@ -14844,7 +15012,8 @@
 
             const activeTab = (typeof getActiveOpenTab === 'function') ? getActiveOpenTab() : null;
             const isInvoiceMode = (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
-            const isExistingOpenTab = !!(
+            const isFreeMode = !isInvoiceMode && (typeof isFreeConsumptionTabActive === 'function' && isFreeConsumptionTabActive());
+            const isExistingOpenTab = !isFreeMode && !!(
                 activeTab &&
                 activeTab.id &&
                 !activeTab.isDefaultBar &&
@@ -14853,9 +15022,12 @@
             );
 
             if (tabBadgeEl) {
+                tabBadgeEl.classList.toggle('is-free-consumption', isFreeMode);
                 tabBadgeEl.textContent = isInvoiceMode
                     ? '🧾 Firmen-Rechnung'
-                    : (activeTab && activeTab.name ? activeTab.name : 'Direktabrechnung / Bar');
+                    : (isFreeMode
+                        ? '🎁 Helfer / Eigenverbrauch (ohne Kassa)'
+                        : (activeTab && activeTab.name ? activeTab.name : 'Direktabrechnung / Bar'));
             }
 
             let total = 0;
@@ -14880,7 +15052,7 @@
                     }
                 }
             }
-            const flatFeeEntry = (typeof getTallyFlatFeeEntry === 'function') ? getTallyFlatFeeEntry() : null;
+            const flatFeeEntry = (!isFreeMode && typeof getTallyFlatFeeEntry === 'function') ? getTallyFlatFeeEntry() : null;
             if (flatFeeEntry && flatFeeEntry.price > 0) {
                 total += flatFeeEntry.price;
                 openItemSum += 1;
@@ -14894,14 +15066,24 @@
             }
             total = Math.round(total * 100) / 100;
 
+            const totalLabelEl = document.querySelector('#kiosk-live-bon-card .kiosk-bon-total-label');
+            if (totalLabelEl) {
+                totalLabelEl.textContent = isFreeMode
+                    ? (total > 0 ? `Kassa (Warenwert € ${total.toFixed(2).replace('.', ',')}):` : 'Kassa (Gratis):')
+                    : 'Gesamt:';
+            }
             if (totalEl) {
-                totalEl.textContent = '€ ' + total.toFixed(2).replace('.', ',');
+                totalEl.textContent = isFreeMode
+                    ? '€ 0,00'
+                    : ('€ ' + total.toFixed(2).replace('.', ','));
             }
 
             if (listEl) {
                 listEl.classList.toggle('is-empty', rows.length === 0);
                 if (rows.length === 0) {
-                    listEl.innerHTML = '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe auf ein Produkt</span></div>';
+                    listEl.innerHTML = isFreeMode
+                        ? '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🎁</span><span>Helfer-Verbrauch antippen</span></div>'
+                        : '<div class="kiosk-bon-empty"><span style="font-size: 1.5rem;">🍻</span><span>Tippe auf ein Produkt</span></div>';
                 } else {
                     const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || ''));
                     listEl.innerHTML = rows.map(item => {
@@ -14910,9 +15092,9 @@
                         return `<div class="kiosk-bon-row">`
                             + `<div class="kiosk-bon-row-left">`
                             + `<div class="kiosk-bon-row-title"><span class="kiosk-bon-row-qty">${item.qty}×</span>${esc(item.name)}</div>`
-                            + `<div class="kiosk-bon-row-unit">à ${unitStr}</div>`
+                            + `<div class="kiosk-bon-row-unit">${isFreeMode ? `Warenwert ${subStr} · Gratis` : `à ${unitStr}`}</div>`
                             + `</div>`
-                            + `<div class="kiosk-bon-row-subtotal">${subStr}</div>`
+                            + `<div class="kiosk-bon-row-subtotal">${isFreeMode ? '€ 0,00' : subStr}</div>`
                             + `</div>`;
                     }).join('');
                 }
@@ -14920,7 +15102,7 @@
 
             const kioskZeroBtn = document.getElementById('kiosk-bon-zero-btn');
             if (kioskZeroBtn) {
-                const showKioskZero = !isExistingOpenTab && openItemSum > 0;
+                const showKioskZero = (!isExistingOpenTab || isFreeMode) && openItemSum > 0;
                 kioskZeroBtn.style.display = showKioskZero ? 'inline-flex' : 'none';
             }
 
@@ -14934,20 +15116,24 @@
             }
 
             if (saveTabBtn) {
-                saveTabBtn.style.setProperty('display', 'flex', 'important');
-                if (isInvoiceMode) {
-                    saveTabBtn.style.setProperty('grid-column', '1 / -1', 'important');
-                    saveTabBtn.style.setProperty('width', '100%', 'important');
+                if (isFreeMode) {
+                    saveTabBtn.style.setProperty('display', 'none', 'important');
                 } else {
-                    saveTabBtn.style.removeProperty('grid-column');
-                    saveTabBtn.style.removeProperty('width');
+                    saveTabBtn.style.setProperty('display', 'flex', 'important');
+                    if (isInvoiceMode) {
+                        saveTabBtn.style.setProperty('grid-column', '1 / -1', 'important');
+                        saveTabBtn.style.setProperty('width', '100%', 'important');
+                    } else {
+                        saveTabBtn.style.removeProperty('grid-column');
+                        saveTabBtn.style.removeProperty('width');
+                    }
                 }
             }
 
             if (splitBtn) {
-                const canSplit = isExistingOpenTab && openItemSum > 0 && !isInvoiceMode;
+                const canSplit = isExistingOpenTab && openItemSum > 0 && !isInvoiceMode && !isFreeMode;
                 splitBtn.disabled = !canSplit;
-                if (isInvoiceMode) {
+                if (isInvoiceMode || isFreeMode) {
                     splitBtn.style.setProperty('display', 'none', 'important');
                 } else {
                     splitBtn.style.setProperty('display', 'flex', 'important');
@@ -14955,12 +15141,16 @@
             }
 
             if (cashBtn) {
+                cashBtn.classList.toggle('is-free-consumption', isFreeMode);
                 if (isInvoiceMode) {
                     cashBtn.style.setProperty('display', 'none', 'important');
                 } else {
                     cashBtn.style.setProperty('display', 'flex', 'important');
                     cashBtn.style.setProperty('grid-column', '1 / -1', 'important');
                     cashBtn.style.setProperty('width', '100%', 'important');
+                    cashBtn.textContent = isFreeMode
+                        ? '🎁 Gratis-Verbrauch buchen (nur Lagerabzug)'
+                        : '💵 Bar kassieren';
                 }
             }
 
@@ -14977,7 +15167,7 @@
             }
 
             if (clearBtn) {
-                clearBtn.style.display = isExistingOpenTab ? 'flex' : 'none';
+                clearBtn.style.display = (isExistingOpenTab && !isFreeMode) ? 'flex' : 'none';
             }
 
             ['tally-cash-checkout-section', 'save-cash-sale-btn', 'quick-direct-cash-btn'].forEach((legacyId) => {
@@ -14989,10 +15179,32 @@
         }
 
         function handleKioskTileTap(evt, itemId) {
-            if (!isSchankKioskMode()) return;
-            if (typeof window !== 'undefined' && window.innerWidth < 820) return;
-            if (evt && evt.target && typeof evt.target.closest === 'function' && evt.target.closest('.counter-controls')) {
+            if (!itemId) return;
+            if (
+                evt &&
+                evt.target &&
+                typeof evt.target.closest === 'function' &&
+                (evt.target.closest('.counter-controls') || evt.target.closest('button'))
+            ) {
                 return;
+            }
+            const rowEl = (evt && evt.currentTarget && evt.currentTarget.classList)
+                ? evt.currentTarget
+                : (evt && evt.target && typeof evt.target.closest === 'function' ? evt.target.closest('.price-item') : null);
+            if (rowEl && rowEl.classList) {
+                try {
+                    if (rowEl._tapFeedbackTimer) clearTimeout(rowEl._tapFeedbackTimer);
+                    rowEl.classList.remove('is-row-tapped');
+                    void rowEl.offsetWidth;
+                    rowEl.classList.add('is-row-tapped');
+                    rowEl._tapFeedbackTimer = setTimeout(() => {
+                        rowEl.classList.remove('is-row-tapped');
+                        rowEl._tapFeedbackTimer = null;
+                    }, 160);
+                } catch (e) {}
+            }
+            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                try { navigator.vibrate(14); } catch (e) {}
             }
             if (typeof changeCount === 'function') {
                 changeCount(itemId, 1);
@@ -15041,6 +15253,13 @@
         }
 
         async function kioskDirectBarCashAction(btnEl) {
+            if (typeof isFreeConsumptionTabActive === 'function' && isFreeConsumptionTabActive()) {
+                if (typeof saveFreeConsumptionBooking === 'function') {
+                    await saveFreeConsumptionBooking(btnEl);
+                }
+                renderSchankKioskLiveBon();
+                return;
+            }
             const activeTab = (typeof getActiveOpenTab === 'function') ? getActiveOpenTab() : null;
             const isExistingOpenTab = !!(
                 activeTab &&
@@ -24540,6 +24759,8 @@
 
         const DEFAULT_BAR_TAB_DOC_ID = 'default_bar';
         const DEFAULT_BAR_TAB_NAME = 'Direktabrechnung / Bar';
+        const FREE_CONSUMPTION_TAB_DOC_ID = 'helfer_gratis_tab';
+        const FREE_CONSUMPTION_TAB_NAME = '🎁 Helfer / Gratis';
         const DEFAULT_TAB_COLOR = { bg: '#15803d', light: '#f0fdf4', border: '#86efac' };
         const TAB_COLORS = [
             { bg: '#1d4ed8', light: '#eff6ff', border: '#93c5fd' },
@@ -24549,6 +24770,13 @@
             { bg: '#be123c', light: '#fff1f2', border: '#fda4af' },
             { bg: '#4338ca', light: '#eef2ff', border: '#a5b4fc' }
         ];
+
+        let isFreeConsumptionMode = false;
+        let freeConsumptionCounts = createEmptyDrinkCounts();
+
+        function isFreeConsumptionTabActive() {
+            return Boolean(isFreeConsumptionMode) && !(typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice');
+        }
 
         function getOpenTabColor(tab) {
             if (!tab) return DEFAULT_TAB_COLOR;
@@ -24697,13 +24925,17 @@
             const activeTab = getActiveOpenTab();
             const activeColor = getOpenTabColor(activeTab);
             const isInvoiceDefaultMode = !!(typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice' && activeTab && (activeTab.isDefaultBar || activeTab.id === DEFAULT_BAR_TAB_DOC_ID));
-            const activeAccentColor = isInvoiceDefaultMode ? '#2563eb' : activeColor.bg;
+            const isFreeActive = isFreeConsumptionTabActive();
+            const activeAccentColor = isInvoiceDefaultMode ? '#2563eb' : (isFreeActive ? '#7c3aed' : activeColor.bg);
 
             const totalTabLabel = document.getElementById('total-tab-name');
             if (totalTabLabel) {
                 if (isInvoiceDefaultMode) {
                     totalTabLabel.innerText = 'Firmen-Rechnung';
                     totalTabLabel.style.color = '#2563eb';
+                } else if (isFreeActive) {
+                    totalTabLabel.innerText = '🎁 Helfer / Eigenverbrauch';
+                    totalTabLabel.style.color = '#7c3aed';
                 } else {
                     totalTabLabel.innerText = activeTab ? activeTab.name : DEFAULT_BAR_TAB_NAME;
                     totalTabLabel.style.color = activeColor.bg;
@@ -24719,7 +24951,7 @@
 
             let html = '';
             openTabsList.forEach(tab => {
-                const isActive = tab.id === activeOpenTabId;
+                const isActive = !isFreeActive && (tab.id === activeOpenTabId);
                 const isDefaultTab = !!(tab.isDefaultBar || tab.id === DEFAULT_BAR_TAB_DOC_ID || tab.name === DEFAULT_BAR_TAB_NAME);
                 const tabColor = getOpenTabColor(tab);
                 const tabTotal = computeCountsTotal(tab.counts);
@@ -24735,15 +24967,38 @@
                     : `${dotHtml}${isActive ? '🍺 ' : ''}${escapeHtml(tab.name)} (${totalStr})`;
                 html += `<button type="button" class="open-tab-btn${isActive ? ' active' : ''}" style="${btnStyle}" data-tab-id="${escapeHtml(tab.id)}" onclick="switchOpenTab(this.dataset.tabId)">${labelText}</button>`;
             });
+
+            // Fester Helfer- / Gratis-Deckel (Eigenverbrauch) am Ende der Chip-Leiste
+            const freeGoodsValue = computeCountsTotal(freeConsumptionCounts);
+            const freeChipLabel = freeGoodsValue > 0
+                ? `🎁 Helfer / Gratis (€ ${freeGoodsValue.toFixed(2).replace('.', ',')})`
+                : '🎁 Helfer / Gratis';
+            const freeBtnStyle = isFreeActive
+                ? 'background: #7c3aed; border: 2px solid #4c1d95; color: #ffffff; font-weight: 800; box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);'
+                : 'background: #f5f3ff; border: 1.5px solid #c4b5fd; color: #5b21b6; font-weight: 800;';
+            html += `<button type="button" class="open-tab-btn${isFreeActive ? ' active' : ''}" style="${freeBtnStyle}" data-tab-id="${FREE_CONSUMPTION_TAB_DOC_ID}" onclick="selectFreeConsumptionTab()">${freeChipLabel}</button>`;
+
             bar.innerHTML = html;
             try { if (typeof updateSplitOpenTabButtonVisibility === 'function') updateSplitOpenTabButtonVisibility(); } catch(e) {}
             try { if (typeof renderSchankKioskLiveBon === 'function') renderSchankKioskLiveBon(); } catch(e) {}
             try { if (typeof updateAdminCockpitKpis === 'function') updateAdminCockpitKpis(); } catch(e) {}
         }
 
+        function selectFreeConsumptionTab() {
+            if (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice' && typeof setTallyBillingMode === 'function') {
+                setTallyBillingMode('cash');
+            }
+            isFreeConsumptionMode = true;
+            freeConsumptionCounts = normalizeDrinkCounts(freeConsumptionCounts);
+            applyCountsToDrinkUI(freeConsumptionCounts);
+            renderOpenTabsBar();
+        }
+        window.selectFreeConsumptionTab = selectFreeConsumptionTab;
+
         function switchOpenTab(tabId) {
             const target = openTabsList.find(t => t.id === tabId);
             if (!target) return;
+            isFreeConsumptionMode = false;
             activeOpenTabId = target.id;
             applyCountsToDrinkUI(target.counts);
             renderOpenTabsBar();
@@ -24894,6 +25149,7 @@
                 sortOrderMs: nowMs
             };
             openTabsList.push(newTab);
+            isFreeConsumptionMode = false;
             activeOpenTabId = newTab.id;
             if (guestEl) guestEl.value = '';
 
@@ -25010,8 +25266,12 @@
                     if (!openTabsList.some(t => t.id === activeOpenTabId)) {
                         activeOpenTabId = openTabsList[0].id;
                     }
-                    const current = getActiveOpenTab();
-                    applyCountsToDrinkUI(current.counts);
+                    if (isFreeConsumptionTabActive()) {
+                        applyCountsToDrinkUI(freeConsumptionCounts);
+                    } else {
+                        const current = getActiveOpenTab();
+                        applyCountsToDrinkUI(current.counts);
+                    }
                     renderOpenTabsBar();
                     saveOpenTabsLocalBackup();
                 }, () => {
@@ -25151,6 +25411,18 @@
             if (!(item in drinkPrices)) return;
             const numDelta = Number(delta);
             if (!Number.isFinite(numDelta) || numDelta === 0) return;
+
+            if (isFreeConsumptionTabActive()) {
+                const currentFreeVal = Number(freeConsumptionCounts[item] || 0);
+                const nextFreeVal = Math.max(0, currentFreeVal + numDelta);
+                if (nextFreeVal === currentFreeVal) return;
+                freeConsumptionCounts[item] = nextFreeVal;
+                drinkCounts[item] = nextFreeVal;
+                syncTallyItemRowActiveState(item, nextFreeVal);
+                calculateTotal();
+                renderOpenTabsBar();
+                return;
+            }
 
             const activeTab = getActiveOpenTab();
             const currentVal = Number(activeTab.counts[item] || 0);
@@ -25367,6 +25639,7 @@
             }
 
             if (!isCash) {
+                isFreeConsumptionMode = false;
                 const currentTab = getActiveOpenTab();
                 if (!currentTab || (!currentTab.isDefaultBar && currentTab.id !== DEFAULT_BAR_TAB_DOC_ID)) {
                     let defaultTab = openTabsList.find(t => t.isDefaultBar || t.id === DEFAULT_BAR_TAB_DOC_ID);
@@ -25383,6 +25656,8 @@
                     }
                     activeOpenTabId = defaultTab.id;
                     applyCountsToDrinkUI(defaultTab.counts);
+                } else {
+                    applyCountsToDrinkUI(currentTab.counts);
                 }
             }
             renderOpenTabsBar();
@@ -25751,6 +26026,7 @@
                 const upperBoundMs = now.getTime() + 5 * 60 * 1000;
 
                 rawSales.forEach(sale => {
+                    if (!sale || sale.type === 'free_consumption' || sale.type === 'shift_closing') return;
                     const tsMs = parseCashSaleTimestampMs(sale);
                     if (tsMs === null || tsMs < shiftStartMs || tsMs > upperBoundMs) return;
                     const drinkVal = Math.max(0, parseShiftEuroNumber(sale.total));
@@ -25795,6 +26071,419 @@
             }
         }
 
+        async function saveFreeConsumptionBooking(btnEl) {
+            if (isCashSaleInFlight) return;
+            const countsCopy = normalizeDrinkCounts(freeConsumptionCounts);
+            const itemsArray = buildItemsArrayFromCounts(countsCopy);
+            if (!itemsArray || itemsArray.length === 0) {
+                await showClubAlert({
+                    icon: '⚠️',
+                    tone: 'warning',
+                    title: 'Keine Produkte gewählt',
+                    htmlMessage: 'Bitte zuerst mindestens ein <strong>Getränk oder eine Speise</strong> für den Helfer-Eigenverbrauch auswählen!'
+                });
+                return;
+            }
+
+            const regularGoodsValue = Math.round(computeCountsTotal(countsCopy) * 100) / 100;
+            const goodsValueStr = regularGoodsValue.toFixed(2).replace('.', ',');
+            const currentMemberName = getBarServiceMemberName();
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('de-AT');
+            const timeStr = now.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+
+            const freeBookingObj = {
+                date: dateStr,
+                time: timeStr,
+                dateTime: `${dateStr} ${timeStr}`,
+                tabName: '🎁 Helfer / Eigenverbrauch',
+                bookedBy: currentMemberName,
+                openedBy: currentMemberName,
+                cashier: currentMemberName,
+                servedBy: currentMemberName,
+                items: itemsArray,
+                total: 0,
+                tip: 0,
+                goodsValue: regularGoodsValue,
+                note: `Helfer- / Eigenverbrauch (ohne Kassa) – Regulärer Warenwert: € ${goodsValueStr}`,
+                type: 'free_consumption',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            isCashSaleInFlight = true;
+            if (btnEl) btnEl.disabled = true;
+            try {
+                await db.collection("cash_sales").add(freeBookingObj);
+                await deductInventoryFromCounts(countsCopy);
+
+                freeConsumptionCounts = createEmptyDrinkCounts();
+                applyCountsToDrinkUI(freeConsumptionCounts);
+                renderOpenTabsBar();
+
+                if (getAdminAuthUser()) {
+                    loadCashSales();
+                }
+
+                showSchankbuchFeedback(`Helfer-Eigenverbrauch verbucht (Lager abgezogen · Kassa € 0,00 · Warenwert € ${goodsValueStr})!`);
+                await showClubAlert({
+                    icon: '🎁',
+                    tone: 'cash',
+                    title: 'Gratis-Verbrauch gebucht!',
+                    htmlMessage: `<div style="font-size: 1.05rem; line-height: 1.5;"><strong>Helfer / Eigenverbrauch</strong> wurde nur vom Lagerbestand abgezogen und für Kassierin Karin Stocker protokolliert.<br>`
+                        + `<div style="margin: 10px 0 6px 0; display: inline-block; padding: 6px 14px; border-radius: 12px; background: #f5f3ff; border: 1.5px solid #c4b5fd; color: #5b21b6; font-weight: 900;">Kassa: € 0,00 · Warenwert: € ${goodsValueStr}</div></div>`
+                });
+            } catch (err) {
+                await showClubAlert({
+                    icon: '⚠️',
+                    tone: 'danger',
+                    title: 'Fehler beim Buchen',
+                    htmlMessage: `Der Gratis-Verbrauch konnte nicht gespeichert werden:<br><strong style="color: #b91c1c;">${escapeHtml(err && err.message ? err.message : String(err))}</strong>`
+                });
+            } finally {
+                isCashSaleInFlight = false;
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+        window.saveFreeConsumptionBooking = saveFreeConsumptionBooking;
+
+        const _eveningClosingState = {
+            barRevenue: 0,
+            tipTotal: 0,
+            receiptCount: 0,
+            freeCount: 0,
+            freeGoodsValue: 0,
+            openTabsCount: 0,
+            periodLabel: '',
+            isSaving: false
+        };
+
+        function parseClosingEuroInput(rawStr) {
+            const cleaned = String(rawStr || '').replace(/€/g, '').replace(/\s+/g, '').replace(',', '.').trim();
+            if (!cleaned) return 0;
+            const num = parseFloat(cleaned);
+            return (Number.isFinite(num) && num >= 0) ? Math.round(num * 100) / 100 : 0;
+        }
+
+        function recalcEveningClosingTotals() {
+            const floatEl = document.getElementById('closing-opening-float');
+            const expEl = document.getElementById('closing-expenses-amount');
+            const resEl = document.getElementById('closing-expected-cash-total');
+            const tipsEl = document.getElementById('closing-tips-separate-display');
+
+            const openingFloat = parseClosingEuroInput(floatEl ? floatEl.value : '');
+            const expenses = parseClosingEuroInput(expEl ? expEl.value : '');
+            const barRev = Number(_eveningClosingState.barRevenue || 0);
+            const tipSum = Number(_eveningClosingState.tipTotal || 0);
+            const expectedCash = Math.round((openingFloat + barRev - expenses) * 100) / 100;
+
+            try {
+                if (floatEl && floatEl.value.trim()) {
+                    sessionStorage.setItem('kb_sv_closing_float_val', floatEl.value.trim());
+                }
+            } catch (e) {}
+
+            if (resEl) {
+                resEl.textContent = `Soll-Bargeld in der Kassa: ${formatShiftEuro(expectedCash)}`;
+            }
+            if (tipsEl) {
+                tipsEl.textContent = `🪙 Bisherige Trinkgelder (getrennt): ${formatShiftEuro(tipSum)}`;
+            }
+            return { openingFloat, barRev, expenses, expectedCash, tipSum };
+        }
+        window.recalcEveningClosingTotals = recalcEveningClosingTotals;
+
+        function closeEveningClosingModal() {
+            const modal = document.getElementById('evening-closing-modal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            modal.style.pointerEvents = 'none';
+        }
+        window.closeEveningClosingModal = closeEveningClosingModal;
+
+        async function openEveningClosingModal() {
+            const modal = document.getElementById('evening-closing-modal');
+            if (!modal) return;
+            const periodEl = document.getElementById('evening-closing-period');
+            const statusEl = document.getElementById('evening-closing-status');
+            const warnEl = document.getElementById('evening-closing-open-tabs-warning');
+            const revEl = document.getElementById('closing-bar-revenue-display');
+            const metaEl = document.getElementById('closing-bar-receipts-meta');
+            const freeEl = document.getElementById('closing-free-consumption-info');
+            const floatEl = document.getElementById('closing-opening-float');
+
+            const now = new Date();
+            const shiftStart = getShiftSummaryWindowStart(now);
+            const shiftStartMs = shiftStart.getTime();
+            const isOvernightShift = now.getHours() < 5;
+            const startDateLabel = shiftStart.toLocaleDateString('de-AT');
+            const startTimeLabel = isOvernightShift ? '14:00' : '00:00';
+            _eveningClosingState.periodLabel = isOvernightShift
+                ? `Nachtschicht ab ${startDateLabel}, ${startTimeLabel} Uhr`
+                : `Heutige Schicht ab ${startDateLabel}, ${startTimeLabel} Uhr`;
+
+            if (periodEl) periodEl.textContent = _eveningClosingState.periodLabel;
+            if (floatEl && !floatEl.value.trim()) {
+                try {
+                    const savedFloat = sessionStorage.getItem('kb_sv_closing_float_val');
+                    if (savedFloat) floatEl.value = savedFloat;
+                } catch (e) {}
+            }
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#eff6ff';
+                statusEl.style.border = '1.5px solid #bfdbfe';
+                statusEl.style.color = '#1e40af';
+                statusEl.textContent = '⏳ Lade heutige Bar-Einnahmen...';
+            }
+            if (warnEl) { warnEl.style.display = 'none'; warnEl.textContent = ''; }
+            if (freeEl) { freeEl.style.display = 'none'; freeEl.textContent = ''; }
+
+            modal.style.display = 'flex';
+            modal.style.pointerEvents = 'auto';
+            recalcEveningClosingTotals();
+
+            try {
+                let rawSales = [];
+                if (typeof isJhvDemoMode === 'function' && isJhvDemoMode() && typeof demoCashSales !== 'undefined' && Array.isArray(demoCashSales)) {
+                    rawSales = demoCashSales.slice();
+                } else {
+                    if (typeof ensureFirebaseSession === 'function' && !(typeof isJhvDemoMode === 'function' && isJhvDemoMode())) {
+                        try { await ensureFirebaseSession(); } catch (e) {}
+                    }
+                    const snapshot = await db.collection('cash_sales').get();
+                    snapshot.forEach(doc => { rawSales.push(doc.data() || {}); });
+                }
+
+                const openTabsCount = await countUnpaidOpenTabsForShiftSummary();
+                let shiftBarRev = 0;
+                let shiftTipSum = 0;
+                let shiftReceipts = 0;
+                let shiftFreeCount = 0;
+                let shiftFreeGoods = 0;
+                const upperBoundMs = now.getTime() + 5 * 60 * 1000;
+
+                rawSales.forEach(sale => {
+                    if (!sale || sale.type === 'shift_closing') return;
+                    const tsMs = parseCashSaleTimestampMs(sale);
+                    if (tsMs === null || tsMs < shiftStartMs || tsMs > upperBoundMs) return;
+                    if (sale.type === 'free_consumption') {
+                        shiftFreeCount += 1;
+                        shiftFreeGoods = Math.round((shiftFreeGoods + Math.max(0, parseShiftEuroNumber(sale.goodsValue))) * 100) / 100;
+                        return;
+                    }
+                    const drinkVal = Math.max(0, parseShiftEuroNumber(sale.total));
+                    const tipVal = Math.max(0, parseShiftEuroNumber(sale.tip));
+                    shiftBarRev = Math.round((shiftBarRev + drinkVal) * 100) / 100;
+                    shiftTipSum = Math.round((shiftTipSum + tipVal) * 100) / 100;
+                    shiftReceipts += 1;
+                });
+
+                _eveningClosingState.barRevenue = shiftBarRev;
+                _eveningClosingState.tipTotal = shiftTipSum;
+                _eveningClosingState.receiptCount = shiftReceipts;
+                _eveningClosingState.freeCount = shiftFreeCount;
+                _eveningClosingState.freeGoodsValue = shiftFreeGoods;
+                _eveningClosingState.openTabsCount = openTabsCount;
+
+                if (revEl) revEl.textContent = formatShiftEuro(shiftBarRev);
+                if (metaEl) metaEl.textContent = `${shiftReceipts} ${shiftReceipts === 1 ? 'Bar-Beleg' : 'Bar-Belege'} heute`;
+                if (freeEl && shiftFreeCount > 0) {
+                    freeEl.style.display = 'block';
+                    freeEl.textContent = `🎁 Helfer / Eigenverbrauch heute: ${shiftFreeCount} ${shiftFreeCount === 1 ? 'Buchung' : 'Buchungen'} (Warenwert ${formatShiftEuro(shiftFreeGoods)} · nicht in Kassa)`;
+                }
+                if (warnEl && openTabsCount > 0) {
+                    warnEl.style.display = 'block';
+                    warnEl.textContent = openTabsCount === 1
+                        ? '⚠️ Hinweis: Es ist noch 1 offener Gäste-Deckel nicht abgerechnet!'
+                        : `⚠️ Hinweis: Es sind noch ${openTabsCount} offene Gäste-Deckel nicht abgerechnet!`;
+                }
+                if (statusEl) { statusEl.style.display = 'none'; statusEl.textContent = ''; }
+                recalcEveningClosingTotals();
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.background = '#fef2f2';
+                    statusEl.style.border = '1.5px solid #fca5a5';
+                    statusEl.style.color = '#b91c1c';
+                    statusEl.textContent = `⚠️ Bar-Einnahmen konnten nicht geladen werden: ${err && err.message ? err.message : String(err)}`;
+                }
+            }
+        }
+        window.openEveningClosingModal = openEveningClosingModal;
+
+        async function generateEveningClosingPdf(closingRecord) {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                return false;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const sealBase64 = (typeof loadSealImageBase64 === 'function') ? await loadSealImageBase64() : '';
+
+            doc.setFillColor(15, 23, 42);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(17);
+            doc.text('ABEND-KASSENSTURZ · SCHANKBUCH', 14, 14);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(203, 213, 225);
+            doc.text('Kameradschaftsbund & Schuetzenverein Gaschurn-Partenen · Abrechnung fuer Kassierin', 14, 22);
+
+            let y = 40;
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10.5);
+            doc.text(`Datum / Uhrzeit: ${closingRecord.dateTime}`, 14, y);
+            y += 6;
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Schankdienst / Erstellt von: ${closingRecord.bookedBy || 'Schankdienst'}`, 14, y);
+            y += 6;
+            doc.text(`Zeitraum: ${closingRecord.shiftPeriod || closingRecord.date}`, 14, y);
+            y += 10;
+
+            const fmt = (v) => formatShiftEuro(v);
+            const rows = [
+                ['Wechselgeld am Schichtbeginn', fmt(closingRecord.openingFloat)],
+                [`+ Heutige Bar-Einnahmen (${closingRecord.receiptCount || 0} Belege)`, fmt(closingRecord.cashRevenue)],
+                [`- Barauslagen${closingRecord.expensesReason ? ' (' + closingRecord.expensesReason + ')' : ''}`, `- ${fmt(closingRecord.expensesAmount)}`],
+                ['= SOLL-BARGELD IN DER KASSA', fmt(closingRecord.expectedCashTotal)],
+                ['Bisherige Trinkgelder (getrennt ausgewiesen)', fmt(closingRecord.tipTotal)]
+            ];
+            if (closingRecord.freeConsumptionCount > 0) {
+                rows.push([
+                    `Helfer- / Eigenverbrauch (${closingRecord.freeConsumptionCount} Buchungen, nur Lagerabzug)`,
+                    `Warenwert ${fmt(closingRecord.freeConsumptionGoodsValue)} (Kassa € 0,00)`
+                ]);
+            }
+
+            if (typeof doc.autoTable === 'function') {
+                doc.autoTable({
+                    startY: y,
+                    head: [['Position', 'Betrag']],
+                    body: rows,
+                    theme: 'grid',
+                    headStyles: { fillColor: [22, 163, 74], textColor: 255, fontStyle: 'bold' },
+                    columnStyles: { 0: { cellWidth: 132 }, 1: { cellWidth: 50, halign: 'right', fontStyle: 'bold' } },
+                    didParseCell: (data) => {
+                        if (data.section === 'body' && data.row.index === 3) {
+                            data.cell.styles.fillColor = [220, 252, 231];
+                            data.cell.styles.textColor = [20, 83, 45];
+                            data.cell.styles.fontStyle = 'bold';
+                        }
+                    }
+                });
+                y = (doc.lastAutoTable && doc.lastAutoTable.finalY ? doc.lastAutoTable.finalY : y + 60) + 16;
+            } else {
+                rows.forEach(([label, val]) => {
+                    doc.text(`${label}: ${val}`, 14, y);
+                    y += 8;
+                });
+                y += 10;
+            }
+
+            doc.setDrawColor(148, 163, 184);
+            doc.line(14, y + 12, 92, y + 12);
+            doc.line(114, y + 12, 196, y + 12);
+            doc.setFontSize(9);
+            doc.setTextColor(71, 85, 105);
+            doc.text('Unterschrift Schankdienst', 14, y + 18);
+            doc.text('Geprueft Kassierin (Karin Stocker)', 114, y + 18);
+
+            if (sealBase64) {
+                try { doc.addImage(sealBase64, 'PNG', 172, Math.min(y + 24, 265), 22, 22); } catch (e) {}
+            }
+
+            const isoDate = new Date().toISOString().slice(0, 10);
+            doc.save(`Kassensturz_${isoDate}.pdf`);
+            return true;
+        }
+
+        async function saveEveningClosingAndPdf(btnEl) {
+            if (_eveningClosingState.isSaving) return;
+            const { openingFloat, barRev, expenses, expectedCash, tipSum } = recalcEveningClosingTotals();
+            const reasonEl = document.getElementById('closing-expenses-reason');
+            const expensesReason = reasonEl ? reasonEl.value.trim() : '';
+
+            const currentMemberName = getBarServiceMemberName();
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('de-AT');
+            const timeStr = now.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+
+            const noteParts = [
+                `Start-Wechselgeld: ${formatShiftEuro(openingFloat)}`,
+                `Bar-Einnahmen: ${formatShiftEuro(barRev)} (${_eveningClosingState.receiptCount} Belege)`,
+                `Auslagen: ${formatShiftEuro(expenses)}${expensesReason ? ' (' + expensesReason + ')' : ''}`,
+                `Soll-Bargeld Kassa: ${formatShiftEuro(expectedCash)}`,
+                `Trinkgeld getrennt: ${formatShiftEuro(tipSum)}`
+            ];
+            if (_eveningClosingState.freeCount > 0) {
+                noteParts.push(`Helfer-Eigenverbrauch: ${_eveningClosingState.freeCount}× (${formatShiftEuro(_eveningClosingState.freeGoodsValue)})`);
+            }
+
+            const closingRecord = {
+                date: dateStr,
+                time: timeStr,
+                dateTime: `${dateStr} ${timeStr}`,
+                tabName: `📊 Abend-Kassensturz (${dateStr})`,
+                bookedBy: currentMemberName,
+                openedBy: currentMemberName,
+                cashier: currentMemberName,
+                servedBy: currentMemberName,
+                items: [],
+                total: 0,
+                tip: 0,
+                openingFloat: openingFloat,
+                cashRevenue: barRev,
+                expensesAmount: expenses,
+                expensesReason: expensesReason,
+                expectedCashTotal: expectedCash,
+                tipTotal: tipSum,
+                receiptCount: _eveningClosingState.receiptCount,
+                freeConsumptionCount: _eveningClosingState.freeCount,
+                freeConsumptionGoodsValue: _eveningClosingState.freeGoodsValue,
+                shiftPeriod: _eveningClosingState.periodLabel,
+                note: noteParts.join(' · '),
+                type: 'shift_closing',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            _eveningClosingState.isSaving = true;
+            if (btnEl) btnEl.disabled = true;
+            try {
+                await db.collection('cash_sales').add(closingRecord);
+                if (getAdminAuthUser()) {
+                    loadCashSales();
+                }
+                let pdfCreated = false;
+                try {
+                    pdfCreated = await generateEveningClosingPdf(closingRecord);
+                } catch (e) {}
+
+                closeEveningClosingModal();
+                showSchankbuchFeedback(`Abend-Kassensturz gespeichert (Soll-Bargeld: ${formatShiftEuro(expectedCash)})!`);
+                await showClubAlert({
+                    icon: '📊',
+                    tone: 'cash',
+                    title: 'Kassensturz gespeichert!',
+                    htmlMessage: `<div style="font-size: 0.98rem; line-height: 1.55;">Der Abend-Kassensturz wurde unter <strong>Schankkassa</strong> für Kassierin Karin Stocker gespeichert${pdfCreated ? ' und als <strong>PDF heruntergeladen</strong>' : ''}.<br>`
+                        + `<div style="margin: 10px 0 6px 0; display: inline-block; padding: 6px 16px; border-radius: 12px; background: #dcfce7; border: 1.5px solid #86efac; color: #14532d; font-weight: 900; font-size: 1.15rem;">Soll-Bargeld: ${formatShiftEuro(expectedCash)}</div><br>`
+                        + `<span style="font-size: 0.86rem; color: #854d0e; font-weight: 800;">🪙 Trinkgelder (getrennt): ${formatShiftEuro(tipSum)}</span></div>`
+                });
+            } catch (err) {
+                await showClubAlert({
+                    icon: '⚠️',
+                    tone: 'danger',
+                    title: 'Fehler beim Speichern',
+                    htmlMessage: `Der Abend-Kassensturz konnte nicht gespeichert werden:<br><strong style="color: #b91c1c;">${escapeHtml(err && err.message ? err.message : String(err))}</strong>`
+                });
+            } finally {
+                _eveningClosingState.isSaving = false;
+                if (btnEl) btnEl.disabled = false;
+            }
+        }
+        window.saveEveningClosingAndPdf = saveEveningClosingAndPdf;
+
         try {
             window.openShiftSummaryModal = openShiftSummaryModal;
             window.closeShiftSummaryModal = closeShiftSummaryModal;
@@ -25803,6 +26492,10 @@
                     const m = document.getElementById('shift-summary-modal');
                     if (m && m.style.display === 'flex') {
                         closeShiftSummaryModal();
+                    }
+                    const em = document.getElementById('evening-closing-modal');
+                    if (em && em.style.display === 'flex') {
+                        closeEveningClosingModal();
                     }
                 }
             });
@@ -25996,6 +26689,12 @@
         }
 
         function resetUnsavedDrinkSelectionToZero() {
+            if (isFreeConsumptionTabActive()) {
+                freeConsumptionCounts = createEmptyDrinkCounts();
+                applyCountsToDrinkUI(freeConsumptionCounts);
+                renderOpenTabsBar();
+                return;
+            }
             const activeTab = typeof getActiveOpenTab === 'function' ? getActiveOpenTab() : null;
             const isExistingOpenTab = !!(
                 activeTab &&
@@ -26810,22 +27509,30 @@
 
                 snapshot.forEach(doc => {
                     const sale = doc.data() || {};
+                    const saleType = String(sale.type || 'bar').trim();
+                    const isFreeBooking = saleType === 'free_consumption';
+                    const isShiftClosing = saleType === 'shift_closing';
+
                     let rawTotal = sale.total;
                     if (typeof rawTotal === 'string') {
                         rawTotal = parseFloat(rawTotal.replace('€', '').replace(',', '.').trim());
                     }
-                    const totalNum = isNaN(rawTotal) ? 0 : Math.round(Number(rawTotal) * 100) / 100;
+                    const totalNum = (isFreeBooking || isShiftClosing || isNaN(rawTotal))
+                        ? 0
+                        : Math.round(Number(rawTotal) * 100) / 100;
 
                     let rawTip = sale.tip;
                     if (typeof rawTip === 'string') {
                         rawTip = parseFloat(rawTip.replace('€', '').replace(',', '.').trim());
                     }
-                    const tipNum = (Number.isFinite(Number(rawTip)) && Number(rawTip) > 0)
+                    const tipNum = (!isFreeBooking && !isShiftClosing && Number.isFinite(Number(rawTip)) && Number(rawTip) > 0)
                         ? Math.round(Number(rawTip) * 100) / 100
                         : 0;
 
-                    totalTipSum = Math.round((totalTipSum + tipNum) * 100) / 100;
-                    totalCashSum = Math.round((totalCashSum + totalNum + tipNum) * 100) / 100;
+                    if (!isFreeBooking && !isShiftClosing) {
+                        totalTipSum = Math.round((totalTipSum + tipNum) * 100) / 100;
+                        totalCashSum = Math.round((totalCashSum + totalNum + tipNum) * 100) / 100;
+                    }
 
                     const itemsSummary = Array.isArray(sale.items)
                         ? sale.items.map(it => `${it.count || 0}x ${it.name || it.key || ''}`).join(', ')
@@ -26845,6 +27552,10 @@
 
                     const entryObj = {
                         id: doc.id,
+                        type: saleType,
+                        note: String(sale.note || '').trim(),
+                        goodsValue: Math.max(0, Number(sale.goodsValue) || 0),
+                        expectedCashTotal: Number(sale.expectedCashTotal) || 0,
                         dateDisplay,
                         tabName: tabBaseName,
                         bookedBy: bookedByStr,
@@ -26879,22 +27590,32 @@
                                 ${chairmanExtraBtnsHtml}
                             </div>
                     `;
+                    const typeBadgeHtml = isFreeBooking
+                        ? `<span style="display: inline-block; background: #f5f3ff; color: #5b21b6; border: 1px solid #c4b5fd; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">🎁 HELFER / GRATIS</span>`
+                        : (isShiftClosing
+                            ? `<span style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">📊 KASSENSTURZ</span>`
+                            : `<span style="display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">💵 BAR</span>`);
+                    const rightAmountHtml = isFreeBooking
+                        ? `<span style="color: #6d28d9; font-weight: 800; font-size: 0.96em; white-space: nowrap;">€ 0,00</span><span style="font-size: 0.72em; color: #5b21b6; font-weight: 700; white-space: nowrap;">Wert € ${entryObj.goodsValue.toFixed(2).replace('.', ',')}</span>`
+                        : (isShiftClosing
+                            ? `<span style="color: #1d4ed8; font-weight: 800; font-size: 0.92em; white-space: nowrap;">Soll € ${entryObj.expectedCashTotal.toFixed(2).replace('.', ',')}</span>`
+                            : `<span style="color: #15803d; font-weight: 800; font-size: 1.02em; white-space: nowrap;">€ ${amountStr}</span>${tipBadgeHtml}`);
+                    const detailLineText = itemsSummary || fallbackText;
                     html += `
                         <div class="admin-list-row cash-sale-row-clickable" data-doc-id="${safeDocId}" onclick="openViewCashSaleModal(this.dataset.docId)" style="padding: 8px 10px; align-items: center;">
                             <div style="flex: 1; min-width: 0;">
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
                                     <div style="min-width: 0; font-size: 0.96em; color: #0f172a;">
-                                        <span style="display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">💵 BAR</span><span style="color: #64748b; font-size: 0.88em; font-weight: 600;">${escapeHtml(dateDisplay || '–')}</span>
+                                        ${typeBadgeHtml}<span style="color: #64748b; font-size: 0.88em; font-weight: 600;">${escapeHtml(dateDisplay || '–')}</span>
                                         <span style="color: #cbd5e1; margin: 0 4px;">|</span>
                                         <strong style="color: #0f172a;">${escapeHtml(tabBaseName)}</strong>
                                     </div>
                                     <div style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0;">
-                                        <span style="color: #15803d; font-weight: 800; font-size: 1.02em; white-space: nowrap;">€ ${amountStr}</span>
-                                        ${tipBadgeHtml}
+                                        ${rightAmountHtml}
                                     </div>
                                 </div>
                                 ${bookedByLineHtml}
-                                ${itemsSummary ? `<div style="color: #475569; font-size: 0.78em; margin-top: 3px; line-height: 1.35;">${escapeHtml(itemsSummary)}</div>` : ''}
+                                ${detailLineText ? `<div style="color: #475569; font-size: 0.78em; margin-top: 3px; line-height: 1.35;">${escapeHtml(detailLineText)}</div>` : ''}
                             </div>
                             ${cashActionsHtml}
                         </div>
@@ -39170,8 +39891,10 @@
                     const normalizedSalesList = [];
                     const normalizedSalesById = {};
                     rawCashEntries.forEach(sale => {
-                        const totalNum = Math.round((Number(sale.total) || 0) * 100) / 100;
-                        const tipNum = Math.max(0, Math.round((Number(sale.tip) || 0) * 100) / 100);
+                        const saleType = String(sale.type || 'bar').trim();
+                        const isSpecial = saleType === 'free_consumption' || saleType === 'shift_closing';
+                        const totalNum = isSpecial ? 0 : Math.round((Number(sale.total) || 0) * 100) / 100;
+                        const tipNum = isSpecial ? 0 : Math.max(0, Math.round((Number(sale.tip) || 0) * 100) / 100);
                         const itemsArr = Array.isArray(sale.items) ? sale.items : [];
                         const itemsSummary = itemsArr.map(it => `${it.count || 0}x ${it.name || it.label || it.key || ''}`).join(', ');
                         const dateDisplay = sale.dateTime || (sale.date && sale.time ? `${sale.date} ${sale.time}` : (sale.date || ''));
@@ -39184,6 +39907,10 @@
                             : '';
                         const entryObj = {
                             id: sale.id,
+                            type: saleType,
+                            note: String(sale.note || '').trim(),
+                            goodsValue: Math.max(0, Number(sale.goodsValue) || 0),
+                            expectedCashTotal: Number(sale.expectedCashTotal) || 0,
                             dateDisplay,
                             tabName: tabBaseName,
                             bookedBy: bookedByStr,
@@ -39561,6 +40288,7 @@
                 let sumDrinks = 0;
                 let sumTips = 0;
                 liveCashList.forEach(s => {
+                    if (s.type === 'free_consumption' || s.type === 'shift_closing') return;
                     sumDrinks = Math.round((sumDrinks + (Number(s.totalNum) || 0)) * 100) / 100;
                     sumTips = Math.round((sumTips + (Number(s.tipNum) || 0)) * 100) / 100;
                 });
@@ -39570,20 +40298,28 @@
                     ? '<div style="padding: 12px; text-align: center; color: #94a3b8; font-size: 0.84rem;">Noch keine Demo-Bar-Belege vorhanden.</div>'
                     : liveCashList.map(sale => {
                         const safeId = escapeHtml(sale.id);
+                        const isFree = sale.type === 'free_consumption';
+                        const isClosing = sale.type === 'shift_closing';
                         const tipBadge = sale.tipNum > 0
                             ? `<div style="font-size: 0.72rem; color: #fde047; font-weight: 800; margin-top: 2px;">+ ${fmtDemoEur(sale.tipNum)} Trinkgeld</div>`
                             : '';
+                        const titlePrefix = isFree ? '🎁 ' : (isClosing ? '📊 ' : '💵 ');
+                        const amountHtml = isFree
+                            ? `<span style="color: #ddd6fe; font-weight: 900; font-size: 0.86rem;">€ 0,00</span><div style="font-size: 0.7rem; color: #c4b5fd; font-weight: 700;">Wert ${fmtDemoEur(sale.goodsValue)}</div>`
+                            : (isClosing
+                                ? `<span style="color: #93c5fd; font-weight: 900; font-size: 0.86rem;">Soll ${fmtDemoEur(sale.expectedCashTotal)}</span>`
+                                : `<span style="color: #86efac; font-weight: 900; font-size: 0.92rem;">${fmtDemoEur(sale.totalNum)}</span>${tipBadge}`);
+                        const subText = sale.itemsSummary || sale.fallbackText || '';
                         return `
                             <div class="jhv-demo-admin-row" onclick="openViewCashSaleModal('${safeId}')" style="cursor: pointer; align-items: center; gap: 10px;">
                                 <div style="flex: 1; min-width: 0; text-align: left;">
-                                    <div style="font-size: 0.85rem; font-weight: 800; color: #ffffff;">💵 ${escapeHtml(sale.tabName || 'Schank')}</div>
+                                    <div style="font-size: 0.85rem; font-weight: 800; color: #ffffff;">${titlePrefix}${escapeHtml(sale.tabName || 'Schank')}</div>
                                     <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${escapeHtml(sale.dateDisplay || 'Heute')} · 👤 ${escapeHtml(sale.bookedByDetailText || sale.bookedBy || 'Max Mustermann')}</div>
-                                    ${sale.itemsSummary ? `<div style="font-size: 0.72rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35;">${escapeHtml(sale.itemsSummary)}</div>` : ''}
+                                    ${subText ? `<div style="font-size: 0.72rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35;">${escapeHtml(subText)}</div>` : ''}
                                 </div>
                                 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0;">
                                     <div style="text-align: right;">
-                                        <span style="color: #86efac; font-weight: 900; font-size: 0.92rem;">${fmtDemoEur(sale.totalNum)}</span>
-                                        ${tipBadge}
+                                        ${amountHtml}
                                     </div>
                                     <button type="button" data-doc-id="${safeId}" onclick="event.stopPropagation(); openViewCashSaleModal(this.dataset.docId)" style="background: rgba(56, 189, 248, 0.18); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 9px; padding: 5px 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap;">👁️ Ansehen</button>
                                 </div>
