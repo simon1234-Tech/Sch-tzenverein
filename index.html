@@ -2848,7 +2848,9 @@
         body.app-locked #club-status-add-btn,
         body.app-locked #club-status-viewer,
         body.app-locked #club-status-upload-modal,
-        body.app-locked #admin-cash-edit-modal {
+        body.app-locked #admin-cash-edit-modal,
+        body.app-locked #invoice-paid-modal,
+        body.app-locked #invoice-tip-modal {
             display: none !important;
             pointer-events: none !important;
         }
@@ -10105,6 +10107,13 @@
                                 <div class="form-group"><label>Straße</label><input type="text" class="form-control" id="cust-address" placeholder="Straße & Hausnummer"></div>
                                 <div class="form-group"><label>PLZ & Ort</label><input type="text" class="form-control" id="cust-zipcity" placeholder="PLZ & Ort"></div>
                                 <div class="form-group"><label for="tally-customer-email">E-Mail-Adresse (optional – nur intern für Verein)</label><input type="email" class="form-control" id="tally-customer-email" placeholder="z. B. buero@firma.at"></div>
+                                <div id="tally-tip-row" style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 10px 12px; margin: 10px 0;">
+                                    <label for="tally-tip-amount" style="display: block; font-weight: 800; font-size: 0.85rem; color: #166534; margin-bottom: 6px;">💚 Trinkgeld (optional in €)</label>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="number" id="tally-tip-amount" step="0.50" min="0" inputmode="decimal" autocomplete="off" placeholder="0,00" oninput="onTallyTipAmountInput()" style="flex: 1; min-width: 0; min-height: 38px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #86efac; background: #ffffff; color: #0f172a; font-size: 0.92rem; font-weight: 800; font-family: inherit; box-sizing: border-box;">
+                                        <button type="button" id="tally-tip-clear-btn" onclick="clearTallyTipAmount()" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 7px 12px; border-radius: 10px; border: 1.5px solid #86efac; background: #ffffff; color: #166534; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; touch-action: manipulation;">🧹 0 €</button>
+                                    </div>
+                                </div>
                                 <button type="button" id="save-tally-invoice-btn" onclick="saveTallyBilling(this)" class="btn btn-admin btn-block" style="margin-top: 6px; padding: 14px 16px; font-size: 1em; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid #1e40af; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
                                     🧾 Als Firmen- / Feier-Rechnung speichern (PDF)
                                 </button>
@@ -10588,7 +10597,7 @@
 
                     <!-- SCHLANKER ADMIN-FOOTER -->
                     <div class="admin-cockpit-footer" role="contentinfo">
-                        <span class="admin-cockpit-footer-version">KB &amp; SV App v2.7.9</span>
+                        <span class="admin-cockpit-footer-version">KB &amp; SV App v2.8.2</span>
                         <button type="button" id="admin-clean-reload-btn" class="admin-cockpit-cache-pill-btn" onclick="forceCleanAppReload(this)">
                             <span class="admin-cache-spin-icon" aria-hidden="true">🔄</span>
                             <span class="admin-cache-btn-label">Cache leeren</span>
@@ -11732,16 +11741,18 @@
         <div class="modal-anim" style="background: #ffffff; border: 2.5px solid #eab308; border-radius: 24px; max-width: 390px; width: 100%; padding: 26px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); box-sizing: border-box;">
             <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; font-size: 1.75rem; line-height: 1; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);" aria-hidden="true">✨</div>
             <h3 id="app-update-modal-title" style="font-size: 1.28rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.3;">Neue App-Version verfügbar!</h3>
-            <div id="app-update-version-badge" style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 4px 0 10px 0;">Update v2.7.9</div>
+            <div id="app-update-version-badge" style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 4px 0 10px 0;">Update v2.8.2</div>
             <p style="font-size: 0.98rem; color: #334155; line-height: 1.45; margin: 4px 0 10px 0;">Die Vereins-App wurde vom Obmann aktualisiert. Tippe jetzt auf Aktualisieren, um den neuesten Stand zu laden (dein Name &amp; Zugang bleiben gespeichert).</p>
             <div id="app-update-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px 0; text-align: left;">
-                <div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.86rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v2.7.9 aktualisiert:</div>
+                <div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.86rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v2.8.2 aktualisiert:</div>
                 <div id="app-update-highlights-list" style="font-size: 0.83rem; line-height: 1.45; color: #334155; display: flex; flex-direction: column; gap: 5px;">
+                    <div>💚 Rechnungen: Trinkgeld auch nachträglich bei bestehenden Rechnungen ergänzbar</div>
+                    <div>💚 Firmen-Rechnung: Frei eingebbares Trinkgeld-Feld hinzugefügt</div>
+                    <div>✅ Rechnungen: ‚Als bezahlt markieren‘ mit Bezahldatum &amp; PDF-Vermerk</div>
                     <div>🔒 Firmen-Rechnung: Empfänger-E-Mail wird rein intern für den Vorstand gespeichert</div>
                     <div>🧹 Code-Bereinigung: Überflüssige Altlasten entfernt für schnelleres Laden</div>
                     <div>🧾 Rechnungsvorschau: Button ‚PDF Herunterladen‘ vollständig sichtbar</div>
                     <div>⚡ Performance: App-Code verschlankt für noch schnelleres Laden</div>
-                    <div>🎯 Waffenbuch: Aufgeräumte Ansicht ohne doppelten Scanner-Button</div>
                 </div>
             </div>
             <button type="button" id="app-update-now-btn" onclick="applyAppUpdateNow()" style="width: 100%; min-height: 52px; border-radius: 16px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; font-size: 1.06rem; font-weight: 800; cursor: pointer; margin-bottom: 10px; font-family: inherit; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);">🔄 Jetzt aktualisieren</button>
@@ -11753,7 +11764,7 @@
     <div id="app-updated-toast" role="dialog" aria-modal="true" aria-labelledby="app-updated-toast-title" onclick="if (event && event.target === this) closeAppUpdatedToast();" style="position: fixed; inset: 0; z-index: 10096; display: none; opacity: 0; pointer-events: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity 0.25s ease;">
         <div id="app-updated-toast-card" style="background: #ffffff; color: #0f172a; border: 2.5px solid #16a34a; border-radius: 22px; max-width: 390px; width: 100%; padding: 22px 20px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); text-align: center; box-sizing: border-box; transform: scale(0.96); transition: transform 0.25s ease;">
             <div style="width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; font-size: 1.55rem; line-height: 1; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);" aria-hidden="true">✅</div>
-            <h3 id="app-updated-toast-title" style="font-size: 1.16rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.3;">✅ App erfolgreich aktualisiert auf v2.7.9</h3>
+            <h3 id="app-updated-toast-title" style="font-size: 1.16rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.3;">✅ App erfolgreich aktualisiert auf v2.8.2</h3>
             <div id="app-updated-toast-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 0 0 16px 0; text-align: left;">
                 <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Was ist neu:</div>
                 <div id="app-updated-toast-list" style="font-size: 0.84rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 6px;"></div>
@@ -12529,6 +12540,57 @@
         </div>
     </div>
 
+    <!-- KOMPAKTES BESTÄTIGUNGS-POPUP: RECHNUNG ALS BEZAHLT MARKIEREN -->
+    <div id="invoice-paid-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-paid-modal-title" aria-hidden="true" onclick="if (event.target === this) closeInvoicePaidModal();" style="display: none; pointer-events: none; position: fixed; inset: 0; z-index: 10110; background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
+        <div class="modal-anim" style="width: 100%; max-width: 390px; background: #ffffff; border: 2px solid #16a34a; border-radius: 20px; padding: 18px; box-shadow: 0 22px 54px rgba(15, 23, 42, 0.4); color: #0f172a; text-align: left; box-sizing: border-box;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <h3 id="invoice-paid-modal-title" style="margin: 0; font-size: 1.04rem; font-weight: 900; color: #15803d;">✅ Als bezahlt markieren</h3>
+                <button type="button" onclick="closeInvoicePaidModal()" aria-label="Dialog schließen" style="width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-weight: 800; cursor: pointer;">✕</button>
+            </div>
+            <div id="invoice-paid-meta" style="font-size: 0.84rem; color: #475569; font-weight: 700; margin-bottom: 12px; line-height: 1.4;"></div>
+            <form id="invoice-paid-form" onsubmit="saveInvoicePaidStatus(event)">
+                <input type="hidden" id="invoice-paid-docid" value="">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="invoice-paid-date-input" style="display: block; font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 5px;">Bezahldatum (Zahlungseingang)</label>
+                    <input type="date" id="invoice-paid-date-input" class="form-control" required>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" onclick="closeInvoicePaidModal()" style="flex: 0 0 auto; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 800; font-size: 0.88rem; cursor: pointer; font-family: inherit;">Abbrechen</button>
+                    <button type="submit" id="invoice-paid-save-btn" class="btn admin-btn-save" style="flex: 1; margin-top: 0; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #15803d;">✅ Zahlung speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KOMPAKTES POPUP: TRINKGELD NACHTRAGEN / ÄNDERN (OBMANN SIMON) -->
+    <div id="invoice-tip-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-tip-modal-title" aria-hidden="true" onclick="if (event.target === this) closeInvoiceTipModal();" style="display: none; pointer-events: none; position: fixed; inset: 0; z-index: 10110; background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
+        <div class="modal-anim" style="width: 100%; max-width: 390px; background: #ffffff; border: 2px solid #16a34a; border-radius: 20px; padding: 18px; box-shadow: 0 22px 54px rgba(15, 23, 42, 0.4); color: #0f172a; text-align: left; box-sizing: border-box;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <h3 id="invoice-tip-modal-title" style="margin: 0; font-size: 1.04rem; font-weight: 900; color: #166534;">💚 Trinkgeld nachtragen</h3>
+                <button type="button" onclick="closeInvoiceTipModal()" aria-label="Dialog schließen" style="width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-weight: 800; cursor: pointer;">✕</button>
+            </div>
+            <div id="invoice-tip-meta" style="font-size: 0.84rem; color: #475569; font-weight: 700; margin-bottom: 12px; line-height: 1.4;"></div>
+            <form id="invoice-tip-form" onsubmit="saveInvoiceTipAmount(event)">
+                <input type="hidden" id="invoice-tip-docid" value="">
+                <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
+                    <label for="invoice-tip-amount-input" style="display: block; font-weight: 800; font-size: 0.85rem; color: #166534; margin-bottom: 6px;">Trinkgeld-Betrag in €</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="number" id="invoice-tip-amount-input" step="0.50" min="0" inputmode="decimal" autocomplete="off" placeholder="0,00" oninput="updateInvoiceTipModalPreview()" style="flex: 1; min-width: 0; min-height: 40px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #86efac; background: #ffffff; color: #0f172a; font-size: 0.96rem; font-weight: 800; font-family: inherit; box-sizing: border-box;">
+                        <button type="button" onclick="const inp = document.getElementById('invoice-tip-amount-input'); if (inp) { inp.value = '0'; updateInvoiceTipModalPreview(); }" style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid #86efac; background: #ffffff; color: #166534; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap;">🧹 0 €</button>
+                    </div>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; font-size: 0.84rem; color: #334155; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span>Neuer Gesamtbetrag:</span>
+                    <strong id="invoice-tip-preview-total" style="color: #1d4ed8; font-size: 0.98rem;">€ 0,00</strong>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" onclick="closeInvoiceTipModal()" style="flex: 0 0 auto; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 800; font-size: 0.88rem; cursor: pointer; font-family: inherit;">Abbrechen</button>
+                    <button type="submit" id="invoice-tip-save-btn" class="btn admin-btn-save" style="flex: 1; margin-top: 0; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #15803d;">💾 Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- EINZELBELEG-VORSCHAU KASSENBON (BAR-ABRECHNUNG) -->
     <div id="view-cash-sale-modal" role="dialog" aria-modal="true" aria-labelledby="view-cash-sale-title" onclick="if (event.target === this) closeViewCashSaleModal();">
         <div class="view-cash-sale-card modal-anim">
@@ -12670,13 +12732,15 @@
     <!-- JAVASCRIPT LOGIK -->
     <script>
         // WICHTIG FÜR ALLE KÜNFTIGEN ÄNDERUNGEN: Bei jedem Update APP_VERSION hochzählen und APP_UPDATE_HIGHLIGHTS auf die neuesten Änderungen anpassen!
-        const APP_VERSION = 'v2.7.9';
+        const APP_VERSION = 'v2.8.2';
         const APP_UPDATE_HIGHLIGHTS = [
+            "💚 Rechnungen: Trinkgeld auch nachträglich bei bestehenden Rechnungen ergänzbar",
+            "💚 Firmen-Rechnung: Frei eingebbares Trinkgeld-Feld hinzugefügt",
+            "✅ Rechnungen: ‚Als bezahlt markieren‘ mit Bezahldatum & PDF-Vermerk",
             "🔒 Firmen-Rechnung: Empfänger-E-Mail wird rein intern für den Vorstand gespeichert",
             "🧹 Code-Bereinigung: Überflüssige Altlasten entfernt für schnelleres Laden",
             "🧾 Rechnungsvorschau: Button ‚PDF Herunterladen‘ vollständig sichtbar",
-            "⚡ Performance: App-Code verschlankt für noch schnelleres Laden",
-            "🎯 Waffenbuch: Aufgeräumte Ansicht ohne doppelten Scanner-Button"
+            "⚡ Performance: App-Code verschlankt für noch schnelleres Laden"
         ];
 
         const __nativeBrowserAlert = (typeof window !== 'undefined' && typeof window.alert === 'function')
@@ -13880,6 +13944,17 @@
                     qty: 1,
                     unitPrice: flatFeeEntry.price,
                     lineTotal: flatFeeEntry.price
+                });
+            }
+            const invoiceTipAmount = isInvoiceMode && typeof getTallyInvoiceTipAmount === 'function' ? getTallyInvoiceTipAmount() : 0;
+            if (invoiceTipAmount > 0) {
+                total += invoiceTipAmount;
+                rows.push({
+                    key: 'invoice_tip',
+                    name: 'Trinkgeld (freiwillig)',
+                    qty: 1,
+                    unitPrice: invoiceTipAmount,
+                    lineTotal: invoiceTipAmount
                 });
             }
             total = Math.round(total * 100) / 100;
@@ -24175,10 +24250,37 @@
         window.onTallyFlatFeeInput = onTallyFlatFeeInput;
         window.clearTallyFlatFee = clearTallyFlatFee;
 
+        function getTallyInvoiceTipAmount() {
+            const inputEl = document.getElementById('tally-tip-amount');
+            if (!inputEl) return 0;
+            const cleaned = String(inputEl.value || '').replace(/[^0-9.,]/g, '').replace(',', '.');
+            const parsed = parseFloat(cleaned);
+            return (Number.isFinite(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+        }
+
+        function onTallyTipAmountInput() {
+            calculateTotal();
+        }
+
+        function clearTallyTipAmount(skipRecalc) {
+            const inputEl = document.getElementById('tally-tip-amount');
+            if (inputEl) inputEl.value = '';
+            if (!skipRecalc) {
+                calculateTotal();
+            }
+        }
+
+        window.getTallyInvoiceTipAmount = getTallyInvoiceTipAmount;
+        window.onTallyTipAmountInput = onTallyTipAmountInput;
+        window.clearTallyTipAmount = clearTallyTipAmount;
+
         function calculateTotal() {
             let total = 0;
             for (let k in drinkCounts) { total += (Number(drinkCounts[k]) || 0) * drinkPrices[k]; }
             total += getTallyFlatFeeAmount();
+            if (typeof activeTallyBillingMode !== 'undefined' && activeTallyBillingMode === 'invoice') {
+                total += getTallyInvoiceTipAmount();
+            }
             total = Math.round(total * 100) / 100;
             const totalEl = document.getElementById('total-price');
             if (totalEl) totalEl.innerText = '€ ' + total.toFixed(2).replace('.', ',');
@@ -24281,9 +24383,7 @@
             if (invoiceSection) {
                 invoiceSection.style.display = isCash ? 'none' : 'block';
             }
-            if (typeof renderSchankKioskLiveBon === 'function') {
-                renderSchankKioskLiveBon();
-            }
+            calculateTotal();
         }
 
         async function confirmResetDrinks() {
@@ -24425,7 +24525,7 @@
                 clearTallyFlatFee(true);
                 await closeSettledOpenTab(activeTab.id);
 
-                ['cust-name', 'cust-attn', 'cust-address', 'cust-zipcity', 'tally-customer-email'].forEach(id => {
+                ['cust-name', 'cust-attn', 'cust-address', 'cust-zipcity', 'tally-customer-email', 'tally-tip-amount'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.value = '';
                 });
@@ -25327,6 +25427,7 @@
                 }
             }
             clearTallyFlatFee(true);
+            clearTallyTipAmount(true);
             applyCountsToDrinkUI(emptyCounts);
             renderOpenTabsBar();
             saveOpenTabsLocalBackup();
@@ -25965,8 +26066,8 @@
             const activeTab = getActiveOpenTab();
             const countsCopy = normalizeDrinkCounts(activeTab.counts);
             const flatFeeEntry = getTallyFlatFeeEntry();
-            const total = Math.round((computeCountsTotal(countsCopy) + (flatFeeEntry ? flatFeeEntry.price : 0)) * 100) / 100;
-            if (total <= 0) {
+            const subtotal = Math.round((computeCountsTotal(countsCopy) + (flatFeeEntry ? flatFeeEntry.price : 0)) * 100) / 100;
+            if (subtotal <= 0) {
                 await showClubAlert({
                     icon: '⚠️',
                     tone: 'warning',
@@ -25975,6 +26076,8 @@
                 });
                 return;
             }
+            const tipAmount = (typeof getTallyInvoiceTipAmount === 'function') ? getTallyInvoiceTipAmount() : 0;
+            const total = Math.round((subtotal + tipAmount) * 100) / 100;
 
             const custNameEl = document.getElementById('cust-name');
             const custAttnEl = document.getElementById('cust-attn');
@@ -25993,13 +26096,16 @@
             if (flatFeeEntry) {
                 itemsArray.push(flatFeeEntry);
             }
+            const confirmItemsArray = tipAmount > 0
+                ? [...itemsArray, { name: 'Trinkgeld (freiwillig)', count: 1, price: tipAmount }]
+                : itemsArray;
             const invoiceConfirmResult = await openInvoiceConfirm({
                 recipientName: clientName,
                 recipientAttn: clientAttn,
                 recipientAddress: clientAddress,
                 recipientZipCity: clientZipCity,
                 occasion: (!activeTab.isDefaultBar && activeTab.name && activeTab.name !== clientName) ? activeTab.name : '',
-                itemsArray: itemsArray,
+                itemsArray: confirmItemsArray,
                 total: total
             });
             const confirmedInvoice = Boolean(
@@ -26034,6 +26140,7 @@
                 openedBy: tabOpenedBy,
                 cashier: currentMemberName,
                 servedBy: currentMemberName,
+                tipAmount: tipAmount,
                 total: total,
                 items: itemsArray,
                 type: 'rechnung',
@@ -26053,6 +26160,7 @@
 
                 await deductInventoryFromCounts(countsCopy);
                 clearTallyFlatFee(true);
+                clearTallyTipAmount(true);
                 await closeSettledOpenTab(activeTab.id);
 
                 if (custNameEl) custNameEl.value = '';
@@ -26652,6 +26760,30 @@
                         </div>
                     ` : '';
                     const isChairman = (typeof isChairmanSimonLoggedIn === 'function') && isChairmanSimonLoggedIn();
+                    const existingTip = (Number.isFinite(Number(inv.tipAmount)) && Number(inv.tipAmount) > 0)
+                        ? Math.round(Number(inv.tipAmount) * 100) / 100
+                        : 0;
+                    const tipBadgeHtml = existingTip > 0
+                        ? ` <span style="color:#15803d; font-size:0.8em; font-weight:800;">(inkl. € ${existingTip.toFixed(2).replace('.', ',')} Trinkgeld)</span>`
+                        : '';
+                    const isPaid = inv.paid === true;
+                    const paidDateStr = String(inv.paidDate || '').trim();
+                    const paidResetLinkHtml = (isPaid && isChairman)
+                        ? ` <button type="button" data-doc-id="${safeDocId}" onclick="resetInvoicePaidStatus(this.dataset.docId)" style="background: none; border: none; padding: 0 4px; color: #64748b; font-size: 0.74em; font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit;">Status zurücksetzen</button>`
+                        : '';
+                    const chairmanTipBtnHtml = isChairman
+                        ? `<button type="button" class="btn chairman-only-cash-action" style="padding: 5px 10px !important; font-size: 0.78em !important; font-weight: 800; margin-top: 0; background: #f0fdf4; color: #166534; border: 1.5px solid #86efac; border-radius: 10px;" data-doc-id="${safeDocId}" onclick="openInvoiceTipModal(this.dataset.docId)">${existingTip > 0 ? '💚 Trinkgeld ändern' : '💚 Trinkgeld nachtragen'}</button>`
+                        : '';
+                    const paidStatusHtml = isPaid
+                        ? `<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                                <span style="display: inline-flex; align-items: center; gap: 4px; background: #dcfce7; color: #166534; border: 1.5px solid #86efac; border-radius: 999px; padding: 3px 10px; font-size: 0.76em; font-weight: 800;">✅ Bezahlt am ${escapeHtml(paidDateStr || '–')}</span>
+                                ${paidResetLinkHtml}
+                                ${chairmanTipBtnHtml}
+                           </div>`
+                        : `<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                                <button type="button" class="btn admin-btn-save" style="padding: 5px 10px !important; font-size: 0.78em !important; font-weight: 800; margin-top: 0; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #15803d; border-radius: 10px;" data-doc-id="${safeDocId}" onclick="openInvoicePaidModal(this.dataset.docId)">✅ Als bezahlt markieren</button>
+                                ${chairmanTipBtnHtml}
+                           </div>`;
                     const chairmanInvoiceActionsHtml = isChairman ? `
                                 <button type="button" class="btn admin-btn-edit chairman-only-cash-action" style="padding: 6px 9px !important; font-size: 0.78em !important;" data-doc-id="${safeDocId}" onclick="openAdminCashEditModal('tally_billings', this.dataset.docId)" title="Rechnung bearbeiten">✏️</button>
                                 <button type="button" class="btn admin-btn-delete chairman-only-cash-action" style="padding: 6px 9px !important; font-size: 0.78em !important;" data-doc-id="${safeDocId}" onclick="deleteItem('tally_billings', this.dataset.docId)" title="Löschen">🗑️</button>
@@ -26660,10 +26792,11 @@
                         <div class="admin-list-row">
                             <div style="flex:1; min-width:0;">
                                 <span style="display: inline-block; background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; border-radius: 8px; padding: 2px 7px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; margin-right: 6px;">🧾 RECHNUNG</span><strong style="color:#0f172a;">${escapeHtml(inv.invoiceNum || 'RE')}</strong> – <span style="color:#334155;">${escapeHtml(inv.recipientName || 'Kunde')}</span><br>
-                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span> <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
+                                <span style="color:#1d4ed8; font-weight:800;">€ ${amountStr}</span>${tipBadgeHtml} <span style="color:#64748b; font-size:0.86em;">(${escapeHtml(inv.date || '')})</span>
                                 ${invoiceBookedByHtml}
                                 ${customerEmailHtml}
                                 ${digitalSigBadgeHtml}
+                                ${paidStatusHtml}
                             </div>
                             <div style="display: flex; gap: 5px; flex-shrink: 0;">
                                 <button type="button" class="btn admin-btn-edit" style="padding: 6px 9px !important; font-size: 0.78em !important;" data-doc-id="${safeDocId}" onclick="viewInvoiceModal(this.dataset.docId)" title="Rechnung Ansehen">👁️</button>
@@ -26684,6 +26817,294 @@
                 container.innerHTML = html;
             } catch (e) {}
         }
+
+        function resolveCurrentInvoiceAdminName() {
+            let name = '';
+            try {
+                if (typeof getCurrentMemberNameForAccess === 'function') {
+                    name = String(getCurrentMemberNameForAccess() || '').trim();
+                }
+            } catch (e) {}
+            if (!name && typeof activeAdminName !== 'undefined' && activeAdminName) {
+                name = String(activeAdminName).trim();
+            }
+            if (!name) {
+                try {
+                    const u = (typeof getAdminAuthUser === 'function') ? getAdminAuthUser() : null;
+                    if (u && u.email) name = String(u.email).trim();
+                } catch (e) {}
+            }
+            return name || 'Vorstand';
+        }
+
+        function openInvoicePaidModal(docId) {
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
+            const inv = (window.invoicesMap && window.invoicesMap[docId]) ? window.invoicesMap[docId] : null;
+            if (!inv) return;
+
+            const modal = document.getElementById('invoice-paid-modal');
+            const docIdEl = document.getElementById('invoice-paid-docid');
+            const metaEl = document.getElementById('invoice-paid-meta');
+            const dateInput = document.getElementById('invoice-paid-date-input');
+            if (!modal || !docIdEl || !dateInput) return;
+
+            const now = new Date();
+            const isoToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            docIdEl.value = docId;
+            dateInput.value = isoToday;
+
+            if (metaEl) {
+                const totalNum = Math.round((Number(inv.total) || 0) * 100) / 100;
+                const amountText = totalNum.toFixed(2).replace('.', ',');
+                metaEl.textContent = `${inv.invoiceNum || 'RE'} · ${inv.recipientName || 'Kunde'} (€ ${amountText})`;
+            }
+
+            modal.style.display = 'flex';
+            modal.style.pointerEvents = 'auto';
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeInvoicePaidModal() {
+            const modal = document.getElementById('invoice-paid-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        async function saveInvoicePaidStatus(evt) {
+            if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
+
+            const docIdEl = document.getElementById('invoice-paid-docid');
+            const dateInput = document.getElementById('invoice-paid-date-input');
+            const saveBtn = document.getElementById('invoice-paid-save-btn');
+            const docId = docIdEl ? String(docIdEl.value || '').trim() : '';
+            const rawIso = dateInput ? String(dateInput.value || '').trim() : '';
+            if (!docId || !rawIso) return;
+
+            const parts = rawIso.split('-');
+            const formattedPaidDate = (parts.length === 3)
+                ? `${parts[2]}.${parts[1]}.${parts[0]}`
+                : rawIso;
+            const currentAdminName = resolveCurrentInvoiceAdminName();
+
+            if (saveBtn) saveBtn.disabled = true;
+            try {
+                await db.collection('tally_billings').doc(docId).update({
+                    paid: true,
+                    paidDate: formattedPaidDate,
+                    paidMarkedBy: currentAdminName
+                });
+                if (window.invoicesMap && window.invoicesMap[docId]) {
+                    window.invoicesMap[docId].paid = true;
+                    window.invoicesMap[docId].paidDate = formattedPaidDate;
+                    window.invoicesMap[docId].paidMarkedBy = currentAdminName;
+                }
+                const inv = window.invoicesMap && window.invoicesMap[docId];
+                logAdminAudit('Rechnung als bezahlt markiert', `${(inv && inv.invoiceNum) || docId} am ${formattedPaidDate} (${currentAdminName})`);
+                closeInvoicePaidModal();
+                if (inDemo && typeof renderJhvDemoAdminPreview === 'function') {
+                    renderJhvDemoAdminPreview('invoices');
+                } else {
+                    await loadInvoices();
+                }
+            } catch (err) {
+                alert('Fehler beim Speichern des Zahlungsstatus: ' + (err && err.message ? err.message : String(err)));
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        async function resetInvoicePaidStatus(docId) {
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!docId || (!getAdminAuthUser() && !inDemo)) return;
+            if (!isChairmanSimonLoggedIn() && !inDemo) return;
+
+            const inv = window.invoicesMap && window.invoicesMap[docId];
+            const confirmed = (typeof showClubConfirm === 'function')
+                ? await showClubConfirm({
+                    icon: '↩️',
+                    tone: 'warning',
+                    title: 'Bezahlstatus zurücksetzen?',
+                    htmlMessage: `Soll der Bezahlt-Vermerk für <strong>${escapeHtml((inv && inv.invoiceNum) || 'diese Rechnung')}</strong> wirklich zurückgesetzt werden?`,
+                    okText: 'Ja, zurücksetzen',
+                    cancelText: 'Abbrechen',
+                    isDanger: true
+                })
+                : confirm('Bezahlstatus für diese Rechnung wirklich zurücksetzen?');
+            if (!confirmed) return;
+
+            try {
+                await db.collection('tally_billings').doc(docId).update({
+                    paid: false,
+                    paidDate: '',
+                    paidMarkedBy: ''
+                });
+                if (window.invoicesMap && window.invoicesMap[docId]) {
+                    window.invoicesMap[docId].paid = false;
+                    window.invoicesMap[docId].paidDate = '';
+                    window.invoicesMap[docId].paidMarkedBy = '';
+                }
+                logAdminAudit('Rechnungs-Bezahlstatus zurückgesetzt', `${(inv && inv.invoiceNum) || docId}`);
+                if (inDemo && typeof renderJhvDemoAdminPreview === 'function') {
+                    renderJhvDemoAdminPreview('invoices');
+                } else {
+                    await loadInvoices();
+                }
+            } catch (err) {
+                alert('Fehler beim Zurücksetzen: ' + (err && err.message ? err.message : String(err)));
+            }
+        }
+
+        function computeInvoiceItemsBaseTotal(inv) {
+            if (!inv || typeof inv !== 'object') return 0;
+            const items = Array.isArray(inv.items) ? inv.items : [];
+            if (items.length > 0) {
+                const itemsSum = Math.round(items.reduce((sum, it) => {
+                    const priceVal = Number(it && it.price);
+                    return sum + (Number.isFinite(priceVal) ? priceVal : 0);
+                }, 0) * 100) / 100;
+                if (itemsSum > 0) return itemsSum;
+            }
+            const oldTip = (Number.isFinite(Number(inv.tipAmount)) && Number(inv.tipAmount) > 0)
+                ? Math.round(Number(inv.tipAmount) * 100) / 100
+                : 0;
+            const rawTotal = Number(inv.total);
+            const oldTotal = Number.isFinite(rawTotal) ? rawTotal : 0;
+            return Math.max(0, Math.round((oldTotal - oldTip) * 100) / 100);
+        }
+
+        function parseInvoiceTipInputValue(rawVal) {
+            const cleaned = String(rawVal || '').replace(/[^0-9.,]/g, '').replace(',', '.').trim();
+            if (!cleaned) return 0;
+            const parsed = parseFloat(cleaned);
+            return (Number.isFinite(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+        }
+
+        function updateInvoiceTipModalPreview() {
+            const docIdEl = document.getElementById('invoice-tip-docid');
+            const amountInput = document.getElementById('invoice-tip-amount-input');
+            const previewTotalEl = document.getElementById('invoice-tip-preview-total');
+            if (!docIdEl || !amountInput || !previewTotalEl) return;
+            const docId = String(docIdEl.value || '').trim();
+            const inv = (window.invoicesMap && window.invoicesMap[docId]) ? window.invoicesMap[docId] : null;
+            const baseTotal = computeInvoiceItemsBaseTotal(inv);
+            const tipVal = parseInvoiceTipInputValue(amountInput.value);
+            const nextTotal = Math.round((baseTotal + tipVal) * 100) / 100;
+            previewTotalEl.textContent = `€ ${nextTotal.toFixed(2).replace('.', ',')}`;
+        }
+
+        function openInvoiceTipModal(docId) {
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
+            if (!isChairmanSimonLoggedIn() && !inDemo) return;
+            const inv = (window.invoicesMap && window.invoicesMap[docId]) ? window.invoicesMap[docId] : null;
+            if (!inv) return;
+
+            const modal = document.getElementById('invoice-tip-modal');
+            const titleEl = document.getElementById('invoice-tip-modal-title');
+            const docIdEl = document.getElementById('invoice-tip-docid');
+            const metaEl = document.getElementById('invoice-tip-meta');
+            const amountInput = document.getElementById('invoice-tip-amount-input');
+            if (!modal || !docIdEl || !amountInput) return;
+
+            const existingTip = (Number.isFinite(Number(inv.tipAmount)) && Number(inv.tipAmount) > 0)
+                ? Math.round(Number(inv.tipAmount) * 100) / 100
+                : 0;
+            const baseTotal = computeInvoiceItemsBaseTotal(inv);
+
+            docIdEl.value = docId;
+            amountInput.value = existingTip > 0 ? existingTip.toFixed(2) : '0';
+            if (titleEl) {
+                titleEl.textContent = existingTip > 0 ? '💚 Trinkgeld ändern' : '💚 Trinkgeld nachtragen';
+            }
+            if (metaEl) {
+                metaEl.textContent = `${inv.invoiceNum || 'RE'} · ${inv.recipientName || 'Kunde'} (Artikel: € ${baseTotal.toFixed(2).replace('.', ',')})`;
+            }
+            updateInvoiceTipModalPreview();
+
+            modal.style.display = 'flex';
+            modal.style.pointerEvents = 'auto';
+            modal.setAttribute('aria-hidden', 'false');
+            setTimeout(() => { try { amountInput.focus(); amountInput.select(); } catch (e) {} }, 80);
+        }
+
+        function closeInvoiceTipModal() {
+            const modal = document.getElementById('invoice-tip-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.style.pointerEvents = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        async function saveInvoiceTipAmount(evt) {
+            if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+            const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
+            if (!getAdminAuthUser() && !inDemo) return;
+            if (!isChairmanSimonLoggedIn() && !inDemo) return;
+
+            const docIdEl = document.getElementById('invoice-tip-docid');
+            const amountInput = document.getElementById('invoice-tip-amount-input');
+            const saveBtn = document.getElementById('invoice-tip-save-btn');
+            const docId = docIdEl ? String(docIdEl.value || '').trim() : '';
+            if (!docId) return;
+
+            const inv = (window.invoicesMap && window.invoicesMap[docId]) ? window.invoicesMap[docId] : null;
+            if (!inv) return;
+
+            const newTip = parseInvoiceTipInputValue(amountInput ? amountInput.value : '0');
+            const baseTotal = computeInvoiceItemsBaseTotal(inv);
+            const newTotal = Math.round((baseTotal + newTip) * 100) / 100;
+
+            if (saveBtn) saveBtn.disabled = true;
+            try {
+                await db.collection('tally_billings').doc(docId).update({
+                    tipAmount: newTip,
+                    total: newTotal
+                });
+                if (window.invoicesMap && window.invoicesMap[docId]) {
+                    window.invoicesMap[docId].tipAmount = newTip;
+                    window.invoicesMap[docId].total = newTotal;
+                }
+                logAdminAudit(
+                    'Rechnungs-Trinkgeld aktualisiert',
+                    `${inv.invoiceNum || docId}: Trinkgeld € ${newTip.toFixed(2).replace('.', ',')} · Gesamt € ${newTotal.toFixed(2).replace('.', ',')}`
+                );
+                closeInvoiceTipModal();
+                if (inDemo && typeof renderJhvDemoAdminPreview === 'function') {
+                    renderJhvDemoAdminPreview('invoices');
+                } else {
+                    await loadInvoices();
+                }
+                if (typeof showClubAlert === 'function') {
+                    await showClubAlert({
+                        icon: '✅',
+                        tone: 'cash',
+                        title: '✅ Trinkgeld & Rechnungsbetrag aktualisiert',
+                        htmlMessage: `Rechnung <strong>${escapeHtml(inv.invoiceNum || docId)}</strong><br>`
+                            + `Trinkgeld: <strong>€ ${newTip.toFixed(2).replace('.', ',')}</strong> · Neuer Gesamtbetrag: <strong style="color: #1d4ed8;">€ ${newTotal.toFixed(2).replace('.', ',')}</strong>`
+                    });
+                }
+            } catch (err) {
+                alert('Fehler beim Aktualisieren des Trinkgelds: ' + (err && err.message ? err.message : String(err)));
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        window.openInvoicePaidModal = openInvoicePaidModal;
+        window.closeInvoicePaidModal = closeInvoicePaidModal;
+        window.saveInvoicePaidStatus = saveInvoicePaidStatus;
+        window.resetInvoicePaidStatus = resetInvoicePaidStatus;
+        window.openInvoiceTipModal = openInvoiceTipModal;
+        window.closeInvoiceTipModal = closeInvoiceTipModal;
+        window.updateInvoiceTipModalPreview = updateInvoiceTipModalPreview;
+        window.saveInvoiceTipAmount = saveInvoiceTipAmount;
 
         function openInvoiceSignaturePreview(docId) {
             const inDemo = (typeof isJhvDemoMode === 'function' && isJhvDemoMode());
@@ -26760,7 +27181,8 @@
             const inv = window.invoicesMap[docId];
             if (!inv) return;
             let itemsRowsHtml = "";
-            (inv.items || []).forEach((i, idx) => {
+            const invItems = Array.isArray(inv.items) ? inv.items : [];
+            invItems.forEach((i, idx) => {
                 const row = normalizeInvoicePositionRow(i);
                 const rowBg = (idx % 2 === 1) ? '#f8fafc' : '#ffffff';
                 itemsRowsHtml += `
@@ -26772,6 +27194,20 @@
                     </tr>
                 `;
             });
+            const rawTipAmount = Number(inv.tipAmount);
+            const tipAmount = (Number.isFinite(rawTipAmount) && rawTipAmount > 0) ? Math.round(rawTipAmount * 100) / 100 : 0;
+            if (tipAmount > 0) {
+                const tipRow = normalizeInvoicePositionRow({ name: 'Trinkgeld (freiwillig)', count: 1, price: tipAmount });
+                const tipBg = (invItems.length % 2 === 1) ? '#f8fafc' : '#ffffff';
+                itemsRowsHtml += `
+                    <tr style="background:${tipBg}; border-bottom:1px solid #e2e8f0;">
+                        <td style="padding:7px 6px; text-align:center; font-weight:700; color:#334155; white-space:nowrap;">${escapeHtml(tipRow.qtyLabel)}</td>
+                        <td style="padding:7px 6px; text-align:left; color:#0f172a;">${escapeHtml(tipRow.cleanName)}</td>
+                        <td style="padding:7px 6px; text-align:right; color:#475569; white-space:nowrap;">${escapeHtml(tipRow.unitPriceLabel)}</td>
+                        <td style="padding:7px 6px; text-align:right; font-weight:800; color:#0f172a; white-space:nowrap;">${escapeHtml(tipRow.lineTotalLabel)}</td>
+                    </tr>
+                `;
+            }
 
             const drinksTotal = Math.round(Number(inv.total || 0) * 100) / 100;
             const formattedGrandTotal = `€ ${drinksTotal.toFixed(2).replace('.', ',')}`;
@@ -26822,6 +27258,7 @@
                     </table>
                     <div style="font-size:0.74em; font-weight:600; color:#475569; margin-top:6px;">Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung gemäß § 6 Abs. 1 Z 27 UStG.</div>
                 </div>
+                ${inv.paid === true ? `<div style="border: 2px solid #16a34a; background: #f0fdf4; color: #15803d; border-radius: 10px; padding: 10px 14px; font-weight: 800; font-size: 0.84em; margin-bottom: 12px; text-align: center;">✅ RECHNUNG BEZAHLT – Zahlungseingang erhalten am ${escapeHtml(String(inv.paidDate || '').trim() || '–')}</div>` : ''}
                 <div style="font-size:0.75em; color:#475569; background:#f1f5f9; padding:10px; border-radius:8px;">
                     <strong>Zahlungsbedingungen:</strong><br>Bitte überweisen innerhalb von 14 Tagen ohne Abzug:<br><strong>IBAN:</strong> AT86 3746 8000 0451 3511<br><strong>BIC:</strong> RVVGAT2B468<br><strong>Bank:</strong> Raiffeisenbank Bludenz-Montafon<br><strong>Verwendungszweck:</strong> ${safeInvoiceNum}
                 </div>
@@ -26899,6 +27336,15 @@
             doc.text(`Leistungsdatum: ${invoiceDateStr}`, 105, 64);
 
             const normalizedRows = (invoiceData.items || []).map(item => normalizeInvoicePositionRow(item));
+            const rawTipAmount = Number(invoiceData.tipAmount);
+            const tipAmount = (Number.isFinite(rawTipAmount) && rawTipAmount > 0) ? Math.round(rawTipAmount * 100) / 100 : 0;
+            if (tipAmount > 0) {
+                normalizedRows.push(normalizeInvoicePositionRow({
+                    name: 'Trinkgeld (freiwillig)',
+                    count: 1,
+                    price: tipAmount
+                }));
+            }
             const tableBody = normalizedRows.map(row => [
                 row.qtyLabel,
                 row.cleanName,
@@ -26946,7 +27392,8 @@
             });
 
             let taxNoteY = doc.lastAutoTable.finalY + 7;
-            if (taxNoteY + 38 > 285) {
+            const isInvoicePaid = invoiceData.paid === true;
+            if (taxNoteY + (isInvoicePaid ? 54 : 38) > 285) {
                 doc.addPage();
                 taxNoteY = 20;
             }
@@ -26956,6 +27403,30 @@
             doc.text("Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung gemäß § 6 Abs. 1 Z 27 UStG.", 14, taxNoteY);
 
             let finalY = taxNoteY + 10;
+            if (isInvoicePaid) {
+                const paidBoxY = taxNoteY + 5;
+                const paidBoxW = 182;
+                const paidBoxH = 11.5;
+                const paidDateText = String(invoiceData.paidDate || '').trim() || '–';
+                doc.setDrawColor(22, 163, 74);
+                doc.setFillColor(240, 253, 244);
+                doc.setLineWidth(0.6);
+                doc.roundedRect(14, paidBoxY, paidBoxW, paidBoxH, 2.5, 2.5, 'FD');
+
+                // Grüner Haken als Vektor-Badge
+                doc.setFillColor(22, 163, 74);
+                doc.circle(21.5, paidBoxY + 5.75, 2.6, 'F');
+                doc.setDrawColor(255, 255, 255);
+                doc.setLineWidth(0.55);
+                doc.line(20.2, paidBoxY + 5.8, 21.1, paidBoxY + 6.8);
+                doc.line(21.1, paidBoxY + 6.8, 22.9, paidBoxY + 4.7);
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9.5);
+                doc.setTextColor(21, 128, 61);
+                doc.text(`RECHNUNG BEZAHLT – Zahlungseingang erhalten am ${paidDateText}`, 27, paidBoxY + 7.1);
+                finalY = paidBoxY + paidBoxH + 8;
+            }
             doc.setTextColor(0, 0, 0);
             doc.setFont("helvetica", "bold");
             doc.setFontSize(9.5);
@@ -37589,7 +38060,7 @@
                 (customVersion && String(customVersion).trim()) ||
                 (pendingAppUpdateVersion && String(pendingAppUpdateVersion).trim()) ||
                 APP_VERSION ||
-                'v2.7.9'
+                'v2.8.2'
             ).trim();
 
             const badgeEl = document.getElementById('app-update-version-badge');
@@ -37766,7 +38237,7 @@
             if (appUpdatedToastHideTimer) { clearTimeout(appUpdatedToastHideTimer); appUpdatedToastHideTimer = null; }
             if (appUpdatedToastClearTimer) { clearTimeout(appUpdatedToastClearTimer); appUpdatedToastClearTimer = null; }
 
-            const currentVersion = String(APP_VERSION || 'v2.7.9').trim();
+            const currentVersion = String(APP_VERSION || 'v2.8.2').trim();
             const titleEl = document.getElementById('app-updated-toast-title');
             if (titleEl) {
                 titleEl.textContent = `✅ App erfolgreich aktualisiert auf ${currentVersion}`;
@@ -39005,6 +39476,22 @@
                         const demoCustomerEmailHtml = demoCustomerEmailStr
                             ? `<div style="font-size: 0.72rem; color: #93c5fd; margin-top: 2px; word-break: break-all;">✉️ Intern: <a href="mailto:${encodeURIComponent(demoCustomerEmailStr)}" style="color: #bfdbfe; text-decoration: underline;">${escapeHtml(demoCustomerEmailStr)}</a></div>`
                             : '';
+                        const demoIsPaid = inv.paid === true;
+                        const demoPaidDate = String(inv.paidDate || '').trim();
+                        const demoExistingTip = (Number.isFinite(Number(inv.tipAmount)) && Number(inv.tipAmount) > 0)
+                            ? Math.round(Number(inv.tipAmount) * 100) / 100
+                            : 0;
+                        const demoTipBadge = demoExistingTip > 0
+                            ? ` <span style="color:#86efac; font-size:0.72rem; font-weight:800;">(inkl. ${fmtDemoEur(demoExistingTip)} Trinkgeld)</span>`
+                            : '';
+                        const demoPaidHtml = demoIsPaid
+                            ? `<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
+                                    <span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(22, 163, 74, 0.24); color: #dcfce7; border: 1px solid rgba(134, 239, 172, 0.55); border-radius: 999px; padding: 2px 9px; font-size: 0.72rem; font-weight: 800;">✅ Bezahlt am ${escapeHtml(demoPaidDate || '–')}</span>
+                                    <button type="button" data-doc-id="${safeId}" onclick="resetInvoicePaidStatus(this.dataset.docId)" style="background: none; border: none; padding: 0 3px; color: #94a3b8; font-size: 0.7rem; font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit;">Status zurücksetzen</button>
+                               </div>`
+                            : `<div style="margin-top: 4px;">
+                                    <button type="button" data-doc-id="${safeId}" onclick="openInvoicePaidModal(this.dataset.docId)" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 1px solid #86efac; border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">✅ Als bezahlt markieren</button>
+                               </div>`;
                         return `
                             <div class="jhv-demo-admin-row" style="flex-direction: column; align-items: stretch; gap: 6px;">
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
@@ -39012,13 +39499,15 @@
                                         <div style="font-size: 0.86rem; font-weight: 800; color: #ffffff;">🧾 ${escapeHtml(inv.recipientName || 'Kunde')}</div>
                                         <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">${escapeHtml(inv.invoiceNum || 'RE-DEMO')} · ${escapeHtml(inv.date || '')}${hasSig ? ' · ✅ Unterschrieben' : ''}</div>
                                         ${demoCustomerEmailHtml}
+                                        ${demoPaidHtml}
                                     </div>
-                                    <span style="color: #93c5fd; font-weight: 900; font-size: 0.92rem; white-space: nowrap;">${fmtDemoEur(inv.total)}</span>
+                                    <span style="color: #93c5fd; font-weight: 900; font-size: 0.92rem; white-space: nowrap;">${fmtDemoEur(inv.total)}${demoTipBadge}</span>
                                 </div>
                                 ${itemsSummary ? `<div style="font-size: 0.72rem; color: #cbd5e1; text-align: left; line-height: 1.35;">${escapeHtml(itemsSummary)}</div>` : ''}
                                 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;">
                                     <button type="button" data-doc-id="${safeId}" onclick="viewInvoiceModal(this.dataset.docId)" style="background: rgba(59, 130, 246, 0.24); color: #dbeafe; border: 1px solid rgba(147, 197, 253, 0.55); border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">📄 Vorschau</button>
                                     <button type="button" data-doc-id="${safeId}" onclick="generateInvoicePDF(this.dataset.docId)" style="background: rgba(22, 163, 74, 0.24); color: #dcfce7; border: 1px solid rgba(134, 239, 172, 0.5); border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">📥 PDF</button>
+                                    <button type="button" data-doc-id="${safeId}" onclick="openInvoiceTipModal(this.dataset.docId)" style="background: rgba(22, 163, 74, 0.2); color: #bbf7d0; border: 1px solid rgba(134, 239, 172, 0.5); border-radius: 8px; padding: 4px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;">${demoExistingTip > 0 ? '💚 Trinkgeld ändern' : '💚 Trinkgeld nachtragen'}</button>
                                     ${sigBtnHtml}
                                 </div>
                             </div>
@@ -39428,7 +39917,7 @@
                 }
                 try { updateLockscreenAdminLinkVisibility(); } catch(e) {}
                 try { syncClubPinLockoutState(); } catch(e) {}
-                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'merge-rename-tab-modal', 'split-tab-modal', 'shift-summary-modal', 'bar-cash-confirm-modal', 'invoice-confirm-modal', 'invoice-signature-preview-modal', 'view-cash-sale-modal', 'reset-testdata-modal'].forEach(id => {
+                ['legal-modal', 'invoice-modal', 'weapon-pdf-modal', 'tresor-qr-modal', 'member-app-qr-modal', 'cash-report-preview-modal', 'annual-backup-preview-modal', 'install-help-modal', 'member-help-modal', 'admin-help-modal', 'chat-image-lightbox', 'member-name-setup-modal', 'customConfirm', 'admin-success-modal', 'admin-error-modal', 'master-pin-modal', 'admin-logout-modal', 'app-update-modal', 'club-status-viewer', 'club-status-upload-modal', 'admin-cash-edit-modal', 'club-alert-modal', 'club-confirm-modal', 'merge-rename-tab-modal', 'split-tab-modal', 'shift-summary-modal', 'bar-cash-confirm-modal', 'invoice-confirm-modal', 'invoice-signature-preview-modal', 'invoice-paid-modal', 'invoice-tip-modal', 'view-cash-sale-modal', 'reset-testdata-modal'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el && getComputedStyle(el).display === 'none') {
                         el.style.pointerEvents = 'none';
