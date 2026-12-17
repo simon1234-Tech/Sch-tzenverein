@@ -361,6 +361,24 @@ body.schank-kiosk-mode #exit-schank-kiosk-btn{background:rgba(127,29,29,0.8)!imp
 body.schank-kiosk-mode .app-header-top-row{flex-wrap:wrap!important;gap:6px!important}
 body.schank-kiosk-mode #schank-kiosk-header-actions{flex:1 1 220px!important;min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-end!important}
 html.schank-kiosk-mode #page-drinks>.glass-card.glass-card-blue>.card-title.schank-petrol-header,body.schank-kiosk-mode #page-drinks>.glass-card.glass-card-blue>.card-title.schank-petrol-header,html.schank-kiosk-mode #schank-header-badges,body.schank-kiosk-mode #schank-header-badges{display:none!important}
+@keyframes greenCardPulse {
+  0%, 100% {
+    border-color: #86efac;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.14);
+    background-color: #ffffff;
+  }
+  50% {
+    border-color: #16a34a;
+    box-shadow: 0 0 22px rgba(22, 163, 74, 0.42);
+    background-color: #f0fdf4;
+  }
+}
+.card-green-pulse {
+  animation: greenCardPulse 2.2s ease-in-out infinite !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+  background-image: none !important;
+}
 </style>
 </head>
 <body class="app-locked">
@@ -637,16 +655,18 @@ cacheClubCrestImage();
 <div id="next-duty-widget">Lade aktuellen Dienst...</div>
 </div>
 <div class="glass-card" id="duty-roster-section-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 18px 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-<span style="font-size: 1.15rem; font-weight: 900; color: #0f172a; letter-spacing: -0.01em;">📋 Gesamter Dienstplan</span>
-<span id="duty-roster-year-badge" style="background: #8A181C; color: #ffffff; font-size: 0.76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; flex-shrink: 0; letter-spacing: 0.03em;">2026/2027</span>
+<div style="background: linear-gradient(135deg, #0d3b46 0%, #072229 100%); color: #ffffff; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(13, 59, 70, 0.18);">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+<span style="font-size: 1.14rem; font-weight: 900; color: #ffffff; letter-spacing: -0.01em;">📋 Gesamter Dienstplan</span>
+<span id="duty-roster-year-badge" style="background: rgba(243, 198, 119, 0.18); border: 1px solid #f3c677; color: #f3c677; font-size: 0.76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; flex-shrink: 0; letter-spacing: 0.03em;">2026/2027</span>
 </div>
-<div style="font-size: 0.84rem; font-weight: 600; color: #475569; margin: 0 0 10px 0; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; line-height: 1.4;">
+<div style="font-size: 0.84rem; font-weight: 600; color: rgba(255, 255, 255, 0.88); line-height: 1.4;">
 🕒 Freitags 19:00 – 21:00 Uhr (14-tägig)
 </div>
-<div id="duty-roster-filter-bar" role="group" aria-label="Dienstplan-Filter" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px 0;">
-<button type="button" id="duty-filter-all-btn" onclick="setDutyRosterFilter('all')" aria-pressed="true" style="min-height: 40px; padding: 8px 10px; border-radius: 11px; background: #8A181C; color: #ffffff; border: 1.5px solid #8A181C; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 8px rgba(138, 24, 28, 0.22); transition: all 0.15s ease;">📋 Alle Dienste</button>
-<button type="button" id="duty-filter-mine-btn" onclick="setDutyRosterFilter('mine')" aria-pressed="false" style="min-height: 40px; padding: 8px 10px; border-radius: 11px; background: #f8fafc; color: #334155; border: 1.5px solid #cbd5e1; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s ease;">⭐ Nur meine Dienste</button>
+</div>
+<div id="duty-roster-filter-bar" role="group" aria-label="Dienstplan-Filter" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e2e8f0; padding: 4px; border-radius: 14px; margin: 0 0 14px 0;">
+<button type="button" id="duty-filter-all-btn" onclick="setDutyRosterFilter('all')" aria-pressed="true" style="min-height: 38px; padding: 7px 10px; border-radius: 10px; background: #ffffff; color: #0d3b46; border: none; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1); transition: all 0.15s ease;">📋 Alle Dienste</button>
+<button type="button" id="duty-filter-mine-btn" onclick="setDutyRosterFilter('mine')" aria-pressed="false" style="min-height: 38px; padding: 7px 10px; border-radius: 10px; background: transparent; color: #475569; border: none; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: none; transition: all 0.15s ease;">⭐ Nur meine Dienste</button>
 </div>
 <div id="full-roster-list">Lade Dienstplan...</div>
 <details style="margin-top: 16px; border-top: 1.5px dashed #cbd5e1; padding-top: 12px;">
@@ -1456,7 +1476,7 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 </div>
 </div>
 <div class="admin-cockpit-footer" role="contentinfo">
-<span class="admin-cockpit-footer-version">KB &amp; SV App v3.0.16</span>
+<span class="admin-cockpit-footer-version">KB &amp; SV App v3.0.20</span>
 <button type="button" id="admin-clean-reload-btn" class="admin-cockpit-cache-pill-btn" onclick="forceCleanAppReload(this)">
 <span class="admin-cache-spin-icon" aria-hidden="true">🔄</span>
 <span class="admin-cache-btn-label">Cache leeren</span>
@@ -1517,6 +1537,10 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 </div>
 <div id="admin-custom-push-feedback" style="display: none; margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: #dcfce7; border: 1.5px solid #86efac; color: #166534; font-size: 0.85em; font-weight: 700;"></div>
 <button type="button" id="admin-send-custom-push-btn" onclick="sendManualAdminPush()" class="btn admin-btn-save btn-block">📲 Push-Nachricht jetzt an alle senden</button>
+<div style="margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+<span style="font-size: 0.82rem; font-weight: 700; color: #334155;">🤖 Automatische Dienst-Erinnerung &amp; Live-Test</span>
+<button type="button" onclick="openAdminView('duty')" class="btn admin-btn-edit" style="margin-top: 0; padding: 6px 11px; font-size: 0.78rem;">🔍 Zur Push-Diagnose →</button>
+</div>
 </div>
 <div class="admin-glass-card admin-span-full" id="admin-manage-news-card">
 <div class="admin-glass-card-title"><span>📰 Bestehende News verwalten</span></div>
@@ -1544,6 +1568,20 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 <div class="form-group"><label>Mitglieder</label><input type="text" class="form-control" id="duty-names" placeholder="z. B. Name 1, Name 2, Name 3"></div>
 <button type="button" id="duty-save-btn" onclick="addDutyEntry()" class="btn admin-btn-save btn-block">💾 Dienst eintragen</button>
 <button type="button" id="duty-cancel-edit-btn" onclick="cancelEditDutyEntry()" class="btn admin-btn-edit btn-block" style="display: none; margin-top: 8px;">✖️ Bearbeitung abbrechen</button>
+</div>
+<div class="admin-glass-card admin-span-full" id="auto-duty-reminder-diag-card" style="border-left: 4px solid #0d3b46; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+<div class="admin-glass-card-title" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+<span>🤖 Diagnose: Automatische Dienst-Erinnerung</span>
+<span id="auto-duty-diag-status-pill" style="font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #166534; border: 1px solid #86efac;">Prüfe...</span>
+</div>
+<div id="auto-duty-reminder-diag-body" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: #1e293b; line-height: 1.45; margin-bottom: 12px;">
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 11px;">Lade Diagnose-Daten...</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" id="auto-duty-diag-test-btn" onclick="runAutoDutyReminderDiagnosticTest(this)" class="btn admin-btn-save" style="flex: 1 1 180px; margin-top: 0; min-height: 42px; font-size: 0.84rem; padding: 8px 12px;">🧪 Jetzt prüfen &amp; testen</button>
+<button type="button" id="auto-duty-diag-reset-btn" onclick="resetAutoDutyReminderLock(this)" class="btn admin-btn-edit" style="flex: 1 1 170px; margin-top: 0; min-height: 42px; font-size: 0.84rem; padding: 8px 12px;">🔄 Sperre zurücksetzen</button>
+</div>
+<div id="auto-duty-diag-feedback" style="display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; line-height: 1.4;"></div>
 </div>
 <div class="admin-glass-card admin-span-full">
 <div class="admin-glass-card-title"><span>🔔 Dienstplan &amp; Erinnerungen</span></div>
@@ -2391,14 +2429,14 @@ Bitte gib dein aktuelles Firebase-Passwort von Obmann Simon ein, um Vereins-Zuga
 <div class="modal-anim" style="background: #ffffff; border: 2.5px solid #eab308; border-radius: 24px; max-width: 390px; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; padding: 20px 18px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); box-sizing: border-box;">
 <div style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 1.55rem; line-height: 1; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);" aria-hidden="true">✨</div>
 <h3 id="app-update-modal-title" style="font-size: 1.22rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.25; flex-shrink: 0;">Neue App-Version verfügbar!</h3>
-<div id="app-update-version-badge" style="display: inline-block; align-self: center; flex-shrink: 0; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 6px 0 8px 0;">Update v3.0.16</div>
+<div id="app-update-version-badge" style="display: inline-block; align-self: center; flex-shrink: 0; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 6px 0 8px 0;">Update v3.0.20</div>
 <p style="font-size: 0.92rem; color: #334155; line-height: 1.4; margin: 2px 0 8px 0; flex-shrink: 0;">Die Vereins-App wurde vom Obmann aktualisiert. Tippe jetzt auf Aktualisieren, um den neuesten Stand zu laden (dein Name &amp; Zugang bleiben gespeichert).</p>
 <div id="app-update-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin: 4px 0 12px 0; text-align: left; max-height: 34dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 0 1 auto;">
-<div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v3.0.16 aktualisiert:</div>
+<div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v3.0.20 aktualisiert:</div>
 <div id="app-update-highlights-list" style="font-size: 0.83rem; line-height: 1.45; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-<div>🏔️ Schank-Tablet: Winter-Panorama im Header wiederhergestellt &amp; doppelte Uhrzeit entfernt</div>
-<div>📋 Dienstplan: Filter ‚Nur meine Dienste‘, Team-Farbstreifen &amp; aufgeräumte Karten</div>
-<div>📦 Lagerbestand: Übersichtliche Anzeige in ‚Kisten + Flaschen‘ &amp; Vorrats-Ampel</div>
+<div>🤖 Push-Diagnose: Prüfung &amp; Live-Test für automatische Dienst-Erinnerung ergänzt</div>
+<div>✨ Design: Grünes Leucht-Pulsieren für ‚Nächster Dienst‘ &amp; kommende Termine</div>
+<div>📅 Dienstplan: Kalenderblatt mit Wochentag, Uhrzeit &amp; plastischere Namens-Chips</div>
 </div>
 </div>
 <button type="button" id="app-update-now-btn" onclick="applyAppUpdateNow()" style="width: 100%; min-height: 50px; flex-shrink: 0; border-radius: 16px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; font-size: 1.04rem; font-weight: 800; cursor: pointer; margin-bottom: 8px; font-family: inherit; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);">🔄 Jetzt aktualisieren</button>
@@ -2408,7 +2446,7 @@ Bitte gib dein aktuelles Firebase-Passwort von Obmann Simon ein, um Vereins-Zuga
 <div id="app-updated-toast" role="dialog" aria-modal="true" aria-labelledby="app-updated-toast-title" onclick="if (event && event.target === this) closeAppUpdatedToast();" style="position: fixed; inset: 0; z-index: 999999 !important; display: none; opacity: 0; pointer-events: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity 0.25s ease;">
 <div id="app-updated-toast-card" style="background: #ffffff; color: #0f172a; border: 2.5px solid #16a34a; border-radius: 22px; max-width: 390px; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; padding: 20px 18px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); text-align: center; box-sizing: border-box; transform: scale(0.96); transition: transform 0.25s ease;">
 <div style="width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 1.45rem; line-height: 1; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);" aria-hidden="true">✅</div>
-<h3 id="app-updated-toast-title" style="font-size: 1.14rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.28; flex-shrink: 0;">✅ App erfolgreich aktualisiert auf v3.0.16</h3>
+<h3 id="app-updated-toast-title" style="font-size: 1.14rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.28; flex-shrink: 0;">✅ App erfolgreich aktualisiert auf v3.0.20</h3>
 <div id="app-updated-toast-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin: 0 0 14px 0; text-align: left; max-height: 34dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 0 1 auto;">
 <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Was ist neu:</div>
 <div id="app-updated-toast-list" style="font-size: 0.84rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 6px;"></div>
@@ -3234,11 +3272,11 @@ Aktuelles Obmann-Passwort (admin+simon@kb-sv-gaschurn.at):
 </div>
 <div id="member-cheatsheet-print-sheet" aria-hidden="true"></div>
 <script>
-const APP_VERSION = 'v3.0.16';
+const APP_VERSION = 'v3.0.20';
 const APP_UPDATE_HIGHLIGHTS = [
-"🏔️ Schank-Tablet: Winter-Panorama im Header wiederhergestellt & doppelte Uhrzeit entfernt",
-"📋 Dienstplan: Filter ‚Nur meine Dienste‘, Team-Farbstreifen & aufgeräumte Karten",
-"📦 Lagerbestand: Übersichtliche Anzeige in ‚Kisten + Flaschen‘ & Vorrats-Ampel"
+"🤖 Push-Diagnose: Prüfung & Live-Test für automatische Dienst-Erinnerung ergänzt",
+"✨ Design: Grünes Leucht-Pulsieren für ‚Nächster Dienst‘ & kommende Termine",
+"📅 Dienstplan: Kalenderblatt mit Wochentag, Uhrzeit & plastischere Namens-Chips"
 ];
 const __nativeBrowserAlert = (typeof window !== 'undefined' && typeof window.alert === 'function')
 ? window.alert.bind(window)
@@ -5419,6 +5457,8 @@ try { renderChairmanMembersManager(); } catch(e) {}
 try { renderChairmanInlineQrPreviews(); } catch(e) {}
 } else if (viewId === 'chairman-logs') {
 try { updateChairmanExclusiveVisibility(); } catch(e) {}
+} else if (viewId === 'duty' || viewId === 'news-events') {
+try { if (typeof renderAutoDutyReminderDiagnostics === 'function') renderAutoDutyReminderDiagnostics(); } catch(e) {}
 }
 try { window.scrollTo(0, 0); } catch(e) {}
 }
@@ -7946,6 +7986,24 @@ return `<strong style="color: #0f172a; font-weight: 900;">${escapeHtml(token)}</
 return `<span>${escapeHtml(token)}</span>`;
 }).join(' <span style="color: #94a3b8; font-weight: 700;">·</span> ');
 }
+function formatDutyRosterChipsHtml(rawNames, activeMemberName, highlightOwn) {
+const list = normalizeDutyNamesList(rawNames);
+if (list.length === 0) {
+const fallback = String(rawNames || '').trim();
+return fallback
+? `<div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;"><span style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; border: 1.5px solid #cbd5e1; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); border-radius: 999px; padding: 3px 9px; font-size: 0.85rem; font-weight: 700; color: #1e293b; line-height: 1.25;">👤 ${escapeHtml(fallback)}</span></div>`
+: '';
+}
+const userParts = (highlightOwn && activeMemberName) ? extractDutyMemberNameParts(activeMemberName) : null;
+const chipsHtml = list.map(token => {
+const isMe = Boolean(userParts && doesDutyTokenMatchMember(token, userParts));
+if (isMe) {
+return `<span style="display: inline-flex; align-items: center; gap: 4px; background: #fef3c7; border: 1.5px solid #f59e0b; box-shadow: 0 1px 2px rgba(245, 158, 11, 0.12); border-radius: 999px; padding: 3px 9px; font-size: 0.85rem; font-weight: 700; color: #92400e; line-height: 1.25;">⭐ ${escapeHtml(token)}</span>`;
+}
+return `<span style="display: inline-flex; align-items: center; gap: 4px; background: #ffffff; border: 1.5px solid #cbd5e1; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); border-radius: 999px; padding: 3px 9px; font-size: 0.85rem; font-weight: 700; color: #1e293b; line-height: 1.25;">👤 ${escapeHtml(token)}</span>`;
+}).join('');
+return `<div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;">${chipsHtml}</div>`;
+}
 function isDutyClosedEntry(d) {
 if (!d) return false;
 const statusLower = String(d.status || '').trim().toLowerCase();
@@ -8091,25 +8149,39 @@ endMin: endTotal % 60
 }
 return { startHour: 19, startMin: 0, endHour: 21, endMin: 0 };
 }
+function resolveDutyStartTimeShort(d) {
+const win = parseDutyTimeWindowForIcs(d);
+const sh = String(win && typeof win.startHour === 'number' ? win.startHour : 19).padStart(2, '0');
+const sm = String(win && typeof win.startMin === 'number' ? win.startMin : 0).padStart(2, '0');
+return `${sh}:${sm}`;
+}
 function formatDutyCalendarTileParts(dateStr) {
 const DE_MONTH_SHORT_UPPER = ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'];
 const DE_MONTH_SHORT_TITLE = ['Jan.', 'Feb.', 'Mär.', 'Apr.', 'Mai', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
 const DE_WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const DE_WEEKDAYS_SHORT_UPPER = ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'];
 const dt = parseLocalDate(dateStr);
 if (dt && !isNaN(dt.getTime())) {
 const weekday = DE_WEEKDAYS[dt.getDay()] || '';
+const weekdayShortUpper = DE_WEEKDAYS_SHORT_UPPER[dt.getDay()] || '';
 const dayNum = dt.getDate();
 const monthIdx = dt.getMonth();
 const year = dt.getFullYear();
+const dayPadded = String(dayNum).padStart(2, '0');
+const monthShortTitle = DE_MONTH_SHORT_TITLE[monthIdx] || '';
 return {
 monthShortUpper: DE_MONTH_SHORT_UPPER[monthIdx] || 'DIENST',
-dayLabel: String(dayNum).padStart(2, '0'),
-fullDateLine: `${weekday}, ${dayNum}. ${DE_MONTH_SHORT_TITLE[monthIdx] || ''} ${year}`
+dayLabel: dayPadded,
+weekdayShortUpper,
+shortDateLabel: `${dayPadded}. ${monthShortTitle}`.trim(),
+fullDateLine: `${weekday}, ${dayNum}. ${monthShortTitle} ${year}`
 };
 }
 return {
 monthShortUpper: 'DIENST',
 dayLabel: '📅',
+weekdayShortUpper: '',
+shortDateLabel: String(dateStr || 'Dienst'),
 fullDateLine: String(dateStr || 'Dienst')
 };
 }
@@ -8304,19 +8376,19 @@ const mineBtn = document.getElementById('duty-filter-mine-btn');
 const activeAll = dutyRosterFilterMode !== 'mine';
 if (allBtn) {
 allBtn.setAttribute('aria-pressed', activeAll ? 'true' : 'false');
-allBtn.style.background = activeAll ? '#8A181C' : '#f8fafc';
-allBtn.style.color = activeAll ? '#ffffff' : '#334155';
-allBtn.style.border = activeAll ? '1.5px solid #8A181C' : '1.5px solid #cbd5e1';
+allBtn.style.background = activeAll ? '#ffffff' : 'transparent';
+allBtn.style.color = activeAll ? '#0d3b46' : '#475569';
+allBtn.style.border = 'none';
 allBtn.style.fontWeight = activeAll ? '800' : '700';
-allBtn.style.boxShadow = activeAll ? '0 2px 8px rgba(138, 24, 28, 0.22)' : 'none';
+allBtn.style.boxShadow = activeAll ? '0 2px 6px rgba(15, 23, 42, 0.1)' : 'none';
 }
 if (mineBtn) {
 mineBtn.setAttribute('aria-pressed', activeAll ? 'false' : 'true');
-mineBtn.style.background = activeAll ? '#f8fafc' : '#fef3c7';
-mineBtn.style.color = activeAll ? '#334155' : '#92400e';
-mineBtn.style.border = activeAll ? '1.5px solid #cbd5e1' : '1.5px solid #eab308';
+mineBtn.style.background = activeAll ? 'transparent' : '#ffffff';
+mineBtn.style.color = activeAll ? '#475569' : '#0d3b46';
+mineBtn.style.border = 'none';
 mineBtn.style.fontWeight = activeAll ? '700' : '800';
-mineBtn.style.boxShadow = activeAll ? 'none' : '0 2px 8px rgba(234, 179, 8, 0.22)';
+mineBtn.style.boxShadow = activeAll ? 'none' : '0 2px 6px rgba(15, 23, 42, 0.1)';
 }
 }
 function setDutyRosterFilter(mode) {
@@ -8404,15 +8476,10 @@ const tileParts = formatDutyCalendarTileParts(nextDienst.dateStr);
 const timeRangeText = resolveDutyTimeRangeText(nextDienst);
 const nextTeamPalette = getDutyTeamPalette(isClosedNext ? 'Geschlossen' : nextDienst.team);
 if (heroCardEl) {
-if (isOwnNext) {
-heroCardEl.style.setProperty('border', '1.5px solid #eab308', 'important');
+heroCardEl.classList.add('card-green-pulse');
+heroCardEl.style.removeProperty('border');
+heroCardEl.style.removeProperty('background');
 heroCardEl.style.setProperty('border-left', `6px solid ${nextTeamPalette.accent}`, 'important');
-heroCardEl.style.setProperty('background', 'linear-gradient(135deg, #fffbeb 0%, #fef9c3 100%)', 'important');
-} else {
-heroCardEl.style.setProperty('border', '1.5px solid #e2e8f0', 'important');
-heroCardEl.style.setProperty('border-left', `6px solid ${nextTeamPalette.accent}`, 'important');
-heroCardEl.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', 'important');
-}
 }
 badgeLabel.textContent = '📅 NÄCHSTER DIENST';
 badgeLabel.style.background = nextTeamPalette.softBg;
@@ -8460,6 +8527,7 @@ ${chipsBlockHtml}
 `;
 } else {
 if (heroCardEl) {
+heroCardEl.classList.remove('card-green-pulse');
 heroCardEl.style.removeProperty('border');
 heroCardEl.style.removeProperty('border-left');
 heroCardEl.style.removeProperty('background');
@@ -8475,64 +8543,64 @@ nextWidget.innerHTML = `<div style="font-size: 0.95em; color: var(--text-muted);
 const buildRosterCardHtml = (d, isNext, isPast) => {
 const dutyKey = escapeHtml(d._dutyKey || '');
 const isClosed = isDutyClosedEntry(d);
-const isOwnDuty = !isClosed && !isPast && isCurrentMemberInDuty(d.names, activeMemberName);
 const tile = formatDutyCalendarTileParts(d.dateStr);
-const teamPalette = getDutyTeamPalette(isClosed ? 'Geschlossen' : d.team);
-const leftAccentColor = teamPalette.accent || '#8A181C';
-const tileTopBg = isClosed ? '#64748b' : (isOwnDuty ? '#ca8a04' : leftAccentColor);
-const tileBorder = isOwnDuty ? '1.5px solid #eab308' : '1.5px solid #e2e8f0';
-let cardStyle = `background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 13px 14px; margin-bottom: 11px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);`;
 if (isClosed) {
-cardStyle = 'opacity: 0.78; background: #f8fafc; border: 1.5px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 14px; padding: 8px 12px; margin-bottom: 8px;';
-} else if (isNext && !isPast && isOwnDuty) {
-cardStyle = `background: #f0fdf4; border: 1.5px solid #86efac; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 14px 14px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.14);`;
-} else if (isNext && !isPast) {
-cardStyle = `background: #f0fdf4; border: 1.5px solid #86efac; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 13px 14px; margin-bottom: 11px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1);`;
+const closedLabel = formatClosedDutyLabel(d);
+const closedDateText = tile.shortDateLabel || tile.fullDateLine || String(d.dateStr || '');
+return `<div class="duty-roster-card duty-roster-closed-row" style="background: #f1f5f9; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 8px 14px; color: #64748b; font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"><span>🔒 ${escapeHtml(closedDateText)} · ${escapeHtml(closedLabel)}</span></div>`;
+}
+const isOwnDuty = !isPast && isCurrentMemberInDuty(d.names, activeMemberName);
+const teamPalette = getDutyTeamPalette(d.team);
+const leftAccentColor = teamPalette.accent || '#8A181C';
+const tileTopBg = isOwnDuty ? '#ca8a04' : leftAccentColor;
+const isPulsingNext = Boolean(isNext && !isPast);
+let cardStyle = `background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 13px 14px; margin-bottom: 11px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);`;
+if (isPulsingNext) {
+cardStyle = `border-left: 4px solid ${leftAccentColor} !important; border-radius: 16px; padding: 13px 14px; margin-bottom: 11px;`;
 } else if (isOwnDuty) {
-cardStyle = `background: #fffbeb; border: 1.5px solid #eab308; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 14px 14px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.14);`;
+cardStyle = `background: #fffbeb; border: 1.5px solid #eab308; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 13px 14px; margin-bottom: 11px; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.14);`;
 } else if (isPast) {
 cardStyle = `opacity: 0.78; background: #f8fafc; border: 1.5px solid #e2e8f0; border-left: 4px solid ${leftAccentColor}; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;`;
 }
 const ownBadgeHtml = isOwnDuty
 ? `<span style="background: #fef3c7; color: #92400e; border: 1px solid #eab308; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap;">⭐ Dein Dienst</span>`
 : '';
-const nextPillHtml = (isNext && !isClosed && !isPast)
+const nextPillHtml = isPulsingNext
 ? `<span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap;">NÄCHSTER</span>`
 : '';
-const teamBadgeStyle = getDutyTeamBadgeStyle(isClosed ? 'Geschlossen' : d.team);
-const teamBadgeLabel = isClosed ? formatClosedDutyLabel(d) : d.team;
-const teamBadgeHtml = `<span class="duty-team-badge" style="${teamBadgeStyle} font-size: 0.78rem;">${escapeHtml(teamBadgeLabel)}</span>`;
-const namesHtml = isClosed
-? `<div style="font-size: 0.8rem; color: #64748b; font-weight: 600; margin-top: 3px;">Kein Schankbetrieb an diesem Termin</div>`
-: `<div style="font-size: 0.92rem; color: #334155; font-weight: 600; margin-top: 6px; line-height: 1.45; word-break: break-word;">${formatDutyNamesInlineHtml(d.names, activeMemberName, isOwnDuty)}</div>`;
-const ownActionsHtml = isOwnDuty
-? `
-<div style="margin-top: 12px; padding-top: 11px; border-top: 1px solid ${isNext ? '#bbf7d0' : '#fde68a'};">
-<button type="button" data-duty-key="${dutyKey}" onclick="openDutySwapModal(this.dataset.dutyKey)" class="duty-action-btn" style="width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px; background: #ca8a04; color: #ffffff; border: none; font-size: 0.86rem; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 3px 10px rgba(202, 138, 4, 0.24);">🔄 Tausch anfragen</button>
-</div>
-`
+const teamBadgeStyle = getDutyTeamBadgeStyle(d.team);
+const teamBadgeHtml = `<span class="duty-team-badge" style="${teamBadgeStyle} font-size: 0.78rem;">${escapeHtml(d.team)}</span>`;
+const startTimeText = resolveDutyStartTimeShort(d);
+const rightHeaderActionHtml = isOwnDuty
+? `<button type="button" data-duty-key="${dutyKey}" onclick="openDutySwapModal(this.dataset.dutyKey)" class="duty-action-btn" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; border: none; border-radius: 10px; padding: 6px 11px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; margin-left: auto; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.22);">🔄 Tausch</button>`
+: `<span style="font-size: 0.78rem; font-weight: 700; color: #475569; background: rgba(255, 255, 255, 0.85); border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 3px;">🕒 ${escapeHtml(startTimeText)}</span>`;
+const weekdayHtml = tile.weekdayShortUpper
+? `<div style="font-size: 0.65rem; font-weight: 800; color: #64748b; text-transform: uppercase; line-height: 1; letter-spacing: 0.03em; margin-top: 2px;">${escapeHtml(tile.weekdayShortUpper)}</div>`
 : '';
-const tileWidth = isClosed ? '50px' : '56px';
-const tileHeight = isClosed ? '52px' : '64px';
-const tileDaySize = isClosed ? '1.18rem' : '1.38rem';
-const cardRowGap = isClosed ? '10px' : '13px';
+const namesHtml = formatDutyRosterChipsHtml(d.names, activeMemberName, isOwnDuty);
+const cardClassName = isPulsingNext ? 'duty-roster-card card-green-pulse' : 'duty-roster-card';
 return `
-<div class="duty-roster-card" style="${cardStyle}">
-<div style="display: flex; align-items: center; gap: ${cardRowGap};">
-<div style="width: ${tileWidth}; height: ${tileHeight}; border-radius: 14px; overflow: hidden; border: ${tileBorder}; flex-shrink: 0; display: flex; flex-direction: column; background: #ffffff; box-sizing: border-box;">
+<div class="${cardClassName}" style="${cardStyle}">
+<div style="display: flex; align-items: center; gap: 13px;">
+<div style="width: 56px; min-height: 68px; border-radius: 14px; overflow: hidden; border: 1.5px solid #cbd5e1; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); background: #ffffff; flex-shrink: 0; display: flex; flex-direction: column; box-sizing: border-box;">
 <div style="background: ${tileTopBg}; color: #ffffff; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; padding: 4px 2px; line-height: 1.1;">${escapeHtml(tile.monthShortUpper)}</div>
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; font-size: ${tileDaySize}; font-weight: 900; color: #0f172a; line-height: 1;">${escapeHtml(tile.dayLabel)}</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 2px;">
+<div style="font-size: 1.32rem; font-weight: 900; color: #0f172a; line-height: 1;">${escapeHtml(tile.dayLabel)}</div>
+${weekdayHtml}
+</div>
 </div>
 <div style="flex: 1; min-width: 0;">
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;">
 ${teamBadgeHtml}
 ${ownBadgeHtml}
 ${nextPillHtml}
 </div>
+${rightHeaderActionHtml}
+</div>
 ${namesHtml}
 </div>
 </div>
-${ownActionsHtml}
 </div>
 `;
 };
@@ -8567,6 +8635,11 @@ archHtml += buildRosterCardHtml(d, false, true);
 });
 archiveList.innerHTML = archHtml || '<p style="font-size: 0.85em; color: var(--text-muted); margin: 0;">Keine vergangenen Dienste im Archiv.</p>';
 }
+try {
+if (typeof isChairmanSimonLoggedIn === 'function' && isChairmanSimonLoggedIn() && typeof renderAutoDutyReminderDiagnostics === 'function') {
+renderAutoDutyReminderDiagnostics();
+}
+} catch (e) {}
 }
 let isCheckingDutyReminders = false;
 const dutyReminderSentMemory = new Set();
@@ -8596,56 +8669,143 @@ minute: map.minute || 0,
 second: map.second || 0
 };
 }
-function parseDutyCalendarDateParts(rawDateStr) {
-const clean = String(rawDateStr || '').trim();
-if (!clean) return null;
+function normalizeDutyDateToViennaYmd(rawDateValue) {
+if (!rawDateValue) return '';
+if (typeof rawDateValue === 'object' && typeof rawDateValue.toDate === 'function') {
+try {
+const dt = rawDateValue.toDate();
+if (dt && !isNaN(dt.getTime())) {
+return dt.toLocaleDateString('en-CA', { timeZone: 'Europe/Vienna' });
+}
+} catch (e) {}
+}
+if (rawDateValue instanceof Date && !isNaN(rawDateValue.getTime())) {
+return rawDateValue.toLocaleDateString('en-CA', { timeZone: 'Europe/Vienna' });
+}
+const clean = String(rawDateValue || '').trim();
+if (!clean) return '';
 let year, month, day;
-const dotMatch = clean.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-const isoMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-const dashDeMatch = clean.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
-if (dotMatch) {
-day = parseInt(dotMatch[1], 10);
-month = parseInt(dotMatch[2], 10);
-year = parseInt(dotMatch[3], 10);
-} else if (isoMatch) {
+const isoMatch = clean.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+const dotMatch = clean.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+const dashDeMatch = clean.match(/(\d{1,2})-(\d{1,2})-(\d{4})/);
+if (isoMatch) {
 year = parseInt(isoMatch[1], 10);
 month = parseInt(isoMatch[2], 10);
 day = parseInt(isoMatch[3], 10);
+} else if (dotMatch) {
+day = parseInt(dotMatch[1], 10);
+month = parseInt(dotMatch[2], 10);
+year = parseInt(dotMatch[3], 10);
 } else if (dashDeMatch) {
 day = parseInt(dashDeMatch[1], 10);
 month = parseInt(dashDeMatch[2], 10);
 year = parseInt(dashDeMatch[3], 10);
 } else {
-return null;
+return '';
 }
-if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
+if (!year || month < 1 || month > 12 || day < 1 || day > 31) return '';
 const check = new Date(Date.UTC(year, month - 1, day));
 if (check.getUTCFullYear() !== year || (check.getUTCMonth() + 1) !== month || check.getUTCDate() !== day) {
-return null;
+return '';
 }
-return { year, month, day };
+return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
+function formatUtcDateYmd(utcMs) {
+const d = new Date(utcMs);
+return `${String(d.getUTCFullYear()).padStart(4, '0')}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+function addDaysToYmd(ymd, deltaDays) {
+const parts = String(ymd || '').split('-');
+if (parts.length !== 3) return '';
+const utcMs = Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)) + (deltaDays * 86400000);
+return formatUtcDateYmd(utcMs);
+}
+function formatYmdToGermanDisplay(ymd) {
+const parts = String(ymd || '').split('-');
+if (parts.length !== 3) return String(ymd || '');
+return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+function parseDutyCalendarDateParts(rawDateStr) {
+const ymd = normalizeDutyDateToViennaYmd(rawDateStr);
+if (!ymd) return null;
+const parts = ymd.split('-');
+return {
+year: parseInt(parts[0], 10),
+month: parseInt(parts[1], 10),
+day: parseInt(parts[2], 10)
+};
+}
+let cachedOneSignalPushConfig = null;
 function getOneSignalPushAppId() {
 try {
+if (cachedOneSignalPushConfig && cachedOneSignalPushConfig.appId) {
+return cachedOneSignalPushConfig.appId;
+}
 if (typeof ONESIGNAL_APP_ID === 'string' && ONESIGNAL_APP_ID.trim()) {
 return ONESIGNAL_APP_ID.trim();
 }
 } catch (e) {}
 return '97c2c2ee-175b-4e7f-876a-f86f1ab04ace';
 }
-async function getOptionalStoredOneSignalRestKey() {
+async function loadOneSignalPushConfig() {
+let appId = '';
 try {
-if (typeof auth === 'undefined' || !auth || !getAdminAuthUser()) return '';
-if (typeof db === 'undefined' || !db) return '';
-const doc = await db.collection("settings").doc("push").get();
-const rawKey = (doc && doc.exists && doc.data() && doc.data().restApiKey)
-? String(doc.data().restApiKey).trim()
-: '';
-if (!rawKey || /^•+$/.test(rawKey)) return '';
-return rawKey;
-} catch (readErr) {
-return '';
+if (typeof ONESIGNAL_APP_ID === 'string' && ONESIGNAL_APP_ID.trim()) {
+appId = ONESIGNAL_APP_ID.trim();
 }
+} catch (e) {}
+if (!appId) appId = '97c2c2ee-175b-4e7f-876a-f86f1ab04ace';
+let restApiKey = '';
+let keySource = '';
+let appIdSource = 'App-Konstante';
+try {
+if (typeof db !== 'undefined' && db && typeof auth !== 'undefined' && auth && getAdminAuthUser()) {
+const [osRes, pushRes] = await Promise.allSettled([
+db.collection("settings").doc("onesignal").get(),
+db.collection("settings").doc("push").get()
+]);
+const extractFromSnap = (res) => (res && res.status === 'fulfilled' && res.value && res.value.exists) ? (res.value.data() || {}) : null;
+const osData = extractFromSnap(osRes);
+const pushData = extractFromSnap(pushRes);
+const osAppId = osData && (osData.appId || osData.oneSignalAppId || osData.app_id) ? String(osData.appId || osData.oneSignalAppId || osData.app_id).trim() : '';
+const pushAppId = pushData && (pushData.appId || pushData.oneSignalAppId || pushData.app_id) ? String(pushData.appId || pushData.oneSignalAppId || pushData.app_id).trim() : '';
+if (osAppId) {
+appId = osAppId;
+appIdSource = 'settings/onesignal';
+} else if (pushAppId) {
+appId = pushAppId;
+appIdSource = 'settings/push';
+}
+const cleanKey = (val) => {
+const s = String(val || '').trim();
+return (!s || /^•+$/.test(s)) ? '' : s;
+};
+const osKey = osData ? cleanKey(osData.restApiKey || osData.apiKey || osData.rest_api_key) : '';
+const pushKey = pushData ? cleanKey(pushData.restApiKey || pushData.apiKey || pushData.rest_api_key) : '';
+if (osKey) {
+restApiKey = osKey;
+keySource = 'settings/onesignal';
+} else if (pushKey) {
+restApiKey = pushKey;
+keySource = 'settings/push';
+}
+}
+} catch (readErr) {
+try { console.warn('[OneSignal-Config Fehler]', readErr && readErr.message ? readErr.message : readErr); } catch (e) {}
+}
+cachedOneSignalPushConfig = {
+appId,
+restApiKey,
+hasAppId: Boolean(appId),
+hasRestApiKey: Boolean(restApiKey),
+appIdSource,
+keySource
+};
+return cachedOneSignalPushConfig;
+}
+async function getOptionalStoredOneSignalRestKey() {
+const cfg = await loadOneSignalPushConfig();
+return cfg && cfg.restApiKey ? cfg.restApiKey : '';
 }
 function parseOneSignalWorkerResponse(res, rawText) {
 const status = (res && typeof res.status === 'number') ? res.status : 0;
@@ -8761,17 +8921,24 @@ document.body.appendChild(toast);
 setTimeout(() => { try { toast.remove(); } catch (e) {} }, isSuccess ? 4000 : 7500);
 } catch (toastErr) {}
 }
-async function sendDutyReminderViaEndpoint(title, message) {
+async function sendDutyReminderViaEndpoint(title, message, preloadedConfig = null) {
 const cleanTitle = String(title || 'KB & SV Gaschurn-Partenen').trim();
 const cleanMessage = String(message || '').trim() || cleanTitle;
 const targetUrl = "https://" + "kb-sv-push" + "." + "simonpoeschel33" + "." + "workers.dev";
 try {
-const rawKey = await getOptionalStoredOneSignalRestKey();
+const cfg = preloadedConfig || await loadOneSignalPushConfig();
+const appId = cfg && cfg.appId ? String(cfg.appId).trim() : '';
+if (!appId) {
+const cfgErr = 'OneSignal App-ID fehlt (weder in settings/onesignal noch als App-Konstante gefunden).';
+try { console.error('[Dienst-Push Konfig-Fehler]', cfgErr); } catch (e) {}
+return { ok: false, error: cfgErr };
+}
+const rawKey = cfg && cfg.restApiKey ? String(cfg.restApiKey).trim() : '';
 const appUrl = (typeof window !== 'undefined' && window.location && /^https?:\/\//i.test(window.location.origin))
 ? (window.location.origin + window.location.pathname)
 : "https://github.io";
 const payloadBody = {
-appId: getOneSignalPushAppId(),
+appId: appId,
 title: cleanTitle,
 message: cleanMessage,
 url: appUrl
@@ -8787,27 +8954,76 @@ body: JSON.stringify(payloadBody)
 const rawText = await res.text();
 const parsed = parseOneSignalWorkerResponse(res, rawText);
 if (!parsed.ok) {
-try { console.warn('[Dienst-Push Fehler]', parsed.error); } catch (logErr) {}
+try { console.error('[Dienst-Push Fehler]', parsed.error, parsed.data || ''); } catch (logErr) {}
 }
 return parsed;
 } catch (err) {
 const errMsg = (err && err.message) ? err.message : String(err);
-try { console.warn('[Dienst-Push Netzwerkfehler]', errMsg); } catch (logErr) {}
+try { console.error('[Dienst-Push Netzwerkfehler]', errMsg); } catch (logErr) {}
 return { ok: false, error: errMsg };
 }
 }
-async function checkAndTriggerDutyReminders(dutySourceList, referenceDate) {
-if (isCheckingDutyReminders) return;
-if (typeof auth === 'undefined' || !auth || !getAdminAuthUser()) return;
-if (typeof db === 'undefined' || !db) return;
-isCheckingDutyReminders = true;
+let autoDutyReminderStateCache = null;
+function formatAutoDutyTimestampVienna(tsVal) {
+if (!tsVal) return '';
 try {
-let entries = [];
-if (Array.isArray(dutySourceList)) {
-entries = dutySourceList;
-} else if (Array.isArray(globalDutyList) && globalDutyList.length > 0) {
-entries = globalDutyList;
+let dt = null;
+if (typeof tsVal === 'object' && typeof tsVal.toDate === 'function') {
+dt = tsVal.toDate();
+} else if (tsVal instanceof Date) {
+dt = tsVal;
 } else {
+dt = new Date(tsVal);
+}
+if (!dt || isNaN(dt.getTime())) return String(tsVal);
+return dt.toLocaleString('de-AT', {
+timeZone: 'Europe/Vienna',
+day: '2-digit',
+month: '2-digit',
+year: 'numeric',
+hour: '2-digit',
+minute: '2-digit'
+}) + ' Uhr';
+} catch (e) {
+return String(tsVal || '');
+}
+}
+async function loadAutoDutyReminderState(forceFresh = false) {
+if (!forceFresh && autoDutyReminderStateCache) {
+return autoDutyReminderStateCache;
+}
+try {
+if (typeof db === 'undefined' || !db || typeof auth === 'undefined' || !auth || !getAdminAuthUser()) {
+return autoDutyReminderStateCache || {};
+}
+const doc = await db.collection("settings").doc("auto_duty_reminder").get();
+autoDutyReminderStateCache = (doc && doc.exists && doc.data()) ? { ...doc.data() } : {};
+return autoDutyReminderStateCache;
+} catch (err) {
+try { console.warn('[Auto-Dienst-Erinnerung Status-Ladefehler]', err && err.message ? err.message : err); } catch (e) {}
+return autoDutyReminderStateCache || {};
+}
+}
+async function saveAutoDutyReminderState(patch) {
+if (!patch || typeof patch !== 'object') return;
+autoDutyReminderStateCache = { ...(autoDutyReminderStateCache || {}), ...patch };
+try {
+if (typeof db === 'undefined' || !db || typeof auth === 'undefined' || !auth || !getAdminAuthUser()) return;
+await db.collection("settings").doc("auto_duty_reminder").set({
+...patch,
+updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+}, { merge: true });
+} catch (err) {
+try { console.warn('[Auto-Dienst-Erinnerung Status-Speicherfehler]', err && err.message ? err.message : err); } catch (e) {}
+}
+}
+async function collectNormalizedDutyEntriesForReminder(dutySourceList) {
+let rawEntries = [];
+if (Array.isArray(dutySourceList) && dutySourceList.length > 0) {
+rawEntries = dutySourceList;
+} else if (Array.isArray(globalDutyList) && globalDutyList.length > 0) {
+rawEntries = globalDutyList;
+} else if (typeof db !== 'undefined' && db) {
 const snap = await db.collection("duty_plan").get();
 snap.forEach(doc => {
 const d = doc.data() || {};
@@ -8821,7 +9037,7 @@ const namesStr = Array.isArray(rawNames)
 const membersArr = (Array.isArray(d.members) && d.members.length > 0)
 ? d.members.map(m => String(m || '').trim()).filter(Boolean)
 : parseDutyMembersList(namesStr);
-entries.push({
+rawEntries.push({
 id: doc.id,
 dateStr: rawDateStr,
 date: rawDateStr,
@@ -8835,111 +9051,359 @@ reminded2hBefore: Boolean(d.reminded2hBefore)
 });
 });
 }
-if (!entries || entries.length === 0) return;
-const viennaNow = getViennaNowParts(referenceDate);
-const todaySerial = Math.floor(Date.UTC(viennaNow.year, viennaNow.month - 1, viennaNow.day) / 86400000);
-const nowMinutesOfDay = viennaNow.hour * 60 + viennaNow.minute;
-const openDuties = [];
-for (const rawDuty of entries) {
-if (!rawDuty || !rawDuty.id) continue;
+const viennaNow = getViennaNowParts();
+const todayUtc = Date.UTC(viennaNow.year, viennaNow.month - 1, viennaNow.day);
+const todayStr = formatUtcDateYmd(todayUtc);
+const tomorrowStr = formatUtcDateYmd(todayUtc + 86400000);
+const normalized = [];
+for (const rawDuty of rawEntries) {
+if (!rawDuty) continue;
 const teamStr = String(rawDuty.team || '').trim();
 const isClosed = rawDuty.status === 'closed' || teamStr.toLowerCase().includes('geschlossen');
 if (isClosed) continue;
-const dateText = String(rawDuty.date || rawDuty.dateStr || '').trim();
-const dateParts = parseDutyCalendarDateParts(dateText);
-if (!dateParts) continue;
+const rawDateInput = rawDuty.date || rawDuty.dateStr || rawDuty.datum || '';
+const ymd = normalizeDutyDateToViennaYmd(rawDateInput);
+if (!ymd) continue;
 const startTimeStr = extractDutyStartTime(rawDuty);
 const timeParts = startTimeStr.split(':');
 const startMinutesOfDay = parseInt(timeParts[0], 10) * 60 + parseInt(timeParts[1], 10);
-const dutySerial = Math.floor(Date.UTC(dateParts.year, dateParts.month - 1, dateParts.day) / 86400000);
-const dayDiff = dutySerial - todaySerial;
-if (dayDiff < 0) continue;
-if (dayDiff === 0 && nowMinutesOfDay > startMinutesOfDay) continue;
 const membersArr = (Array.isArray(rawDuty.members) && rawDuty.members.length > 0)
 ? rawDuty.members.map(m => String(m || '').trim()).filter(Boolean)
 : parseDutyMembersList(rawDuty.names || '');
-openDuties.push({
-id: rawDuty.id,
-date: dateText,
-team: teamStr,
+normalized.push({
+id: rawDuty.id || '',
+ymd,
+displayDate: formatYmdToGermanDisplay(ymd),
+rawDate: String(rawDateInput),
+team: teamStr || 'Team',
 members: membersArr,
+membersLabel: membersArr.length > 0 ? membersArr.join(' & ') : (teamStr || 'das eingeteilte Team'),
 startTime: startTimeStr,
 startMinutesOfDay,
-dayDiff,
+isToday: ymd === todayStr,
+isTomorrow: ymd === tomorrowStr,
 remindedDayBefore: Boolean(rawDuty.remindedDayBefore),
 reminded2hBefore: Boolean(rawDuty.reminded2hBefore)
 });
 }
-if (openDuties.length === 0) return;
-async function claimDutyReminderAtomically(docRef, flagField) {
-if (typeof db.runTransaction === 'function') {
-return await db.runTransaction(async (tx) => {
-const snap = await tx.get(docRef);
-if (!snap || !snap.exists) return false;
-const d = snap.data() || {};
-if (d[flagField]) return false;
-tx.update(docRef, { [flagField]: true });
-return true;
-});
+normalized.sort((a, b) => a.ymd.localeCompare(b.ymd));
+return { entries: normalized, viennaNow, todayStr, tomorrowStr };
 }
-const freshSnap = await docRef.get();
-if (!freshSnap || !freshSnap.exists) return false;
-const d = freshSnap.data() || {};
-if (d[flagField]) return false;
-await docRef.update({ [flagField]: true });
-return true;
+async function checkAndSendAutoDutyReminder(options = {}) {
+const opts = (options && typeof options === 'object') ? options : {};
+const forceTest = Boolean(opts.forceTest);
+const dutySourceList = Array.isArray(opts.dutySourceList) ? opts.dutySourceList : null;
+const referenceDate = opts.referenceDate || null;
+if (isCheckingDutyReminders) {
+return { ok: false, status: 'busy', message: '⏳ Prüfung läuft bereits – bitte kurz warten.' };
 }
-async function triggerSingleDutyReminder(duty, flagField, title, text) {
-const memKey = `${duty.id}:${flagField}`;
-if (dutyReminderSentMemory.has(memKey)) return;
-const docRef = db.collection("duty_plan").doc(duty.id);
-let claimed = false;
+if (typeof auth === 'undefined' || !auth || !getAdminAuthUser()) {
+return { ok: false, status: 'no_auth', message: '🔒 Admin-Anmeldung erforderlich.' };
+}
+if (typeof db === 'undefined' || !db) {
+return { ok: false, status: 'no_db', message: '❌ Firestore-Datenbank nicht initialisiert.' };
+}
+isCheckingDutyReminders = true;
 try {
-claimed = await claimDutyReminderAtomically(docRef, flagField);
-if (!claimed) {
-dutyReminderSentMemory.add(memKey);
-const localAlready = globalDutyList.find(item => item.id === duty.id);
-if (localAlready) localAlready[flagField] = true;
-return;
+const [osConfig, reminderState, collected] = await Promise.all([
+loadOneSignalPushConfig(),
+loadAutoDutyReminderState(true),
+collectNormalizedDutyEntriesForReminder(dutySourceList)
+]);
+const viennaNow = referenceDate ? getViennaNowParts(referenceDate) : collected.viennaNow;
+const todayUtc = Date.UTC(viennaNow.year, viennaNow.month - 1, viennaNow.day);
+const todayStr = formatUtcDateYmd(todayUtc);
+const tomorrowStr = formatUtcDateYmd(todayUtc + 86400000);
+const nowMinutesOfDay = viennaNow.hour * 60 + viennaNow.minute;
+if (!osConfig || !osConfig.appId) {
+const errMsg = 'OneSignal App-ID fehlt (weder in settings/onesignal noch in den App-Konstanten gefunden).';
+try { console.error('[Auto-Dienst-Erinnerung]', errMsg); } catch (e) {}
+await saveAutoDutyReminderState({
+lastError: errMsg,
+lastErrorAt: new Date().toISOString(),
+lastStatus: 'config_error'
+});
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+return { ok: false, status: 'config_error', message: '❌ ' + errMsg };
 }
+const upcomingEntries = collected.entries.filter(d => d.ymd >= todayStr);
+const nextDuty = upcomingEntries.length > 0 ? upcomingEntries[0] : null;
+const dueDuties = upcomingEntries.filter(d => d.ymd === todayStr || d.ymd === tomorrowStr);
+if (dueDuties.length === 0) {
+let msg = 'ℹ️ Aktuell kein anstehender Dienst im Dienstplan gefunden.';
+if (nextDuty) {
+const remindYmd = addDaysToYmd(nextDuty.ymd, -1);
+msg = `ℹ️ Heute/morgen kein Dienst – nächste Erinnerung am ${formatYmdToGermanDisplay(remindYmd)} ab 18:00 Uhr (${nextDuty.team} am ${nextDuty.displayDate})`;
+}
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+return { ok: true, status: 'no_due_duty', nextDuty, todayStr, tomorrowStr, message: msg };
+}
+const targetDuty = dueDuties[0];
+const expectedLockKey = `${targetDuty.ymd}_${todayStr}`;
+if (reminderState && reminderState.lastSentKey === expectedLockKey) {
+const msg = `ℹ️ Erinnerung für ${targetDuty.displayDate} (${targetDuty.team}) wurde heute bereits gesendet (Sperre aktiv).`;
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+return { ok: true, status: 'already_sent', targetDuty, lockKey: expectedLockKey, message: msg };
+}
+const isTomorrow = targetDuty.ymd === tomorrowStr;
+const isToday = targetDuty.ymd === todayStr;
+const minutesUntilStart = targetDuty.startMinutesOfDay - nowMinutesOfDay;
+if (!forceTest) {
+if (isTomorrow && (nowMinutesOfDay < 18 * 60 || targetDuty.remindedDayBefore)) {
+return {
+ok: true,
+status: 'waiting_window',
+targetDuty,
+message: `⏳ Erinnerung für morgigen Dienst (${targetDuty.team}) wird ab 18:00 Uhr gesendet.`
+};
+}
+if (isToday && (minutesUntilStart > 125 || minutesUntilStart < 15 || targetDuty.reminded2hBefore)) {
+return {
+ok: true,
+status: 'waiting_window',
+targetDuty,
+message: `⏳ Erinnerung für heutigen Dienst (${targetDuty.team}) wird 2 Stunden vor Beginn gesendet.`
+};
+}
+}
+const flagField = isToday ? 'reminded2hBefore' : 'remindedDayBefore';
+const memKey = `${targetDuty.id || targetDuty.ymd}:${flagField}:${todayStr}`;
+if (!forceTest && dutyReminderSentMemory.has(memKey)) {
+return { ok: true, status: 'already_sent', targetDuty, lockKey: expectedLockKey };
+}
+const startDisplay = targetDuty.startTime || '19:00';
+const title = isToday ? '⏰ Dienst-Erinnerung für heute' : '🍺 Dienst-Erinnerung für morgen';
+const text = isToday
+? `Heute (${targetDuty.displayDate} ab ${startDisplay} Uhr) haben ${targetDuty.membersLabel} Dienst im Schützenhaus.`
+: `Morgen (${targetDuty.displayDate} ab ${startDisplay} Uhr) haben ${targetDuty.membersLabel} Dienst im Schützenhaus.`;
 dutyReminderSentMemory.add(memKey);
-const localItem = globalDutyList.find(item => item.id === duty.id);
-if (localItem) localItem[flagField] = true;
-const pushRes = await sendDutyReminderViaEndpoint(title, text);
+const pushRes = await sendDutyReminderViaEndpoint(title, text, osConfig);
 if (!pushRes || !pushRes.ok) {
 dutyReminderSentMemory.delete(memKey);
-if (localItem) localItem[flagField] = false;
-try { await docRef.update({ [flagField]: false }); } catch (rbErr) {}
+const errDetail = (pushRes && pushRes.error) ? pushRes.error : 'Unbekannter Fehler beim Push-Versand';
+try { console.error('[Auto-Dienst-Erinnerung Versandfehler]', errDetail); } catch (e) {}
+await saveAutoDutyReminderState({
+lastError: errDetail,
+lastErrorAt: new Date().toISOString(),
+lastStatus: 'error'
+});
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+return { ok: false, status: 'send_error', targetDuty, message: `❌ Push-Fehler: ${errDetail}` };
 }
-} catch (e) {
-if (claimed) {
-dutyReminderSentMemory.delete(memKey);
-const localItem = globalDutyList.find(item => item.id === duty.id);
-if (localItem) localItem[flagField] = false;
-try { await docRef.update({ [flagField]: false }); } catch (rbErr) {}
+const sentIso = new Date().toISOString();
+await saveAutoDutyReminderState({
+lastSentKey: expectedLockKey,
+lastSentAt: sentIso,
+lastTeam: targetDuty.team,
+lastDutyDate: targetDuty.ymd,
+lastMembers: targetDuty.membersLabel,
+lastMode: forceTest ? 'manual_test' : 'auto',
+lastStatus: 'sent',
+lastError: ''
+});
+if (targetDuty.id) {
+const localItem = globalDutyList.find(item => item.id === targetDuty.id);
+if (localItem) localItem[flagField] = true;
+try {
+await db.collection("duty_plan").doc(targetDuty.id).update({ [flagField]: true });
+} catch (updErr) {
+try { console.warn('[duty_plan Flag-Update Warnung]', updErr && updErr.message ? updErr.message : updErr); } catch (e) {}
 }
 }
-}
-for (const duty of openDuties) {
-const membersLabel = duty.members.length > 0
-? duty.members.join(' & ')
-: (duty.team || 'das eingeteilte Team');
-const startDisplay = duty.startTime || '19:00';
-if (duty.dayDiff === 1 && nowMinutesOfDay >= 18 * 60 && !duty.remindedDayBefore) {
-const title = '🍺 Dienst-Erinnerung für morgen';
-const text = `Morgen (${duty.date} ab ${startDisplay} Uhr) haben ${membersLabel} Dienst im Schützenhaus.`;
-await triggerSingleDutyReminder(duty, 'remindedDayBefore', title, text);
-}
-const minutesUntilStart = duty.startMinutesOfDay - nowMinutesOfDay;
-if (duty.dayDiff === 0 && minutesUntilStart <= 125 && minutesUntilStart >= 15 && !duty.reminded2hBefore) {
-const title = '⏰ Dienst beginnt in 2 Stunden';
-const text = `Heute ab ${startDisplay} Uhr haben ${membersLabel} Dienst im Schützenhaus.`;
-await triggerSingleDutyReminder(duty, 'reminded2hBefore', title, text);
-}
-}
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+const dayWord = isToday ? 'heutigen' : 'morgigen';
+return {
+ok: true,
+status: 'sent',
+targetDuty,
+lockKey: expectedLockKey,
+message: `✅ Push für ${dayWord} Dienst (${targetDuty.team}) erfolgreich gesendet!`
+};
 } catch (err) {
+const errMsg = (err && err.message) ? err.message : String(err);
+try { console.error('[Auto-Dienst-Erinnerung Laufzeitfehler]', errMsg, err); } catch (e) {}
+await saveAutoDutyReminderState({
+lastError: errMsg,
+lastErrorAt: new Date().toISOString(),
+lastStatus: 'error'
+});
+try { renderAutoDutyReminderDiagnostics(); } catch (e) {}
+return { ok: false, status: 'exception', message: `❌ Fehler bei Dienst-Erinnerungsprüfung: ${errMsg}` };
 } finally {
 isCheckingDutyReminders = false;
+}
+}
+async function checkAndTriggerDutyReminders(dutySourceList, referenceDate) {
+return await checkAndSendAutoDutyReminder({
+forceTest: false,
+dutySourceList: Array.isArray(dutySourceList) ? dutySourceList : null,
+referenceDate: referenceDate || null
+});
+}
+async function renderAutoDutyReminderDiagnostics() {
+const bodyEl = document.getElementById('auto-duty-reminder-diag-body');
+const pillEl = document.getElementById('auto-duty-diag-status-pill');
+if (!bodyEl && !pillEl) return;
+try {
+const [osConfig, reminderState, collected] = await Promise.all([
+loadOneSignalPushConfig(),
+loadAutoDutyReminderState(true),
+collectNormalizedDutyEntriesForReminder(globalDutyList)
+]);
+const todayStr = collected.todayStr;
+const upcoming = collected.entries.filter(d => d.ymd >= todayStr);
+const nextDuty = upcoming.length > 0 ? upcoming[0] : null;
+const hasAppId = Boolean(osConfig && osConfig.appId);
+const hasRestKey = Boolean(osConfig && osConfig.restApiKey);
+const hasLastError = Boolean(reminderState && reminderState.lastError);
+let statusLabel = '✅ Aktiv';
+let statusColor = '#166534';
+let statusBg = '#dcfce7';
+let statusBorder = '#86efac';
+let statusDetail = hasRestKey
+? `OneSignal App-ID (${escapeHtml(osConfig.appIdSource)}) &amp; REST API Key (${escapeHtml(osConfig.keySource)}) geladen.`
+: `OneSignal App-ID (${escapeHtml(osConfig.appIdSource)}) aktiv · REST API Key in Firestore leer (nutzt Cloudflare Worker-Secret; optional in <code>settings/onesignal</code> oder <code>settings/push</code> hinterlegbar).`;
+if (!hasAppId) {
+statusLabel = '❌ App-ID fehlt';
+statusColor = '#991b1b';
+statusBg = '#fee2e2';
+statusBorder = '#fca5a5';
+statusDetail = 'Warnung: OneSignal App-ID fehlt – automatischer Versand nicht möglich!';
+} else if (!hasRestKey) {
+statusLabel = '⚠️ Worker-Secret';
+statusColor = '#92400e';
+statusBg = '#fef3c7';
+statusBorder = '#fde68a';
+}
+if (hasLastError) {
+statusLabel = '⚠️ Letzter Fehler';
+statusColor = '#991b1b';
+statusBg = '#fee2e2';
+statusBorder = '#fca5a5';
+}
+if (pillEl) {
+pillEl.textContent = statusLabel;
+pillEl.style.color = statusColor;
+pillEl.style.background = statusBg;
+pillEl.style.borderColor = statusBorder;
+}
+if (!bodyEl) return;
+let nextDutyHtml = '<span style="color:#64748b;">Kein kommender offener Dienst im Dienstplan gefunden.</span>';
+if (nextDuty) {
+const remindDayYmd = addDaysToYmd(nextDuty.ymd, -1);
+let dueInfoText = `Nächste automatische Erinnerung fällig am <strong>${escapeHtml(formatYmdToGermanDisplay(remindDayYmd))}</strong> ab 18:00 Uhr (und 2 Std. vor Dienstbeginn).`;
+if (nextDuty.isTomorrow) {
+dueInfoText = '⚡ <strong>Morgen ist Dienst!</strong> Vorabend-Erinnerung ist heute ab 18:00 Uhr fällig (oder sofort per Test-Button).';
+} else if (nextDuty.isToday) {
+dueInfoText = `⚡ <strong>Heute ist Dienst!</strong> Erinnerung 2 Std. vor Beginn (${escapeHtml(nextDuty.startTime)} Uhr) bzw. sofort per Test-Button.`;
+}
+nextDutyHtml = `
+<div><strong>${escapeHtml(nextDuty.displayDate)}</strong> (${escapeHtml(nextDuty.ymd)}) · <strong>${escapeHtml(nextDuty.team)}</strong> · 🕒 ${escapeHtml(nextDuty.startTime)} Uhr</div>
+<div style="color:#334155; margin-top:2px;">👥 ${escapeHtml(nextDuty.membersLabel)}</div>
+<div style="color:#0d3b46; font-size:0.81rem; margin-top:3px;">${dueInfoText}</div>
+`;
+}
+let lastSentHtml = '<span style="color:#64748b;">Noch kein automatischer Versand protokolliert.</span>';
+if (reminderState && (reminderState.lastSentAt || reminderState.lastSentKey)) {
+const sentTimeStr = reminderState.lastSentAt ? formatAutoDutyTimestampVienna(reminderState.lastSentAt) : '—';
+const sentTeamStr = reminderState.lastTeam ? ` · ${reminderState.lastTeam}` : '';
+const lockActiveToday = Boolean(nextDuty && reminderState.lastSentKey === `${nextDuty.ymd}_${todayStr}`);
+const lockPill = reminderState.lastSentKey
+? `<span style="display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px; font-size:0.74rem; font-weight:800; background:${lockActiveToday ? '#fef3c7' : '#e2e8f0'}; color:${lockActiveToday ? '#92400e' : '#475569'};">Sperr-Key: ${escapeHtml(reminderState.lastSentKey)}</span>`
+: '<span style="display:inline-block; margin-left:4px; padding:1px 7px; border-radius:999px; font-size:0.74rem; font-weight:800; background:#dcfce7; color:#166534;">Sperre frei</span>';
+lastSentHtml = `<span>${escapeHtml(sentTimeStr)}${escapeHtml(sentTeamStr)}</span> ${lockPill}`;
+} else if (reminderState && reminderState.lastStatus === 'reset') {
+lastSentHtml = '<span style="color:#15803d; font-weight:700;">Sperre zurückgesetzt – bereit für Versand/Test.</span>';
+}
+const errorBoxHtml = hasLastError
+? `<div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:10px; padding:8px 11px; color:#991b1b; font-size:0.82rem;"><strong>❌ Letzter Fehler${reminderState.lastErrorAt ? ` (${escapeHtml(formatAutoDutyTimestampVienna(reminderState.lastErrorAt))})` : ''}:</strong> ${escapeHtml(reminderState.lastError)}</div>`
+: '';
+bodyEl.innerHTML = `
+<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;">
+<div style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:2px;">Status</div>
+<div style="font-weight:800; color:${statusColor};">${statusLabel}</div>
+<div style="font-size:0.81rem; color:#475569; margin-top:2px;">${statusDetail}</div>
+</div>
+<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;">
+<div style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:2px;">Nächster erkannter Dienst</div>
+${nextDutyHtml}
+</div>
+<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;">
+<div style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:2px;">Letzter automatischer Versand</div>
+<div>${lastSentHtml}</div>
+</div>
+${errorBoxHtml}
+`;
+} catch (diagErr) {
+if (bodyEl) {
+bodyEl.innerHTML = `<div style="background:#fef2f2; border:1px solid #fca5a5; border-radius:10px; padding:8px 11px; color:#991b1b;">Fehler beim Laden der Diagnose: ${escapeHtml(diagErr && diagErr.message ? diagErr.message : String(diagErr))}</div>`;
+}
+}
+}
+function showAutoDutyDiagFeedback(isSuccess, messageText) {
+const el = document.getElementById('auto-duty-diag-feedback');
+if (!el) return;
+el.style.display = messageText ? 'block' : 'none';
+el.textContent = String(messageText || '');
+if (isSuccess) {
+el.style.background = '#dcfce7';
+el.style.border = '1.5px solid #86efac';
+el.style.color = '#166534';
+} else {
+el.style.background = '#fee2e2';
+el.style.border = '1.5px solid #fca5a5';
+el.style.color = '#991b1b';
+}
+}
+async function runAutoDutyReminderDiagnosticTest(btnEl) {
+if (!isChairmanSimonLoggedIn()) return;
+if (btnEl) btnEl.disabled = true;
+try {
+const res = await checkAndSendAutoDutyReminder({ forceTest: true });
+const msg = (res && res.message) ? res.message : 'Prüfung abgeschlossen.';
+const isOk = Boolean(res && res.ok);
+showPushStatusToast(isOk, msg);
+showAutoDutyDiagFeedback(isOk, msg);
+await renderAutoDutyReminderDiagnostics();
+} finally {
+if (btnEl) btnEl.disabled = false;
+}
+}
+async function resetAutoDutyReminderLock(btnEl) {
+if (!isChairmanSimonLoggedIn()) return;
+if (btnEl) btnEl.disabled = true;
+try {
+dutyReminderSentMemory.clear();
+await saveAutoDutyReminderState({
+lastSentKey: '',
+lastError: '',
+lastStatus: 'reset'
+});
+const collected = await collectNormalizedDutyEntriesForReminder(globalDutyList);
+const dueDuties = collected.entries.filter(d => (d.isToday || d.isTomorrow) && d.id);
+for (const duty of dueDuties) {
+const localItem = globalDutyList.find(item => item.id === duty.id);
+if (localItem) {
+localItem.remindedDayBefore = false;
+localItem.reminded2hBefore = false;
+}
+try {
+await db.collection("duty_plan").doc(duty.id).update({
+remindedDayBefore: false,
+reminded2hBefore: false
+});
+} catch (e) {}
+}
+const msg = '🔄 Versand-Sperre zurückgesetzt – automatische Erinnerung kann jetzt erneut getestet werden.';
+showPushStatusToast(true, msg);
+showAutoDutyDiagFeedback(true, msg);
+await renderAutoDutyReminderDiagnostics();
+} catch (err) {
+const errMsg = '❌ Fehler beim Zurücksetzen der Sperre: ' + (err && err.message ? err.message : String(err));
+showPushStatusToast(false, errMsg);
+showAutoDutyDiagFeedback(false, errMsg);
+} finally {
+if (btnEl) btnEl.disabled = false;
 }
 }
 function initMidnightAndMinuteChecker() {
@@ -8949,7 +9413,7 @@ if (globalDutyList.length > 0) {
 renderDutyPlanViews(globalDutyList, globalDutyIsFromFirebase);
 }
 if (typeof auth !== 'undefined' && auth && getAdminAuthUser()) {
-checkAndTriggerDutyReminders(globalDutyList);
+checkAndSendAutoDutyReminder({ forceTest: false, dutySourceList: globalDutyList });
 }
 }, 60 * 1000);
 }
@@ -9341,17 +9805,22 @@ const maybeBtnStyle = (myVoteStatus === 'maybe')
 const absageBtnStyle = (myVoteStatus === 'absage')
 ? 'background: #dc2626; color: #ffffff; border: 1.5px solid #dc2626; box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);'
 : 'background: #ffffff; color: #dc2626; border: 1.5px solid #dc2626; box-shadow: none;';
-const nextBadgeHtml = isNext
-? `<span style="display: inline-block; background: #16a34a; color: #ffffff; font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em; margin-left: 6px; vertical-align: middle;">NÄCHSTER</span>`
+const eventCountdownLabel = !isPast ? computeEventCountdownLabel(ev) : '';
+const isTodayOrTomorrow = !isPast && (eventCountdownLabel === 'HEUTE' || eventCountdownLabel === 'MORGEN');
+const shouldPulseEvent = !isPast && (isNext || isTodayOrTomorrow);
+const eventBadgeText = isTodayOrTomorrow ? eventCountdownLabel : 'NÄCHSTER TERMIN';
+const nextBadgeHtml = shouldPulseEvent
+? `<span style="display: inline-block; background: #16a34a; color: #ffffff; font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em; margin-left: 6px; vertical-align: middle;">${escapeHtml(eventBadgeText)}</span>`
 : '';
 const venueLineHtml = rawVenue
 ? `<div style="font-size: 0.83rem; font-weight: 600; color: #64748b; margin-top: 3px; line-height: 1.35; word-break: break-word;">📍 ${escapeHtml(rawVenue)}</div>`
 : '';
-const cardBorder = isNext ? '1.5px solid #86efac' : '1.5px solid #e2e8f0';
-const cardBg = isNext ? '#fcfffd' : '#ffffff';
-const calendarCardStyle = `background: ${cardBg}; border: ${cardBorder}; border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);${isPast ? ' opacity: 0.84;' : ''}`;
+const calendarCardStyle = shouldPulseEvent
+? `border-radius: 16px; padding: 14px 15px; margin-bottom: 12px;`
+: `background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);${isPast ? ' opacity: 0.84;' : ''}`;
+const eventCardClass = shouldPulseEvent ? 'event-calendar-card card-green-pulse' : 'event-calendar-card';
 const cardHtml = `
-<div class="event-calendar-card" style="${calendarCardStyle}">
+<div class="${eventCardClass}" style="${calendarCardStyle}">
 <div style="display: flex; align-items: flex-start; gap: 13px;">
 <div style="width: 56px; height: 64px; border-radius: 14px; overflow: hidden; border: 1.5px solid #e2e8f0; flex-shrink: 0; display: flex; flex-direction: column; background: #ffffff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); box-sizing: border-box;">
 <div style="background: #8A181C; color: #ffffff; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; padding: 4px 2px; line-height: 1.1;">${escapeHtml(calInfo.monthShortUpper)}</div>
@@ -9451,7 +9920,7 @@ const rawVenue = resolveEventVenueText(ev);
 const safeEvDesc = escapeHtml(rawVenue || 'Kein Ort angegeben');
 const countdownLabel = computeEventCountdownLabel(ev);
 return `
-<div style="background: #ffffff; border: 2px solid #16a34a; border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(22, 163, 74, 0.12);">
+<div class="card-green-pulse" style="border-radius: 18px; padding: 18px; margin-bottom: 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
 <span style="background: #16a34a; color: #ffffff; font-size: 0.74rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.04em;">NÄCHSTER TERMIN</span>
 <span style="background: #f0fdf4; color: #166534; border: 1.5px solid #bbf7d0; font-size: 0.74rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.03em;">${escapeHtml(countdownLabel)}</span>
@@ -18269,7 +18738,8 @@ bgTasks.push(
 () => loadAdminWeaponPDFs(),
 () => loadAdminClubPin(),
 () => loadAdminOneSignalKey(),
-() => loadAdminAuditLogs()
+() => loadAdminAuditLogs(),
+() => renderAutoDutyReminderDiagnostics()
 );
 } else {
 window.weaponPdfMap = {};
@@ -25863,7 +26333,7 @@ const newVersion = String(
 (customVersion && String(customVersion).trim()) ||
 (pendingAppUpdateVersion && String(pendingAppUpdateVersion).trim()) ||
 APP_VERSION ||
-'v3.0.16'
+'v3.0.20'
 ).trim();
 const badgeEl = document.getElementById('app-update-version-badge');
 if (badgeEl) {
@@ -26024,7 +26494,7 @@ const toast = document.getElementById('app-updated-toast');
 if (!toast) return;
 if (appUpdatedToastHideTimer) { clearTimeout(appUpdatedToastHideTimer); appUpdatedToastHideTimer = null; }
 if (appUpdatedToastClearTimer) { clearTimeout(appUpdatedToastClearTimer); appUpdatedToastClearTimer = null; }
-const currentVersion = String(APP_VERSION || 'v3.0.16').trim();
+const currentVersion = String(APP_VERSION || 'v3.0.20').trim();
 const titleEl = document.getElementById('app-updated-toast-title');
 if (titleEl) {
 titleEl.textContent = `✅ App erfolgreich aktualisiert auf ${currentVersion}`;
