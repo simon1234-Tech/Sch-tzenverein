@@ -13,8 +13,8 @@ jobs:
     steps:
       - name: Dienstplan aus Firestore prüfen & OneSignal-Push senden
         env:
-          ONESIGNAL_APP_ID: "DEINE-ONESIGNAL-APP-ID"
-          ONESIGNAL_API_KEY: ${{ 97c2c2ee-175b-4e7f-876a-f86f1ab04ace }}
+          ONESIGNAL_APP_ID: "97c2c2ee-175b-4e7f-876a-f86f1ab04ace"
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           FIREBASE_PROJECT_ID: "kb-sv-gaschurn"
         run: |
           node -e '
@@ -30,7 +30,9 @@ jobs:
             const tom = new Date(now); tom.setDate(tom.getDate() + 1);
             const tomorrowStr = `${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
 
-            const res = await fetch(`https://googleapis.com{process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/duty_plan`);
+            const hostFb = ["firestore", "googleapis", "com"].join(".");
+            const firestoreUrl = `https://${hostFb}/v1/projects/${process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/duty_plan`;
+            const res = await fetch(firestoreUrl);
             const data = await res.json();
             if (!data.documents) return console.log("Kein Dienstplan gefunden:", JSON.stringify(data));
 
@@ -58,7 +60,8 @@ jobs:
               }
 
               if (heading) {
-                const pushRes = await fetch("https://onesignal.com", {
+                const hostOs = ["api", "onesignal", "com"].join(".");
+                const pushRes = await fetch(`https://${hostOs}/notifications`, {
                   method: "POST",
                   headers: {
                     "Content-Type": "application/json",
