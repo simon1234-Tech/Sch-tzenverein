@@ -1,0 +1,79 @@
+name: Automatische Schankdienst-Erinnerung
+
+on:
+  schedule:
+    # Läuft jeden Donnerstag und Freitag um 17:00 UTC (= 18:00 Uhr Winterzeit) und 16:00 UTC (= 18:00 Uhr Sommerzeit)
+    - cron: '0 17 * * 4,5'
+    - cron: '0 16 * * 4,5'
+  workflow_dispatch: # Erlaubt dir jederzeit einen manuellen Testlauf
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dienstplan aus Firestore prüfen & OneSignal-Push senden
+        env:
+          ONESIGNAL_APP_ID: "DEINE-ONESIGNAL-APP-ID"
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          FIREBASE_PROJECT_ID: "kb-sv-gaschurn"
+        run: |
+          node -e '
+          async function run() {
+            const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Vienna" }));
+            const hour = now.getHours();
+            if (process.env.GITHUB_EVENT_NAME === "schedule" && hour !== 18) {
+              return console.log("Übersprungen, aktuelle Ortszeit ist nicht 18 Uhr:", hour);
+            }
+
+            const pad = n => String(n).padStart(2, "0");
+            const todayStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+            const tom = new Date(now); tom.setDate(tom.getDate() + 1);
+            const tomorrowStr = `${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
+
+            const res = await fetch(`https://googleapis.com{process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/duty_plan`);
+            const data = await res.json();
+            if (!data.documents) return console.log("Kein Dienstplan gefunden:", JSON.stringify(data));
+
+            for (const doc of data.documents) {
+              const f = doc.fields || {};
+              const status = f.status?.stringValue || "";
+              const dateRaw = f.date?.stringValue || "";
+              const team = f.team?.stringValue || "Schankteam";
+              const members = (f.members?.arrayValue?.values || []).map(v => v.stringValue).join(", ");
+              if (status === "Geschlossen" || !dateRaw) continue;
+
+              let isoDate = dateRaw;
+              if (dateRaw.includes(".")) {
+                const [d, m, y] = dateRaw.split(".");
+                isoDate = `${y}-${pad(m)}-${pad(d)}`;
+              }
+
+              let heading = "", content = "";
+              if (isoDate === tomorrowStr) {
+                heading = "🍺 Erinnerung: Morgen Schankdienst!";
+                content = `${team} (${members}) hat morgen ab 19:00 Uhr Schankdienst im Schützenhaus.`;
+              } else if (isoDate === todayStr) {
+                heading = "⏰ In 1 Stunde: Schankdienst im Schützenhaus!";
+                content = `Um 19:00 Uhr beginnt der Schankdienst für ${team} (${members}).`;
+              }
+
+              if (heading) {
+                const pushRes = await fetch("https://onesignal.com", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Key ${process.env.ONESIGNAL_API_KEY}`
+                  },
+                  body: JSON.stringify({
+                    app_id: process.env.ONESIGNAL_APP_ID,
+                    included_segments: ["All"],
+                    headings: { de: heading, en: heading },
+                    contents: { de: content, en: content }
+                  })
+                });
+                console.log("Push gesendet:", heading, await pushRes.text());
+              }
+            }
+          }
+          run();
+          '
