@@ -2,10 +2,9 @@ name: Automatische Schankdienst-Erinnerung
 
 on:
   schedule:
-    # Läuft jeden Donnerstag und Freitag um 17:00 UTC (= 18:00 Uhr Winterzeit) und 16:00 UTC (= 18:00 Uhr Sommerzeit)
     - cron: '0 17 * * 4,5'
     - cron: '0 16 * * 4,5'
-  workflow_dispatch: # Erlaubt dir jederzeit einen manuellen Testlauf
+  workflow_dispatch:
 
 jobs:
   send-reminder:
@@ -16,6 +15,7 @@ jobs:
           ONESIGNAL_APP_ID: "97c2c2ee-175b-4e7f-876a-f86f1ab04ace"
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           FIREBASE_PROJECT_ID: "kb-sv-gaschurn"
+          FIREBASE_API_KEY: "DEIN-FIREBASE-API-KEY-AIzaSy"
         run: |
           node -e '
           async function run() {
@@ -29,25 +29,35 @@ jobs:
             const todayStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
             const tom = new Date(now); tom.setDate(tom.getDate() + 1);
             const tomorrowStr = `${tom.getFullYear()}-${pad(tom.getMonth()+1)}-${pad(tom.getDate())}`;
+            console.log("Prüfe für Heute:", todayStr, "| Morgen:", tomorrowStr);
 
             const hostFb = ["firestore", "googleapis", "com"].join(".");
-            const firestoreUrl = `https://${hostFb}/v1/projects/${process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/duty_plan`;
+            const firestoreUrl = `https://${hostFb}/v1/projects/${process.env.FIREBASE_PROJECT_ID}/databases/(default)/documents/duty_plan?pageSize=100&key=${process.env.FIREBASE_API_KEY}`;
             const res = await fetch(firestoreUrl);
             const data = await res.json();
-            if (!data.documents) return console.log("Kein Dienstplan gefunden:", JSON.stringify(data));
+            if (!data.documents) return console.log("FEHLER beim Laden aus Firestore:", JSON.stringify(data));
+
+            const months = { jan:"01", jän:"01", feb:"02", mär:"03", mar:"03", apr:"04", mai:"05", jun:"06", jul:"07", aug:"08", sep:"09", okt:"10", nov:"11", dez:"12", dec:"12" };
+            let matched = 0;
 
             for (const doc of data.documents) {
               const f = doc.fields || {};
               const status = f.status?.stringValue || "";
-              const dateRaw = f.date?.stringValue || "";
+              const dateRaw = (f.date?.stringValue || f.datum?.stringValue || "").trim();
               const team = f.team?.stringValue || "Schankteam";
               const members = (f.members?.arrayValue?.values || []).map(v => v.stringValue).join(", ");
               if (status === "Geschlossen" || !dateRaw) continue;
 
-              let isoDate = dateRaw;
-              if (dateRaw.includes(".")) {
-                const [d, m, y] = dateRaw.split(".");
-                isoDate = `${y}-${pad(m)}-${pad(d)}`;
+              let isoDate = "";
+              if (/^\d{4}-\d{2}-\d{2}/.test(dateRaw)) {
+                isoDate = dateRaw.slice(0, 10);
+              } else if (/(\d{1,2})\.(\d{1,2})\.(\d{4})/.test(dateRaw)) {
+                const m = dateRaw.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+                isoDate = `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+              } else if (/(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.?\s*(\d{4})/.test(dateRaw)) {
+                const m = dateRaw.match(/(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.?\s*(\d{4})/);
+                const monKey = m[2].toLowerCase().slice(0, 3);
+                if (months[monKey]) isoDate = `${m[3]}-${months[monKey]}-${pad(m[1])}`;
               }
 
               let heading = "", content = "";
@@ -60,12 +70,15 @@ jobs:
               }
 
               if (heading) {
+                matched++;
+                const apiKey = (process.env.ONESIGNAL_API_KEY || "").trim();
+                const authHeader = apiKey.startsWith("os_v2_") ? `Key ${apiKey}` : `Basic ${apiKey}`;
                 const hostOs = ["api", "onesignal", "com"].join(".");
                 const pushRes = await fetch(`https://${hostOs}/notifications`, {
                   method: "POST",
                   headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Key ${process.env.ONESIGNAL_API_KEY}`
+                    "Authorization": authHeader
                   },
                   body: JSON.stringify({
                     app_id: process.env.ONESIGNAL_APP_ID,
@@ -74,9 +87,10 @@ jobs:
                     contents: { de: content, en: content }
                   })
                 });
-                console.log("Push gesendet:", heading, await pushRes.text());
+                console.log("Push-Antwort von OneSignal:", pushRes.status, await pushRes.text());
               }
             }
+            if (matched === 0) console.log("Kein aktiver Dienst für heute/morgen gefunden. Gefundene Dokumente:", data.documents.length);
           }
           run();
           '
