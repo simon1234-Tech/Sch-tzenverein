@@ -980,10 +980,6 @@ cacheClubCrestImage();
 <div class="card-title schank-petrol-header" style="color: #2563eb;">
 <span class="schank-petrol-title-text">🍻 Schankbuch &amp; Preisliste</span>
 <div id="schank-header-badges" class="schank-header-badges">
-<span id="schank-live-clock-badge" class="schank-brass-badge schank-live-clock-badge" aria-label="Aktuelle Uhrzeit">
-<span aria-hidden="true">🕒</span>
-<span class="schank-brass-val" data-live-clock>--:--:--</span>
-</span>
 <button type="button" id="schank-live-umsatz-badge" class="schank-brass-badge schank-live-umsatz-badge" onclick="openShiftSummaryModal()" aria-label="Heutiger Schicht-Umsatz" title="Heutige Schicht-Summe anzeigen">
 <span aria-hidden="true">💶</span>
 <span class="schank-brass-label">Heute:</span>
@@ -1479,6 +1475,10 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 <span>Abmelden</span>
 </button>
 </div>
+<div id="admin-board-restricted-notice" role="status" style="display: none; align-items: flex-start; gap: 10px; background: #eff6ff; border: 1.5px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; color: #1e3a8a; font-size: 0.87rem; font-weight: 700; line-height: 1.42;">
+<span style="flex-shrink: 0; font-size: 1.05rem; line-height: 1.2;" aria-hidden="true">🔒</span>
+<span>Eingeschränkte Vorstands-Ansicht: Hier sind der aktuelle Lagerstand sowie das Vorstands-Handbuch freigeschaltet. Alle weiteren Vereins- und Preiseinstellungen verwaltet Obmann Simon.</span>
+</div>
 <div class="admin-cockpit-kpi-grid" aria-label="Vereins-Kennzahlen">
 <button type="button" class="admin-cockpit-kpi-card" onclick="handleAdminKpiClick('members')">
 <div id="admin-kpi-members" class="admin-cockpit-kpi-value">–</div>
@@ -1524,7 +1524,7 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 </span>
 <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
 </button>
-<button type="button" class="admin-cockpit-row" id="admin-nav-btn-drinks-cash" data-admin-view="drinks-cash" onclick="openAdminView('drinks-cash')">
+<button type="button" class="admin-cockpit-row chairman-only-item" id="admin-nav-btn-drinks-cash" data-admin-view="drinks-cash" onclick="openAdminView('drinks-cash')">
 <span class="admin-cockpit-row-left">
 <span class="admin-cockpit-icon-box tone-cat-emerald" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
@@ -1536,7 +1536,7 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 </span>
 <span class="admin-cockpit-row-right"><span class="admin-dark-bar-chevron" aria-hidden="true">›</span></span>
 </button>
-<button type="button" class="admin-cockpit-row" id="admin-nav-btn-drinks-invoices" data-admin-view="drinks-invoices" onclick="openAdminView('drinks-invoices')">
+<button type="button" class="admin-cockpit-row chairman-only-item" id="admin-nav-btn-drinks-invoices" data-admin-view="drinks-invoices" onclick="openAdminView('drinks-invoices')">
 <span class="admin-cockpit-row-left">
 <span class="admin-cockpit-icon-box tone-cat-emerald" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
@@ -1661,7 +1661,7 @@ Um die Entnahme von Salutwaffen gemäß <strong style="color: #0f172a; font-weig
 </div>
 </div>
 <div class="admin-cockpit-footer" role="contentinfo">
-<span class="admin-cockpit-footer-version">KB &amp; SV App v3.0.40</span>
+<span class="admin-cockpit-footer-version">KB &amp; SV App v3.0.43</span>
 <button type="button" id="admin-clean-reload-btn" class="admin-cockpit-cache-pill-btn" onclick="forceCleanAppReload(this)">
 <span class="admin-cache-spin-icon" aria-hidden="true">🔄</span>
 <span class="admin-cache-btn-label">Cache leeren</span>
@@ -1880,7 +1880,8 @@ Wenn aktiv (<code>settings/chat_lock</code>), können Mitglieder im Vereins-Chat
 </div>
 </div>
 <div class="chairman-acc-section" id="sec-bar" role="tabpanel">
-<div class="chairman-sub-block" id="chairman-bar-menu-card">
+<div id="admin-bar-menu-simon-locked-notice" style="display: none; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; color: #475569; font-size: 0.92rem; font-weight: 700;"><span>🔒 Preis- und Sortimentsverwaltung ist exklusiv für Obmann Simon freigeschaltet.</span></div>
+<div class="chairman-sub-block" id="chairman-bar-menu-card" style="display: none;">
 <div id="chairman-bar-pauschale-card" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
 <div style="min-width: 0; flex: 1;">
 <div style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">🏠 Veranstaltungspauschale / Unkostenbeitrag</div>
@@ -2590,14 +2591,14 @@ Bitte gib dein aktuelles Firebase-Passwort von Obmann Simon ein, um Vereins-Zuga
 <div class="modal-anim" style="background: #ffffff; border: 2.5px solid #eab308; border-radius: 24px; max-width: 390px; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; padding: 20px 18px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); box-sizing: border-box;">
 <div style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 1.55rem; line-height: 1; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);" aria-hidden="true">✨</div>
 <h3 id="app-update-modal-title" style="font-size: 1.22rem; font-weight: 900; color: #0f172a; margin: 0; line-height: 1.25; flex-shrink: 0;">Neue App-Version verfügbar!</h3>
-<div id="app-update-version-badge" style="display: inline-block; align-self: center; flex-shrink: 0; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 6px 0 8px 0;">Update v3.0.40</div>
+<div id="app-update-version-badge" style="display: inline-block; align-self: center; flex-shrink: 0; background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; border-radius: 999px; padding: 3px 12px; font-weight: 900; font-size: 0.82rem; margin: 6px 0 8px 0;">Update v3.0.43</div>
 <p style="font-size: 0.92rem; color: #334155; line-height: 1.4; margin: 2px 0 8px 0; flex-shrink: 0;">Die Vereins-App wurde vom Obmann aktualisiert. Tippe jetzt auf Aktualisieren, um den neuesten Stand zu laden (dein Name &amp; Zugang bleiben gespeichert).</p>
 <div id="app-update-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin: 4px 0 12px 0; text-align: left; max-height: 34dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 0 1 auto;">
-<div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v3.0.40 aktualisiert:</div>
+<div id="app-update-highlights-heading" style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Das wurde in v3.0.43 aktualisiert:</div>
 <div id="app-update-highlights-list" style="font-size: 0.83rem; line-height: 1.45; color: #334155; display: flex; flex-direction: column; gap: 5px;">
-<div>🧹 Admin: Alte Push-Diagnose entfernt (Erinnerung läuft jetzt vollautomatisch)</div>
-<div>📅 Dienstplan: Jahresanzeige im Header auf 2026/2027 korrigiert</div>
-<div>📖 Hilfe &amp; Admin: Mitglieder-Anleitung &amp; Vorstands-Handbuch auf aktuellen Stand gebracht</div>
+<div>✨ Schankbuch: Uhrzeit-Anzeige entfernt (Tagesumsatz steht übersichtlicher allein)</div>
+<div>🔒 Admin: Vorstands-Ansicht auf Lagerstand &amp; Vorstands-Handbuch beschränkt</div>
+<div>🔒 Admin: Schankbuch-Preise &amp; Sortiment exklusiv für Obmann Simon geschützt</div>
 </div>
 </div>
 <button type="button" id="app-update-now-btn" onclick="applyAppUpdateNow()" style="width: 100%; min-height: 50px; flex-shrink: 0; border-radius: 16px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: 2px solid #eab308; font-size: 1.04rem; font-weight: 800; cursor: pointer; margin-bottom: 8px; font-family: inherit; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);">🔄 Jetzt aktualisieren</button>
@@ -2607,7 +2608,7 @@ Bitte gib dein aktuelles Firebase-Passwort von Obmann Simon ein, um Vereins-Zuga
 <div id="app-updated-toast" role="dialog" aria-modal="true" aria-labelledby="app-updated-toast-title" onclick="if (event && event.target === this) closeAppUpdatedToast();" style="position: fixed; inset: 0; z-index: 999999 !important; display: none; opacity: 0; pointer-events: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity 0.25s ease;">
 <div id="app-updated-toast-card" style="background: #ffffff; color: #0f172a; border: 2.5px solid #16a34a; border-radius: 22px; max-width: 390px; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; padding: 20px 18px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42); text-align: center; box-sizing: border-box; transform: scale(0.96); transition: transform 0.25s ease;">
 <div style="width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); border: 2.5px solid #eab308; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 1.45rem; line-height: 1; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);" aria-hidden="true">✅</div>
-<h3 id="app-updated-toast-title" style="font-size: 1.14rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.28; flex-shrink: 0;">✅ App erfolgreich aktualisiert auf v3.0.40</h3>
+<h3 id="app-updated-toast-title" style="font-size: 1.14rem; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; line-height: 1.28; flex-shrink: 0;">✅ App erfolgreich aktualisiert auf v3.0.43</h3>
 <div id="app-updated-toast-highlights-box" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin: 0 0 14px 0; text-align: left; max-height: 34dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 0 1 auto;">
 <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a; margin-bottom: 6px;">🆕 Was ist neu:</div>
 <div id="app-updated-toast-list" style="font-size: 0.84rem; line-height: 1.48; color: #334155; display: flex; flex-direction: column; gap: 6px;"></div>
@@ -3435,11 +3436,11 @@ Aktuelles Obmann-Passwort (admin+simon@kb-sv-gaschurn.at):
 </div>
 <div id="member-cheatsheet-print-sheet" aria-hidden="true"></div>
 <script>
-const APP_VERSION = 'v3.0.40';
+const APP_VERSION = 'v3.0.43';
 const APP_UPDATE_HIGHLIGHTS = [
-"🧹 Admin: Alte Push-Diagnose entfernt (Erinnerung läuft jetzt vollautomatisch)",
-"📅 Dienstplan: Jahresanzeige im Header auf 2026/2027 korrigiert",
-"📖 Hilfe & Admin: Mitglieder-Anleitung & Vorstands-Handbuch auf aktuellen Stand gebracht"
+"✨ Schankbuch: Uhrzeit-Anzeige entfernt (Tagesumsatz steht übersichtlicher allein)",
+"🔒 Admin: Vorstands-Ansicht auf Lagerstand & Vorstands-Handbuch beschränkt",
+"🔒 Admin: Schankbuch-Preise & Sortiment exklusiv für Obmann Simon geschützt"
 ];
 const __nativeBrowserAlert = (typeof window !== 'undefined' && typeof window.alert === 'function')
 ? window.alert.bind(window)
@@ -5194,7 +5195,7 @@ const ADMIN_VIEW_CONFIG = {
 title: '👥 Mitgliederübersicht',
 sectionId: 'admin-sec-members',
 chairmanSubSectionId: null,
-chairmanOnly: false
+chairmanOnly: true
 },
 'inventory': {
 title: '📦 Lagerbestand',
@@ -5206,19 +5207,19 @@ chairmanOnly: false
 title: '🍺 Schankbuch & Kassa',
 sectionId: 'admin-sec-drinks',
 chairmanSubSectionId: null,
-chairmanOnly: false
+chairmanOnly: true
 },
 'drinks-cash': {
 title: '💵 Bar-Abrechnungen',
 sectionId: 'admin-sec-drinks',
 chairmanSubSectionId: null,
-chairmanOnly: false
+chairmanOnly: true
 },
 'drinks-invoices': {
 title: '🧾 Firmen-Rechnungen',
 sectionId: 'admin-sec-drinks',
 chairmanSubSectionId: null,
-chairmanOnly: false
+chairmanOnly: true
 },
 'news-events': {
 title: '📰 News & Termine',
@@ -5314,6 +5315,10 @@ badge.title = 'Alle Bestände über dem Mindestwert';
 }
 }
 function handleAdminKpiClick(kind) {
+if (!isObmannSimon()) {
+showAdminCockpitToast('🔒 Dieser Bereich wird ausschließlich von Obmann Simon verwaltet.', 'info');
+return;
+}
 if (kind === 'members') {
 const membersEl = document.getElementById('admin-kpi-members');
 const countTxt = membersEl ? membersEl.textContent : '0';
@@ -5393,18 +5398,31 @@ eventsEl.textContent = String(upcomingCount);
 try { updateAdminInventoryStatusBadge(); } catch (e) {}
 }
 function syncAdminModeSwitcherUI() {
-const isChairman = isChairmanSimonLoggedIn();
+const isChairman = isObmannSimon();
 const headingEl = document.getElementById('admin-dark-menu-heading');
 if (headingEl) {
 headingEl.textContent = isChairman ? 'Obmann-Steuerzentrale' : 'Vorstands-Bereich';
 }
+const restrictedNoticeEl = document.getElementById('admin-board-restricted-notice');
+if (restrictedNoticeEl) {
+restrictedNoticeEl.style.display = isChairman ? 'none' : 'flex';
+}
 const homeEl = document.getElementById('admin-menu-home');
 if (homeEl) {
 homeEl.classList.toggle('is-chairman-mode', isChairman);
+const kpiGridEl = homeEl.querySelector('.admin-cockpit-kpi-grid');
+if (kpiGridEl) {
+kpiGridEl.style.display = isChairman ? '' : 'none';
+}
 homeEl.querySelectorAll('.admin-menu-group').forEach(groupEl => {
 const buttons = Array.from(groupEl.querySelectorAll('button'));
-const visibleButtons = buttons.filter(btn => isChairman || !btn.classList.contains('chairman-only-item'));
-buttons.forEach(btn => btn.classList.remove('is-last-visible'));
+const visibleButtons = [];
+buttons.forEach(btn => {
+const isAllowed = isChairman || !btn.classList.contains('chairman-only-item');
+btn.style.display = isAllowed ? '' : 'none';
+btn.classList.remove('is-last-visible');
+if (isAllowed) visibleButtons.push(btn);
+});
 if (visibleButtons.length > 0) {
 visibleButtons[visibleButtons.length - 1].classList.add('is-last-visible');
 }
@@ -5448,7 +5466,7 @@ closeAdminView();
 }
 function closeAdminView() {
 currentOpenAdminViewId = null;
-const isChairman = isChairmanSimonLoggedIn();
+const isChairman = isObmannSimon();
 if (!isChairman) {
 activeAdminMenuMode = 'board';
 }
@@ -5487,7 +5505,7 @@ if (!cfg) {
 closeAdminView();
 return;
 }
-if (cfg.chairmanOnly && !isChairmanSimonLoggedIn()) {
+if (cfg.chairmanOnly && !isObmannSimon()) {
 activeAdminMenuMode = 'board';
 closeAdminView();
 return;
@@ -15208,11 +15226,6 @@ function updateSchankHeaderClock() {
 const now = new Date();
 const hh = String(now.getHours()).padStart(2, '0');
 const mm = String(now.getMinutes()).padStart(2, '0');
-const ss = String(now.getSeconds()).padStart(2, '0');
-const timeText = `${hh}:${mm}:${ss}`;
-document.querySelectorAll('[data-live-clock]').forEach(el => {
-if (el.textContent !== timeText) el.textContent = timeText;
-});
 const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${hh}:${mm}`;
 if (_headerLastClockMinuteKey !== minuteKey) {
 _headerLastClockMinuteKey = minuteKey;
@@ -18979,6 +18992,32 @@ return String(activeAdminName || '').trim().toLowerCase() === 'simon';
 function isChairmanSimonLoggedIn() {
 return !!(typeof auth !== 'undefined' && auth && getAdminAuthUser() && getAdminAuthUser().email && getAdminAuthUser().email.toLowerCase() === 'admin+simon@kb-sv-gaschurn.at');
 }
+function isObmannSimon() {
+try {
+const user = (typeof firebase !== 'undefined' && firebase && typeof firebase.auth === 'function')
+? firebase.auth().currentUser
+: null;
+if (!user || user.isAnonymous) return false;
+return String(user.email || '').trim().toLowerCase() === 'admin+simon@kb-sv-gaschurn.at';
+} catch (e) {
+return false;
+}
+}
+window.isObmannSimon = isObmannSimon;
+function denyChairmanBarAccess() {
+const msg = '🔒 Preis- und Sortimentsverwaltung ist exklusiv für Obmann Simon freigeschaltet.';
+try {
+const feedbackEl = document.getElementById('chairman-bar-menu-feedback');
+if (feedbackEl && feedbackEl.offsetParent !== null) {
+feedbackEl.style.color = '#b91c1c';
+feedbackEl.textContent = msg;
+feedbackEl.style.display = 'block';
+}
+} catch (e) {}
+try {
+alert('⛔ Zugriff verweigert: ' + msg);
+} catch (e) {}
+}
 function isObmannSimonLoggedIn() {
 return isChairmanSimonLoggedIn();
 }
@@ -19415,7 +19454,7 @@ try {
 clubBarMenuUnsubscribe = db.collection('settings').doc('bar_menu').onSnapshot((doc) => {
 if (doc && doc.exists && doc.data() && Array.isArray(doc.data().items)) {
 const migratedCake = applyBarMenuSnapshot(doc.data().items);
-if (migratedCake && !hasAutoMigratedWholeCakeMenu && typeof isChairmanSimonLoggedIn === 'function' && isChairmanSimonLoggedIn()) {
+if (migratedCake && !hasAutoMigratedWholeCakeMenu && typeof isObmannSimon === 'function' && isObmannSimon()) {
 hasAutoMigratedWholeCakeMenu = true;
 try {
 db.collection('settings').doc('bar_menu').set({
@@ -19495,7 +19534,7 @@ applyBarPauschaleSetting(false);
 }
 }
 async function toggleChairmanBarPauschaleEnabled() {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const nextEnabled = !Boolean(isBarPauschaleEnabled);
 const feedbackEl = document.getElementById('chairman-bar-menu-feedback');
 try {
@@ -19598,7 +19637,7 @@ applyBarEventTabSetting({ enabled: false, eventName: '' });
 }
 }
 async function toggleChairmanBarEventTabEnabled() {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const inputEl = document.getElementById('chairman-bar-event-tab-name-input');
 const rawInputName = inputEl ? String(inputEl.value || '').trim() : '';
 const currentStoredName = String((barEventTabState && barEventTabState.eventName) || '').trim();
@@ -19649,7 +19688,7 @@ feedbackEl.style.display = 'block';
 }
 window.toggleChairmanBarEventTabEnabled = toggleChairmanBarEventTabEnabled;
 async function saveChairmanBarEventTabName() {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const inputEl = document.getElementById('chairman-bar-event-tab-name-input');
 const cleanName = inputEl ? String(inputEl.value || '').trim() : '';
 const isEnabled = Boolean(barEventTabState && barEventTabState.enabled === true);
@@ -19693,14 +19732,19 @@ feedbackEl.style.display = 'block';
 }
 window.saveChairmanBarEventTabName = saveChairmanBarEventTabName;
 function renderChairmanBarMenuManager() {
-renderChairmanBarPauschaleToggleUI();
-renderChairmanBarEventTabUI();
+const isSimon = isObmannSimon();
+const cardEl = document.getElementById('chairman-bar-menu-card');
+const lockedEl = document.getElementById('admin-bar-menu-simon-locked-notice');
+if (cardEl) cardEl.style.display = isSimon ? 'block' : 'none';
+if (lockedEl) lockedEl.style.display = isSimon ? 'none' : 'flex';
 const listEl = document.getElementById('chairman-bar-menu-list');
-if (!listEl) return;
-if (!isChairmanSimonLoggedIn()) {
-listEl.innerHTML = '';
+if (!isSimon) {
+if (listEl) listEl.innerHTML = '';
 return;
 }
+renderChairmanBarPauschaleToggleUI();
+renderChairmanBarEventTabUI();
+if (!listEl) return;
 listEl.innerHTML = clubBarMenuItems.map(item => {
 const safeId = escapeHtml(item.id);
 const isHidden = Boolean(item.hidden === true);
@@ -19737,7 +19781,7 @@ ${removeBtn}
 updateChairmanTileStatuses();
 }
 async function toggleChairmanBarMenuItemVisibility(itemId) {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const targetId = String(itemId || '').trim();
 if (!targetId) return;
 const targetItem = clubBarMenuItems.find(i => i.id === targetId);
@@ -19794,7 +19838,7 @@ feedbackEl.style.display = 'block';
 }
 window.toggleChairmanBarMenuItemVisibility = toggleChairmanBarMenuItemVisibility;
 async function saveChairmanBarMenuPrices() {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const listEl = document.getElementById('chairman-bar-menu-list');
 const feedbackEl = document.getElementById('chairman-bar-menu-feedback');
 if (!listEl) return;
@@ -19897,7 +19941,7 @@ return BASE + 'Food/Beer%20Mug.png';
 }
 window.getAutoProductImage = getAutoProductImage;
 async function addChairmanBarMenuItem() {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const nameEl = document.getElementById('chairman-new-bar-item-name');
 const priceEl = document.getElementById('chairman-new-bar-item-price');
 const catEl = document.getElementById('chairman-new-bar-item-category');
@@ -19945,7 +19989,7 @@ feedbackEl.style.display = 'block';
 }
 }
 async function removeChairmanBarMenuItem(itemId) {
-if (!isChairmanSimonLoggedIn()) return;
+if (!isObmannSimon()) { denyChairmanBarAccess(); return; }
 const targetId = String(itemId || '').trim();
 if (!targetId) return;
 const removed = clubBarMenuItems.find(i => i.id === targetId);
@@ -20103,10 +20147,10 @@ tresorImg.src = generateTresorQrPngDataUrl(TRESOR_QR_TEXT, 320);
 } catch (e) {}
 }
 function updateChairmanExclusiveVisibility() {
-const isChairman = isChairmanSimonLoggedIn();
+const isChairman = isObmannSimon();
 const ccEl = document.getElementById('chairman-command-center');
 const modeSwitcherEl = document.getElementById('admin-mode-switcher');
-const chairmanOnlySectionIds = ['admin-sec-news-events', 'admin-sec-duty', 'admin-sec-security', 'admin-sec-weapons'];
+const chairmanOnlySectionIds = ['admin-sec-news-events', 'admin-sec-duty', 'admin-sec-members', 'admin-sec-drinks', 'admin-sec-security', 'admin-sec-weapons'];
 if (ccEl) ccEl.style.display = isChairman ? 'block' : 'none';
 if (modeSwitcherEl) {
 modeSwitcherEl.style.setProperty('display', 'none', 'important');
@@ -20144,6 +20188,11 @@ const contentEl = document.getElementById('admin-weapons-chairman-content');
 const noticeEl = document.getElementById('admin-weapons-chairman-locked-notice');
 if (contentEl) contentEl.style.display = isChairman ? 'block' : 'none';
 if (noticeEl) noticeEl.style.display = isChairman ? 'none' : 'flex';
+const isSimonBarOwner = isObmannSimon();
+const barMenuCardEl = document.getElementById('chairman-bar-menu-card');
+const barMenuLockedEl = document.getElementById('admin-bar-menu-simon-locked-notice');
+if (barMenuCardEl) barMenuCardEl.style.display = isSimonBarOwner ? 'block' : 'none';
+if (barMenuLockedEl) barMenuLockedEl.style.display = isSimonBarOwner ? 'none' : 'flex';
 const adminGuideChairmanExtra = document.getElementById('admin-guide-chairman-extra');
 if (adminGuideChairmanExtra) {
 adminGuideChairmanExtra.style.display = isChairman ? 'block' : 'none';
@@ -20187,7 +20236,7 @@ chairmanMembersSaveSeq = 0;
 const el = document.getElementById(id);
 if (el) el.innerHTML = '';
 });
-['chairman-active-member-input', 'chairman-members-search-input'].forEach(id => {
+['chairman-active-member-input', 'chairman-members-search-input', 'chairman-bar-event-tab-name-input', 'chairman-new-bar-item-name', 'chairman-new-bar-item-price'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.value = '';
 });
@@ -25915,7 +25964,7 @@ const newVersion = String(
 (customVersion && String(customVersion).trim()) ||
 (pendingAppUpdateVersion && String(pendingAppUpdateVersion).trim()) ||
 APP_VERSION ||
-'v3.0.40'
+'v3.0.43'
 ).trim();
 const badgeEl = document.getElementById('app-update-version-badge');
 if (badgeEl) {
@@ -26088,7 +26137,7 @@ const toast = document.getElementById('app-updated-toast');
 if (!toast) return;
 if (appUpdatedToastHideTimer) { clearTimeout(appUpdatedToastHideTimer); appUpdatedToastHideTimer = null; }
 if (appUpdatedToastClearTimer) { clearTimeout(appUpdatedToastClearTimer); appUpdatedToastClearTimer = null; }
-const currentVersion = String(APP_VERSION || expectedVersion || 'v3.0.40').trim();
+const currentVersion = String(APP_VERSION || expectedVersion || 'v3.0.43').trim();
 const titleEl = document.getElementById('app-updated-toast-title');
 if (titleEl) {
 titleEl.textContent = `✅ App erfolgreich aktualisiert auf ${currentVersion}`;
