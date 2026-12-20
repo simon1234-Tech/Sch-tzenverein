@@ -1,30 +1,2267 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</title>
-    <meta
-      name="description"
-      content="Öffentliche Gäste- und Vereins-App des Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen (ZVR 624291509) im Montafon, Vorarlberg."
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kameradschaftsbund &amp; Schützenverein Gaschurn – Partenen</title>
+  <meta name="description" content="Öffentliche Gäste- und Vereins-App des Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen (ZVR 624291509) im Montafon, Vorarlberg." />
+  <meta property="og:title" content="Kameradschaftsbund &amp; Schützenverein Gaschurn – Partenen" />
+  <meta property="og:description" content="Tradition, Kameradschaft, Sportschießen, Chronik seit 1846, öffentliche Termine und Gästeschießen in Gaschurn-Partenen." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0d3b46" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDK (nur Lesen öffentlicher Infos) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --petrol: #0d3b46;
+      --petrol-deep: #08272f;
+      --petrol-darker: #061e24;
+      --petrol-mid: #14505e;
+      --petrol-soft: #e6eef0;
+      --brass: #f3c677;
+      --brass-hover: #e8b55d;
+      --brass-ink: #845e16;
+      --brass-frame: #e09f3e;
+      --frost: #f4f7f7;
+      --surface: #ffffff;
+      --ink: #11262c;
+      --ink-body: #284047;
+      --muted: #4b6168;
+      --hairline: #d4e0e3;
+      --hairline-soft: #e4ecee;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-border: rgba(52, 211, 153, 0.52);
+      --ok-text: #d1fae5;
+      --closed-bg: rgba(239, 68, 68, 0.18);
+      --closed-border: rgba(248, 113, 113, 0.55);
+      --closed-text: #fee2e2;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--frost);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--frost);
+      color: var(--ink);
+      padding-bottom: 72px;
+    }
+
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      text-wrap: balance;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 640px) { .container { padding: 0 32px; } }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--petrol-deep) 0%, var(--petrol) 55%, #175563 100%);
+      color: #ffffff;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 39, 47, 0.72) 0%,
+        rgba(13, 59, 70, 0.62) 48%,
+        rgba(8, 39, 47, 0.95) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 40px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) { .hero-inner { padding: 54px 32px 54px; } }
+    @media (min-width: 1024px) { .hero-inner { padding: 60px 32px 62px; } }
+
+    .crest-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 9999px;
+      border: 2px solid rgba(243, 198, 119, 0.75);
+      background: var(--petrol);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    @media (min-width: 640px) { .crest-wrap { width: 116px; height: 116px; } }
+
+    .crest-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-kicker {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--brass);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title {
+      margin-top: 10px;
+      max-width: 900px;
+      font-size: clamp(1.85rem, 4vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.52);
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 500;
+      color: var(--brass);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Live opening-hours status card */
+    .ampel-card {
+      margin-top: 22px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 100%;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .ampel-card.closed {
+      border-color: var(--closed-border);
+      background: var(--closed-bg);
+      color: var(--closed-text);
+    }
+
+    .ampel-main {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .ampel-sub {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      color: var(--petrol-deep);
+    }
+
+    .btn-brass:hover { background: var(--brass-hover); }
+
+    .btn-hero-ghost {
+      background: rgba(8, 39, 47, 0.5);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-hero-ghost:hover {
+      border-color: var(--brass);
+      background: rgba(8, 39, 47, 0.76);
+    }
+
+    .btn-petrol {
+      background: var(--petrol);
+      color: #ffffff;
+    }
+
+    .btn-petrol:hover { background: var(--petrol-mid); }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--petrol);
+      border-color: rgba(13, 59, 70, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--petrol);
+      background: var(--petrol-soft);
+    }
+
+    .btn-outline.saved {
+      background: var(--petrol);
+      color: #ffffff;
+      border-color: var(--petrol);
+    }
+
+    .btn-lg {
+      min-height: 52px;
+      padding: 14px 24px;
+      font-size: 15px;
+    }
+
+    .btn-wrap {
+      white-space: normal;
+      text-align: center;
+    }
+
+    /* DESKTOP STICKY TAB BAR */
+    .desktop-nav {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--hairline);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 768px) { .desktop-nav { display: block; } }
+
+    .desktop-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--petrol);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 16px 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .nav-tab:hover { color: var(--petrol); }
+
+    .nav-tab.active {
+      color: var(--petrol);
+      border-bottom-color: var(--petrol);
+      font-weight: 600;
+    }
+
+    /* MAIN */
+    main {
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+
+    @media (min-width: 640px) { main { padding-top: 52px; padding-bottom: 64px; } }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brass-ink);
+      letter-spacing: 0.02em;
+    }
+
+    .section-title {
+      margin-top: 8px;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--petrol);
+    }
+
+    .section-sub {
+      margin-top: 10px;
+      max-width: 66ch;
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      margin: 46px 0;
+    }
+
+    .meta-line {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .meta-line .cat {
+      color: var(--brass-ink);
+      font-weight: 600;
+    }
+
+    .meta-line .dot {
+      margin: 0 8px;
+      color: #b4c5c9;
+    }
+
+    /* Three Pillars */
+    .pillars-grid {
+      margin-top: 22px;
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) { .pillars-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .pillar-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--petrol-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: rgba(132, 94, 22, 0.78);
+    }
+
+    .pillar-card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--petrol);
+      line-height: 1.2;
+    }
+
+    .pillar-card p {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* News */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .news-grid {
+      margin-top: 22px;
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .news-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card.featured {
+      grid-column: 1 / -1;
+      padding: 28px;
+    }
+
+    .news-card h3 {
+      margin-top: 8px;
+      font-size: 24px;
+      line-height: 1.22;
+      color: var(--petrol);
+    }
+
+    .news-card.featured h3 { font-size: clamp(1.6rem, 2.5vw, 2.05rem); }
+
+    .news-card p.excerpt {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .text-link-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--petrol);
+      text-decoration: underline;
+      text-decoration-color: rgba(132, 94, 22, 0.45);
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .text-link-btn:hover { text-decoration-color: var(--petrol); }
+
+    /* Events */
+    .filter-bar {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--petrol-soft);
+      color: var(--petrol);
+    }
+
+    .filter-btn.active {
+      background: var(--petrol);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .events-list {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .event-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .event-row:last-child { border-bottom: 0; }
+
+    @media (min-width: 1024px) {
+      .event-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 26px;
+        padding: 24px 28px;
+      }
+    }
+
+    .date-box {
+      width: 78px;
+      flex-shrink: 0;
+      padding: 10px 8px;
+      border-radius: 8px;
+      background: var(--petrol-soft);
+      text-align: center;
+    }
+
+    .date-box .month {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--brass-ink);
+    }
+
+    .date-box .day {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--petrol);
+    }
+
+    .event-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-body h3 {
+      margin-top: 4px;
+      font-size: 24px;
+      line-height: 1.22;
+      color: var(--petrol);
+    }
+
+    .event-body p.summary {
+      margin-top: 8px;
+      max-width: 66ch;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .event-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 12.5px;
+      color: #3a5259;
+    }
+
+    .empty-state {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Chronicle */
+    .chronik-figure { margin: 24px 0 0; }
+
+    .chronik-fallback {
+      display: none;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--brass-frame);
+      background: linear-gradient(135deg, var(--petrol-deep) 0%, var(--petrol) 60%, var(--petrol-mid) 100%);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .chronik-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .timeline {
+      position: relative;
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: #c5d4d8;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 44px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 9px;
+      top: 24px;
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      border: 2px solid var(--petrol);
+      background: var(--brass);
+    }
+
+    .timeline-card { padding: 22px 24px; }
+
+    .year-badge {
+      display: inline-block;
+      background: var(--petrol);
+      color: var(--brass);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .timeline-card h4 {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--petrol);
+      line-height: 1.2;
+    }
+
+    .timeline-card p {
+      margin-top: 8px;
+      max-width: 74ch;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #3a5259;
+    }
+
+    .timeline-highlight {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brass-ink);
+    }
+
+    .credits-details {
+      margin-top: 34px;
+      overflow: hidden;
+    }
+
+    .credits-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      min-height: 56px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--petrol);
+    }
+
+    .credits-summary::-webkit-details-marker { display: none; }
+    .credits-summary:hover { background: var(--frost); }
+
+    .credits-summary .chevron {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      transition: transform 180ms ease;
+    }
+
+    .credits-details[open] .credits-summary .chevron { transform: rotate(180deg); }
+
+    .credits-body {
+      border-top: 1px solid var(--hairline-soft);
+      background: #fbfdfd;
+      padding: 24px;
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) { .credits-body { grid-template-columns: repeat(3, 1fr); } }
+
+    .credits-col h4 {
+      font-size: 21px;
+      color: var(--petrol);
+    }
+
+    .credits-col .sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .credits-col ul {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    /* Tab 4: Schützenhaus, Kontakt & Mitmachen */
+    .petrol-banner {
+      background: var(--petrol);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) { .petrol-banner { padding: 38px; } }
+
+    @media (min-width: 1024px) {
+      .petrol-banner {
+        grid-template-columns: 7fr 5fr;
+        gap: 32px;
+      }
+      .petrol-banner .cta-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+    }
+
+    .petrol-banner .kicker { color: var(--brass); }
+    .petrol-banner h2 {
+      margin-top: 8px;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      color: #ffffff;
+    }
+
+    .petrol-banner p.desc {
+      margin-top: 12px;
+      max-width: 58ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #dce8eb;
+    }
+
+    .petrol-banner .addr {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #c7d9dd;
+    }
+
+    .two-col {
+      margin-top: 28px;
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    .info-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-card h3 {
+      font-size: 25px;
+      color: var(--petrol);
+    }
+
+    .info-card p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .info-card .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partner-grid {
+      margin-top: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) { .partner-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .partner-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .partner-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      text-decoration: none;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .partner-link:hover {
+      border-color: var(--petrol);
+      background: var(--petrol-soft);
+    }
+
+    .partner-link strong {
+      font-size: 14px;
+      color: var(--petrol);
+      line-height: 1.35;
+    }
+
+    .partner-link span {
+      font-size: 12px;
+      color: var(--brass-ink);
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 48px;
+      background: var(--petrol-deep);
+      color: #d6e4e7;
+      border-top: 1px solid rgba(243, 198, 119, 0.22);
+    }
+
+    .footer-inner {
+      padding-top: 44px;
+      padding-bottom: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 6fr 3fr 3fr;
+        gap: 32px;
+      }
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .footer-desc {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #b8ccd1;
+    }
+
+    .footer-heading {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brass);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: #d6e4e7;
+      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover { color: var(--brass); }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: #9cb5bb;
+    }
+
+    .member-login-link {
+      font-size: 12px;
+      color: #b8ccd1;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(243, 198, 119, 0.35);
+      padding-bottom: 1px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .member-login-link:hover {
+      color: var(--brass);
+      border-color: var(--brass);
+    }
+
+    /* MOBILE BOTTOM NAV (4 clear tabs) */
+    .mobile-nav {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      background: rgba(8, 39, 47, 0.96);
+      border-top: 1px solid rgba(243, 198, 119, 0.25);
+      backdrop-filter: blur(10px);
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+
+    .mobile-tab {
+      min-height: 58px;
+      background: transparent;
+      border: 0;
+      color: #c3d5d9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 4px;
+      white-space: nowrap;
+    }
+
+    .mobile-tab.active {
+      color: var(--brass);
+      font-weight: 600;
+    }
+
+    .mobile-tab .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 39, 47, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      background: var(--petrol);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-head h2 {
+      font-size: 26px;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .modal-body h3 {
+      font-size: 20px;
+      color: var(--petrol);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .modal-body h3:first-child { margin-top: 0; }
+
+    .modal-foot {
+      padding: 12px 22px;
+      background: var(--frost);
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <img
+      src="./winter-header.jpg"
+      alt="Winterliches Bergpanorama der Silvretta bei Gaschurn-Partenen"
+      class="hero-img"
+      onerror="this.style.display='none'"
     />
-    <meta property="og:title" content="Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen" />
-    <meta
-      property="og:description"
-      content="Tradition, Kameradschaft, Brauchtumspflege und Gästeschießen in Gaschurn-Partenen. Öffentliche Termine, Öffnungszeiten und Kontakt."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0d3b46" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#f4f7f7] text-[#11262c] antialiased selection:bg-[#f3c677]/40 selection:text-[#08272f]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="crest-wrap">
+        <img
+          src="./logo.png"
+          alt="Vereinswappen des Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg viewBox="0 0 120 120" width="96" height="96" fill="none" style="display:none" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" stroke="#f3c677" stroke-width="2.5" />
+          <path d="M26 74L48 44L60 60L74 39L94 74H26Z" stroke="#f3c677" stroke-width="2.4" />
+          <path d="M36 82L84 54M84 82L36 54" stroke="#f3c677" stroke-width="2" stroke-linecap="round" />
+          <circle cx="60" cy="86" r="5" fill="#f3c677" />
+        </svg>
+      </div>
+
+      <p class="hero-kicker tabular">ZVR 624291509 · Montafon, Vorarlberg</p>
+      <h1 class="hero-title">KAMERADSCHAFTSBUND &amp; SCHÜTZENVEREIN</h1>
+      <p class="hero-subtitle">Gaschurn – Partenen</p>
+
+      <!-- LIVE-ÖFFNUNGSZEITEN-AMPEL (aus Firestore duty_plan – ohne Namen!) -->
+      <div class="ampel-card" id="ampel-card" role="status" aria-live="polite">
+        <div class="ampel-main" id="ampel-text">🟢 Schützenhaus Partenen: Regulär Freitag ab 19:00 Uhr geöffnet!</div>
+        <div class="ampel-sub tabular" id="ampel-sub">Nächster Öffnungstag wird geprüft …</div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-brass" id="share-btn">📲 Seite teilen</button>
+        <button type="button" class="btn btn-hero-ghost" data-go-tab="kontakt">🎯 Schützenhaus &amp; Route</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DESKTOP STICKY TAB BAR (4 klare Bereiche) -->
+  <nav class="desktop-nav" aria-label="Hauptnavigation" id="content-top">
+    <div class="container desktop-nav-inner">
+      <span class="nav-brand">KB &amp; SV Gaschurn-Partenen</span>
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="aktuelles">🏠 Aktuelles &amp; Über uns</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="termine">📅 Termine &amp; Feste</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="chronik">📜 Chronik</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="kontakt">🎯 Schützenhaus &amp; Kontakt</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- TAB 1: AKTUELLES & ÜBER UNS -->
+    <section class="tab-panel active" id="panel-aktuelles" role="tabpanel">
+      <div>
+        <p class="kicker">Herzlich willkommen im hinteren Montafon</p>
+        <h2 class="section-title">Über unseren Verein</h2>
+        <p class="section-sub">
+          Grüß Gott beim Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen! Ob Einheimische, Urlauber oder
+          neue Gesichter in der Gemeinde: Bei uns treffen gelebte Tradition, ehrliche Kameradschaft und sportliches
+          Schießen in entspannter Atmosphäre zusammen.
+        </p>
+      </div>
+
+      <div style="margin-top:34px">
+        <p class="kicker">Unser Fundament</p>
+        <h3 class="section-title" style="font-size:clamp(1.55rem,2.4vw,2rem)">Die drei Säulen des Vereins</h3>
+        <div class="pillars-grid">
+          <article class="card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">🤝</div>
+              <span class="pillar-num tabular">01</span>
+            </div>
+            <h3>Kameradschaftsbund</h3>
+            <p>Kameradschafts- und Traditionspflege, respektvolles Gedenken an Gefallene und Veteranen sowie starker Zusammenhalt im Dorf.</p>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">🎯</div>
+              <span class="pillar-num tabular">02</span>
+            </div>
+            <h3>Sportschützen</h3>
+            <p>Sportliches Luftgewehr-, Luftpistole- und Kleinkaliberschießen im modernisierten Schützenhaus Partenen – offen auch für Gäste.</p>
+          </article>
+
+          <article class="card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">🎖️</div>
+              <span class="pillar-num tabular">03</span>
+            </div>
+            <h3>Traditionsschützenkompanie</h3>
+            <p>Feierliche Ausrückungen mit Karabiner K98 sowie unsere Marketenderinnen in Uniform und Montafoner Tracht.</p>
+          </article>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="section-head">
+        <div>
+          <p class="kicker">Öffentliche Meldungen</p>
+          <h2 class="section-title" style="font-size:clamp(1.6rem,2.6vw,2.15rem)">Aktuelles aus dem Vereinsleben</h2>
+        </div>
+        <button type="button" class="text-link-btn" style="margin-top:0" data-go-tab="termine">Alle Termine ansehen →</button>
+      </div>
+
+      <div class="news-grid" id="news-container">
+        <div class="card empty-state" style="grid-column:1 / -1">Öffentliche Meldungen werden geladen …</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TERMINE & FESTE -->
+    <section class="tab-panel" id="panel-termine" role="tabpanel">
+      <p class="kicker">Öffentliche Veranstaltungen</p>
+      <h2 class="section-title">Termine &amp; Feste</h2>
+      <p class="section-sub">
+        Marktstände, Platzkonzerte, Ausrückungen und offene Schießabende in Gaschurn-Partenen. Mit einem Klick
+        speichern Sie jeden Termin direkt in Ihrem Kalender (<code>.ics</code>).
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Termine nach Kategorie filtern">
+        <button type="button" class="filter-btn active" data-filter="alle">Alle Termine</button>
+        <button type="button" class="filter-btn" data-filter="schiesssport">Schießsport</button>
+        <button type="button" class="filter-btn" data-filter="brauchtum">Ausrückungen &amp; Brauchtum</button>
+        <button type="button" class="filter-btn" data-filter="fest">Feste &amp; Konzerte</button>
+      </div>
+
+      <div class="card events-list" id="events-container">
+        <div class="empty-state">Öffentliche Termine werden geladen …</div>
+      </div>
+
+      <p style="margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.55">
+        Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden Freitag ab 19:00 Uhr.
+      </p>
+    </section>
+
+    <!-- TAB 3: CHRONIK (1846 BIS HEUTE) -->
+    <section class="tab-panel" id="panel-chronik" role="tabpanel">
+      <p class="kicker">Vereinsgeschichte seit 1846</p>
+      <h2 class="section-title">Chronik (1846 bis heute)</h2>
+      <p class="section-sub">
+        Über ein Jahrhundert gelebte Kameradschaft, Brauchtumspflege und Schießsport in Gaschurn-Partenen.
+      </p>
+
+      <figure class="chronik-figure">
+        <img
+          src="./chronik.jpg"
+          alt="Kameradschaftsbund und Schützenverein Gaschurn-Partenen"
+          style="width: 100%; border-radius: 14px; border: 2px solid #e09f3e;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="chronik-fallback" aria-hidden="true">
+          <div style="font-family:var(--font-serif);font-size:26px;color:var(--brass)">Schützenkompanie &amp; Marketenderinnen</div>
+          <div style="margin-top:6px;font-size:14px;color:#d6e4e7">Gaschurn-Partenen</div>
+        </div>
+        <figcaption class="chronik-caption">
+          Ausrückung unserer Schützenkompanie und Marketenderinnen in Uniform und Montafoner Tracht
+        </figcaption>
+      </figure>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">1846 &amp; 1868</span>
+            <h4>Die Anfänge</h4>
+            <p>
+              Erste urkundliche Erwähnung eines Gaschurner Schützen im Landesoberstschützenmeisteramt Bregenz (1846)
+              &amp; erste Standliste mit 48 Schützen unter Oberschützenmeister Johann Anton Keßler (1868).
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">11. Juni 1900</span>
+            <h4>Brand &amp; Wiederaufbau</h4>
+            <p>
+              Brand des Schießstandes bei der Mühle in Gaschurn, rascher Wiederaufbau (150 &amp; 200 Schritte) &amp;
+              Gründung des Militär- und Veteranenvereins Gaschurn.
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">1938–1944</span>
+            <h4>Schützenhaus Partenen</h4>
+            <p>
+              Bau des Schützenhauses in Partenen mit fünf Kleinkaliberständen (50 m &amp; 150 m).
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">1970 &amp; 1999</span>
+            <h4>Gründung &amp; Ruhendmeldung</h4>
+            <p>
+              Gründung des Kameradschaftsbundes Gaschurn-Partenen (1970, ca. 35 Mitglieder) &amp; Ruhendmeldung 1999.
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">4. Nov. 2001 &amp; Jänner 2002</span>
+            <h4>Rettung &amp; Neugründung</h4>
+            <p>
+              Initiative von Frank Sandrell &amp; Konrad Kofler, Generalversammlung am 15.12.2001 und behördliche
+              Genehmigung als <em>Kameradschaftsbund und Schützenverein Gaschurn-Partenen</em>.
+            </p>
+            <p class="timeline-highlight">
+              Beitritt zu VKB, ASVÖ, Vorarlberger Traditionsschützenregiment &amp; VTM.
+            </p>
+          </article>
+        </li>
+
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card timeline-card">
+            <span class="year-badge tabular">2003–2008</span>
+            <h4>Modernisierung Schützenhaus Partenen</h4>
+            <p>
+              Modernisierung mit Landesschützenmeister Sigfried Caser, Umbau des Untergeschosses zum Zimmergewehrstand,
+              Eröffnung im Sept. 2008 mit Pfarrer Joe Egle unter Bauleiter Konrad Kofler.
+            </p>
+            <p class="timeline-highlight tabular">
+              Ca. 45.000 € Kosten · 24.000 € Spenden · 3.660 ehrenamtliche Arbeitsstunden
+            </p>
+          </article>
+        </li>
+      </ol>
+
+      <details class="card credits-details">
+        <summary class="credits-summary">
+          <span>📋 Historische Oberschützenmeister, Gründungsvorstand 2001 &amp; Helfer-Dank</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="credits-body">
+          <div class="credits-col">
+            <h4>Oberschützenmeister</h4>
+            <p class="sub">Johann Anton Keßler bis Wilhelm Lochner</p>
+            <ul>
+              <li>Johann Anton Keßler (1868 – erste Standliste mit 48 Schützen)</li>
+              <li>… sowie alle historischen Oberschützenmeister bis Wilhelm Lochner</li>
+              <li>Oberschützenmeister Hauptmann Konrad Kofler (Bauleiter 2003–2008)</li>
+            </ul>
+          </div>
+
+          <div class="credits-col">
+            <h4>Gründungsvorstand 2001</h4>
+            <p class="sub">Initiative &amp; Wegbegleiter</p>
+            <ul>
+              <li>Initiative 4. Nov. 2001: Frank Sandrell &amp; Konrad Kofler</li>
+              <li>Generalversammlung am 15.12.2001</li>
+              <li>Planung &amp; Segnung: Landesschützenmeister Sigfried Caser &amp; Pfarrer Joe Egle</li>
+            </ul>
+          </div>
+
+          <div class="credits-col">
+            <h4>Besonderer Helfer-Dank</h4>
+            <p class="sub">Stellvertretend für 3.660 ehrenamtliche Arbeitsstunden</p>
+            <ul>
+              <li><strong>Arnold Wachter</strong></li>
+              <li><strong>Bernhart Hammerer</strong></li>
+              <li><strong>Lothar &amp; Ingrid Dona</strong></li>
+            </ul>
+            <p class="sub" style="margin-top:12px;line-height:1.5">
+              Weitere Namen aus dem historischen Verzeichnis können laufend aus dem Vereinsarchiv ergänzt werden.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 4: SCHÜTZENHAUS, KONTAKT & MITMACHEN -->
+    <section class="tab-panel" id="panel-kontakt" role="tabpanel">
+      <div class="petrol-banner">
+        <div>
+          <p class="kicker">Schützenhaus Partenen</p>
+          <h2>Freitag ab 19:00 Uhr geöffnet</h2>
+          <p class="desc">
+            Kommen Sie gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei!
+            Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.
+          </p>
+        </div>
+        <div class="cta-col">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-brass btn-lg btn-wrap"
+          >
+            📍 Route zum Schützenhaus (Google Maps)
+          </a>
+          <p class="addr">Rütler 43b, 6794 Partenen, Vorarlberg</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <article class="card info-card">
+          <div>
+            <p class="kicker">Mitmachen</p>
+            <h3>Mitglied oder Marketenderin werden</h3>
+            <p>
+              Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht
+              oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.
+            </p>
+          </div>
+          <div class="actions">
+            <a
+              href="mailto:schutzenvereingaschurn@gmail.com?subject=Anfrage%3A%20Mitglied%20%2F%20Marketenderin%20werden&body=Gr%C3%BC%C3%9F%20Gott%20lieber%20Vorstand%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Mitgliedschaft%20bzw.%20einen%20Schnupperabend%20beim%20Kameradschaftsbund%20%26%20Sch%C3%BCtzenverein%20Gaschurn-Partenen.%0A%0AMein%20Name%3A%20%0ATelefon%20%2F%20Kontakt%3A%20%0A"
+              class="btn btn-petrol btn-wrap"
+            >
+              Mitglied / Marketenderin werden
+            </a>
+          </div>
+        </article>
+
+        <article class="card info-card">
+          <div>
+            <p class="kicker">Direktkontakt Vorstand</p>
+            <h3>Obmann Simon Schweighofer</h3>
+            <p>
+              Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen<br />
+              <span class="tabular">ZVR 624291509</span> · Rütler 43b, 6794 Partenen
+            </p>
+            <p style="margin-top:10px">
+              <a href="mailto:schutzenvereingaschurn@gmail.com" style="color:var(--petrol);font-weight:600">schutzenvereingaschurn@gmail.com</a>
+            </p>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-outline" id="copy-email-btn">E-Mail kopieren</button>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:38px">
+        <p class="kicker">Verbundenheit &amp; Dachverbände</p>
+        <h3 class="section-title" style="font-size:clamp(1.5rem,2.3vw,1.95rem)">Unsere Dachverbände &amp; Gemeinde</h3>
+        <div class="partner-grid">
+          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
+            <strong>Vorarlberger Kameradschaftsbund</strong>
+            <span>vbg.oekb.net ↗</span>
+          </a>
+          <a class="partner-link" href="https://www.asvoe-vbg.at/" target="_blank" rel="noopener noreferrer">
+            <strong>ASVÖ Vorarlberg</strong>
+            <span>asvoe-vbg.at ↗</span>
+          </a>
+          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
+            <strong>Vorarlberger Traditionsschützenregiment</strong>
+            <span>Über VKB-Portal ↗</span>
+          </a>
+          <a class="partner-link" href="https://www.gaschurn-partenen.at/" target="_blank" rel="noopener noreferrer">
+            <strong>Gemeinde Gaschurn-Partenen</strong>
+            <span>gaschurn-partenen.at ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</p>
+          <p class="footer-desc">
+            Öffentliche Vereins- und Gäste-App. ZVR-Zahl <span class="tabular" style="color:var(--brass)">624291509</span> ·
+            Obmann Simon Schweighofer · Vereinssitz: Rütler 43b, 6794 Partenen, Vorarlberg, Österreich.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Kontakt &amp; Besuch</p>
+          <ul class="footer-links">
+            <li>Freitag ab 19:00 Uhr</li>
+            <li><a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a></li>
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen" target="_blank" rel="noopener noreferrer">
+                Google Maps Route
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Pflichtangaben</p>
+          <ul class="footer-links">
+            <li><button type="button" data-legal="impressum">Impressum (§ 25 MedienG)</button></li>
+            <li><button type="button" data-legal="datenschutz">Datenschutzerklärung</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</span>
+        <a href="./index.html" class="member-login-link">🔐 Interner Mitglieder-Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION (4 Tabs) -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-tab active" data-tab="aktuelles" aria-selected="true">
+      <span class="ico" aria-hidden="true">🏠</span>
+      <span>Aktuelles</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="termine" aria-selected="false">
+      <span class="ico" aria-hidden="true">📅</span>
+      <span>Termine</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="chronik" aria-selected="false">
+      <span class="ico" aria-hidden="true">📜</span>
+      <span>Chronik</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="kontakt" aria-selected="false">
+      <span class="ico" aria-hidden="true">🎯</span>
+      <span>Kontakt</span>
+    </button>
+  </nav>
+
+  <!-- MODAL (News / Impressum / Datenschutz) -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-petrol" id="modal-ok">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var EMAIL = "schutzenvereingaschurn@gmail.com";
+      var CLUB = "Kameradschaftsbund & Schützenverein Gaschurn-Partenen";
+
+      // ============================================================
+      // [HIER DEIN firebaseConfig-OBJEKT AUS DER index.html EINFÜGEN]
+      // ============================================================
+      var firebaseConfig = {
+        apiKey: "HIER_API_KEY_EINFUEGEN",
+        authDomain: "HIER_AUTH_DOMAIN_EINFUEGEN",
+        projectId: "HIER_PROJECT_ID_EINFUEGEN",
+        storageBucket: "HIER_STORAGE_BUCKET_EINFUEGEN",
+        messagingSenderId: "HIER_SENDER_ID_EINFUEGEN",
+        appId: "HIER_APP_ID_EINFUEGEN"
+      };
+
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // FALLBACK-DATEN (greifen automatisch, bis firebaseConfig eingetragen ist oder offline)
+      var FALLBACK_NEWS = [
+        {
+          id: "wintersaison",
+          title: "Herzliches Willkommen im Schützenhaus Partenen",
+          category: "Vereinsleben",
+          dateText: "14. Dezember 2026",
+          featured: true,
+          excerpt: "Jeden Freitag ab 19:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schauen Sie gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
+          body: "Jeden Freitag ab 19:00 Uhr laden wir herzlich ins Schützenhaus Partenen ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist Sie ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
+        },
+        {
+          id: "ausklang",
+          title: "Jahresausklang und Dank an die Gemeinde",
+          category: "Gemeinde",
+          dateText: "08. Dezember 2026",
+          excerpt: "Unser Dank gilt allen Gönnern, befreundeten Vereinen und Gemeindebürgern für die treue Verbundenheit im vergangenen Vereinsjahr.",
+          body: "Hinter uns liegt ein schönes Vereinsjahr mit feierlichen Ausrückungen, gut besuchten Freitagabenden und verlässlichem Zusammenhalt in Gaschurn-Partenen. Vielen Dank für Ihre Unterstützung!"
+        },
+        {
+          id: "jugend",
+          title: "Schnuppern für Jungschützen & Einsteiger",
+          category: "Jugend",
+          dateText: "22. November 2026",
+          excerpt: "Konzentration, Ruhe und Teamgeist: Junge Talente und erwachsene Einsteiger können am Freitagabend das Luftgewehrschießen testen.",
+          body: "Schießsport fördert Ruhe, Atmung, Fokus und verantwortungsbewusstes Handeln. Interessierte Jugendliche in Begleitung eines Elternteils sowie Erwachsene jeden Alters sind herzlich eingeladen."
+        }
+      ];
+
+      var FALLBACK_EVENTS = [
+        {
+          id: "dreikoenig-2027",
+          title: "Dreikönigsschießen & offener Schützenabend",
+          category: "schiesssport",
+          categoryLabel: "Schießsport",
+          isoDate: "2027-01-06",
+          time: "18:30 – 22:00 Uhr",
+          location: "Schützenhaus Partenen",
+          description: "Traditionelles Jahresauftaktschießen am Luftgewehrstand. Gäste und Gemeindebürger sind herzlich willkommen."
+        },
+        {
+          id: "gaesteschiessen-jaenner",
+          title: "Offenes Gästeschießen & Hüttenabend",
+          category: "schiesssport",
+          categoryLabel: "Schießsport",
+          isoDate: "2027-01-22",
+          time: "ab 19:00 Uhr",
+          location: "Schützenhaus Partenen",
+          description: "Freundschaftliches Luftgewehrschießen für Urlaubsgäste, Familien und Einheimische mit Einweisung durch unsere Aufsicht."
+        },
+        {
+          id: "palmsonntag-ausrueckung",
+          title: "Feierliche Ausrückung & Frühjahrsmesse",
+          category: "brauchtum",
+          categoryLabel: "Ausrückungen & Brauchtum",
+          isoDate: "2027-03-21",
+          time: "09:30 – 12:00 Uhr",
+          location: "Pfarrkirche Gaschurn",
+          description: "Gemeinsame Ausrückung unserer Schützenkompanie und Marketenderinnen in Uniform und Montafoner Tracht."
+        },
+        {
+          id: "platzkonzert-sommer",
+          title: "Platzkonzert & Dorffest Gaschurn",
+          category: "fest",
+          categoryLabel: "Feste & Konzerte",
+          isoDate: "2027-07-17",
+          time: "ab 14:00 Uhr",
+          location: "Dorfzentrum Gaschurn",
+          description: "Marktstand, Musik und gelebtes Montafoner Brauchtum gemeinsam mit den Vereinen unserer Gemeinde."
+        }
+      ];
+
+      // HELPER: NÄCHSTER KOMMENDER FREITAG (YYYY-MM-DD)
+      function getNextFridayInfo() {
+        var now = new Date();
+        var day = now.getDay(); // 0=So ... 5=Fr ... 6=Sa
+        var diff = (5 - day + 7) % 7;
+        var friday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+        var y = friday.getFullYear();
+        var m = String(friday.getMonth() + 1).padStart(2, "0");
+        var d = String(friday.getDate()).padStart(2, "0");
+        var months = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+        return {
+          iso: y + "-" + m + "-" + d,
+          label: (diff === 0 ? "Heute, " : "Fr., ") + friday.getDate() + ". " + months[friday.getMonth()] + " " + y
+        };
+      }
+
+      var nextFriday = getNextFridayInfo();
+      var ampelCard = document.getElementById("ampel-card");
+      var ampelText = document.getElementById("ampel-text");
+      var ampelSub = document.getElementById("ampel-sub");
+
+      function setAmpel(isClosed, subtitle) {
+        if (!ampelCard || !ampelText || !ampelSub) return;
+        ampelCard.classList.toggle("closed", !!isClosed);
+        ampelText.textContent = isClosed
+          ? "🔴 Schützenhaus Partenen: Diesen Freitag geschlossen"
+          : "🟢 Schützenhaus Partenen: Diesen Freitag ab 19:00 Uhr geöffnet!";
+        ampelSub.textContent = subtitle || nextFriday.label;
+      }
+
+      // INITIAL AMPEL (Standard vor/ohne Firebase-Antwort)
+      setAmpel(false, nextFriday.label + " · Reguläre Öffnungszeit");
+
+      // TAB SWITCHING
+      var tabButtons = document.querySelectorAll("[data-tab]");
+      var panels = {
+        aktuelles: document.getElementById("panel-aktuelles"),
+        termine: document.getElementById("panel-termine"),
+        chronik: document.getElementById("panel-chronik"),
+        kontakt: document.getElementById("panel-kontakt")
+      };
+
+      function switchTab(id, scrollToTop) {
+        if (!panels[id]) return;
+        Object.keys(panels).forEach(function (key) {
+          panels[key].classList.toggle("active", key === id);
+        });
+        tabButtons.forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === id;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (scrollToTop) {
+          var target = document.getElementById("content-top");
+          if (target && window.innerWidth >= 768) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"), true);
+        });
+      });
+
+      document.querySelectorAll("[data-go-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-go-tab"), true);
+        });
+      });
+
+      // SEITE TEILEN (navigator.share + Clipboard-Fallback)
+      var shareBtn = document.getElementById("share-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var shareData = {
+            title: CLUB,
+            text: "Öffentliche Vereins- und Gäste-App des Kameradschaftsbund & Schützenverein Gaschurn-Partenen",
+            url: window.location.href
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(function () {});
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(function () {
+              shareBtn.textContent = "✓ Link kopiert";
+              setTimeout(function () { shareBtn.textContent = "📲 Seite teilen"; }, 2500);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // E-MAIL KOPIEREN
+      var copyBtn = document.getElementById("copy-email-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(function () {
+              copyBtn.textContent = "✓ Kopiert";
+              setTimeout(function () { copyBtn.textContent = "E-Mail kopieren"; }, 2400);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // MODAL (NEWS / IMPRESSUM / DATENSCHUTZ)
+      var modalBackdrop = document.getElementById("modal-backdrop");
+      var modalTitle = document.getElementById("modal-title");
+      var modalBody = document.getElementById("modal-body");
+
+      function openModalText(title, paragraphs, metaLine) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = "";
+        if (metaLine) {
+          var meta = document.createElement("p");
+          meta.className = "meta-line";
+          meta.textContent = metaLine;
+          modalBody.appendChild(meta);
+        }
+        paragraphs.forEach(function (txt, idx) {
+          var p = document.createElement("p");
+          if (idx === 0 && metaLine) p.style.marginTop = "14px";
+          else if (idx > 0) p.style.marginTop = "12px";
+          p.textContent = txt;
+          modalBody.appendChild(p);
+        });
+        modalBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function openModalHtml(title, htmlContent) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = htmlContent;
+        modalBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-ok").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+
+      var LEGAL_CONTENT = {
+        impressum: {
+          title: "Impressum",
+          html: "<h3>Angaben gemäß § 25 Mediengesetz &amp; Vereinsgesetz 2002</h3>" +
+                "<p><strong>Medieninhaber &amp; Herausgeber:</strong> Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen<br />" +
+                "<strong>ZVR-Zahl:</strong> <span class='tabular'>624291509</span><br />" +
+                "<strong>Vereinssitz:</strong> Rütler 43b, 6794 Partenen, Bezirk Bludenz, Vorarlberg, Österreich<br />" +
+                "<strong>Vertretungsberechtigter:</strong> Obmann Simon Schweighofer<br />" +
+                "<strong>E-Mail:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a><br />" +
+                "<strong>Zuständige Vereinsbehörde:</strong> Bezirkshauptmannschaft Bludenz</p>" +
+                "<h3>Grundlegende Richtung</h3>" +
+                "<p>Diese öffentlich zugängliche Web-App informiert Gäste, Urlauber und Gemeindebürger über den gemeinnützigen Verein, seine Geschichte, öffentliche Veranstaltungen und Öffnungszeiten. Es besteht ausdrücklich kein Zugriff auf vereinsinterne Daten, Dienstplannamen oder Mitgliederlisten.</p>" +
+                "<h3>Haftung &amp; Urheberrecht</h3>" +
+                "<p>Inhalte werden sorgfältig gepflegt. Für externe verlinkte Seiten wird keine Haftung übernommen. Fotos, Vereinswappen und Texte unterliegen dem Urheberrecht.</p>"
+        },
+        datenschutz: {
+          title: "Datenschutzerklärung",
+          html: "<h3>1. Verantwortlicher</h3>" +
+                "<p>Verantwortlich im Sinne der DSGVO und des TKG 2021 ist der <strong>Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</strong>, Obmann Simon Schweighofer, ZVR 624291509, Rütler 43b, 6794 Partenen, E-Mail: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
+                "<h3>2. Hosting über GitHub Pages</h3>" +
+                "<p>Diese statische Seite wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf können technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) zur Auslieferung und Sicherheit verarbeitet werden.</p>" +
+                "<h3>3. Google Firebase (Firestore)</h3>" +
+                "<p>Zum Laden öffentlicher Informationen (Öffnungszeiten-Status des kommenden Freitags ohne Personennamen, öffentliche News sowie öffentliche Termine mit <code>isPublic == true</code>) nutzt diese Seite <strong>Google Firebase / Cloud Firestore</strong> (Google Ireland Limited). Es werden keine internen Chatdaten, Mitgliederlisten, Dienstplannamen oder Abstimmungen geladen.</p>" +
+                "<h3>4. Google Maps &amp; Kalender-Export</h3>" +
+                "<p>Der Button „Route zum Schützenhaus (Google Maps)“ öffnet einen externen Link zu <strong>Google Maps</strong> erst nach Ihrem aktiven Klick; es wird keine Karte automatisch eingebettet. Die Funktion „In Kalender speichern (.ics)“ erstellt eine Kalenderdatei lokal in Ihrem Browser.</p>" +
+                "<h3>5. Kontaktaufnahme &amp; Ihre Rechte</h3>" +
+                "<p>Schnellanfragen öffnen Ihr eigenes E-Mail-Programm (<code>mailto:</code>). Es werden keine Cookies oder Tracking-Skripte eingesetzt. Ihnen stehen die DSGVO-Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at) zu.</p>"
+        }
+      };
+
+      document.querySelectorAll("[data-legal]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = LEGAL_CONTENT[btn.getAttribute("data-legal")];
+          if (item) openModalHtml(item.title, item.html);
+        });
+      });
+
+      // NEWS RENDERING (sicher via textContent, XSS-frei)
+      var newsContainer = document.getElementById("news-container");
+
+      function renderNews(items) {
+        if (!newsContainer) return;
+        newsContainer.innerHTML = "";
+        if (!items || !items.length) {
+          var empty = document.createElement("div");
+          empty.className = "card empty-state";
+          empty.style.gridColumn = "1 / -1";
+          empty.textContent = "Aktuell sind keine öffentlichen Meldungen veröffentlicht.";
+          newsContainer.appendChild(empty);
+          return;
+        }
+        items.forEach(function (item, idx) {
+          var card = document.createElement("article");
+          card.className = "card news-card" + (idx === 0 || item.featured ? " featured" : "");
+
+          var top = document.createElement("div");
+          var meta = document.createElement("p");
+          meta.className = "meta-line";
+          var catSpan = document.createElement("span");
+          catSpan.className = "cat";
+          catSpan.textContent = item.category || "Vereinsleben";
+          meta.appendChild(catSpan);
+          if (item.dateText) {
+            var dot = document.createElement("span");
+            dot.className = "dot";
+            dot.setAttribute("aria-hidden", "true");
+            dot.textContent = "·";
+            var dSpan = document.createElement("span");
+            dSpan.className = "tabular";
+            dSpan.textContent = item.dateText;
+            meta.appendChild(dot);
+            meta.appendChild(dSpan);
+          }
+
+          var h3 = document.createElement("h3");
+          h3.textContent = item.title || "Vereinsmeldung";
+
+          var excerpt = document.createElement("p");
+          excerpt.className = "excerpt";
+          excerpt.textContent = item.excerpt || "";
+
+          top.appendChild(meta);
+          top.appendChild(h3);
+          if (item.excerpt) top.appendChild(excerpt);
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "text-link-btn";
+          btn.textContent = "Beitrag lesen →";
+          btn.addEventListener("click", function () {
+            var full = item.body || item.excerpt || "";
+            var paras = String(full).split(/\n\s*\n/).filter(Boolean);
+            openModalText(item.title || "Vereinsmeldung", paras.length ? paras : [full], (item.category || "Vereinsleben") + (item.dateText ? " · " + item.dateText : ""));
+          });
+
+          card.appendChild(top);
+          card.appendChild(btn);
+          newsContainer.appendChild(card);
+        });
+      }
+
+      // EVENTS RENDERING + ICS EXPORT (niemals votes oder Mitgliedernamen!)
+      var allEvents = FALLBACK_EVENTS.slice();
+      var currentFilter = "alle";
+      var eventsContainer = document.getElementById("events-container");
+
+      function normalizeCategory(raw) {
+        var s = String(raw || "").toLowerCase();
+        if (s.indexOf("schieß") !== -1 || s.indexOf("schiess") !== -1 || s.indexOf("sport") !== -1 || s.indexOf("gäste") !== -1) {
+          return { key: "schiesssport", label: "Schießsport" };
+        }
+        if (s.indexOf("ausrück") !== -1 || s.indexOf("ausrueck") !== -1 || s.indexOf("brauch") !== -1 || s.indexOf("messe") !== -1 || s.indexOf("gedenk") !== -1) {
+          return { key: "brauchtum", label: "Ausrückungen & Brauchtum" };
+        }
+        if (s.indexOf("fest") !== -1 || s.indexOf("konzert") !== -1 || s.indexOf("markt") !== -1) {
+          return { key: "fest", label: "Feste & Konzerte" };
+        }
+        return { key: "brauchtum", label: raw ? String(raw) : "Öffentlicher Termin" };
+      }
+
+      function parseDateParts(isoDate) {
+        var monthsShort = ["JÄN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
+        var monthsLong = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+        var weekdays = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+        var m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return { month: "TERM", day: "—", text: String(isoDate || ""), yyyymmdd: "" };
+        var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        return {
+          month: monthsShort[dt.getMonth()],
+          day: String(dt.getDate()).padStart(2, "0"),
+          text: weekdays[dt.getDay()] + ", " + dt.getDate() + ". " + monthsLong[dt.getMonth()] + " " + dt.getFullYear(),
+          yyyymmdd: m[1] + m[2] + m[3]
+        };
+      }
+
+      function escapeIcs(text) {
+        return String(text || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+      }
+
+      function downloadEventIcs(ev) {
+        var dp = parseDateParts(ev.isoDate);
+        var tm = String(ev.time || "").match(/(\d{1,2}):(\d{2})/);
+        var startHH = tm ? String(tm[1]).padStart(2, "0") : "19";
+        var startMM = tm ? tm[2] : "00";
+        var endHH = String(Math.min(23, Number(startHH) + 3)).padStart(2, "0");
+        var dateStamp = dp.yyyymmdd || "20270101";
+        var nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        var lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//KB & SV Gaschurn-Partenen//Oeffentliche Termine//DE",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:" + (ev.id || dateStamp) + "@gaschurn-partenen.at",
+          "DTSTAMP:" + nowStamp,
+          "DTSTART;TZID=Europe/Vienna:" + dateStamp + "T" + startHH + startMM + "00",
+          "DTEND;TZID=Europe/Vienna:" + dateStamp + "T" + endHH + startMM + "00",
+          "SUMMARY:" + escapeIcs(ev.title),
+          "DESCRIPTION:" + escapeIcs((ev.description || "") + "\n\nVeranstalter: " + CLUB),
+          "LOCATION:" + escapeIcs((ev.location || "Schützenhaus Partenen") + ", Rütler 43b, 6794 Partenen, Vorarlberg"),
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ];
+        var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = String(ev.id || "termin").replace(/[^a-z0-9_-]/gi, "_") + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function renderEvents() {
+        if (!eventsContainer) return;
+        var list = currentFilter === "alle"
+          ? allEvents
+          : allEvents.filter(function (ev) { return ev.category === currentFilter; });
+
+        eventsContainer.innerHTML = "";
+        if (!list.length) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "In dieser Kategorie sind aktuell keine öffentlichen Termine eingetragen.";
+          eventsContainer.appendChild(empty);
+          return;
+        }
+
+        list.forEach(function (ev) {
+          var dp = parseDateParts(ev.isoDate);
+          var row = document.createElement("article");
+          row.className = "event-row";
+
+          var dateBox = document.createElement("div");
+          dateBox.className = "date-box";
+          var monthEl = document.createElement("span");
+          monthEl.className = "month";
+          monthEl.textContent = dp.month;
+          var dayEl = document.createElement("span");
+          dayEl.className = "day tabular";
+          dayEl.textContent = dp.day;
+          dateBox.appendChild(monthEl);
+          dateBox.appendChild(dayEl);
+
+          var body = document.createElement("div");
+          body.className = "event-body";
+
+          var meta = document.createElement("p");
+          meta.className = "meta-line";
+          var catSpan = document.createElement("span");
+          catSpan.className = "cat";
+          catSpan.textContent = ev.categoryLabel || "Öffentlicher Termin";
+          var dot = document.createElement("span");
+          dot.className = "dot";
+          dot.setAttribute("aria-hidden", "true");
+          dot.textContent = "·";
+          var dtSpan = document.createElement("span");
+          dtSpan.className = "tabular";
+          dtSpan.textContent = dp.text;
+          meta.appendChild(catSpan);
+          meta.appendChild(dot);
+          meta.appendChild(dtSpan);
+
+          var h3 = document.createElement("h3");
+          h3.textContent = ev.title || "Veranstaltung";
+
+          var summary = document.createElement("p");
+          summary.className = "summary";
+          summary.textContent = ev.description || "";
+
+          var info = document.createElement("div");
+          info.className = "event-meta";
+          if (ev.time) {
+            var tSpan = document.createElement("span");
+            tSpan.className = "tabular";
+            tSpan.textContent = "🕒 " + ev.time;
+            info.appendChild(tSpan);
+          }
+          if (ev.location) {
+            var lSpan = document.createElement("span");
+            lSpan.textContent = "📍 " + ev.location;
+            info.appendChild(lSpan);
+          }
+
+          body.appendChild(meta);
+          body.appendChild(h3);
+          if (ev.description) body.appendChild(summary);
+          body.appendChild(info);
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline";
+          btn.textContent = "📅 In Kalender speichern (.ics)";
+          btn.addEventListener("click", function () {
+            downloadEventIcs(ev);
+            btn.classList.add("saved");
+            btn.textContent = "✓ Kalenderdatei gespeichert";
+            setTimeout(function () {
+              btn.classList.remove("saved");
+              btn.textContent = "📅 In Kalender speichern (.ics)";
+            }, 3000);
+          });
+
+          row.appendChild(dateBox);
+          row.appendChild(body);
+          row.appendChild(btn);
+          eventsContainer.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderEvents();
+        });
+      });
+
+      // ZUERST FALLBACK RENDERN (Zero-Latency), DANACH LIVE AUS FIRESTORE AKTUALISIEREN
+      renderNews(FALLBACK_NEWS);
+      renderEvents();
+
+      // FIREBASE COMPAT ANBINDUNG (nur Lesen öffentlicher Felder!)
+      function isConfigReady(cfg) {
+        return cfg && cfg.apiKey && cfg.projectId &&
+          String(cfg.apiKey).indexOf("HIER_") === -1 &&
+          String(cfg.projectId).indexOf("HIER_") === -1;
+      }
+
+      function formatFirestoreDate(val) {
+        if (!val) return "";
+        if (typeof val === "object" && typeof val.toDate === "function") {
+          var dt = val.toDate();
+          var y = dt.getFullYear();
+          var m = String(dt.getMonth() + 1).padStart(2, "0");
+          var d = String(dt.getDate()).padStart(2, "0");
+          return y + "-" + m + "-" + d;
+        }
+        return String(val);
+      }
+
+      if (typeof firebase !== "undefined" && isConfigReady(firebaseConfig)) {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          var db = firebase.firestore();
+
+          // 1) LIVE-ÖFFNUNGSZEITEN-AMPEL AUS duty_plan (NIEMALS Namen anzeigen!)
+          db.collection("duty_plan").doc(nextFriday.iso).get()
+            .then(function (docSnap) {
+              if (docSnap.exists) {
+                var data = docSnap.data() || {};
+                var isClosed = String(data.status || "").trim() === "Geschlossen";
+                setAmpel(isClosed, nextFriday.label + " · Live-Status");
+                return null;
+              }
+              return db.collection("duty_plan").where("date", "==", nextFriday.iso).limit(1).get()
+                .then(function (qSnap) {
+                  if (!qSnap.empty) {
+                    var qData = qSnap.docs[0].data() || {};
+                    var qClosed = String(qData.status || "").trim() === "Geschlossen";
+                    setAmpel(qClosed, nextFriday.label + " · Live-Status");
+                  }
+                });
+            })
+            .catch(function () {
+              setAmpel(false, nextFriday.label + " · Reguläre Öffnungszeit");
+            });
+
+          // 2) ÖFFENTLICHE NEWS (strikt isPublic == true)
+          db.collection("news").where("isPublic", "==", true).get()
+            .then(function (snap) {
+              if (snap.empty) return;
+              var loaded = [];
+              snap.forEach(function (doc) {
+                var d = doc.data() || {};
+                var rawDate = formatFirestoreDate(d.date || d.createdAt || "");
+                var dp = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? parseDateParts(rawDate) : null;
+                var fullText = d.body || d.content || d.text || d.description || "";
+                loaded.push({
+                  id: doc.id,
+                  title: d.title || "Vereinsmeldung",
+                  category: d.category || "Vereinsleben",
+                  sortKey: rawDate || doc.id,
+                  dateText: dp ? dp.text : rawDate,
+                  excerpt: d.excerpt || (String(fullText).length > 190 ? String(fullText).slice(0, 187) + "…" : String(fullText)),
+                  body: String(fullText)
+                });
+              });
+              loaded.sort(function (a, b) {
+                return String(b.sortKey).localeCompare(String(a.sortKey));
+              });
+              renderNews(loaded);
+            })
+            .catch(function () {});
+
+          // 3) ÖFFENTLICHE TERMINE (strikt isPublic == true, OHNE votes / Namen!)
+          db.collection("events").where("isPublic", "==", true).get()
+            .then(function (snap) {
+              if (snap.empty) return;
+              var loaded = [];
+              snap.forEach(function (doc) {
+                var d = doc.data() || {};
+                var cat = normalizeCategory(d.category || d.type || "");
+                loaded.push({
+                  id: doc.id,
+                  title: d.title || "Öffentliche Veranstaltung",
+                  category: cat.key,
+                  categoryLabel: cat.label,
+                  isoDate: formatFirestoreDate(d.date || d.startDate || ""),
+                  time: d.time || d.startTime || "ab 19:00 Uhr",
+                  location: d.location || "Schützenhaus Partenen",
+                  description: d.description || d.summary || ""
+                });
+              });
+              loaded.sort(function (a, b) {
+                return String(a.isoDate).localeCompare(String(b.isoDate));
+              });
+              allEvents = loaded;
+              renderEvents();
+            })
+            .catch(function () {});
+        } catch (err) {
+          // Graceful fallback bleibt aktiv
+        }
+      }
+    })();
+  </script>
+</body>
 </html>
