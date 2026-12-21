@@ -14,9 +14,76 @@
   <meta name="twitter:title" content="Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen" />
   <meta name="twitter:description" content="Tradition · Kameradschaft · Heimat · Alle Öffnungstage, Termine, Chronik &amp; Infos rund um das Schützenhaus Partenen." />
   <meta name="twitter:image" content="https://simon1234-tech.github.io/Sch-tzenverein/winter-header.jpg" />
-  <link rel="icon" type="image/png" href="./logo.png" />
-  <link rel="apple-touch-icon" href="./logo.png" />
+  <meta name="apple-mobile-web-app-title" content="SV Gaschurn-Partenen" />
+  <meta name="application-name" content="SV Gaschurn-Partenen" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/jpeg" href="./app-icon-public.jpg" />
+  <link rel="apple-touch-icon" href="./app-icon-public.jpg" />
   <meta name="theme-color" content="#0d3b46" />
+  <script>
+    (function () {
+      try {
+        var existing = document.querySelectorAll('link[rel="manifest"]');
+        for (var i = 0; i < existing.length; i++) {
+          existing[i].parentNode.removeChild(existing[i]);
+        }
+
+        var startUrl = window.location.href.split("#")[0].split("?")[0];
+        var scopeUrl = startUrl.replace(/[^/]*$/, "");
+        var primaryIconUrl = new URL("./app-icon-public.jpg", startUrl).href;
+        var fallbackIconUrl = new URL("./logo.png", startUrl).href;
+        var manifestLink = null;
+        var manifestBlobUrl = "";
+
+        function applyManifest(iconUrl, iconType) {
+          var manifest = {
+            name: "KB & SV Gaschurn-Partenen",
+            short_name: "SV Gaschurn-Partenen",
+            start_url: startUrl,
+            scope: scopeUrl,
+            display: "standalone",
+            background_color: "#0d3b46",
+            theme_color: "#0d3b46",
+            icons: [
+              { src: iconUrl, sizes: "192x192", type: iconType },
+              { src: iconUrl, sizes: "512x512", type: iconType }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+          var nextUrl = URL.createObjectURL(blob);
+          if (!manifestLink) {
+            manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            document.head.appendChild(manifestLink);
+          }
+          var oldUrl = manifestBlobUrl;
+          manifestBlobUrl = nextUrl;
+          manifestLink.href = nextUrl;
+          if (oldUrl) {
+            setTimeout(function () { URL.revokeObjectURL(oldUrl); }, 1000);
+          }
+        }
+
+        applyManifest(primaryIconUrl, "image/jpeg");
+
+        var iconProbe = new Image();
+        iconProbe.onerror = function () {
+          var iconEl = document.querySelector('link[rel="icon"]');
+          if (iconEl) {
+            iconEl.type = "image/png";
+            iconEl.href = "./logo.png";
+          }
+          var touchEl = document.querySelector('link[rel="apple-touch-icon"]');
+          if (touchEl) {
+            touchEl.href = "./logo.png";
+          }
+          applyManifest(fallbackIconUrl, "image/png");
+        };
+        iconProbe.src = primaryIconUrl;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
