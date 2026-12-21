@@ -2171,7 +2171,7 @@
           <div class="editor-field">
             <label for="post-photo">📸 Fotos auswählen (1 bis 6 Fotos gleichzeitig möglich)</label>
             <input type="file" id="post-photo" accept="image/*" multiple />
-            <span class="editor-hint" id="post-photo-info">Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 900 px, JPEG Qualität 0.72, ca. 120–150 KB).</span>
+            <span class="editor-hint" id="post-photo-info">Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 800 px, JPEG Qualität 0.65, ca. 70–90 KB).</span>
             <div class="editor-thumbs-grid" id="post-photo-preview" style="display:none"></div>
           </div>
           <div id="post-form-msg" style="display:none"></div>
@@ -4600,7 +4600,7 @@
       });
 
       // ============================================================
-      // FOTO-BEITRAG HOCHLADEN (Mehrfach-Auswahl 1–6 Fotos, max. 900px, JPEG 0.72, ca. 120–150 KB)
+      // FOTO-BEITRAG HOCHLADEN (Mehrfach-Auswahl 1–6 Fotos, max. 800px, JPEG 0.65, ca. 70–90 KB)
       // ============================================================
       var postFormPanel = document.getElementById("post-form-panel");
       var postFormHeading = document.getElementById("post-form-heading");
@@ -4617,7 +4617,8 @@
       var selectedPostImages = [];
       var editingPostId = null;
       var editingPostFeatured = false;
-      var DEFAULT_PHOTO_HINT = "Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 900 px, JPEG Qualität 0.72, ca. 120–150 KB).";
+      var MAX_POST_TOTAL_BYTES = 850 * 1024;
+      var DEFAULT_PHOTO_HINT = "Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 800 px, JPEG Qualität 0.65, ca. 70–90 KB).";
 
       function estimateDataUrlBytes(dataUrl) {
         if (typeof dataUrl !== "string" || !dataUrl.length) return 0;
@@ -4626,18 +4627,29 @@
         return Math.max(0, Math.round(base64Len * 0.75));
       }
 
+      function estimatePostImagesPayloadBytes(images) {
+        if (!Array.isArray(images) || !images.length) return 0;
+        var bytes = 0;
+        images.forEach(function (src) {
+          if (typeof src === "string") bytes += src.length;
+        });
+        // imageData spiegelt images[0] aus Kompatibilitätsgründen im selben Firestore-Dokument
+        if (typeof images[0] === "string") bytes += images[0].length;
+        return bytes;
+      }
+
       function updatePhotoInfoSummary(extraNote) {
         if (!postPhotoInfo) return;
         if (!selectedPostImages.length) {
           postPhotoInfo.textContent = extraNote || DEFAULT_PHOTO_HINT;
           return;
         }
-        var totalBytes = 0;
-        selectedPostImages.forEach(function (src) {
-          if (src.indexOf("data:image/") === 0) totalBytes += estimateDataUrlBytes(src);
-        });
+        var totalPayloadBytes = estimatePostImagesPayloadBytes(selectedPostImages);
         var summary = selectedPostImages.length + " von " + MAX_POST_IMAGES + " Fotos gewählt";
-        if (totalBytes > 0) summary += " · ca. " + Math.round(totalBytes / 1024) + " KB gesamt";
+        if (totalPayloadBytes > 0) summary += " · ca. " + Math.round(totalPayloadBytes / 1024) + " KB gesamt";
+        if (totalPayloadBytes > MAX_POST_TOTAL_BYTES) {
+          summary += " · ⚠️ über 850 KB – bitte 1 Foto entfernen";
+        }
         if (extraNote) summary += " · " + extraNote;
         postPhotoInfo.textContent = summary;
       }
@@ -4741,7 +4753,7 @@
             var img = new Image();
             img.onerror = function () { reject(new Error("Ungültiges Bildformat.")); };
             img.onload = function () {
-              var maxSide = 900;
+              var maxSide = 800;
               var largest = Math.max(img.width, img.height);
               var scale = largest > maxSide ? (maxSide / largest) : 1;
               var w = Math.max(1, Math.round(img.width * scale));
@@ -4754,22 +4766,25 @@
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
 
-              var targetBytes = 150 * 1024;
-              var qualities = [0.72, 0.62, 0.52, 0.42, 0.34];
+              var targetBytes = 85 * 1024;
+              var qualities = [0.65, 0.56, 0.48, 0.40, 0.32];
               var result = "";
               for (var i = 0; i < qualities.length; i++) {
                 result = canvas.toDataURL("image/jpeg", qualities[i]);
                 if (estimateDataUrlBytes(result) <= targetBytes) break;
               }
-              if (estimateDataUrlBytes(result) > 155 * 1024 && Math.max(w, h) > 720) {
-                var r2 = 720 / Math.max(w, h);
+              if (estimateDataUrlBytes(result) > 95 * 1024 && Math.max(w, h) > 640) {
+                var r2 = 640 / Math.max(w, h);
                 canvas.width = Math.max(1, Math.round(w * r2));
                 canvas.height = Math.max(1, Math.round(h * r2));
                 ctx = canvas.getContext("2d");
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                result = canvas.toDataURL("image/jpeg", 0.55);
+                result = canvas.toDataURL("image/jpeg", 0.50);
+                if (estimateDataUrlBytes(result) > 95 * 1024) {
+                  result = canvas.toDataURL("image/jpeg", 0.42);
+                }
               }
               resolve({
                 dataUrl: result,
@@ -4841,6 +4856,13 @@
         var keepFeatured = isEditing ? !!editingPostFeatured : false;
         var defaultBtnText = isEditing ? "Änderungen speichern" : "Beitrag veröffentlichen";
         var finalImages = selectedPostImages.slice(0, MAX_POST_IMAGES);
+        var estimatedPayloadBytes = estimatePostImagesPayloadBytes(finalImages);
+        if (estimatedPayloadBytes > MAX_POST_TOTAL_BYTES) {
+          postFormMsg.className = "editor-error";
+          postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (ca. " + Math.round(estimatedPayloadBytes / 1024) + " KB – maximal 850 KB pro Beitrag möglich). Bitte entfernen Sie 1–2 Fotos und versuchen Sie es erneut.";
+          postFormMsg.style.display = "block";
+          return;
+        }
 
         postSubmitBtn.disabled = true;
         postSubmitBtn.textContent = "Speichere …";
@@ -4913,11 +4935,16 @@
             closePostForm();
             showToast(isEditing ? "Änderungen gespeichert" : "Beitrag veröffentlicht");
           })
-          .catch(function () {
+          .catch(function (err) {
             postSubmitBtn.disabled = false;
             postSubmitBtn.textContent = defaultBtnText;
             postFormMsg.className = "editor-error";
-            postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
+            var errText = String((err && err.message) || "");
+            if (estimatedPayloadBytes > MAX_POST_TOTAL_BYTES || (err && err.code === "invalid-argument") || /exceeds the maximum allowed size|maximum size|1048576/i.test(errText)) {
+              postFormMsg.textContent = "Die ausgewählten Fotos sind zusammen zu groß (maximal 850 KB pro Beitrag möglich). Bitte entfernen Sie 1–2 Fotos und versuchen Sie es erneut.";
+            } else {
+              postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
+            }
             postFormMsg.style.display = "block";
           });
       });
