@@ -18,74 +18,10 @@
   <meta name="application-name" content="SV Gaschurn-Partenen (Öffentlich)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest-verein.json" />
   <link rel="icon" type="image/jpeg" href="./app-icon-public.jpg" />
   <link rel="apple-touch-icon" href="./app-icon-public.jpg" />
   <meta name="theme-color" content="#0d3b46" />
-  <script>
-    (function () {
-      try {
-        var existing = document.querySelectorAll('link[rel="manifest"]');
-        for (var i = 0; i < existing.length; i++) {
-          existing[i].parentNode.removeChild(existing[i]);
-        }
-
-        var appId = "/Sch-tzenverein/verein.html";
-        var startUrl = "https://simon1234-tech.github.io/Sch-tzenverein/verein.html";
-        var scopeUrl = "https://simon1234-tech.github.io/Sch-tzenverein/verein.html";
-        var primaryIconUrl = new URL("./app-icon-public.jpg", startUrl).href;
-        var fallbackIconUrl = new URL("./logo.png", startUrl).href;
-        var manifestLink = null;
-        var manifestBlobUrl = "";
-
-        function applyManifest(iconUrl, iconType) {
-          var manifest = {
-            id: appId,
-            name: "SV Gaschurn-Partenen (Öffentlich)",
-            short_name: "SV Gaschurn",
-            start_url: startUrl,
-            scope: scopeUrl,
-            display: "standalone",
-            background_color: "#0d3b46",
-            theme_color: "#0d3b46",
-            icons: [
-              { src: iconUrl, sizes: "192x192", type: iconType },
-              { src: iconUrl, sizes: "512x512", type: iconType }
-            ]
-          };
-          var blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-          var nextUrl = URL.createObjectURL(blob);
-          if (!manifestLink) {
-            manifestLink = document.createElement("link");
-            manifestLink.rel = "manifest";
-            document.head.appendChild(manifestLink);
-          }
-          var oldUrl = manifestBlobUrl;
-          manifestBlobUrl = nextUrl;
-          manifestLink.href = nextUrl;
-          if (oldUrl) {
-            setTimeout(function () { URL.revokeObjectURL(oldUrl); }, 1000);
-          }
-        }
-
-        applyManifest(primaryIconUrl, "image/jpeg");
-
-        var iconProbe = new Image();
-        iconProbe.onerror = function () {
-          var iconEl = document.querySelector('link[rel="icon"]');
-          if (iconEl) {
-            iconEl.type = "image/png";
-            iconEl.href = "./logo.png";
-          }
-          var touchEl = document.querySelector('link[rel="apple-touch-icon"]');
-          if (touchEl) {
-            touchEl.href = "./logo.png";
-          }
-          applyManifest(fallbackIconUrl, "image/png");
-        };
-        iconProbe.src = primaryIconUrl;
-      } catch (e) {}
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -2567,7 +2503,7 @@
                 <span data-i18n="nextOpenLabel">📅 Nächster Öffnungstag</span>
                 <button type="button" class="edit-inline-btn editor-only" id="home-edit-season-btn" title="Öffnungstage im Terminplan bearbeiten" aria-label="Öffnungstage bearbeiten">✏️</button>
               </p>
-              <p class="home-hours-value tabular" id="home-next-open">Wird ermittelt …</p>
+              <p class="home-hours-value tabular" id="home-next-open">Freitag, 15.01.2027 · 19:00 – 21:00 Uhr</p>
               <p class="home-hours-sub" id="home-next-open-sub">Schützenhaus Partenen · Rütler 43b</p>
             </div>
           </div>
@@ -3023,18 +2959,7 @@
         </div>
       </div>
 
-      <div class="two-col">
-        <!-- KOMPAKTE INFO-BOX: GÄSTESCHIESSEN & SCHIESSBETRIEB -->
-        <article class="card info-card" id="gaesteschiessen-info" style="border-left:4px solid var(--brass-frame);background:linear-gradient(135deg,#fffdf8 0%,#ffffff 65%)">
-          <div>
-            <p class="kicker" data-i18n="guestShootKicker">Gästeschießen &amp; Schießbetrieb</p>
-            <h3 style="margin-top:4px;font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.25;color:var(--petrol)" data-i18n="guestShootTitle">🎯 Gästeschießen &amp; gemütlicher Treffpunkt</h3>
-            <p style="margin-top:10px;max-width:74ch;font-size:14.5px;line-height:1.64;color:var(--ink-body)" data-i18n="guestShootDesc">
-              Keine eigene Ausrüstung und keine Vorkenntnisse nötig! Vereins-Luftgewehre und fachkundige Betreuung stehen vor Ort bereit – und auch wer einfach nur auf ein Getränk und gute Gesellschaft vorbeischauen möchte, ist jederzeit herzlich willkommen.
-            </p>
-          </div>
-        </article>
-
+      <div style="margin-top:28px">
         <article class="card info-card">
           <div>
             <p class="kicker" data-i18n="contactKicker">Direktkontakt Vorstand</p>
@@ -3916,7 +3841,10 @@
         var badgeCard = document.getElementById("ampel-card");
         var badgeText = document.getElementById("ampel-text");
         var badgeSub = document.getElementById("ampel-sub");
-        if (!badgeCard || !badgeText || !badgeSub) return;
+        var homeNextOpen = document.getElementById("home-next-open");
+        var homeNextOpenSub = document.getElementById("home-next-open-sub");
+        var homeGotoSeasonBtn = document.getElementById("home-goto-season-btn");
+        if (!badgeCard && !badgeText && !badgeSub && !homeNextOpen) return;
 
         var todayIso = getTodayIsoLocal();
         var nextOpen = null;
@@ -3933,34 +3861,35 @@
           }
         }
 
-        var homeNextOpen = document.getElementById("home-next-open");
-        var homeNextOpenSub = document.getElementById("home-next-open-sub");
-        var homeGotoSeasonBtn = document.getElementById("home-goto-season-btn");
         if (homeGotoSeasonBtn) {
           homeGotoSeasonBtn.textContent = currentLang === "en"
             ? ("View all " + SEASON_DAYS.length + " opening days →")
             : ("Alle " + SEASON_DAYS.length + " Öffnungstage ansehen →");
         }
 
-        badgeCard.classList.remove("closed");
+        if (badgeCard) badgeCard.classList.remove("closed");
         if (nextOpen) {
           var openTimeDe = nextOpen.time && nextOpen.time !== "Geschlossen" && nextOpen.time !== "ab 19:00 Uhr"
             ? nextOpen.time
             : "19:00 – 21:00 Uhr";
           var openTimeDisplay = formatTimeForLang(openTimeDe);
           if (nextOpen.iso === todayIso) {
-            badgeText.textContent = currentLang === "en"
-              ? ("🟢 Open Today: Friday, " + nextOpen.label + " · " + openTimeDisplay)
-              : ("🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+            if (badgeText) {
+              badgeText.textContent = currentLang === "en"
+                ? ("🟢 Open Today: Friday, " + nextOpen.label + " · " + openTimeDisplay)
+                : ("🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+            }
             if (homeNextOpen) {
               homeNextOpen.textContent = currentLang === "en"
                 ? ("Today: Friday, " + nextOpen.label + " · " + openTimeDisplay)
                 : ("Heute: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
             }
           } else {
-            badgeText.textContent = currentLang === "en"
-              ? ("🟢 Next Opening Day: Friday, " + nextOpen.label + " · " + openTimeDisplay)
-              : ("🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+            if (badgeText) {
+              badgeText.textContent = currentLang === "en"
+                ? ("🟢 Next Opening Day: Friday, " + nextOpen.label + " · " + openTimeDisplay)
+                : ("🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeDisplay);
+            }
             if (homeNextOpen) {
               homeNextOpen.textContent = currentLang === "en"
                 ? ("Friday, " + nextOpen.label + " · " + openTimeDisplay)
@@ -3968,18 +3897,22 @@
             }
           }
           if (nextClosedBeforeOpen) {
-            badgeSub.textContent = currentLang === "en"
-              ? ("Note: Friday, " + nextClosedBeforeOpen.label + " closed · Rütler 43b, 6794 Partenen")
-              : ("Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen");
+            if (badgeSub) {
+              badgeSub.textContent = currentLang === "en"
+                ? ("Note: Friday, " + nextClosedBeforeOpen.label + " closed · Rütler 43b, 6794 Partenen")
+                : ("Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen");
+            }
             if (homeNextOpenSub) {
               homeNextOpenSub.textContent = currentLang === "en"
                 ? ("Note: Friday, " + nextClosedBeforeOpen.label + " closed")
                 : ("Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen");
             }
           } else {
-            badgeSub.textContent = currentLang === "en"
-              ? "Clubhouse Partenen · Rütler 43b, 6794 Partenen"
-              : "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
+            if (badgeSub) {
+              badgeSub.textContent = currentLang === "en"
+                ? "Clubhouse Partenen · Rütler 43b, 6794 Partenen"
+                : "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
+            }
             if (homeNextOpenSub) {
               homeNextOpenSub.textContent = currentLang === "en"
                 ? "Clubhouse Partenen · Rütler 43b"
@@ -3987,12 +3920,16 @@
             }
           }
         } else {
-          badgeText.textContent = currentLang === "en"
-            ? "🟢 Clubhouse Partenen: Regular every 2nd Friday from 7:00 PM to 9:00 PM"
-            : "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
-          badgeSub.textContent = currentLang === "en"
-            ? "Season 2026/2027 finished · Rütler 43b, 6794 Partenen"
-            : "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+          if (badgeText) {
+            badgeText.textContent = currentLang === "en"
+              ? "🟢 Clubhouse Partenen: Regular every 2nd Friday from 7:00 PM to 9:00 PM"
+              : "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
+          }
+          if (badgeSub) {
+            badgeSub.textContent = currentLang === "en"
+              ? "Season 2026/2027 finished · Rütler 43b, 6794 Partenen"
+              : "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+          }
           if (homeNextOpen) homeNextOpen.textContent = currentLang === "en" ? "Every 2nd Friday · 7:00 PM – 9:00 PM" : "Jeden 2. Freitag · 19:00 – 21:00 Uhr";
           if (homeNextOpenSub) homeNextOpenSub.textContent = currentLang === "en" ? "Season 2026/2027 finished · Rütler 43b, 6794 Partenen" : "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
         }
