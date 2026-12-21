@@ -534,10 +534,6 @@
       width: fit-content;
     }
 
-    .news-filter-bar {
-      margin-top: 16px;
-    }
-
     .cross-posts-section {
       margin-top: 34px;
       padding-top: 26px;
@@ -570,42 +566,6 @@
     .text-link-btn:hover { text-decoration-color: var(--petrol); }
 
     /* Events */
-    .filter-bar {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 6px;
-      background: #ffffff;
-      border: 1px solid var(--hairline);
-      border-radius: 12px;
-    }
-
-    .filter-btn {
-      min-height: 40px;
-      padding: 8px 15px;
-      border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    .filter-btn:hover {
-      background: var(--petrol-soft);
-      color: var(--petrol);
-    }
-
-    .filter-btn.active {
-      background: var(--petrol);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
     .events-list {
       margin-top: 22px;
       overflow: hidden;
@@ -2182,16 +2142,6 @@
         </form>
       </div>
 
-      <div class="filter-bar news-filter-bar" role="group" aria-label="Beiträge nach Kategorie filtern">
-        <button type="button" class="filter-btn active" data-news-filter="alle">Alle</button>
-        <button type="button" class="filter-btn" data-news-filter="aktuelles">Vereinsleben</button>
-        <button type="button" class="filter-btn" data-news-filter="gemeinde">Gemeinde</button>
-        <button type="button" class="filter-btn" data-news-filter="jugend">Jugend</button>
-        <button type="button" class="filter-btn" data-news-filter="feste">Feste</button>
-        <button type="button" class="filter-btn" data-news-filter="tradition">Tradition</button>
-        <button type="button" class="filter-btn" data-news-filter="chronik">Chronik</button>
-      </div>
-
       <div class="news-grid" id="news-container">
         <div class="card empty-state" style="grid-column:1 / -1">Öffentliche Meldungen werden geladen …</div>
       </div>
@@ -2206,15 +2156,8 @@
         speichern Sie jeden Termin direkt in Ihrem Kalender (<code>.ics</code>).
       </p>
 
-      <div class="section-head" style="margin-top:16px">
-        <div class="filter-bar" role="group" aria-label="Termine nach Kategorie filtern" style="margin-top:0">
-          <button type="button" class="filter-btn active" data-filter="alle">Alle Termine</button>
-          <button type="button" class="filter-btn" data-filter="schiesssport">Schießsport</button>
-          <button type="button" class="filter-btn" data-filter="brauchtum">Ausrückungen &amp; Brauchtum</button>
-          <button type="button" class="filter-btn" data-filter="fest">Feste &amp; Konzerte</button>
-          <button type="button" class="filter-btn" data-filter="vereinsleben">Vereinsleben</button>
-        </div>
-        <button type="button" class="btn btn-brass editor-only" id="toggle-event-form-btn">+ Neuen Termin / Veranstaltung eintragen</button>
+      <div class="editor-only" style="margin-top:16px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn btn-brass" id="toggle-event-form-btn">+ Neuen Termin / Veranstaltung eintragen</button>
       </div>
 
       <!-- TERMIN-FORMULAR (nur nach Login sichtbar) -->
@@ -3408,7 +3351,6 @@
       var postsMetaSeeded = false;
       var postsLoadedFromDb = false;
       var seedingInProgress = false;
-      var currentNewsFilter = "alle";
 
       function buildPostCard(item, idx, allowFeatured) {
         var catInfo = normalizePostCategory(item.category, item.categoryLabel);
@@ -3502,9 +3444,7 @@
           var empty = document.createElement("div");
           empty.className = "card empty-state";
           empty.style.gridColumn = "1 / -1";
-          empty.textContent = currentNewsFilter === "alle"
-            ? "Aktuell sind keine öffentlichen Meldungen veröffentlicht."
-            : "In dieser Kategorie sind aktuell noch keine Beiträge vorhanden.";
+          empty.textContent = "Aktuell sind keine öffentlichen Meldungen veröffentlicht.";
           newsContainer.appendChild(empty);
           return;
         }
@@ -3542,12 +3482,7 @@
 
       function refreshNewsView() {
         var combined = getDisplayedPosts();
-        var filtered = currentNewsFilter === "alle"
-          ? combined
-          : combined.filter(function (item) {
-              return normalizePostCategory(item.category, item.categoryLabel).key === currentNewsFilter;
-            });
-        renderNews(filtered);
+        renderNews(combined);
 
         var chronikItems = combined.filter(function (item) {
           return normalizePostCategory(item.category, item.categoryLabel).key === "chronik";
@@ -3559,19 +3494,8 @@
         renderCrossTabPosts(terminePostsSection, terminePostsContainer, festeItems);
       }
 
-      document.querySelectorAll("[data-news-filter]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          currentNewsFilter = btn.getAttribute("data-news-filter") || "alle";
-          document.querySelectorAll("[data-news-filter]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          refreshNewsView();
-        });
-      });
-
       // EVENTS RENDERING + ICS EXPORT (live aus Firestore public_events)
       var allEvents = STARTER_EVENTS.slice();
-      var currentFilter = "alle";
       var eventsContainer = document.getElementById("events-container");
 
       function parseDateParts(isoDate) {
@@ -3631,17 +3555,13 @@
 
       function renderEvents() {
         if (!eventsContainer) return;
-        var list = currentFilter === "alle"
-          ? allEvents
-          : allEvents.filter(function (ev) { return ev.category === currentFilter; });
+        var list = allEvents;
 
         eventsContainer.innerHTML = "";
         if (!list.length) {
           var empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = currentFilter === "alle"
-            ? "Aktuell sind keine öffentlichen Termine eingetragen."
-            : "In dieser Kategorie sind aktuell keine öffentlichen Termine eingetragen.";
+          empty.textContent = "Aktuell sind keine öffentlichen Termine eingetragen.";
           eventsContainer.appendChild(empty);
           return;
         }
@@ -3755,16 +3675,6 @@
           eventsContainer.appendChild(row);
         });
       }
-
-      document.querySelectorAll("[data-filter]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          currentFilter = btn.getAttribute("data-filter");
-          document.querySelectorAll("[data-filter]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          renderEvents();
-        });
-      });
 
       // SAISONPLAN 2026/2027 RENDERN (inkl. 1-Klick-Umschalten & Löschen im Redaktions-Modus)
       function formatIsoToGerman(iso) {
