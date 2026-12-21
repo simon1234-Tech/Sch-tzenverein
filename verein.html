@@ -518,6 +518,38 @@
       max-width: 70ch;
     }
 
+    .post-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #e4cc92;
+      background: #fdf6e6;
+      color: var(--brass-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      width: fit-content;
+    }
+
+    .news-filter-bar {
+      margin-top: 16px;
+    }
+
+    .cross-posts-section {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .cross-posts-section h3 {
+      margin-top: 4px;
+      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+      color: var(--petrol);
+    }
+
     .text-link-btn {
       margin-top: 16px;
       background: transparent;
@@ -1559,6 +1591,31 @@
       margin-top: 12px;
     }
 
+    .editor-card-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-edit-sm {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid #e4cc92;
+      background: #fdf6e6;
+      color: var(--brass-ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-edit-sm:hover {
+      background: #f9ebc9;
+      border-color: var(--brass);
+    }
+
     .btn-del-sm {
       padding: 6px 11px;
       border-radius: 7px;
@@ -1794,7 +1851,7 @@
       <!-- FOTO-BEITRAGS-FORMULAR (nur nach Login sichtbar) -->
       <div class="card editor-panel editor-only" id="post-form-panel" style="display:none">
         <div class="editor-panel-head">
-          <h4>📸 + Neuer Beitrag mit Foto</h4>
+          <h4 id="post-form-heading">📸 + Neuer Beitrag mit Foto</h4>
           <button type="button" class="editor-bar-btn" id="close-post-form-btn">Schließen</button>
         </div>
         <form class="editor-form" id="post-form">
@@ -1810,7 +1867,14 @@
           </div>
           <div class="editor-field">
             <label for="post-category">Kategorie</label>
-            <input type="text" id="post-category" maxlength="40" value="Vereinsleben" placeholder="z. B. Vereinsleben, Schießsport, Ausrückung" />
+            <select id="post-category" required>
+              <option value="aktuelles" selected>🏠 Vereinsleben &amp; Aktuelles</option>
+              <option value="gemeinde">🏛️ Gemeinde &amp; Dank</option>
+              <option value="jugend">🎯 Jugend &amp; Nachwuchs</option>
+              <option value="feste">🎉 Feste &amp; Veranstaltungen</option>
+              <option value="tradition">🎖️ Ausrückungen &amp; Tradition</option>
+              <option value="chronik">📜 Chronik &amp; Vereinsgeschichte</option>
+            </select>
           </div>
           <div class="editor-field">
             <label for="post-body">Text / Bericht *</label>
@@ -1831,6 +1895,16 @@
             <button type="submit" class="btn btn-petrol" id="post-submit-btn">Beitrag veröffentlichen</button>
           </div>
         </form>
+      </div>
+
+      <div class="filter-bar news-filter-bar" role="group" aria-label="Beiträge nach Kategorie filtern">
+        <button type="button" class="filter-btn active" data-news-filter="alle">Alle</button>
+        <button type="button" class="filter-btn" data-news-filter="aktuelles">Vereinsleben</button>
+        <button type="button" class="filter-btn" data-news-filter="gemeinde">Gemeinde</button>
+        <button type="button" class="filter-btn" data-news-filter="jugend">Jugend</button>
+        <button type="button" class="filter-btn" data-news-filter="feste">Feste</button>
+        <button type="button" class="filter-btn" data-news-filter="tradition">Tradition</button>
+        <button type="button" class="filter-btn" data-news-filter="chronik">Chronik</button>
       </div>
 
       <div class="news-grid" id="news-container">
@@ -1911,6 +1985,12 @@
       <p style="margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.55">
         Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden 2. Freitag von 19:00 bis 21:00 Uhr.
       </p>
+
+      <div class="cross-posts-section" id="termine-posts-section" style="display:none">
+        <p class="kicker">Berichte &amp; Fotogalerie</p>
+        <h3>🎉 Feste &amp; Veranstaltungen</h3>
+        <div class="news-grid" id="termine-posts-container"></div>
+      </div>
     </section>
 
     <!-- TAB 3: CHRONIK (1846 BIS HEUTE) -->
@@ -2014,6 +2094,12 @@
           </article>
         </li>
       </ol>
+
+      <div class="cross-posts-section" id="chronik-posts-section" style="display:none">
+        <p class="kicker">Aus dem Vereinsarchiv</p>
+        <h3>📜 Chronik &amp; Vereinsgeschichte</h3>
+        <div class="news-grid" id="chronik-posts-container"></div>
+      </div>
 
       <details class="card credits-details">
         <summary class="credits-summary">
@@ -2434,13 +2520,16 @@
         { iso: "2027-04-09", label: "09.04.2027", closed: false }
       ];
 
-      // STATISCHE ÖFFENTLICHE MELDUNGEN & TERMINE
-      var PUBLIC_NEWS = [
+      // EINMALIGE STARTER-BEITRÄGE (werden automatisch in Firestore public_posts überführt)
+      var STARTER_POSTS = [
         {
           id: "wintersaison",
           title: "Herzliches Willkommen im Schützenhaus Partenen",
-          category: "Vereinsleben",
-          dateText: "14. Dezember 2026",
+          category: "aktuelles",
+          categoryLabel: "🏠 Vereinsleben & Aktuelles",
+          isoDate: "2026-12-14",
+          sortKey: "2026-12-14",
+          dateText: "14.12.2026",
           featured: true,
           excerpt: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schauen Sie gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
           body: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr laden wir herzlich ins Schützenhaus Partenen (Rütler 43b, 6794 Partenen) ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist Sie ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
@@ -2448,16 +2537,22 @@
         {
           id: "ausklang",
           title: "Jahresausklang und Dank an die Gemeinde",
-          category: "Gemeinde",
-          dateText: "08. Dezember 2026",
+          category: "gemeinde",
+          categoryLabel: "🏛️ Gemeinde & Dank",
+          isoDate: "2026-12-08",
+          sortKey: "2026-12-08",
+          dateText: "08.12.2026",
           excerpt: "Unser Dank gilt allen Gönnern, befreundeten Vereinen und Gemeindebürgern für die treue Verbundenheit im vergangenen Vereinsjahr.",
           body: "Hinter uns liegt ein schönes Vereinsjahr mit feierlichen Ausrückungen, gut besuchten Freitagabenden und verlässlichem Zusammenhalt in Gaschurn-Partenen. Vielen Dank für Ihre Unterstützung!"
         },
         {
           id: "jugend",
           title: "Schnuppern für Jungschützen & Einsteiger",
-          category: "Jugend",
-          dateText: "22. November 2026",
+          category: "jugend",
+          categoryLabel: "🎯 Jugend & Nachwuchs",
+          isoDate: "2026-11-22",
+          sortKey: "2026-11-22",
+          dateText: "22.11.2026",
           excerpt: "Konzentration, Ruhe und Teamgeist: Junge Talente und erwachsene Einsteiger können am offenen Freitagabend das Luftgewehrschießen testen.",
           body: "Schießsport fördert Ruhe, Atmung, Fokus und verantwortungsbewusstes Handeln. Interessierte Jugendliche in Begleitung eines Elternteils sowie Erwachsene jeden Alters sind herzlich eingeladen."
         }
@@ -2755,7 +2850,8 @@
         document.body.style.overflow = "hidden";
       }
 
-      function attachInlineDelete(btn, onConfirm) {
+      function attachInlineDelete(btn, onConfirm, defaultLabel) {
+        var idleLabel = defaultLabel || "Löschen";
         var timer = null;
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
@@ -2765,7 +2861,7 @@
             clearTimeout(timer);
             timer = setTimeout(function () {
               btn.classList.remove("armed");
-              btn.textContent = "Löschen";
+              btn.textContent = idleLabel;
             }, 4000);
             return;
           }
@@ -2776,9 +2872,142 @@
         });
       }
 
+      // BEITRAGS-KATEGORIEN (festes Auswahlmenü + Zuordnung für Filter & Rubrik-Tabs)
+      var POST_CATEGORIES = {
+        aktuelles: "🏠 Vereinsleben & Aktuelles",
+        gemeinde: "🏛️ Gemeinde & Dank",
+        jugend: "🎯 Jugend & Nachwuchs",
+        feste: "🎉 Feste & Veranstaltungen",
+        tradition: "🎖️ Ausrückungen & Tradition",
+        chronik: "📜 Chronik & Vereinsgeschichte"
+      };
+
+      function normalizePostCategory(rawCategory, rawLabel) {
+        var key = String(rawCategory || "").trim().toLowerCase();
+        if (key === "sportschuetzen") {
+          return { key: "jugend", label: POST_CATEGORIES.jugend };
+        }
+        if (POST_CATEGORIES[key]) {
+          return { key: key, label: POST_CATEGORIES[key] };
+        }
+        var lower = (String(rawCategory || "") + " " + String(rawLabel || "")).toLowerCase();
+        if (lower.indexOf("gemeinde") !== -1 || lower.indexOf("dank") !== -1 || lower.indexOf("gönner") !== -1 || lower.indexOf("goenner") !== -1) {
+          return { key: "gemeinde", label: POST_CATEGORIES.gemeinde };
+        }
+        if (lower.indexOf("jugend") !== -1 || lower.indexOf("nachwuchs") !== -1 || lower.indexOf("sport") !== -1 || lower.indexOf("schieß") !== -1 || lower.indexOf("schiess") !== -1) {
+          return { key: "jugend", label: POST_CATEGORIES.jugend };
+        }
+        if (lower.indexOf("fest") !== -1 || lower.indexOf("veranstalt") !== -1 || lower.indexOf("konzert") !== -1 || lower.indexOf("markt") !== -1) {
+          return { key: "feste", label: POST_CATEGORIES.feste };
+        }
+        if (lower.indexOf("tradition") !== -1 || lower.indexOf("ausrück") !== -1 || lower.indexOf("ausrueck") !== -1 || lower.indexOf("tracht") !== -1 || lower.indexOf("brauchtum") !== -1) {
+          return { key: "tradition", label: POST_CATEGORIES.tradition };
+        }
+        if (lower.indexOf("chronik") !== -1 || lower.indexOf("geschicht") !== -1 || lower.indexOf("archiv") !== -1) {
+          return { key: "chronik", label: POST_CATEGORIES.chronik };
+        }
+        return { key: "aktuelles", label: POST_CATEGORIES.aktuelles };
+      }
+
       // NEWS / FOTO-BEITRÄGE RENDERING (sicher via textContent, XSS-frei)
       var newsContainer = document.getElementById("news-container");
+      var terminePostsSection = document.getElementById("termine-posts-section");
+      var terminePostsContainer = document.getElementById("termine-posts-container");
+      var chronikPostsSection = document.getElementById("chronik-posts-section");
+      var chronikPostsContainer = document.getElementById("chronik-posts-container");
       var livePosts = [];
+      var postsMetaSeeded = false;
+      var postsLoadedFromDb = false;
+      var seedingInProgress = false;
+      var currentNewsFilter = "alle";
+
+      function buildPostCard(item, idx, allowFeatured) {
+        var catInfo = normalizePostCategory(item.category, item.categoryLabel);
+        var card = document.createElement("article");
+        card.className = "card news-card" + (allowFeatured && (idx === 0 || item.featured) ? " featured" : "");
+
+        var top = document.createElement("div");
+
+        var catBadge = document.createElement("span");
+        catBadge.className = "post-cat-badge";
+        catBadge.textContent = catInfo.label;
+        top.appendChild(catBadge);
+
+        if (isSafeImageSrc(item.imageData)) {
+          var photo = document.createElement("img");
+          photo.className = "news-card-img";
+          photo.src = item.imageData;
+          photo.alt = item.title || "Vereinsbeitrag";
+          photo.loading = "lazy";
+          top.appendChild(photo);
+        }
+
+        if (item.dateText) {
+          var meta = document.createElement("p");
+          meta.className = "meta-line";
+          var dSpan = document.createElement("span");
+          dSpan.className = "tabular";
+          dSpan.textContent = item.dateText;
+          meta.appendChild(dSpan);
+          top.appendChild(meta);
+        }
+
+        var h3 = document.createElement("h3");
+        h3.textContent = item.title || "Vereinsmeldung";
+
+        var excerpt = document.createElement("p");
+        excerpt.className = "excerpt";
+        excerpt.textContent = item.excerpt || "";
+
+        top.appendChild(h3);
+        if (item.excerpt) top.appendChild(excerpt);
+
+        var actionRow = document.createElement("div");
+        actionRow.className = "editor-card-actions";
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-link-btn";
+        btn.style.marginTop = "0";
+        btn.textContent = "Beitrag lesen →";
+        btn.addEventListener("click", function () {
+          openModalPost(
+            item.title || "Vereinsmeldung",
+            item.body || item.excerpt || "",
+            catInfo.label + (item.dateText ? " · " + item.dateText : ""),
+            item.imageData || ""
+          );
+        });
+        actionRow.appendChild(btn);
+
+        var adminBtns = document.createElement("div");
+        adminBtns.className = "editor-card-btns editor-only";
+
+        var editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-edit-sm";
+        editBtn.textContent = "✏️ Bearbeiten";
+        editBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openEditPostForm(item);
+        });
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-del-sm";
+        delBtn.textContent = "🗑️ Löschen";
+        attachInlineDelete(delBtn, function () {
+          deletePublicPost(item.id);
+        }, "🗑️ Löschen");
+
+        adminBtns.appendChild(editBtn);
+        adminBtns.appendChild(delBtn);
+        actionRow.appendChild(adminBtns);
+
+        card.appendChild(top);
+        card.appendChild(actionRow);
+        return card;
+      }
 
       function renderNews(items) {
         if (!newsContainer) return;
@@ -2787,92 +3016,72 @@
           var empty = document.createElement("div");
           empty.className = "card empty-state";
           empty.style.gridColumn = "1 / -1";
-          empty.textContent = "Aktuell sind keine öffentlichen Meldungen veröffentlicht.";
+          empty.textContent = currentNewsFilter === "alle"
+            ? "Aktuell sind keine öffentlichen Meldungen veröffentlicht."
+            : "In dieser Kategorie sind aktuell noch keine Beiträge vorhanden.";
           newsContainer.appendChild(empty);
           return;
         }
         items.forEach(function (item, idx) {
-          var card = document.createElement("article");
-          card.className = "card news-card" + (idx === 0 || item.featured ? " featured" : "");
-
-          var top = document.createElement("div");
-          if (isSafeImageSrc(item.imageData)) {
-            var photo = document.createElement("img");
-            photo.className = "news-card-img";
-            photo.src = item.imageData;
-            photo.alt = item.title || "Vereinsbeitrag";
-            photo.loading = "lazy";
-            top.appendChild(photo);
-          }
-
-          var meta = document.createElement("p");
-          meta.className = "meta-line";
-          var catSpan = document.createElement("span");
-          catSpan.className = "cat";
-          catSpan.textContent = item.category || "Vereinsleben";
-          meta.appendChild(catSpan);
-          if (item.dateText) {
-            var dot = document.createElement("span");
-            dot.className = "dot";
-            dot.setAttribute("aria-hidden", "true");
-            dot.textContent = "·";
-            var dSpan = document.createElement("span");
-            dSpan.className = "tabular";
-            dSpan.textContent = item.dateText;
-            meta.appendChild(dot);
-            meta.appendChild(dSpan);
-          }
-
-          var h3 = document.createElement("h3");
-          h3.textContent = item.title || "Vereinsmeldung";
-
-          var excerpt = document.createElement("p");
-          excerpt.className = "excerpt";
-          excerpt.textContent = item.excerpt || "";
-
-          top.appendChild(meta);
-          top.appendChild(h3);
-          if (item.excerpt) top.appendChild(excerpt);
-
-          var actionRow = document.createElement("div");
-          actionRow.className = "editor-card-actions";
-
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "text-link-btn";
-          btn.style.marginTop = "0";
-          btn.textContent = "Beitrag lesen →";
-          btn.addEventListener("click", function () {
-            openModalPost(
-              item.title || "Vereinsmeldung",
-              item.body || item.excerpt || "",
-              (item.category || "Vereinsleben") + (item.dateText ? " · " + item.dateText : ""),
-              item.imageData || ""
-            );
-          });
-          actionRow.appendChild(btn);
-
-          if (item.fromDb) {
-            var delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "btn-del-sm editor-only";
-            delBtn.textContent = "Löschen";
-            attachInlineDelete(delBtn, function () {
-              deletePublicPost(item.id);
-            });
-            actionRow.appendChild(delBtn);
-          }
-
-          card.appendChild(top);
-          card.appendChild(actionRow);
-          newsContainer.appendChild(card);
+          newsContainer.appendChild(buildPostCard(item, idx, true));
         });
       }
 
-      function refreshNewsView() {
-        var combined = livePosts.length ? livePosts.concat(PUBLIC_NEWS) : PUBLIC_NEWS;
-        renderNews(combined);
+      function renderCrossTabPosts(sectionEl, containerEl, items) {
+        if (!sectionEl || !containerEl) return;
+        containerEl.innerHTML = "";
+        if (!items || !items.length) {
+          sectionEl.style.display = "none";
+          return;
+        }
+        sectionEl.style.display = "block";
+        items.forEach(function (item, idx) {
+          containerEl.appendChild(buildPostCard(item, idx, false));
+        });
       }
+
+      function getDisplayedPosts() {
+        if (postsMetaSeeded) {
+          return livePosts.slice();
+        }
+        var existingIds = {};
+        livePosts.forEach(function (p) { existingIds[p.id] = true; });
+        var missingStarters = STARTER_POSTS.filter(function (s) { return !existingIds[s.id]; });
+        var combined = livePosts.concat(missingStarters);
+        combined.sort(function (a, b) {
+          return String(b.sortKey || b.isoDate || "").localeCompare(String(a.sortKey || a.isoDate || ""));
+        });
+        return combined;
+      }
+
+      function refreshNewsView() {
+        var combined = getDisplayedPosts();
+        var filtered = currentNewsFilter === "alle"
+          ? combined
+          : combined.filter(function (item) {
+              return normalizePostCategory(item.category, item.categoryLabel).key === currentNewsFilter;
+            });
+        renderNews(filtered);
+
+        var chronikItems = combined.filter(function (item) {
+          return normalizePostCategory(item.category, item.categoryLabel).key === "chronik";
+        });
+        var festeItems = combined.filter(function (item) {
+          return normalizePostCategory(item.category, item.categoryLabel).key === "feste";
+        });
+        renderCrossTabPosts(chronikPostsSection, chronikPostsContainer, chronikItems);
+        renderCrossTabPosts(terminePostsSection, terminePostsContainer, festeItems);
+      }
+
+      document.querySelectorAll("[data-news-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentNewsFilter = btn.getAttribute("data-news-filter") || "alle";
+          document.querySelectorAll("[data-news-filter]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          refreshNewsView();
+        });
+      });
 
       // EVENTS RENDERING + ICS EXPORT (rein statisch, lokal im Browser)
       var allEvents = PUBLIC_EVENTS.slice();
@@ -3049,10 +3258,10 @@
         });
       }
 
-      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+      document.querySelectorAll("[data-filter]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           currentFilter = btn.getAttribute("data-filter");
-          document.querySelectorAll(".filter-btn").forEach(function (b) {
+          document.querySelectorAll("[data-filter]").forEach(function (b) {
             b.classList.toggle("active", b === btn);
           });
           renderEvents();
@@ -3243,23 +3452,100 @@
           .catch(function () {});
       }
 
+      function buildStarterPayload(item) {
+        var catInfo = normalizePostCategory(item.category, item.categoryLabel);
+        return {
+          title: item.title,
+          dateIso: item.isoDate,
+          dateText: formatIsoToGerman(item.isoDate),
+          category: catInfo.key,
+          categoryLabel: catInfo.label,
+          body: item.body,
+          excerpt: item.excerpt,
+          featured: !!item.featured,
+          imageData: item.imageData || "",
+          createdAt: Date.now()
+        };
+      }
+
+      function ensureStartersSeeded(excludeId) {
+        if (!db || !isAdmin || postsMetaSeeded || seedingInProgress) {
+          return Promise.resolve();
+        }
+        seedingInProgress = true;
+        var existingIds = {};
+        livePosts.forEach(function (p) { existingIds[p.id] = true; });
+        var toSeed = STARTER_POSTS.filter(function (s) {
+          return !existingIds[s.id] && s.id !== excludeId;
+        });
+
+        var batch = db.batch();
+        toSeed.forEach(function (s) {
+          var ref = db.collection("public_posts").doc(s.id);
+          batch.set(ref, buildStarterPayload(s));
+        });
+        batch.set(db.collection("public_settings").doc("posts_meta"), {
+          seeded: true,
+          seededAt: Date.now()
+        }, { merge: true });
+
+        return batch.commit()
+          .then(function () {
+            toSeed.forEach(function (s) {
+              var payload = buildStarterPayload(s);
+              livePosts.push({
+                id: s.id,
+                fromDb: true,
+                title: payload.title,
+                category: payload.category,
+                categoryLabel: payload.categoryLabel,
+                isoDate: payload.dateIso,
+                sortKey: payload.dateIso,
+                dateText: payload.dateText,
+                featured: payload.featured,
+                excerpt: payload.excerpt,
+                body: payload.body,
+                imageData: payload.imageData
+              });
+            });
+            livePosts.sort(function (a, b) {
+              return String(b.sortKey).localeCompare(String(a.sortKey));
+            });
+            postsMetaSeeded = true;
+            seedingInProgress = false;
+            refreshNewsView();
+          })
+          .catch(function () {
+            seedingInProgress = false;
+          });
+      }
+
       function loadPublicPosts() {
         if (!db) return;
-        db.collection("public_posts").get()
-          .then(function (snap) {
+        Promise.all([
+          db.collection("public_settings").doc("posts_meta").get().catch(function () { return null; }),
+          db.collection("public_posts").get()
+        ])
+          .then(function (results) {
+            var metaSnap = results[0];
+            var snap = results[1];
+            postsMetaSeeded = !!(metaSnap && metaSnap.exists && metaSnap.data() && metaSnap.data().seeded === true);
             var loaded = [];
             snap.forEach(function (doc) {
               var d = doc.data() || {};
               var rawDate = typeof d.dateIso === "string" ? d.dateIso : "";
               var fullBody = typeof d.body === "string" ? d.body : "";
+              var catInfo = normalizePostCategory(d.category, d.categoryLabel);
               loaded.push({
                 id: doc.id,
                 fromDb: true,
                 title: d.title || "Vereinsbeitrag",
-                category: d.category || "Vereinsleben",
+                category: catInfo.key,
+                categoryLabel: catInfo.label,
                 isoDate: rawDate,
                 sortKey: rawDate || String(d.createdAt || doc.id),
                 dateText: /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? formatIsoToGerman(rawDate) : (d.dateText || rawDate),
+                featured: !!d.featured,
                 excerpt: d.excerpt || (fullBody.length > 180 ? fullBody.slice(0, 177) + "…" : fullBody),
                 body: fullBody,
                 imageData: typeof d.imageData === "string" ? d.imageData : ""
@@ -3269,7 +3555,11 @@
               return String(b.sortKey).localeCompare(String(a.sortKey));
             });
             livePosts = loaded;
+            postsLoadedFromDb = true;
             refreshNewsView();
+            if (isAdmin && !postsMetaSeeded) {
+              ensureStartersSeeded(null);
+            }
           })
           .catch(function () {});
       }
@@ -3393,14 +3683,19 @@
 
       function deletePublicPost(docId) {
         if (!db || !isAdmin) return;
-        db.collection("public_posts").doc(docId).delete()
+        ensureStartersSeeded(docId)
+          .then(function () {
+            return db.collection("public_posts").doc(docId).delete();
+          })
           .then(function () {
             livePosts = livePosts.filter(function (p) { return p.id !== docId; });
+            if (editingPostId === docId) closePostForm();
             refreshNewsView();
             showToast("Beitrag gelöscht");
           })
           .catch(function () {
             showToast("Fehler beim Löschen.");
+            refreshNewsView();
           });
       }
 
@@ -3474,6 +3769,9 @@
         auth.onAuthStateChanged(function (user) {
           isAdmin = !!user;
           document.body.classList.toggle("editor-active", isAdmin);
+          if (isAdmin && postsLoadedFromDb && !postsMetaSeeded) {
+            ensureStartersSeeded(null);
+          }
           renderSeasonTable();
           refreshNewsView();
           syncEventsView();
@@ -3529,8 +3827,12 @@
       // FOTO-BEITRAG HOCHLADEN (HTML5-Canvas max. 1000px / ~300 KB JPEG)
       // ============================================================
       var postFormPanel = document.getElementById("post-form-panel");
+      var postFormHeading = document.getElementById("post-form-heading");
       var postForm = document.getElementById("post-form");
+      var postTitleInput = document.getElementById("post-title");
       var postDateInput = document.getElementById("post-date");
+      var postCategorySelect = document.getElementById("post-category");
+      var postBodyInput = document.getElementById("post-body");
       var postPhotoInput = document.getElementById("post-photo");
       var postPhotoInfo = document.getElementById("post-photo-info");
       var postPhotoPreview = document.getElementById("post-photo-preview");
@@ -3538,20 +3840,71 @@
       var postFormMsg = document.getElementById("post-form-msg");
       var postSubmitBtn = document.getElementById("post-submit-btn");
       var compressedImageData = "";
+      var editingPostId = null;
+      var editingPostFeatured = false;
+
+      function resetPostFormState() {
+        editingPostId = null;
+        editingPostFeatured = false;
+        postForm.reset();
+        if (postCategorySelect) postCategorySelect.value = "aktuelles";
+        if (postDateInput) postDateInput.value = getTodayIsoLocal();
+        compressedImageData = "";
+        postPhotoInput.value = "";
+        postPhotoPreview.style.display = "none";
+        postPhotoImg.removeAttribute("src");
+        postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+        if (postFormHeading) postFormHeading.textContent = "📸 + Neuer Beitrag mit Foto";
+        postSubmitBtn.disabled = false;
+        postSubmitBtn.textContent = "Beitrag veröffentlichen";
+        postFormMsg.style.display = "none";
+      }
 
       function openPostForm() {
-        if (postDateInput && !postDateInput.value) postDateInput.value = getTodayIsoLocal();
+        resetPostFormState();
+        postFormPanel.style.display = "block";
+        postFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function openEditPostForm(item) {
+        if (!isAdmin || !item) return;
+        switchTab("aktuelles", false);
+        var catInfo = normalizePostCategory(item.category, item.categoryLabel);
+        editingPostId = item.id;
+        editingPostFeatured = !!item.featured;
+        postTitleInput.value = item.title || "";
+        postDateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(item.isoDate || "") ? item.isoDate : getTodayIsoLocal();
+        if (postCategorySelect) postCategorySelect.value = catInfo.key;
+        postBodyInput.value = item.body || item.excerpt || "";
+        postPhotoInput.value = "";
+
+        if (isSafeImageSrc(item.imageData)) {
+          compressedImageData = item.imageData;
+          postPhotoImg.src = item.imageData;
+          postPhotoPreview.style.display = "flex";
+          postPhotoInfo.textContent = "Vorhandenes Foto bleibt erhalten, sofern Sie kein neues Foto auswählen.";
+        } else {
+          compressedImageData = "";
+          postPhotoPreview.style.display = "none";
+          postPhotoImg.removeAttribute("src");
+          postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+        }
+
+        if (postFormHeading) postFormHeading.textContent = "✏️ Beitrag bearbeiten";
+        postSubmitBtn.disabled = false;
+        postSubmitBtn.textContent = "Änderungen speichern";
+        postFormMsg.style.display = "none";
         postFormPanel.style.display = "block";
         postFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
       function closePostForm() {
         postFormPanel.style.display = "none";
-        postFormMsg.style.display = "none";
+        resetPostFormState();
       }
 
       document.getElementById("toggle-post-form-btn").addEventListener("click", function () {
-        if (postFormPanel.style.display === "none") openPostForm();
+        if (postFormPanel.style.display === "none" || editingPostId) openPostForm();
         else closePostForm();
       });
       document.getElementById("close-post-form-btn").addEventListener("click", closePostForm);
@@ -3631,11 +3984,18 @@
       postForm.addEventListener("submit", function (e) {
         e.preventDefault();
         if (!db || !isAdmin) return;
-        var title = document.getElementById("post-title").value.trim();
+        var title = postTitleInput.value.trim();
         var dateIso = postDateInput.value || getTodayIsoLocal();
-        var category = document.getElementById("post-category").value.trim() || "Vereinsleben";
-        var body = document.getElementById("post-body").value.trim();
+        var catInfo = normalizePostCategory(postCategorySelect ? postCategorySelect.value : "aktuelles", "");
+        var category = catInfo.key;
+        var categoryLabel = catInfo.label;
+        var body = postBodyInput.value.trim();
         if (!title || !body) return;
+
+        var isEditing = !!editingPostId;
+        var targetId = editingPostId;
+        var keepFeatured = isEditing ? !!editingPostFeatured : false;
+        var defaultBtnText = isEditing ? "Änderungen speichern" : "Beitrag veröffentlichen";
 
         postSubmitBtn.disabled = true;
         postSubmitBtn.textContent = "Speichere …";
@@ -3646,34 +4006,69 @@
           dateIso: dateIso,
           dateText: formatIsoToGerman(dateIso),
           category: category,
+          categoryLabel: categoryLabel,
           body: body,
           excerpt: body.length > 180 ? body.slice(0, 177) + "…" : body,
+          featured: keepFeatured,
           imageData: compressedImageData || "",
-          createdAt: Date.now()
+          updatedAt: Date.now()
         };
 
-        db.collection("public_posts").add(payload)
-          .then(function (docRef) {
-            payload.id = docRef.id;
-            payload.fromDb = true;
-            payload.sortKey = dateIso;
-            livePosts.unshift(payload);
+        var savePromise;
+        if (isEditing) {
+          savePromise = ensureStartersSeeded(targetId)
+            .then(function () {
+              return db.collection("public_posts").doc(targetId).set(payload, { merge: true });
+            })
+            .then(function () {
+              return targetId;
+            });
+        } else {
+          payload.createdAt = Date.now();
+          savePromise = ensureStartersSeeded(null)
+            .then(function () {
+              return db.collection("public_posts").add(payload);
+            })
+            .then(function (docRef) {
+              return docRef.id;
+            });
+        }
+
+        savePromise
+          .then(function (savedId) {
+            var updatedItem = {
+              id: savedId,
+              fromDb: true,
+              title: payload.title,
+              category: payload.category,
+              categoryLabel: payload.categoryLabel,
+              isoDate: payload.dateIso,
+              sortKey: payload.dateIso,
+              dateText: payload.dateText,
+              featured: payload.featured,
+              excerpt: payload.excerpt,
+              body: payload.body,
+              imageData: payload.imageData
+            };
+            var foundIdx = -1;
+            for (var i = 0; i < livePosts.length; i++) {
+              if (livePosts[i].id === savedId) { foundIdx = i; break; }
+            }
+            if (foundIdx !== -1) {
+              livePosts[foundIdx] = updatedItem;
+            } else {
+              livePosts.unshift(updatedItem);
+            }
             livePosts.sort(function (a, b) {
               return String(b.sortKey).localeCompare(String(a.sortKey));
             });
             refreshNewsView();
-            postForm.reset();
-            compressedImageData = "";
-            postPhotoPreview.style.display = "none";
-            postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
-            postSubmitBtn.disabled = false;
-            postSubmitBtn.textContent = "Beitrag veröffentlichen";
             closePostForm();
-            showToast("Beitrag veröffentlicht");
+            showToast(isEditing ? "Änderungen gespeichert" : "Beitrag veröffentlicht");
           })
           .catch(function () {
             postSubmitBtn.disabled = false;
-            postSubmitBtn.textContent = "Beitrag veröffentlichen";
+            postSubmitBtn.textContent = defaultBtnText;
             postFormMsg.className = "editor-error";
             postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
             postFormMsg.style.display = "block";
