@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Firebase Compat SDK (nur Lesen öffentlicher Infos) -->
+  <!-- Firebase Compat SDK v10.14.1 (ausschließlich öffentliches Homepage-Projekt sv-gaschurn-public) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <style>
@@ -904,6 +905,217 @@
       gap: 10px;
     }
 
+    /* Öffnungszeiten Saison 2026/2027 */
+    .hours-section {
+      margin-top: 28px;
+    }
+
+    .hours-section-head {
+      margin-bottom: 16px;
+    }
+
+    .hours-section-head h3 {
+      margin-top: 4px;
+      font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+      color: var(--petrol);
+    }
+
+    .hours-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .hours-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hours-card {
+      padding: 22px 24px;
+      border-top: 2px solid var(--brass-frame);
+    }
+
+    .hours-card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-ink);
+    }
+
+    .hours-card-highlight {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.1vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--petrol);
+    }
+
+    .hours-card-body {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    .season-card {
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .season-card-head {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--hairline-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .season-card-head h4 {
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      color: var(--petrol);
+    }
+
+    .season-card-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .season-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .season-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 320px;
+      font-size: 14.5px;
+    }
+
+    .season-table thead th {
+      background: var(--petrol);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px 20px;
+      white-space: nowrap;
+    }
+
+    .season-table tbody td {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--hairline-soft);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .season-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .season-table tbody tr:hover {
+      background: var(--frost);
+    }
+
+    .season-table tbody tr.season-row-next {
+      background: #fdf6e6;
+      box-shadow: inset 3px 0 0 var(--brass-frame);
+    }
+
+    .season-table tbody tr.season-row-next:hover {
+      background: #fbf0d6;
+    }
+
+    .season-table tbody tr.season-row-closed td.season-date-cell {
+      color: var(--muted);
+    }
+
+    .season-date-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .season-next-tag {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brass-ink);
+      vertical-align: middle;
+    }
+
+    .season-time-cell {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-badge-open {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-badge-closed {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .season-invite {
+      padding: 18px 24px 20px;
+      background: var(--petrol-soft);
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .season-invite-text {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--petrol);
+    }
+
+    @media (max-width: 520px) {
+      .season-table thead th,
+      .season-table tbody td {
+        padding: 10px 14px;
+      }
+      .season-next-tag {
+        display: block;
+        margin-left: 0;
+        margin-top: 2px;
+      }
+    }
+
     .partner-grid {
       margin-top: 20px;
       display: grid;
@@ -1149,6 +1361,293 @@
       border-top: 1px solid var(--hairline);
       display: flex;
       justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* VERSTECKTER REDAKTIONS-MODUS (nur nach Auth-Login sichtbar) */
+    body:not(.editor-active) .editor-only { display: none !important; }
+
+    .editor-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--brass);
+      color: var(--petrol-deep);
+      border-bottom: 1px solid #d4a64c;
+      box-shadow: 0 2px 12px rgba(6, 30, 36, 0.18);
+    }
+
+    .editor-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 10px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .editor-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-bar-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(8, 39, 47, 0.25);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--petrol-deep);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .editor-bar-btn:hover { background: #ffffff; }
+
+    .editor-bar-btn.danger {
+      background: var(--petrol-deep);
+      border-color: var(--petrol-deep);
+      color: #ffffff;
+    }
+
+    .editor-bar-btn.danger:hover { background: var(--petrol); }
+
+    .edit-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #d4a64c;
+      background: #fdf6e6;
+      color: var(--brass-ink);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .edit-inline-btn:hover { background: #f9eac4; }
+
+    .editor-panel {
+      margin: 18px 0 22px;
+      padding: 20px 22px;
+      border: 1px solid #d4a64c;
+      background: #fffcf4;
+    }
+
+    .editor-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .editor-panel-head h4 {
+      font-size: 1.35rem;
+      color: var(--petrol);
+    }
+
+    .editor-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .editor-row-2 {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .editor-row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .editor-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--petrol);
+    }
+
+    .editor-field input,
+    .editor-field textarea,
+    .editor-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .editor-field textarea { min-height: 110px; resize: vertical; line-height: 1.55; }
+
+    .editor-field input:focus,
+    .editor-field textarea:focus,
+    .editor-field select:focus {
+      outline: 2px solid var(--brass-frame);
+      outline-offset: 1px;
+      border-color: var(--petrol);
+    }
+
+    .editor-preview {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .editor-preview img {
+      max-width: 180px;
+      max-height: 120px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      object-fit: cover;
+    }
+
+    .editor-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .editor-error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .editor-ok {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .editor-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-del-sm {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del-sm:hover { background: #fee2e2; }
+
+    .btn-del-sm.armed {
+      background: #991b1b;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+
+    .news-card-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-soft);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .news-card.featured .news-card-img {
+      max-height: 360px;
+    }
+
+    .modal-photo {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .status-toggle-btn {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .status-toggle-btn:hover .status-badge {
+      filter: brightness(0.95);
+      box-shadow: 0 0 0 2px rgba(13, 59, 70, 0.14);
+    }
+
+    .editor-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--petrol-deep);
+      color: #ffffff;
+      border: 1px solid var(--brass);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      display: none;
+    }
+
+    .editor-toast.show { display: block; }
+
+    @media (min-width: 768px) {
+      .editor-toast { bottom: 26px; }
+    }
+
+    .season-editor-bar {
+      padding: 14px 20px;
+      background: #fffcf4;
+      border-bottom: 1px solid var(--hairline-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1161,6 +1660,18 @@
 </head>
 <body>
 
+  <!-- REDAKTIONS-LEISTE (nur nach Login sichtbar) -->
+  <div class="editor-bar editor-only" id="editor-bar" role="region" aria-label="Redaktions-Modus">
+    <div class="container editor-bar-inner">
+      <span>✏️ Redaktions-Modus aktiv</span>
+      <div class="editor-bar-actions">
+        <button type="button" class="editor-bar-btn" id="bar-new-post-btn">+ Beitrag mit Foto</button>
+        <button type="button" class="editor-bar-btn" id="bar-schedule-btn">Öffnungstage</button>
+        <button type="button" class="editor-bar-btn danger" id="bar-logout-btn">Abmelden</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HERO HEADER -->
   <header class="hero">
     <img
@@ -1172,7 +1683,7 @@
     <div class="hero-scrim" aria-hidden="true"></div>
 
     <div class="hero-inner">
-      <div class="crest-wrap">
+      <div class="crest-wrap" id="hero-crest">
         <img
           src="./logo.png"
           alt="Vereinswappen des Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen"
@@ -1190,10 +1701,10 @@
       <h1 class="hero-title">KAMERADSCHAFTSBUND &amp; SCHÜTZENVEREIN</h1>
       <p class="hero-subtitle">Gaschurn – Partenen</p>
 
-      <!-- LIVE-ÖFFNUNGSZEITEN-AMPEL (aus Firestore duty_plan – ohne Namen!) -->
+      <!-- AUTOMATISCHE ÖFFNUNGSZEITEN-ANZEIGE AUS SAISON-TABELLE 2026/2027 (statisch, ohne Datenbank) -->
       <div class="ampel-card" id="ampel-card" role="status" aria-live="polite">
-        <div class="ampel-main" id="ampel-text">🟢 Schützenhaus Partenen: Regulär Freitag ab 19:00 Uhr geöffnet!</div>
-        <div class="ampel-sub tabular" id="ampel-sub">Nächster Öffnungstag wird geprüft …</div>
+        <div class="ampel-main tabular" id="ampel-text">🟢 Nächster Öffnungstag: Freitag, 15.01.2027 · 19:00 – 21:00 Uhr</div>
+        <div class="ampel-sub tabular" id="ampel-sub">Schützenhaus Partenen · Rütler 43b, 6794 Partenen</div>
       </div>
 
       <div class="hero-actions">
@@ -1223,8 +1734,11 @@
     <section class="tab-panel active" id="panel-aktuelles" role="tabpanel">
       <div>
         <p class="kicker">Herzlich willkommen im hinteren Montafon</p>
-        <h2 class="section-title">Über unseren Verein</h2>
-        <p class="section-sub">
+        <h2 class="section-title">
+          Über unseren Verein
+          <button type="button" class="edit-inline-btn editor-only" data-edit-text="welcome">✏️ Bearbeiten</button>
+        </h2>
+        <p class="section-sub" id="txt-welcome">
           Grüß Gott beim Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen! Ob Einheimische, Urlauber oder
           neue Gesichter in der Gemeinde: Bei uns treffen gelebte Tradition, ehrliche Kameradschaft und sportliches
           Schießen in entspannter Atmosphäre zusammen.
@@ -1271,7 +1785,52 @@
           <p class="kicker">Öffentliche Meldungen</p>
           <h2 class="section-title" style="font-size:clamp(1.6rem,2.6vw,2.15rem)">Aktuelles aus dem Vereinsleben</h2>
         </div>
-        <button type="button" class="text-link-btn" style="margin-top:0" data-go-tab="termine">Alle Termine ansehen →</button>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+          <button type="button" class="btn btn-brass editor-only" id="toggle-post-form-btn">+ Neuer Beitrag mit Foto</button>
+          <button type="button" class="text-link-btn" style="margin-top:0" data-go-tab="termine">Alle Termine ansehen →</button>
+        </div>
+      </div>
+
+      <!-- FOTO-BEITRAGS-FORMULAR (nur nach Login sichtbar) -->
+      <div class="card editor-panel editor-only" id="post-form-panel" style="display:none">
+        <div class="editor-panel-head">
+          <h4>📸 + Neuer Beitrag mit Foto</h4>
+          <button type="button" class="editor-bar-btn" id="close-post-form-btn">Schließen</button>
+        </div>
+        <form class="editor-form" id="post-form">
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="post-title">Titel *</label>
+              <input type="text" id="post-title" required maxlength="140" placeholder="z. B. Toller Schützenabend im Januar" />
+            </div>
+            <div class="editor-field">
+              <label for="post-date">Datum *</label>
+              <input type="date" id="post-date" required />
+            </div>
+          </div>
+          <div class="editor-field">
+            <label for="post-category">Kategorie</label>
+            <input type="text" id="post-category" maxlength="40" value="Vereinsleben" placeholder="z. B. Vereinsleben, Schießsport, Ausrückung" />
+          </div>
+          <div class="editor-field">
+            <label for="post-body">Text / Bericht *</label>
+            <textarea id="post-body" required maxlength="4000" placeholder="Kurzer Bericht für Gäste und Gemeindebürger …"></textarea>
+          </div>
+          <div class="editor-field">
+            <label for="post-photo">Foto vom Handy oder PC (optional)</label>
+            <input type="file" id="post-photo" accept="image/*" />
+            <span class="editor-hint" id="post-photo-info">Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.</span>
+            <div class="editor-preview" id="post-photo-preview" style="display:none">
+              <img id="post-photo-img" alt="Vorschau des gewählten Beitragsfotos" />
+              <button type="button" class="btn-del-sm" id="post-photo-clear">Foto entfernen</button>
+            </div>
+          </div>
+          <div id="post-form-msg" style="display:none"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn btn-outline" id="post-form-cancel">Abbrechen</button>
+            <button type="submit" class="btn btn-petrol" id="post-submit-btn">Beitrag veröffentlichen</button>
+          </div>
+        </form>
       </div>
 
       <div class="news-grid" id="news-container">
@@ -1288,11 +1847,61 @@
         speichern Sie jeden Termin direkt in Ihrem Kalender (<code>.ics</code>).
       </p>
 
-      <div class="filter-bar" role="group" aria-label="Termine nach Kategorie filtern">
-        <button type="button" class="filter-btn active" data-filter="alle">Alle Termine</button>
-        <button type="button" class="filter-btn" data-filter="schiesssport">Schießsport</button>
-        <button type="button" class="filter-btn" data-filter="brauchtum">Ausrückungen &amp; Brauchtum</button>
-        <button type="button" class="filter-btn" data-filter="fest">Feste &amp; Konzerte</button>
+      <div class="section-head" style="margin-top:16px">
+        <div class="filter-bar" role="group" aria-label="Termine nach Kategorie filtern" style="margin-top:0">
+          <button type="button" class="filter-btn active" data-filter="alle">Alle Termine</button>
+          <button type="button" class="filter-btn" data-filter="schiesssport">Schießsport</button>
+          <button type="button" class="filter-btn" data-filter="brauchtum">Ausrückungen &amp; Brauchtum</button>
+          <button type="button" class="filter-btn" data-filter="fest">Feste &amp; Konzerte</button>
+        </div>
+        <button type="button" class="btn btn-brass editor-only" id="toggle-event-form-btn">+ Neuer Termin / Fest</button>
+      </div>
+
+      <!-- TERMIN-FORMULAR (nur nach Login sichtbar) -->
+      <div class="card editor-panel editor-only" id="event-form-panel" style="display:none">
+        <div class="editor-panel-head">
+          <h4>📅 Neuer Termin / Fest</h4>
+          <button type="button" class="editor-bar-btn" id="close-event-form-btn">Schließen</button>
+        </div>
+        <form class="editor-form" id="event-form">
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="ev-title">Titel *</label>
+              <input type="text" id="ev-title" required maxlength="120" placeholder="z. B. Sommerfest Gaschurn" />
+            </div>
+            <div class="editor-field">
+              <label for="ev-date">Datum *</label>
+              <input type="date" id="ev-date" required />
+            </div>
+          </div>
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="ev-time">Uhrzeit</label>
+              <input type="text" id="ev-time" maxlength="50" value="ab 19:00 Uhr" placeholder="z. B. ab 19:00 Uhr" />
+            </div>
+            <div class="editor-field">
+              <label for="ev-location">Ort</label>
+              <input type="text" id="ev-location" maxlength="100" value="Schützenhaus Partenen" />
+            </div>
+          </div>
+          <div class="editor-field">
+            <label for="ev-category">Kategorie</label>
+            <select id="ev-category">
+              <option value="schiesssport">Schießsport</option>
+              <option value="brauchtum">Ausrückungen &amp; Brauchtum</option>
+              <option value="fest">Feste &amp; Konzerte</option>
+            </select>
+          </div>
+          <div class="editor-field">
+            <label for="ev-desc">Beschreibung</label>
+            <textarea id="ev-desc" maxlength="1000" placeholder="Kurze Infos für Gäste und Gemeindebürger …" style="min-height:80px"></textarea>
+          </div>
+          <div id="ev-form-msg" style="display:none"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn btn-outline" id="ev-form-cancel">Abbrechen</button>
+            <button type="submit" class="btn btn-petrol" id="ev-submit-btn">Termin speichern</button>
+          </div>
+        </form>
       </div>
 
       <div class="card events-list" id="events-container">
@@ -1300,7 +1909,7 @@
       </div>
 
       <p style="margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.55">
-        Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden Freitag ab 19:00 Uhr.
+        Es werden ausschließlich öffentliche Termine angezeigt. Regulärer Öffnungstag im Schützenhaus Partenen: jeden 2. Freitag von 19:00 bis 21:00 Uhr.
       </p>
     </section>
 
@@ -1453,7 +2062,7 @@
       <div class="petrol-banner">
         <div>
           <p class="kicker">Schützenhaus Partenen</p>
-          <h2>Freitag ab 19:00 Uhr geöffnet</h2>
+          <h2>Jeden 2. Freitag von 19:00 bis 21:00 Uhr geöffnet</h2>
           <p class="desc">
             Kommen Sie gerne auf ein gemütliches Beisammensein in unserer Schützenstube oder zum Gästeschießen vorbei!
             Leihgewehre und eine ruhige Einweisung durch unsere Aufsicht stehen bereit – Vorkenntnisse sind nicht nötig.
@@ -1469,6 +2078,115 @@
             📍 Route zum Schützenhaus (Google Maps)
           </a>
           <p class="addr">Rütler 43b, 6794 Partenen, Vorarlberg</p>
+        </div>
+      </div>
+
+      <!-- ÖFFNUNGSZEITEN, SCHLIESSREGELUNG & SAISONPLAN 2026/2027 -->
+      <div class="hours-section" id="oeffnungszeiten-saison">
+        <div class="hours-section-head">
+          <p class="kicker">Saison 2026/2027</p>
+          <h3>🎯 Schützenhaus &amp; Öffnungszeiten 2026/2027</h3>
+        </div>
+
+        <div class="hours-grid">
+          <article class="card hours-card">
+            <p class="hours-card-label">
+              🕒 Reguläre Öffnungszeiten
+              <button type="button" class="edit-inline-btn editor-only" data-edit-text="hours">✏️ Bearbeiten</button>
+            </p>
+            <p class="hours-card-highlight" id="txt-hours-title">Jeden 2. Freitag von 19:00 bis 21:00 Uhr</p>
+            <p class="hours-card-body" id="txt-hours-address">Schützenhaus Partenen, Rütler 43b, 6794 Partenen</p>
+          </article>
+
+          <article class="card hours-card">
+            <p class="hours-card-label">
+              🔒 Schließregelung
+              <button type="button" class="edit-inline-btn editor-only" data-edit-text="closing">✏️ Bearbeiten</button>
+            </p>
+            <p class="hours-card-body" id="txt-closing-rule" style="margin-top:10px;font-weight:600;color:var(--petrol)">
+              Haben wir ab 21:00 Uhr keine Gäste mehr, schließen wir. Bei gemütlichem Beisammensein bleibt das Schützenhaus selbstverständlich länger geöffnet!
+            </p>
+          </article>
+        </div>
+
+        <div class="card season-card">
+          <div class="season-card-head">
+            <h4>📅 Öffnungstage Saison 2026/2027</h4>
+            <p class="season-card-meta" id="season-meta">14 Termine · 12 geöffnet, 2 geschlossen</p>
+          </div>
+          <div class="season-editor-bar editor-only">
+            <span class="editor-hint">Tipp: Im Redaktions-Modus per 1-Klick auf den Status umschalten oder Termine hinzufügen / löschen.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="editor-bar-btn" id="toggle-opening-add-btn">+ Öffnungstag hinzufügen</button>
+              <button type="button" class="editor-bar-btn" id="goto-events-add-btn">+ Fest / Termin anlegen</button>
+            </div>
+          </div>
+          <div class="editor-panel editor-only" id="opening-add-panel" style="display:none;margin:0;border:0;border-bottom:1px solid var(--hairline-soft);border-radius:0">
+            <form class="editor-form" id="opening-add-form">
+              <div class="editor-row-2">
+                <div class="editor-field">
+                  <label for="op-date">Neues Datum *</label>
+                  <input type="date" id="op-date" required />
+                </div>
+                <div class="editor-field">
+                  <label for="op-status">Status</label>
+                  <select id="op-status">
+                    <option value="open">✔ Geöffnet</option>
+                    <option value="closed">✖ Geschlossen</option>
+                  </select>
+                </div>
+              </div>
+              <div class="editor-row-2">
+                <div class="editor-field">
+                  <label for="op-time">Öffnungszeit</label>
+                  <input type="text" id="op-time" value="19:00 – 21:00 Uhr" maxlength="40" />
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:8px;justify-content:flex-end">
+                  <button type="button" class="btn btn-outline" id="op-cancel-btn">Abbrechen</button>
+                  <button type="submit" class="btn btn-petrol" id="op-submit-btn">Speichern</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="season-table-wrap">
+            <table class="season-table" aria-label="Öffnungstage Saison 2026/2027">
+              <thead>
+                <tr>
+                  <th scope="col">Datum</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Öffnungszeit</th>
+                  <th scope="col" class="editor-only" style="text-align:right">Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="season-tbody">
+                <tr><td class="season-date-cell">09.10.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">23.10.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">06.11.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">20.11.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">04.12.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">18.12.2026</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr class="season-row-closed"><td class="season-date-cell">01.01.2027</td><td><span class="status-badge status-badge-closed">✖ Geschlossen</span></td><td class="season-time-cell">Geschlossen</td></tr>
+                <tr><td class="season-date-cell">15.01.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">29.01.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">12.02.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">26.02.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr><td class="season-date-cell">12.03.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+                <tr class="season-row-closed"><td class="season-date-cell">26.03.2027</td><td><span class="status-badge status-badge-closed">✖ Geschlossen</span></td><td class="season-time-cell">Geschlossen</td></tr>
+                <tr><td class="season-date-cell">09.04.2027</td><td><span class="status-badge status-badge-open">✔ Geöffnet</span></td><td class="season-time-cell">19:00 – 21:00 Uhr</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="season-invite">
+            <p class="season-invite-text">Wir freuen uns auf euren Besuch im Schützenhaus!</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-petrol btn-wrap"
+            >
+              📍 Route planen: Rütler 43b, 6794 Partenen
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1550,7 +2268,7 @@
         <div>
           <p class="footer-heading">Kontakt &amp; Besuch</p>
           <ul class="footer-links">
-            <li>Freitag ab 19:00 Uhr</li>
+            <li>Jeden 2. Freitag von 19:00 bis 21:00 Uhr</li>
             <li><a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a></li>
             <li>
               <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BCtler+43b+6794+Partenen" target="_blank" rel="noopener noreferrer">
@@ -1608,36 +2326,124 @@
     </div>
   </div>
 
+  <!-- VERSTECKTES REDAKTIONS-LOGIN-MODAL (nur über ?admin=1 oder 5x Tipp aufs Wappen) -->
+  <div class="modal-backdrop" id="login-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-dialog" style="max-width:440px">
+      <div class="modal-head">
+        <h2 id="login-title">Redaktions-Login</h2>
+        <button type="button" class="modal-close" id="login-close" aria-label="Schließen">×</button>
+      </div>
+      <form id="login-form" class="modal-body editor-form">
+        <p style="font-size:13.5px;color:var(--muted);margin:0">
+          Anmeldung zur direkten Pflege der öffentlichen Vereinsseite.
+        </p>
+        <div class="editor-field">
+          <label for="login-email">E-Mail</label>
+          <input type="email" id="login-email" required autocomplete="username" value="schutzenvereingaschurn@gmail.com" />
+        </div>
+        <div class="editor-field">
+          <label for="login-password">Passwort</label>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="Passwort eingeben" />
+        </div>
+        <div id="login-error" class="editor-error" style="display:none"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px">
+          <button type="button" class="btn btn-outline" id="login-cancel">Abbrechen</button>
+          <button type="submit" class="btn btn-petrol" id="login-submit">Anmelden</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEXT-BEARBEITEN-MODAL (nur nach Login nutzbar) -->
+  <div class="modal-backdrop" id="text-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="text-edit-title">
+    <div class="modal-dialog" style="max-width:560px">
+      <div class="modal-head">
+        <h2 id="text-edit-title">Text bearbeiten</h2>
+        <button type="button" class="modal-close" id="text-edit-close" aria-label="Schließen">×</button>
+      </div>
+      <form id="text-edit-form" class="modal-body editor-form">
+        <div class="editor-field">
+          <label for="text-edit-primary" id="text-edit-primary-label">Text</label>
+          <textarea id="text-edit-primary" required maxlength="2000"></textarea>
+        </div>
+        <div class="editor-field" id="text-edit-secondary-wrap" style="display:none">
+          <label for="text-edit-secondary" id="text-edit-secondary-label">Adresse / Zusatz</label>
+          <input type="text" id="text-edit-secondary" maxlength="300" />
+        </div>
+        <div id="text-edit-error" class="editor-error" style="display:none"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px">
+          <button type="button" class="btn btn-outline" id="text-edit-cancel">Abbrechen</button>
+          <button type="submit" class="btn btn-petrol" id="text-edit-save">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="editor-toast" id="editor-toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       var EMAIL = "schutzenvereingaschurn@gmail.com";
       var CLUB = "Kameradschaftsbund & Schützenverein Gaschurn-Partenen";
 
-      // ============================================================
-      // [HIER DEIN firebaseConfig-OBJEKT AUS DER index.html EINFÜGEN]
-      // ============================================================
+      // Öffentliches Homepage-Projekt (sv-gaschurn-public)
       var firebaseConfig = {
-        apiKey: "HIER_API_KEY_EINFUEGEN",
-        authDomain: "HIER_AUTH_DOMAIN_EINFUEGEN",
-        projectId: "HIER_PROJECT_ID_EINFUEGEN",
-        storageBucket: "HIER_STORAGE_BUCKET_EINFUEGEN",
-        messagingSenderId: "HIER_SENDER_ID_EINFUEGEN",
-        appId: "HIER_APP_ID_EINFUEGEN"
+        apiKey: "AIzaSyCUTNwqPMac1Ax1zEnqDFdep28DCegWWXI",
+        authDomain: "sv-gaschurn-public.firebaseapp.com",
+        projectId: "sv-gaschurn-public",
+        storageBucket: "sv-gaschurn-public.firebasestorage.app",
+        messagingSenderId: "313161378699",
+        appId: "1:313161378699:web:f30de2449728fa1bcf5d8e"
       };
+
+      var db = null;
+      var auth = null;
+      var isAdmin = false;
+
+      if (typeof firebase !== "undefined") {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          auth = firebase.auth();
+          db = firebase.firestore();
+        } catch (err) {
+          db = null;
+          auth = null;
+        }
+      }
 
       var yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // FALLBACK-DATEN (greifen automatisch, bis firebaseConfig eingetragen ist oder offline)
-      var FALLBACK_NEWS = [
+      // ÖFFNUNGSTAGE SAISON 2026/2027 (Standard-Basis, live synchronisiert mit public_schedule)
+      var SEASON_DAYS = [
+        { iso: "2026-10-09", label: "09.10.2026", closed: false },
+        { iso: "2026-10-23", label: "23.10.2026", closed: false },
+        { iso: "2026-11-06", label: "06.11.2026", closed: false },
+        { iso: "2026-11-20", label: "20.11.2026", closed: false },
+        { iso: "2026-12-04", label: "04.12.2026", closed: false },
+        { iso: "2026-12-18", label: "18.12.2026", closed: false },
+        { iso: "2027-01-01", label: "01.01.2027", closed: true },
+        { iso: "2027-01-15", label: "15.01.2027", closed: false },
+        { iso: "2027-01-29", label: "29.01.2027", closed: false },
+        { iso: "2027-02-12", label: "12.02.2027", closed: false },
+        { iso: "2027-02-26", label: "26.02.2027", closed: false },
+        { iso: "2027-03-12", label: "12.03.2027", closed: false },
+        { iso: "2027-03-26", label: "26.03.2027", closed: true },
+        { iso: "2027-04-09", label: "09.04.2027", closed: false }
+      ];
+
+      // STATISCHE ÖFFENTLICHE MELDUNGEN & TERMINE
+      var PUBLIC_NEWS = [
         {
           id: "wintersaison",
           title: "Herzliches Willkommen im Schützenhaus Partenen",
           category: "Vereinsleben",
           dateText: "14. Dezember 2026",
           featured: true,
-          excerpt: "Jeden Freitag ab 19:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schauen Sie gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
-          body: "Jeden Freitag ab 19:00 Uhr laden wir herzlich ins Schützenhaus Partenen ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist Sie ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
+          excerpt: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr öffnen sich unsere Türen für Einheimische, Urlauber und Interessierte. Schauen Sie gerne unverbindlich zum Gästeschießen oder auf ein gutes Gespräch vorbei.",
+          body: "Jeden 2. Freitag von 19:00 bis 21:00 Uhr laden wir herzlich ins Schützenhaus Partenen (Rütler 43b, 6794 Partenen) ein. Urlaubsgäste, Neubürger und Freunde des Vereins sind ohne Voranmeldung willkommen. Unsere Standaufsicht weist Sie ruhig in die Handhabung der bereitgestellten Leihgewehre ein."
         },
         {
           id: "ausklang",
@@ -1652,12 +2458,12 @@
           title: "Schnuppern für Jungschützen & Einsteiger",
           category: "Jugend",
           dateText: "22. November 2026",
-          excerpt: "Konzentration, Ruhe und Teamgeist: Junge Talente und erwachsene Einsteiger können am Freitagabend das Luftgewehrschießen testen.",
+          excerpt: "Konzentration, Ruhe und Teamgeist: Junge Talente und erwachsene Einsteiger können am offenen Freitagabend das Luftgewehrschießen testen.",
           body: "Schießsport fördert Ruhe, Atmung, Fokus und verantwortungsbewusstes Handeln. Interessierte Jugendliche in Begleitung eines Elternteils sowie Erwachsene jeden Alters sind herzlich eingeladen."
         }
       ];
 
-      var FALLBACK_EVENTS = [
+      var PUBLIC_EVENTS = [
         {
           id: "dreikoenig-2027",
           title: "Dreikönigsschießen & offener Schützenabend",
@@ -1673,7 +2479,7 @@
           title: "Offenes Gästeschießen & Hüttenabend",
           category: "schiesssport",
           categoryLabel: "Schießsport",
-          isoDate: "2027-01-22",
+          isoDate: "2027-01-15",
           time: "ab 19:00 Uhr",
           location: "Schützenhaus Partenen",
           description: "Freundschaftliches Luftgewehrschießen für Urlaubsgäste, Familien und Einheimische mit Einweisung durch unsere Aufsicht."
@@ -1700,38 +2506,58 @@
         }
       ];
 
-      // HELPER: NÄCHSTER KOMMENDER FREITAG (YYYY-MM-DD)
-      function getNextFridayInfo() {
+      function getTodayIsoLocal() {
         var now = new Date();
-        var day = now.getDay(); // 0=So ... 5=Fr ... 6=Sa
-        var diff = (5 - day + 7) % 7;
-        var friday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
-        var y = friday.getFullYear();
-        var m = String(friday.getMonth() + 1).padStart(2, "0");
-        var d = String(friday.getDate()).padStart(2, "0");
-        var months = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-        return {
-          iso: y + "-" + m + "-" + d,
-          label: (diff === 0 ? "Heute, " : "Fr., ") + friday.getDate() + ". " + months[friday.getMonth()] + " " + y
-        };
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
       }
 
-      var nextFriday = getNextFridayInfo();
-      var ampelCard = document.getElementById("ampel-card");
-      var ampelText = document.getElementById("ampel-text");
-      var ampelSub = document.getElementById("ampel-sub");
+      // AUTOMATISCHES HEADER-BADGE DIREKT AUS SEASON_DAYS (OHNE DATENBANK)
+      function updateOpeningBadge() {
+        var badgeCard = document.getElementById("ampel-card");
+        var badgeText = document.getElementById("ampel-text");
+        var badgeSub = document.getElementById("ampel-sub");
+        if (!badgeCard || !badgeText || !badgeSub) return;
 
-      function setAmpel(isClosed, subtitle) {
-        if (!ampelCard || !ampelText || !ampelSub) return;
-        ampelCard.classList.toggle("closed", !!isClosed);
-        ampelText.textContent = isClosed
-          ? "🔴 Schützenhaus Partenen: Diesen Freitag geschlossen"
-          : "🟢 Schützenhaus Partenen: Diesen Freitag ab 19:00 Uhr geöffnet!";
-        ampelSub.textContent = subtitle || nextFriday.label;
+        var todayIso = getTodayIsoLocal();
+        var nextOpen = null;
+        var nextClosedBeforeOpen = null;
+
+        for (var i = 0; i < SEASON_DAYS.length; i++) {
+          var day = SEASON_DAYS[i];
+          if (day.iso < todayIso) continue;
+          if (day.closed) {
+            if (!nextClosedBeforeOpen) nextClosedBeforeOpen = day;
+          } else {
+            nextOpen = day;
+            break;
+          }
+        }
+
+        badgeCard.classList.remove("closed");
+        if (nextOpen) {
+          var openTimeText = nextOpen.time && nextOpen.time !== "Geschlossen" && nextOpen.time !== "ab 19:00 Uhr"
+            ? nextOpen.time
+            : "19:00 – 21:00 Uhr";
+          if (nextOpen.iso === todayIso) {
+            badgeText.textContent = "🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeText;
+          } else {
+            badgeText.textContent = "🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeText;
+          }
+          if (nextClosedBeforeOpen) {
+            badgeSub.textContent = "Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen";
+          } else {
+            badgeSub.textContent = "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
+          }
+        } else {
+          badgeText.textContent = "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
+          badgeSub.textContent = "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+        }
       }
 
-      // INITIAL AMPEL (Standard vor/ohne Firebase-Antwort)
-      setAmpel(false, nextFriday.label + " · Reguläre Öffnungszeit");
+      updateOpeningBadge();
 
       // TAB SWITCHING
       var tabButtons = document.querySelectorAll("[data-tab]");
@@ -1866,7 +2692,7 @@
                 "<strong>E-Mail:</strong> <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a><br />" +
                 "<strong>Zuständige Vereinsbehörde:</strong> Bezirkshauptmannschaft Bludenz</p>" +
                 "<h3>Grundlegende Richtung</h3>" +
-                "<p>Diese öffentlich zugängliche Web-App informiert Gäste, Urlauber und Gemeindebürger über den gemeinnützigen Verein, seine Geschichte, öffentliche Veranstaltungen und Öffnungszeiten. Es besteht ausdrücklich kein Zugriff auf vereinsinterne Daten, Dienstplannamen oder Mitgliederlisten.</p>" +
+                "<p>Diese öffentlich zugängliche Webseite informiert Gäste, Urlauber und Gemeindebürger über den gemeinnützigen Verein, seine Geschichte, öffentliche Veranstaltungen und Öffnungszeiten.</p>" +
                 "<h3>Haftung &amp; Urheberrecht</h3>" +
                 "<p>Inhalte werden sorgfältig gepflegt. Für externe verlinkte Seiten wird keine Haftung übernommen. Fotos, Vereinswappen und Texte unterliegen dem Urheberrecht.</p>"
         },
@@ -1875,13 +2701,13 @@
           html: "<h3>1. Verantwortlicher</h3>" +
                 "<p>Verantwortlich im Sinne der DSGVO und des TKG 2021 ist der <strong>Kameradschaftsbund &amp; Schützenverein Gaschurn-Partenen</strong>, Obmann Simon Schweighofer, ZVR 624291509, Rütler 43b, 6794 Partenen, E-Mail: <a href='mailto:schutzenvereingaschurn@gmail.com'>schutzenvereingaschurn@gmail.com</a>.</p>" +
                 "<h3>2. Hosting über GitHub Pages</h3>" +
-                "<p>Diese statische Seite wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf können technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) zur Auslieferung und Sicherheit verarbeitet werden.</p>" +
-                "<h3>3. Google Firebase (Firestore)</h3>" +
-                "<p>Zum Laden öffentlicher Informationen (Öffnungszeiten-Status des kommenden Freitags ohne Personennamen, öffentliche News sowie öffentliche Termine mit <code>isPublic == true</code>) nutzt diese Seite <strong>Google Firebase / Cloud Firestore</strong> (Google Ireland Limited). Es werden keine internen Chatdaten, Mitgliederlisten, Dienstplannamen oder Abstimmungen geladen.</p>" +
+                "<p>Diese Seite wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf können technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) zur Auslieferung und Sicherheit verarbeitet werden.</p>" +
+                "<h3>3. Öffentliche Inhalte über Google Firebase</h3>" +
+                "<p>Zur Darstellung öffentlicher Beiträge, Fotos, Öffnungstage und Seitentexte nutzt diese Homepage ein eigenes öffentliches Firebase-Projekt (Google Ireland Limited). Für Besucher werden keine personenbezogenen Nutzerkonten angelegt, keine Tracking-Cookies gesetzt und keine Analysetools eingesetzt.</p>" +
                 "<h3>4. Google Maps &amp; Kalender-Export</h3>" +
-                "<p>Der Button „Route zum Schützenhaus (Google Maps)“ öffnet einen externen Link zu <strong>Google Maps</strong> erst nach Ihrem aktiven Klick; es wird keine Karte automatisch eingebettet. Die Funktion „In Kalender speichern (.ics)“ erstellt eine Kalenderdatei lokal in Ihrem Browser.</p>" +
+                "<p>Der Button „Route zum Schützenhaus (Google Maps)“ öffnet einen externen Link zu <strong>Google Maps</strong> erst nach Ihrem aktiven Klick; es wird keine Karte automatisch eingebettet. Die Funktion „In Kalender speichern (.ics)“ erstellt eine Kalenderdatei vollständig lokal in Ihrem Browser.</p>" +
                 "<h3>5. Kontaktaufnahme &amp; Ihre Rechte</h3>" +
-                "<p>Schnellanfragen öffnen Ihr eigenes E-Mail-Programm (<code>mailto:</code>). Es werden keine Cookies oder Tracking-Skripte eingesetzt. Ihnen stehen die DSGVO-Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at) zu.</p>"
+                "<p>Schnellanfragen öffnen Ihr eigenes E-Mail-Programm (<code>mailto:</code>). Ihnen stehen die DSGVO-Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien, dsb.gv.at) zu.</p>"
         }
       };
 
@@ -1892,8 +2718,67 @@
         });
       });
 
-      // NEWS RENDERING (sicher via textContent, XSS-frei)
+      // SICHERE BILD-URL-PRÜFUNG (nur komprimierte JPEG-Data-URLs oder https://)
+      function isSafeImageSrc(src) {
+        if (typeof src !== "string") return false;
+        return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src) ||
+          /^https:\/\//i.test(src);
+      }
+
+      // MODAL MIT OPTIONALEM FOTO (XSS-frei via textContent)
+      function openModalPost(title, bodyText, metaLine, imageSrc) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = "";
+        if (metaLine) {
+          var meta = document.createElement("p");
+          meta.className = "meta-line";
+          meta.textContent = metaLine;
+          modalBody.appendChild(meta);
+        }
+        if (isSafeImageSrc(imageSrc)) {
+          var img = document.createElement("img");
+          img.className = "modal-photo";
+          img.src = imageSrc;
+          img.alt = title;
+          if (metaLine) img.style.marginTop = "12px";
+          modalBody.appendChild(img);
+        }
+        var paras = String(bodyText || "").split(/\n\s*\n/).filter(Boolean);
+        (paras.length ? paras : [String(bodyText || "")]).forEach(function (txt, idx) {
+          var p = document.createElement("p");
+          if (idx === 0 && (metaLine || isSafeImageSrc(imageSrc))) p.style.marginTop = "12px";
+          else if (idx > 0) p.style.marginTop = "12px";
+          p.textContent = txt;
+          modalBody.appendChild(p);
+        });
+        modalBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function attachInlineDelete(btn, onConfirm) {
+        var timer = null;
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (!btn.classList.contains("armed")) {
+            btn.classList.add("armed");
+            btn.textContent = "Wirklich löschen?";
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.classList.remove("armed");
+              btn.textContent = "Löschen";
+            }, 4000);
+            return;
+          }
+          clearTimeout(timer);
+          btn.disabled = true;
+          btn.textContent = "Lösche …";
+          onConfirm();
+        });
+      }
+
+      // NEWS / FOTO-BEITRÄGE RENDERING (sicher via textContent, XSS-frei)
       var newsContainer = document.getElementById("news-container");
+      var livePosts = [];
 
       function renderNews(items) {
         if (!newsContainer) return;
@@ -1911,6 +2796,15 @@
           card.className = "card news-card" + (idx === 0 || item.featured ? " featured" : "");
 
           var top = document.createElement("div");
+          if (isSafeImageSrc(item.imageData)) {
+            var photo = document.createElement("img");
+            photo.className = "news-card-img";
+            photo.src = item.imageData;
+            photo.alt = item.title || "Vereinsbeitrag";
+            photo.loading = "lazy";
+            top.appendChild(photo);
+          }
+
           var meta = document.createElement("p");
           meta.className = "meta-line";
           var catSpan = document.createElement("span");
@@ -1940,40 +2834,50 @@
           top.appendChild(h3);
           if (item.excerpt) top.appendChild(excerpt);
 
+          var actionRow = document.createElement("div");
+          actionRow.className = "editor-card-actions";
+
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "text-link-btn";
+          btn.style.marginTop = "0";
           btn.textContent = "Beitrag lesen →";
           btn.addEventListener("click", function () {
-            var full = item.body || item.excerpt || "";
-            var paras = String(full).split(/\n\s*\n/).filter(Boolean);
-            openModalText(item.title || "Vereinsmeldung", paras.length ? paras : [full], (item.category || "Vereinsleben") + (item.dateText ? " · " + item.dateText : ""));
+            openModalPost(
+              item.title || "Vereinsmeldung",
+              item.body || item.excerpt || "",
+              (item.category || "Vereinsleben") + (item.dateText ? " · " + item.dateText : ""),
+              item.imageData || ""
+            );
           });
+          actionRow.appendChild(btn);
+
+          if (item.fromDb) {
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-del-sm editor-only";
+            delBtn.textContent = "Löschen";
+            attachInlineDelete(delBtn, function () {
+              deletePublicPost(item.id);
+            });
+            actionRow.appendChild(delBtn);
+          }
 
           card.appendChild(top);
-          card.appendChild(btn);
+          card.appendChild(actionRow);
           newsContainer.appendChild(card);
         });
       }
 
-      // EVENTS RENDERING + ICS EXPORT (niemals votes oder Mitgliedernamen!)
-      var allEvents = FALLBACK_EVENTS.slice();
+      function refreshNewsView() {
+        var combined = livePosts.length ? livePosts.concat(PUBLIC_NEWS) : PUBLIC_NEWS;
+        renderNews(combined);
+      }
+
+      // EVENTS RENDERING + ICS EXPORT (rein statisch, lokal im Browser)
+      var allEvents = PUBLIC_EVENTS.slice();
       var currentFilter = "alle";
       var eventsContainer = document.getElementById("events-container");
-
-      function normalizeCategory(raw) {
-        var s = String(raw || "").toLowerCase();
-        if (s.indexOf("schieß") !== -1 || s.indexOf("schiess") !== -1 || s.indexOf("sport") !== -1 || s.indexOf("gäste") !== -1) {
-          return { key: "schiesssport", label: "Schießsport" };
-        }
-        if (s.indexOf("ausrück") !== -1 || s.indexOf("ausrueck") !== -1 || s.indexOf("brauch") !== -1 || s.indexOf("messe") !== -1 || s.indexOf("gedenk") !== -1) {
-          return { key: "brauchtum", label: "Ausrückungen & Brauchtum" };
-        }
-        if (s.indexOf("fest") !== -1 || s.indexOf("konzert") !== -1 || s.indexOf("markt") !== -1) {
-          return { key: "fest", label: "Feste & Konzerte" };
-        }
-        return { key: "brauchtum", label: raw ? String(raw) : "Öffentlicher Termin" };
-      }
 
       function parseDateParts(isoDate) {
         var monthsShort = ["JÄN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
@@ -2106,6 +3010,12 @@
           if (ev.description) body.appendChild(summary);
           body.appendChild(info);
 
+          var actionWrap = document.createElement("div");
+          actionWrap.style.display = "flex";
+          actionWrap.style.flexWrap = "wrap";
+          actionWrap.style.gap = "8px";
+          actionWrap.style.alignItems = "center";
+
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn btn-outline";
@@ -2119,10 +3029,22 @@
               btn.textContent = "📅 In Kalender speichern (.ics)";
             }, 3000);
           });
+          actionWrap.appendChild(btn);
+
+          if (ev.fromDb) {
+            var evDelBtn = document.createElement("button");
+            evDelBtn.type = "button";
+            evDelBtn.className = "btn-del-sm editor-only";
+            evDelBtn.textContent = "Löschen";
+            attachInlineDelete(evDelBtn, function () {
+              deleteScheduleEntry(ev.id);
+            });
+            actionWrap.appendChild(evDelBtn);
+          }
 
           row.appendChild(dateBox);
           row.appendChild(body);
-          row.appendChild(btn);
+          row.appendChild(actionWrap);
           eventsContainer.appendChild(row);
         });
       }
@@ -2137,115 +3059,831 @@
         });
       });
 
-      // ZUERST FALLBACK RENDERN (Zero-Latency), DANACH LIVE AUS FIRESTORE AKTUALISIEREN
-      renderNews(FALLBACK_NEWS);
-      renderEvents();
-
-      // FIREBASE COMPAT ANBINDUNG (nur Lesen öffentlicher Felder!)
-      function isConfigReady(cfg) {
-        return cfg && cfg.apiKey && cfg.projectId &&
-          String(cfg.apiKey).indexOf("HIER_") === -1 &&
-          String(cfg.projectId).indexOf("HIER_") === -1;
+      // SAISONPLAN 2026/2027 RENDERN (inkl. 1-Klick-Umschalten & Löschen im Redaktions-Modus)
+      function formatIsoToGerman(iso) {
+        var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return String(iso || "");
+        return m[3] + "." + m[2] + "." + m[1];
       }
 
-      function formatFirestoreDate(val) {
-        if (!val) return "";
-        if (typeof val === "object" && typeof val.toDate === "function") {
-          var dt = val.toDate();
-          var y = dt.getFullYear();
-          var m = String(dt.getMonth() + 1).padStart(2, "0");
-          var d = String(dt.getDate()).padStart(2, "0");
-          return y + "-" + m + "-" + d;
-        }
-        return String(val);
+      function sortSeasonDays() {
+        SEASON_DAYS.sort(function (a, b) {
+          return String(a.iso).localeCompare(String(b.iso));
+        });
       }
 
-      if (typeof firebase !== "undefined" && isConfigReady(firebaseConfig)) {
-        try {
-          if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
+      function renderSeasonTable() {
+        var tbody = document.getElementById("season-tbody");
+        if (!tbody) return;
+        sortSeasonDays();
+        var todayIso = getTodayIsoLocal();
+        var nextOpenIso = "";
+        var openCount = 0;
+        var closedCount = 0;
+
+        for (var i = 0; i < SEASON_DAYS.length; i++) {
+          var item = SEASON_DAYS[i];
+          if (item.closed) {
+            closedCount++;
+          } else {
+            openCount++;
+            if (!nextOpenIso && item.iso >= todayIso) {
+              nextOpenIso = item.iso;
+            }
           }
-          var db = firebase.firestore();
+        }
 
-          // 1) LIVE-ÖFFNUNGSZEITEN-AMPEL AUS duty_plan (NIEMALS Namen anzeigen!)
-          db.collection("duty_plan").doc(nextFriday.iso).get()
-            .then(function (docSnap) {
-              if (docSnap.exists) {
-                var data = docSnap.data() || {};
-                var isClosed = String(data.status || "").trim() === "Geschlossen";
-                setAmpel(isClosed, nextFriday.label + " · Live-Status");
-                return null;
-              }
-              return db.collection("duty_plan").where("date", "==", nextFriday.iso).limit(1).get()
-                .then(function (qSnap) {
-                  if (!qSnap.empty) {
-                    var qData = qSnap.docs[0].data() || {};
-                    var qClosed = String(qData.status || "").trim() === "Geschlossen";
-                    setAmpel(qClosed, nextFriday.label + " · Live-Status");
-                  }
+        tbody.innerHTML = "";
+        SEASON_DAYS.forEach(function (day) {
+          var isNext = !day.closed && day.iso === nextOpenIso;
+          var tr = document.createElement("tr");
+          if (day.closed) tr.className = "season-row-closed";
+          if (isNext) tr.className = "season-row-next";
+
+          var tdDate = document.createElement("td");
+          tdDate.className = "season-date-cell";
+          tdDate.textContent = day.label;
+          if (isNext) {
+            var tag = document.createElement("span");
+            tag.className = "season-next-tag";
+            tag.textContent = "Nächster Öffnungstag";
+            tdDate.appendChild(tag);
+          }
+
+          var tdStatus = document.createElement("td");
+          if (isAdmin && db) {
+            var toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "status-toggle-btn";
+            toggleBtn.title = "Zum Umschalten klicken";
+            var badgeBtn = document.createElement("span");
+            badgeBtn.className = day.closed
+              ? "status-badge status-badge-closed"
+              : "status-badge status-badge-open";
+            badgeBtn.textContent = day.closed ? "✖ Geschlossen" : "✔ Geöffnet";
+            toggleBtn.appendChild(badgeBtn);
+            toggleBtn.addEventListener("click", function () {
+              toggleOpeningStatus(day);
+            });
+            tdStatus.appendChild(toggleBtn);
+          } else {
+            var badge = document.createElement("span");
+            badge.className = day.closed
+              ? "status-badge status-badge-closed"
+              : "status-badge status-badge-open";
+            badge.textContent = day.closed ? "✖ Geschlossen" : "✔ Geöffnet";
+            tdStatus.appendChild(badge);
+          }
+
+          var tdTime = document.createElement("td");
+          tdTime.className = "season-time-cell";
+          tdTime.textContent = day.closed ? "Geschlossen" : (day.time || "19:00 – 21:00 Uhr");
+
+          var tdAction = document.createElement("td");
+          tdAction.className = "editor-only";
+          tdAction.style.textAlign = "right";
+          tdAction.style.whiteSpace = "nowrap";
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-sm";
+          delBtn.textContent = "Löschen";
+          attachInlineDelete(delBtn, function () {
+            deleteOpeningDay(day);
+          });
+          tdAction.appendChild(delBtn);
+
+          tr.appendChild(tdDate);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdAction);
+          tbody.appendChild(tr);
+        });
+
+        var meta = document.getElementById("season-meta");
+        if (meta) {
+          meta.textContent = SEASON_DAYS.length + " Termine · " +
+            openCount + " geöffnet, " + closedCount + " geschlossen";
+        }
+      }
+
+      // INITIAL RENDER (sofort sichtbar, danach live aus sv-gaschurn-public aktualisiert)
+      refreshNewsView();
+      renderEvents();
+      renderSeasonTable();
+
+      // ============================================================
+      // REDAKTIONS-MODUS & FIREBASE (sv-gaschurn-public)
+      // ============================================================
+      var DEFAULT_OPENING_MAP = {};
+      SEASON_DAYS.forEach(function (d) {
+        DEFAULT_OPENING_MAP[d.iso] = { iso: d.iso, label: d.label, closed: d.closed, time: "19:00 – 21:00 Uhr" };
+      });
+      var deletedOpeningIsos = {};
+      var liveEvents = [];
+
+      var toastEl = document.getElementById("editor-toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 3000);
+      }
+
+      function friendlyAuthError(err) {
+        var code = err && err.code ? String(err.code) : "";
+        if (code.indexOf("wrong-password") !== -1 || code.indexOf("invalid-credential") !== -1) {
+          return "E-Mail oder Passwort stimmt nicht.";
+        }
+        if (code.indexOf("too-many-requests") !== -1) {
+          return "Zu viele Versuche. Bitte kurz warten.";
+        }
+        if (code.indexOf("network") !== -1) {
+          return "Keine Internetverbindung.";
+        }
+        return "Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.";
+      }
+
+      function syncEventsView() {
+        allEvents = liveEvents.concat(PUBLIC_EVENTS).sort(function (a, b) {
+          return String(a.isoDate).localeCompare(String(b.isoDate));
+        });
+        renderEvents();
+      }
+
+      function applyTexts(data) {
+        if (!data || typeof data !== "object") return;
+        var wEl = document.getElementById("txt-welcome");
+        var htEl = document.getElementById("txt-hours-title");
+        var haEl = document.getElementById("txt-hours-address");
+        var crEl = document.getElementById("txt-closing-rule");
+        if (wEl && typeof data.welcome === "string" && data.welcome.trim()) {
+          wEl.textContent = data.welcome.trim();
+        }
+        if (htEl && typeof data.hoursTitle === "string" && data.hoursTitle.trim()) {
+          htEl.textContent = data.hoursTitle.trim();
+        }
+        if (haEl && typeof data.hoursAddress === "string" && data.hoursAddress.trim()) {
+          haEl.textContent = data.hoursAddress.trim();
+        }
+        if (crEl && typeof data.closingRule === "string" && data.closingRule.trim()) {
+          crEl.textContent = data.closingRule.trim();
+        }
+      }
+
+      function loadPublicTexts() {
+        if (!db) return;
+        db.collection("public_settings").doc("texts").get()
+          .then(function (snap) {
+            if (snap.exists) applyTexts(snap.data());
+          })
+          .catch(function () {});
+      }
+
+      function loadPublicPosts() {
+        if (!db) return;
+        db.collection("public_posts").get()
+          .then(function (snap) {
+            var loaded = [];
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              var rawDate = typeof d.dateIso === "string" ? d.dateIso : "";
+              var fullBody = typeof d.body === "string" ? d.body : "";
+              loaded.push({
+                id: doc.id,
+                fromDb: true,
+                title: d.title || "Vereinsbeitrag",
+                category: d.category || "Vereinsleben",
+                isoDate: rawDate,
+                sortKey: rawDate || String(d.createdAt || doc.id),
+                dateText: /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? formatIsoToGerman(rawDate) : (d.dateText || rawDate),
+                excerpt: d.excerpt || (fullBody.length > 180 ? fullBody.slice(0, 177) + "…" : fullBody),
+                body: fullBody,
+                imageData: typeof d.imageData === "string" ? d.imageData : ""
+              });
+            });
+            loaded.sort(function (a, b) {
+              return String(b.sortKey).localeCompare(String(a.sortKey));
+            });
+            livePosts = loaded;
+            refreshNewsView();
+          })
+          .catch(function () {});
+      }
+
+      function loadPublicSchedule() {
+        if (!db) return;
+        db.collection("public_schedule").get()
+          .then(function (snap) {
+            var mergedOpenings = {};
+            Object.keys(DEFAULT_OPENING_MAP).forEach(function (iso) {
+              var base = DEFAULT_OPENING_MAP[iso];
+              mergedOpenings[iso] = { iso: base.iso, label: base.label, closed: base.closed, time: base.time };
+            });
+            deletedOpeningIsos = {};
+            var nextEvents = [];
+
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              if (d.type === "event") {
+                var catMap = {
+                  schiesssport: "Schießsport",
+                  brauchtum: "Ausrückungen & Brauchtum",
+                  fest: "Feste & Konzerte"
+                };
+                var catKey = catMap[d.category] ? d.category : "brauchtum";
+                nextEvents.push({
+                  id: doc.id,
+                  fromDb: true,
+                  title: d.title || "Öffentlicher Termin",
+                  category: catKey,
+                  categoryLabel: catMap[catKey],
+                  isoDate: d.isoDate || "",
+                  time: d.time || "ab 19:00 Uhr",
+                  location: d.location || "Schützenhaus Partenen",
+                  description: d.description || ""
                 });
-            })
-            .catch(function () {
-              setAmpel(false, nextFriday.label + " · Reguläre Öffnungszeit");
+              } else {
+                var iso = String(d.isoDate || doc.id.replace(/^open_/, "")).slice(0, 10);
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+                if (d.deleted === true) {
+                  deletedOpeningIsos[iso] = true;
+                  delete mergedOpenings[iso];
+                } else {
+                  mergedOpenings[iso] = {
+                    iso: iso,
+                    label: formatIsoToGerman(iso),
+                    closed: !!d.closed,
+                    time: d.closed ? "Geschlossen" : (d.time && d.time !== "ab 19:00 Uhr" ? d.time : "19:00 – 21:00 Uhr"),
+                    docId: doc.id
+                  };
+                }
+              }
             });
 
-          // 2) ÖFFENTLICHE NEWS (strikt isPublic == true)
-          db.collection("news").where("isPublic", "==", true).get()
-            .then(function (snap) {
-              if (snap.empty) return;
-              var loaded = [];
-              snap.forEach(function (doc) {
-                var d = doc.data() || {};
-                var rawDate = formatFirestoreDate(d.date || d.createdAt || "");
-                var dp = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? parseDateParts(rawDate) : null;
-                var fullText = d.body || d.content || d.text || d.description || "";
-                loaded.push({
-                  id: doc.id,
-                  title: d.title || "Vereinsmeldung",
-                  category: d.category || "Vereinsleben",
-                  sortKey: rawDate || doc.id,
-                  dateText: dp ? dp.text : rawDate,
-                  excerpt: d.excerpt || (String(fullText).length > 190 ? String(fullText).slice(0, 187) + "…" : String(fullText)),
-                  body: String(fullText)
-                });
-              });
-              loaded.sort(function (a, b) {
-                return String(b.sortKey).localeCompare(String(a.sortKey));
-              });
-              renderNews(loaded);
-            })
-            .catch(function () {});
-
-          // 3) ÖFFENTLICHE TERMINE (strikt isPublic == true, OHNE votes / Namen!)
-          db.collection("events").where("isPublic", "==", true).get()
-            .then(function (snap) {
-              if (snap.empty) return;
-              var loaded = [];
-              snap.forEach(function (doc) {
-                var d = doc.data() || {};
-                var cat = normalizeCategory(d.category || d.type || "");
-                loaded.push({
-                  id: doc.id,
-                  title: d.title || "Öffentliche Veranstaltung",
-                  category: cat.key,
-                  categoryLabel: cat.label,
-                  isoDate: formatFirestoreDate(d.date || d.startDate || ""),
-                  time: d.time || d.startTime || "ab 19:00 Uhr",
-                  location: d.location || "Schützenhaus Partenen",
-                  description: d.description || d.summary || ""
-                });
-              });
-              loaded.sort(function (a, b) {
-                return String(a.isoDate).localeCompare(String(b.isoDate));
-              });
-              allEvents = loaded;
-              renderEvents();
-            })
-            .catch(function () {});
-        } catch (err) {
-          // Graceful fallback bleibt aktiv
-        }
+            SEASON_DAYS = Object.keys(mergedOpenings).sort().map(function (k) { return mergedOpenings[k]; });
+            liveEvents = nextEvents;
+            updateOpeningBadge();
+            renderSeasonTable();
+            syncEventsView();
+          })
+          .catch(function () {});
       }
+
+      // 1-Klick Status-Toggle für Öffnungstage
+      function toggleOpeningStatus(day) {
+        if (!db || !isAdmin) return;
+        var nextClosed = !day.closed;
+        var docId = day.docId || ("open_" + day.iso);
+        db.collection("public_schedule").doc(docId).set({
+          type: "opening",
+          isoDate: day.iso,
+          closed: nextClosed,
+          time: nextClosed ? "Geschlossen" : (day.time && day.time !== "Geschlossen" && day.time !== "ab 19:00 Uhr" ? day.time : "19:00 – 21:00 Uhr"),
+          deleted: false,
+          updatedAt: Date.now()
+        }, { merge: true }).then(function () {
+          day.closed = nextClosed;
+          day.time = nextClosed ? "Geschlossen" : "19:00 – 21:00 Uhr";
+          day.docId = docId;
+          updateOpeningBadge();
+          renderSeasonTable();
+          showToast(day.label + " → " + (nextClosed ? "Geschlossen" : "Geöffnet"));
+        }).catch(function () {
+          showToast("Fehler beim Speichern – Bitte Berechtigung prüfen.");
+        });
+      }
+
+      function deleteOpeningDay(day) {
+        if (!db || !isAdmin) return;
+        var docId = day.docId || ("open_" + day.iso);
+        var promise = DEFAULT_OPENING_MAP[day.iso]
+          ? db.collection("public_schedule").doc(docId).set({
+              type: "opening",
+              isoDate: day.iso,
+              deleted: true,
+              updatedAt: Date.now()
+            })
+          : db.collection("public_schedule").doc(docId).delete();
+        promise.then(function () {
+          SEASON_DAYS = SEASON_DAYS.filter(function (d) { return d.iso !== day.iso; });
+          updateOpeningBadge();
+          renderSeasonTable();
+          showToast("Öffnungstag entfernt");
+        }).catch(function () {
+          showToast("Fehler beim Löschen.");
+        });
+      }
+
+      function deleteScheduleEntry(docId) {
+        if (!db || !isAdmin) return;
+        db.collection("public_schedule").doc(docId).delete()
+          .then(function () {
+            liveEvents = liveEvents.filter(function (ev) { return ev.id !== docId; });
+            syncEventsView();
+            showToast("Termin gelöscht");
+          })
+          .catch(function () {
+            showToast("Fehler beim Löschen.");
+          });
+      }
+
+      function deletePublicPost(docId) {
+        if (!db || !isAdmin) return;
+        db.collection("public_posts").doc(docId).delete()
+          .then(function () {
+            livePosts = livePosts.filter(function (p) { return p.id !== docId; });
+            refreshNewsView();
+            showToast("Beitrag gelöscht");
+          })
+          .catch(function () {
+            showToast("Fehler beim Löschen.");
+          });
+      }
+
+      // ÖFFENTLICHE DATEN SOFORT LADEN
+      loadPublicTexts();
+      loadPublicPosts();
+      loadPublicSchedule();
+
+      // LOGIN-MODAL (versteckt: ?admin=1 ODER 5× schnell aufs Wappen tippen)
+      var loginBackdrop = document.getElementById("login-backdrop");
+      var loginForm = document.getElementById("login-form");
+      var loginEmail = document.getElementById("login-email");
+      var loginPassword = document.getElementById("login-password");
+      var loginError = document.getElementById("login-error");
+      var loginSubmit = document.getElementById("login-submit");
+
+      function openLoginModal() {
+        if (!loginBackdrop) return;
+        if (isAdmin) {
+          showToast("Redaktions-Modus ist bereits aktiv");
+          return;
+        }
+        loginError.style.display = "none";
+        loginPassword.value = "";
+        loginBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+        setTimeout(function () { loginPassword.focus(); }, 60);
+      }
+
+      function closeLoginModal() {
+        if (!loginBackdrop) return;
+        loginBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("login-close").addEventListener("click", closeLoginModal);
+      document.getElementById("login-cancel").addEventListener("click", closeLoginModal);
+      loginBackdrop.addEventListener("click", function (e) {
+        if (e.target === loginBackdrop) closeLoginModal();
+      });
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!auth) {
+            loginError.textContent = "Firebase-Verbindung nicht verfügbar.";
+            loginError.style.display = "block";
+            return;
+          }
+          loginError.style.display = "none";
+          loginSubmit.disabled = true;
+          loginSubmit.textContent = "Prüfe …";
+          auth.signInWithEmailAndPassword(loginEmail.value.trim(), loginPassword.value)
+            .then(function () {
+              loginSubmit.disabled = false;
+              loginSubmit.textContent = "Anmelden";
+              closeLoginModal();
+              showToast("Willkommen im Redaktions-Modus");
+            })
+            .catch(function (err) {
+              loginSubmit.disabled = false;
+              loginSubmit.textContent = "Anmelden";
+              loginError.textContent = friendlyAuthError(err);
+              loginError.style.display = "block";
+            });
+        });
+      }
+
+      // Auth-Status beobachten
+      if (auth) {
+        auth.onAuthStateChanged(function (user) {
+          isAdmin = !!user;
+          document.body.classList.toggle("editor-active", isAdmin);
+          renderSeasonTable();
+          refreshNewsView();
+          syncEventsView();
+        });
+      }
+
+      // Trigger 1: Geheimer URL-Parameter ?admin=1
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          setTimeout(function () {
+            if (!isAdmin) openLoginModal();
+          }, 250);
+        }
+      } catch (err) {}
+
+      // Trigger 2: 5× schnell aufs Vereinswappen tippen/klicken
+      var crestEl = document.getElementById("hero-crest");
+      var crestTaps = [];
+      if (crestEl) {
+        crestEl.addEventListener("click", function () {
+          var now = Date.now();
+          crestTaps = crestTaps.filter(function (t) { return now - t < 2500; });
+          crestTaps.push(now);
+          if (crestTaps.length >= 5) {
+            crestTaps = [];
+            openLoginModal();
+          }
+        });
+      }
+
+      // Redaktions-Leiste Buttons
+      document.getElementById("bar-logout-btn").addEventListener("click", function () {
+        if (auth) {
+          auth.signOut().then(function () {
+            showToast("Abgemeldet");
+          });
+        }
+      });
+
+      document.getElementById("bar-new-post-btn").addEventListener("click", function () {
+        switchTab("aktuelles", false);
+        openPostForm();
+      });
+
+      document.getElementById("bar-schedule-btn").addEventListener("click", function () {
+        switchTab("kontakt", false);
+        var target = document.getElementById("oeffnungszeiten-saison");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // ============================================================
+      // FOTO-BEITRAG HOCHLADEN (HTML5-Canvas max. 1000px / ~300 KB JPEG)
+      // ============================================================
+      var postFormPanel = document.getElementById("post-form-panel");
+      var postForm = document.getElementById("post-form");
+      var postDateInput = document.getElementById("post-date");
+      var postPhotoInput = document.getElementById("post-photo");
+      var postPhotoInfo = document.getElementById("post-photo-info");
+      var postPhotoPreview = document.getElementById("post-photo-preview");
+      var postPhotoImg = document.getElementById("post-photo-img");
+      var postFormMsg = document.getElementById("post-form-msg");
+      var postSubmitBtn = document.getElementById("post-submit-btn");
+      var compressedImageData = "";
+
+      function openPostForm() {
+        if (postDateInput && !postDateInput.value) postDateInput.value = getTodayIsoLocal();
+        postFormPanel.style.display = "block";
+        postFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function closePostForm() {
+        postFormPanel.style.display = "none";
+        postFormMsg.style.display = "none";
+      }
+
+      document.getElementById("toggle-post-form-btn").addEventListener("click", function () {
+        if (postFormPanel.style.display === "none") openPostForm();
+        else closePostForm();
+      });
+      document.getElementById("close-post-form-btn").addEventListener("click", closePostForm);
+      document.getElementById("post-form-cancel").addEventListener("click", closePostForm);
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error("Datei konnte nicht gelesen werden.")); };
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onerror = function () { reject(new Error("Ungültiges Bildformat.")); };
+            img.onload = function () {
+              var maxW = 1000;
+              var scale = img.width > maxW ? (maxW / img.width) : 1;
+              var w = Math.max(1, Math.round(img.width * scale));
+              var h = Math.max(1, Math.round(img.height * scale));
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              var targetBytes = 300 * 1024;
+              var qualities = [0.84, 0.74, 0.64, 0.54, 0.44, 0.36];
+              var result = "";
+              for (var i = 0; i < qualities.length; i++) {
+                result = canvas.toDataURL("image/jpeg", qualities[i]);
+                var approxBytes = Math.round((result.length - 23) * 0.75);
+                if (approxBytes <= targetBytes) break;
+              }
+              if (Math.round((result.length - 23) * 0.75) > 360 * 1024 && w > 760) {
+                var r2 = 760 / w;
+                canvas.width = Math.round(w * r2);
+                canvas.height = Math.round(h * r2);
+                ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                result = canvas.toDataURL("image/jpeg", 0.58);
+              }
+              resolve({ dataUrl: result, bytes: Math.round((result.length - 23) * 0.75), width: canvas.width, height: canvas.height });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      postPhotoInput.addEventListener("change", function () {
+        var file = postPhotoInput.files && postPhotoInput.files[0];
+        if (!file) return;
+        postPhotoInfo.textContent = "Foto wird komprimiert …";
+        compressImageFile(file)
+          .then(function (res) {
+            compressedImageData = res.dataUrl;
+            postPhotoImg.src = res.dataUrl;
+            postPhotoPreview.style.display = "flex";
+            postPhotoInfo.textContent = "Optimiert: " + res.width + "×" + res.height + " px · ca. " + Math.round(res.bytes / 1024) + " KB JPEG";
+          })
+          .catch(function (err) {
+            compressedImageData = "";
+            postPhotoPreview.style.display = "none";
+            postPhotoInfo.textContent = err.message || "Fehler beim Bild-Upload.";
+          });
+      });
+
+      document.getElementById("post-photo-clear").addEventListener("click", function () {
+        compressedImageData = "";
+        postPhotoInput.value = "";
+        postPhotoPreview.style.display = "none";
+        postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+      });
+
+      postForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!db || !isAdmin) return;
+        var title = document.getElementById("post-title").value.trim();
+        var dateIso = postDateInput.value || getTodayIsoLocal();
+        var category = document.getElementById("post-category").value.trim() || "Vereinsleben";
+        var body = document.getElementById("post-body").value.trim();
+        if (!title || !body) return;
+
+        postSubmitBtn.disabled = true;
+        postSubmitBtn.textContent = "Speichere …";
+        postFormMsg.style.display = "none";
+
+        var payload = {
+          title: title,
+          dateIso: dateIso,
+          dateText: formatIsoToGerman(dateIso),
+          category: category,
+          body: body,
+          excerpt: body.length > 180 ? body.slice(0, 177) + "…" : body,
+          imageData: compressedImageData || "",
+          createdAt: Date.now()
+        };
+
+        db.collection("public_posts").add(payload)
+          .then(function (docRef) {
+            payload.id = docRef.id;
+            payload.fromDb = true;
+            payload.sortKey = dateIso;
+            livePosts.unshift(payload);
+            livePosts.sort(function (a, b) {
+              return String(b.sortKey).localeCompare(String(a.sortKey));
+            });
+            refreshNewsView();
+            postForm.reset();
+            compressedImageData = "";
+            postPhotoPreview.style.display = "none";
+            postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+            postSubmitBtn.disabled = false;
+            postSubmitBtn.textContent = "Beitrag veröffentlichen";
+            closePostForm();
+            showToast("Beitrag veröffentlicht");
+          })
+          .catch(function () {
+            postSubmitBtn.disabled = false;
+            postSubmitBtn.textContent = "Beitrag veröffentlichen";
+            postFormMsg.className = "editor-error";
+            postFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
+            postFormMsg.style.display = "block";
+          });
+      });
+
+      // ============================================================
+      // TEXTE LIVE BEARBEITEN (public_settings/texts)
+      // ============================================================
+      var textEditBackdrop = document.getElementById("text-edit-backdrop");
+      var textEditTitle = document.getElementById("text-edit-title");
+      var textEditPrimary = document.getElementById("text-edit-primary");
+      var textEditPrimaryLabel = document.getElementById("text-edit-primary-label");
+      var textEditSecWrap = document.getElementById("text-edit-secondary-wrap");
+      var textEditSecondary = document.getElementById("text-edit-secondary");
+      var textEditSecLabel = document.getElementById("text-edit-secondary-label");
+      var textEditError = document.getElementById("text-edit-error");
+      var textEditSave = document.getElementById("text-edit-save");
+      var activeTextKey = "";
+
+      function openTextEditor(key) {
+        activeTextKey = key;
+        textEditError.style.display = "none";
+        if (key === "welcome") {
+          textEditTitle.textContent = "Willkommenstext bearbeiten";
+          textEditPrimaryLabel.textContent = "Willkommensgruß";
+          textEditPrimary.value = document.getElementById("txt-welcome").textContent.trim();
+          textEditSecWrap.style.display = "none";
+        } else if (key === "hours") {
+          textEditTitle.textContent = "Öffnungszeiten bearbeiten";
+          textEditPrimaryLabel.textContent = "Reguläre Öffnungszeiten";
+          textEditPrimary.value = document.getElementById("txt-hours-title").textContent.trim();
+          textEditSecWrap.style.display = "flex";
+          textEditSecLabel.textContent = "Ort / Adresse";
+          textEditSecondary.value = document.getElementById("txt-hours-address").textContent.trim();
+        } else if (key === "closing") {
+          textEditTitle.textContent = "Schließregelung bearbeiten";
+          textEditPrimaryLabel.textContent = "Text der Schließregelung";
+          textEditPrimary.value = document.getElementById("txt-closing-rule").textContent.trim();
+          textEditSecWrap.style.display = "none";
+        }
+        textEditBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeTextEditor() {
+        textEditBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-edit-text]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openTextEditor(btn.getAttribute("data-edit-text"));
+        });
+      });
+      document.getElementById("text-edit-close").addEventListener("click", closeTextEditor);
+      document.getElementById("text-edit-cancel").addEventListener("click", closeTextEditor);
+      textEditBackdrop.addEventListener("click", function (e) {
+        if (e.target === textEditBackdrop) closeTextEditor();
+      });
+
+      document.getElementById("text-edit-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!db || !isAdmin) return;
+        var val = textEditPrimary.value.trim();
+        if (!val) return;
+        var update = { updatedAt: Date.now() };
+        if (activeTextKey === "welcome") {
+          update.welcome = val;
+        } else if (activeTextKey === "hours") {
+          update.hoursTitle = val;
+          update.hoursAddress = textEditSecondary.value.trim();
+        } else if (activeTextKey === "closing") {
+          update.closingRule = val;
+        }
+        textEditSave.disabled = true;
+        textEditSave.textContent = "Speichere …";
+        db.collection("public_settings").doc("texts").set(update, { merge: true })
+          .then(function () {
+            applyTexts(update);
+            textEditSave.disabled = false;
+            textEditSave.textContent = "Speichern";
+            closeTextEditor();
+            showToast("Text gespeichert");
+          })
+          .catch(function () {
+            textEditSave.disabled = false;
+            textEditSave.textContent = "Speichern";
+            textEditError.textContent = "Speichern fehlgeschlagen.";
+            textEditError.style.display = "block";
+          });
+      });
+
+      // ============================================================
+      // ÖFFNUNGSTAG HINZUFÜGEN & TERMINE / FESTE VERWALTEN (public_schedule)
+      // ============================================================
+      var openingAddPanel = document.getElementById("opening-add-panel");
+      document.getElementById("toggle-opening-add-btn").addEventListener("click", function () {
+        openingAddPanel.style.display = openingAddPanel.style.display === "none" ? "block" : "none";
+      });
+      document.getElementById("op-cancel-btn").addEventListener("click", function () {
+        openingAddPanel.style.display = "none";
+      });
+      document.getElementById("goto-events-add-btn").addEventListener("click", function () {
+        switchTab("termine", false);
+        openEventForm();
+      });
+
+      document.getElementById("opening-add-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!db || !isAdmin) return;
+        var iso = document.getElementById("op-date").value;
+        if (!iso) return;
+        var isClosed = document.getElementById("op-status").value === "closed";
+        var timeVal = isClosed ? "Geschlossen" : (document.getElementById("op-time").value.trim() || "19:00 – 21:00 Uhr");
+        var docId = "open_" + iso;
+        db.collection("public_schedule").doc(docId).set({
+          type: "opening",
+          isoDate: iso,
+          closed: isClosed,
+          time: timeVal,
+          deleted: false,
+          updatedAt: Date.now()
+        }).then(function () {
+          var existing = SEASON_DAYS.find(function (d) { return d.iso === iso; });
+          if (existing) {
+            existing.closed = isClosed;
+            existing.time = timeVal;
+            existing.docId = docId;
+          } else {
+            SEASON_DAYS.push({ iso: iso, label: formatIsoToGerman(iso), closed: isClosed, time: timeVal, docId: docId });
+          }
+          updateOpeningBadge();
+          renderSeasonTable();
+          openingAddPanel.style.display = "none";
+          document.getElementById("opening-add-form").reset();
+          showToast("Öffnungstag gespeichert");
+        }).catch(function () {
+          showToast("Fehler beim Speichern.");
+        });
+      });
+
+      var eventFormPanel = document.getElementById("event-form-panel");
+      var eventForm = document.getElementById("event-form");
+      var evFormMsg = document.getElementById("ev-form-msg");
+
+      function openEventForm() {
+        var evDate = document.getElementById("ev-date");
+        if (evDate && !evDate.value) evDate.value = getTodayIsoLocal();
+        eventFormPanel.style.display = "block";
+        eventFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function closeEventForm() {
+        eventFormPanel.style.display = "none";
+        evFormMsg.style.display = "none";
+      }
+
+      document.getElementById("toggle-event-form-btn").addEventListener("click", function () {
+        if (eventFormPanel.style.display === "none") openEventForm();
+        else closeEventForm();
+      });
+      document.getElementById("close-event-form-btn").addEventListener("click", closeEventForm);
+      document.getElementById("ev-form-cancel").addEventListener("click", closeEventForm);
+
+      eventForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!db || !isAdmin) return;
+        var title = document.getElementById("ev-title").value.trim();
+        var isoDate = document.getElementById("ev-date").value;
+        var time = document.getElementById("ev-time").value.trim() || "ab 19:00 Uhr";
+        var location = document.getElementById("ev-location").value.trim() || "Schützenhaus Partenen";
+        var category = document.getElementById("ev-category").value;
+        var description = document.getElementById("ev-desc").value.trim();
+        if (!title || !isoDate) return;
+
+        var catLabels = { schiesssport: "Schießsport", brauchtum: "Ausrückungen & Brauchtum", fest: "Feste & Konzerte" };
+        var payload = {
+          type: "event",
+          title: title,
+          isoDate: isoDate,
+          time: time,
+          location: location,
+          category: category,
+          description: description,
+          createdAt: Date.now()
+        };
+        db.collection("public_schedule").add(payload)
+          .then(function (docRef) {
+            liveEvents.push({
+              id: docRef.id,
+              fromDb: true,
+              title: title,
+              category: category,
+              categoryLabel: catLabels[category] || "Öffentlicher Termin",
+              isoDate: isoDate,
+              time: time,
+              location: location,
+              description: description
+            });
+            syncEventsView();
+            eventForm.reset();
+            closeEventForm();
+            showToast("Termin gespeichert");
+          })
+          .catch(function () {
+            evFormMsg.className = "editor-error";
+            evFormMsg.textContent = "Fehler beim Speichern.";
+            evFormMsg.style.display = "block";
+          });
+      });
     })();
   </script>
 </body>
