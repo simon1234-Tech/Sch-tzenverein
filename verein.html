@@ -445,9 +445,9 @@
       text-align: center;
     }
 
-    /* DESKTOP STICKY TAB BAR */
+    /* STICKY 6-TAB NAVIGATION BAR (horizontal scrollbar auf schmalen Bildschirmen) */
     .desktop-nav {
-      display: none;
+      display: block;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -456,35 +456,60 @@
       backdrop-filter: blur(8px);
     }
 
-    @media (min-width: 768px) { .desktop-nav { display: block; } }
-
     .desktop-nav-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 32px;
+      justify-content: center;
+      gap: 0;
     }
 
     .nav-brand {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--petrol);
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: none;
     }
 
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 24px;
+      justify-content: flex-start;
+      gap: 18px;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 1120px) {
+      .nav-tabs {
+        justify-content: center;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .desktop-nav .container {
+        padding: 0 14px;
+      }
+      .nav-tabs {
+        gap: 16px;
+      }
+      .nav-tab {
+        padding: 13px 0;
+        font-size: 13.5px;
+      }
     }
 
     .nav-tab {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 16px 0;
+      gap: 6px;
+      padding: 15px 0;
       background: transparent;
       border: 0;
       border-bottom: 2px solid transparent;
@@ -502,6 +527,91 @@
     .nav-tab.active {
       color: var(--petrol);
       border-bottom-color: var(--petrol);
+      font-weight: 600;
+    }
+
+    .tab-panel > .party-card {
+      margin-top: 0;
+    }
+
+    .member-card {
+      padding: 32px;
+      border-top: 3px solid var(--brass-frame);
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 34%);
+    }
+
+    @media (max-width: 639px) {
+      .member-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .member-card h2 {
+      margin-top: 8px;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      line-height: 1.18;
+      color: var(--petrol);
+    }
+
+    .member-intro {
+      margin-top: 12px;
+      max-width: 70ch;
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--ink-body);
+    }
+
+    .member-roles-grid {
+      margin-top: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .member-roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .member-role-item {
+      padding: 18px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+    }
+
+    .member-role-item h3 {
+      font-size: 1.25rem;
+      color: var(--petrol);
+      line-height: 1.25;
+    }
+
+    .member-role-item p {
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .member-cta-row {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+
+    .member-mail-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .member-mail-note a {
+      color: var(--petrol);
       font-weight: 600;
     }
 
@@ -1644,7 +1754,7 @@
       color: #9cb5bb;
     }
 
-    /* MOBILE BOTTOM NAV (4 clear tabs) */
+    /* MOBILE BOTTOM NAV (6 scrollable tabs) */
     .mobile-nav {
       position: fixed;
       inset: auto 0 0 0;
@@ -1653,13 +1763,23 @@
       border-top: 1px solid rgba(243, 198, 119, 0.25);
       backdrop-filter: blur(10px);
       padding-bottom: max(6px, env(safe-area-inset-bottom));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .mobile-nav::-webkit-scrollbar {
+      display: none;
     }
 
     @media (min-width: 768px) { .mobile-nav { display: none; } }
 
     .mobile-tab {
+      flex: 1 0 auto;
+      min-width: 74px;
       min-height: 58px;
       background: transparent;
       border: 0;
@@ -1672,7 +1792,7 @@
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
-      padding: 6px 4px;
+      padding: 6px 8px;
       white-space: nowrap;
     }
 
@@ -2388,15 +2508,16 @@
     </div>
   </header>
 
-  <!-- DESKTOP STICKY TAB BAR (4 klare Bereiche) -->
+  <!-- STICKY 6-TAB NAVIGATION BAR (horizontal scrollbar auf Handy-Bildschirmen) -->
   <nav class="desktop-nav" aria-label="Hauptnavigation" id="content-top">
     <div class="container desktop-nav-inner">
-      <span class="nav-brand">KB &amp; SV Gaschurn-Partenen</span>
       <div class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="aktuelles" data-i18n="navHome">🏠 Aktuelles &amp; Über uns</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="termine" data-i18n="navEvents">📅 Termine &amp; Feste</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="chronik" data-i18n="navChronicle">📜 Chronik</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="kontakt" data-i18n="navContact">🎯 Schützenhaus &amp; Kontakt</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="feiern" data-i18n="navCelebrations">🎉 Feiern &amp; Geburtstage</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="mitglied" data-i18n="navMember">🤝 Mitglied werden</button>
       </div>
     </div>
   </nav>
@@ -2901,24 +3022,14 @@
       </div>
 
       <div class="two-col">
-        <article class="card info-card">
+        <!-- KOMPAKTE INFO-BOX: GÄSTESCHIESSEN & SCHIESSBETRIEB -->
+        <article class="card info-card" id="gaesteschiessen-info" style="border-left:4px solid var(--brass-frame);background:linear-gradient(135deg,#fffdf8 0%,#ffffff 65%)">
           <div>
-            <p class="kicker" data-i18n="joinKicker">Mitmachen</p>
-            <h3 data-i18n="joinTitle">🤝 Mitglied oder Marketenderin werden</h3>
-            <p data-i18n="joinDesc">
-              Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht
-              oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.
+            <p class="kicker" data-i18n="guestShootKicker">Gästeschießen &amp; Schießbetrieb</p>
+            <h3 style="margin-top:4px;font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.25;color:var(--petrol)" data-i18n="guestShootTitle">🎯 Gästeschießen &amp; gemütlicher Treffpunkt</h3>
+            <p style="margin-top:10px;max-width:74ch;font-size:14.5px;line-height:1.64;color:var(--ink-body)" data-i18n="guestShootDesc">
+              Keine eigene Ausrüstung und keine Vorkenntnisse nötig! Vereins-Luftgewehre und fachkundige Betreuung stehen vor Ort bereit – und auch wer einfach nur auf ein Getränk und gute Gesellschaft vorbeischauen möchte, ist jederzeit herzlich willkommen.
             </p>
-          </div>
-          <div class="actions">
-            <a
-              id="join-mailto-link"
-              href="mailto:schutzenvereingaschurn@gmail.com?subject=Anfrage%3A%20Mitglied%20%2F%20Marketenderin%20werden&body=Gr%C3%BC%C3%9F%20Gott%20lieber%20Vorstand%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Mitgliedschaft%20bzw.%20einen%20Schnupperabend%20beim%20Kameradschaftsbund%20%26%20Sch%C3%BCtzenverein%20Gaschurn-Partenen.%0A%0AMein%20Name%3A%20%0ATelefon%20%2F%20Kontakt%3A%20%0A"
-              class="btn btn-petrol btn-wrap"
-              data-i18n="joinBtn"
-            >
-              🤝 Mitglied / Marketenderin werden
-            </a>
           </div>
         </article>
 
@@ -2940,15 +3051,32 @@
         </article>
       </div>
 
-      <!-- KOMPAKTE INFO-BOX: GÄSTESCHIESSEN & SCHIESSBETRIEB -->
-      <article class="card" id="gaesteschiessen-info" style="margin-top:28px;padding:22px 24px;border-left:4px solid var(--brass-frame);background:linear-gradient(135deg,#fffdf8 0%,#ffffff 65%)">
-        <p class="kicker" data-i18n="guestShootKicker">Gästeschießen &amp; Schießbetrieb</p>
-        <h3 style="margin-top:4px;font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.25;color:var(--petrol)" data-i18n="guestShootTitle">🎯 Gästeschießen &amp; gemütlicher Treffpunkt</h3>
-        <p style="margin-top:8px;max-width:74ch;font-size:14.5px;line-height:1.64;color:var(--ink-body)" data-i18n="guestShootDesc">
-          Keine eigene Ausrüstung und keine Vorkenntnisse nötig! Vereins-Luftgewehre und fachkundige Betreuung stehen vor Ort bereit – und auch wer einfach nur auf ein Getränk und gute Gesellschaft vorbeischauen möchte, ist jederzeit herzlich willkommen.
-        </p>
-      </article>
+      <div style="margin-top:38px">
+        <p class="kicker" data-i18n="partnersKicker">Verbundenheit &amp; Dachverbände</p>
+        <h3 class="section-title" style="font-size:clamp(1.5rem,2.3vw,1.95rem)" data-i18n="partnersTitle">Unsere Dachverbände &amp; Gemeinde</h3>
+        <div class="partner-grid">
+          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
+            <strong>Vorarlberger Kameradschaftsbund</strong>
+            <span>vbg.oekb.net ↗</span>
+          </a>
+          <a class="partner-link" href="https://www.asvoe-vbg.at/" target="_blank" rel="noopener noreferrer">
+            <strong>ASVÖ Vorarlberg</strong>
+            <span>asvoe-vbg.at ↗</span>
+          </a>
+          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
+            <strong>Vorarlberger Traditionsschützenregiment</strong>
+            <span data-i18n="partnerVkbPortal">Über VKB-Portal ↗</span>
+          </a>
+          <a class="partner-link" href="https://www.gaschurn-partenen.at/" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="partnerMunicipality">Gemeinde Gaschurn-Partenen</strong>
+            <span>gaschurn-partenen.at ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <!-- TAB 5: FEIERN & GEBURTSTAGE -->
+    <section class="tab-panel" id="panel-feiern" role="tabpanel">
       <!-- ANMELDUNG & ANFRAGE: FEIERN, GEBURTSTAGE & VERANSTALTUNGEN (MAX. 30 PERSONEN) -->
       <article class="card party-card" id="schuetzenhaus-anfrage">
         <div class="party-card-head">
@@ -3031,29 +3159,52 @@
           </div>
         </form>
       </article>
+    </section>
 
-      <div style="margin-top:38px">
-        <p class="kicker" data-i18n="partnersKicker">Verbundenheit &amp; Dachverbände</p>
-        <h3 class="section-title" style="font-size:clamp(1.5rem,2.3vw,1.95rem)" data-i18n="partnersTitle">Unsere Dachverbände &amp; Gemeinde</h3>
-        <div class="partner-grid">
-          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
-            <strong>Vorarlberger Kameradschaftsbund</strong>
-            <span>vbg.oekb.net ↗</span>
-          </a>
-          <a class="partner-link" href="https://www.asvoe-vbg.at/" target="_blank" rel="noopener noreferrer">
-            <strong>ASVÖ Vorarlberg</strong>
-            <span>asvoe-vbg.at ↗</span>
-          </a>
-          <a class="partner-link" href="https://vbg.oekb.net/" target="_blank" rel="noopener noreferrer">
-            <strong>Vorarlberger Traditionsschützenregiment</strong>
-            <span data-i18n="partnerVkbPortal">Über VKB-Portal ↗</span>
-          </a>
-          <a class="partner-link" href="https://www.gaschurn-partenen.at/" target="_blank" rel="noopener noreferrer">
-            <strong data-i18n="partnerMunicipality">Gemeinde Gaschurn-Partenen</strong>
-            <span>gaschurn-partenen.at ↗</span>
-          </a>
+    <!-- TAB 6: MITGLIED WERDEN -->
+    <section class="tab-panel" id="panel-mitglied" role="tabpanel">
+      <article class="card member-card">
+        <p class="kicker" data-i18n="joinKicker">Mitmachen</p>
+        <h2 data-i18n="joinTitle">🤝 Mitglied oder Marketenderin werden</h2>
+        <p class="member-intro" data-i18n="joinDesc">
+          Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht
+          oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.
+        </p>
+
+        <div class="member-roles-grid">
+          <div class="member-role-item">
+            <h3 data-i18n="memberRole1Title">🎯 Aktive Schützen &amp; Sportschützen</h3>
+            <p data-i18n="memberRole1Desc">Sportliches Luftgewehr-, Luftpistole- und Kleinkaliberschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.</p>
+          </div>
+          <div class="member-role-item">
+            <h3 data-i18n="memberRole2Title">🌱 Jungschützen &amp; Einsteiger</h3>
+            <p data-i18n="memberRole2Desc">Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.</p>
+          </div>
+          <div class="member-role-item">
+            <h3 data-i18n="memberRole3Title">🎖️ Marketenderinnen &amp; Tradition</h3>
+            <p data-i18n="memberRole3Desc">Feierliche Ausrückungen in unserer Traditionsschützenkompanie und als Marketenderin in Montafoner Tracht.</p>
+          </div>
+          <div class="member-role-item">
+            <h3 data-i18n="memberRole4Title">🤝 Unterstützende Mitglieder</h3>
+            <p data-i18n="memberRole4Desc">Verbundenheit zeigen, Kameradschaft pflegen und unsere Vereinsarbeit in Gaschurn-Partenen unterstützen.</p>
+          </div>
         </div>
-      </div>
+
+        <div class="member-cta-row">
+          <a
+            id="join-mailto-link"
+            href="mailto:schutzenvereingaschurn@gmail.com?subject=Anfrage%3A%20Mitglied%20%2F%20Marketenderin%20werden&body=Gr%C3%BC%C3%9F%20Gott%20lieber%20Vorstand%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Mitgliedschaft%20bzw.%20einen%20Schnupperabend%20beim%20Kameradschaftsbund%20%26%20Sch%C3%BCtzenverein%20Gaschurn-Partenen.%0A%0AMein%20Name%3A%20%0ATelefon%20%2F%20Kontakt%3A%20%0A"
+            class="btn btn-petrol btn-lg btn-wrap"
+            data-i18n="joinBtn"
+          >
+            🤝 Mitglied / Marketenderin werden
+          </a>
+          <p class="member-mail-note">
+            <span data-i18n="memberMailHint">Schnellanfrage direkt per E-Mail an:</span><br />
+            <a href="mailto:schutzenvereingaschurn@gmail.com">schutzenvereingaschurn@gmail.com</a>
+          </p>
+        </div>
+      </article>
     </section>
 
   </main>
@@ -3096,7 +3247,7 @@
     </div>
   </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION (4 Tabs) -->
+  <!-- MOBILE BOTTOM NAVIGATION (6 Tabs, horizontal scrollbar) -->
   <nav class="mobile-nav" aria-label="Mobile Navigation">
     <button type="button" class="mobile-tab active" data-tab="aktuelles" aria-selected="true">
       <span class="ico" aria-hidden="true">🏠</span>
@@ -3113,6 +3264,14 @@
     <button type="button" class="mobile-tab" data-tab="kontakt" aria-selected="false">
       <span class="ico" aria-hidden="true">🎯</span>
       <span data-i18n="mobContact">Kontakt</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="feiern" aria-selected="false">
+      <span class="ico" aria-hidden="true">🎉</span>
+      <span data-i18n="mobCelebrations">Feiern</span>
+    </button>
+    <button type="button" class="mobile-tab" data-tab="mitglied" aria-selected="false">
+      <span class="ico" aria-hidden="true">🤝</span>
+      <span data-i18n="mobMember">Mitglied</span>
     </button>
   </nav>
 
@@ -3251,10 +3410,14 @@
           navEvents: "📅 Termine & Feste",
           navChronicle: "📜 Chronik",
           navContact: "🎯 Schützenhaus & Kontakt",
+          navCelebrations: "🎉 Feiern & Geburtstage",
+          navMember: "🤝 Mitglied werden",
           mobHome: "Aktuelles",
           mobEvents: "Termine",
           mobChronicle: "Chronik",
           mobContact: "Kontakt",
+          mobCelebrations: "Feiern",
+          mobMember: "Mitglied",
           welcomeKicker: "Herzlich willkommen im hinteren Montafon",
           aboutTitle: "Über unseren Verein",
           hoursCardLabel: "🕒 Öffnungszeiten Schützenhaus Partenen",
@@ -3336,6 +3499,15 @@
           joinTitle: "🤝 Mitglied oder Marketenderin werden",
           joinDesc: "Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.",
           joinBtn: "🤝 Mitglied / Marketenderin werden",
+          memberRole1Title: "🎯 Aktive Schützen & Sportschützen",
+          memberRole1Desc: "Sportliches Luftgewehr-, Luftpistole- und Kleinkaliberschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.",
+          memberRole2Title: "🌱 Jungschützen & Einsteiger",
+          memberRole2Desc: "Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.",
+          memberRole3Title: "🎖️ Marketenderinnen & Tradition",
+          memberRole3Desc: "Feierliche Ausrückungen in unserer Traditionsschützenkompanie und als Marketenderin in Montafoner Tracht.",
+          memberRole4Title: "🤝 Unterstützende Mitglieder",
+          memberRole4Desc: "Verbundenheit zeigen, Kameradschaft pflegen und unsere Vereinsarbeit in Gaschurn-Partenen unterstützen.",
+          memberMailHint: "Schnellanfrage direkt per E-Mail an:",
           contactKicker: "Direktkontakt Vorstand",
           contactTitle: "Obmann Simon Schweighofer",
           guestShootKicker: "Gästeschießen & Schießbetrieb",
@@ -3380,10 +3552,14 @@
           navEvents: "📅 Opening Hours & Events",
           navChronicle: "📜 Chronicle",
           navContact: "🎯 Clubhouse & Contact",
+          navCelebrations: "🎉 Celebrations & Birthdays",
+          navMember: "🤝 Become a Member",
           mobHome: "News",
           mobEvents: "Events",
           mobChronicle: "Chronicle",
           mobContact: "Contact",
+          mobCelebrations: "Parties",
+          mobMember: "Join",
           welcomeKicker: "Welcome to the Upper Montafon",
           aboutTitle: "About Our Club",
           hoursCardLabel: "🕒 Opening Hours Clubhouse Partenen",
@@ -3465,6 +3641,15 @@
           joinTitle: "🤝 Become a Member / Marketenderin",
           joinDesc: "Whether as an active sport shooter, in the traditional rifle company, as a Marketenderin in Montafon traditional dress, or as a supporting member – we warmly welcome newcomers and junior shooters.",
           joinBtn: "🤝 Become a Member / Marketenderin",
+          memberRole1Title: "🎯 Active & Sport Shooters",
+          memberRole1Desc: "Competitive air rifle, air pistol, and small-bore shooting plus convivial club evenings at Clubhouse Partenen.",
+          memberRole2Title: "🌱 Junior Shooters & Beginners",
+          memberRole2Desc: "Drop by for a trial evening, test our loaner rifles, and learn sport shooting with calm guidance.",
+          memberRole3Title: "🎖️ Marketenderinnen & Tradition",
+          memberRole3Desc: "Ceremonial parades in our traditional rifle company and as a Marketenderin in traditional Montafon dress.",
+          memberRole4Title: "🤝 Supporting Members",
+          memberRole4Desc: "Show your connection, enjoy genuine comradeship, and support our club life in Gaschurn-Partenen.",
+          memberMailHint: "Quick inquiry directly by email to:",
           contactKicker: "Direct Board Contact",
           contactTitle: "Chairman Simon Schweighofer",
           guestShootKicker: "Guest Shooting & Range Operation",
@@ -3819,7 +4004,9 @@
         aktuelles: document.getElementById("panel-aktuelles"),
         termine: document.getElementById("panel-termine"),
         chronik: document.getElementById("panel-chronik"),
-        kontakt: document.getElementById("panel-kontakt")
+        kontakt: document.getElementById("panel-kontakt"),
+        feiern: document.getElementById("panel-feiern"),
+        mitglied: document.getElementById("panel-mitglied")
       };
 
       function switchTab(id, scrollToTop) {
@@ -3833,8 +4020,18 @@
           btn.setAttribute("aria-selected", active ? "true" : "false");
         });
         if (scrollToTop) {
+          try {
+            var activeTopTab = document.querySelector('.nav-tabs .nav-tab[data-tab="' + id + '"]');
+            if (activeTopTab && activeTopTab.scrollIntoView) {
+              activeTopTab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+            }
+            var activeMobTab = document.querySelector('.mobile-nav .mobile-tab[data-tab="' + id + '"]');
+            if (activeMobTab && activeMobTab.scrollIntoView) {
+              activeMobTab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+            }
+          } catch (err) {}
           var target = document.getElementById("content-top");
-          if (target && window.innerWidth >= 768) {
+          if (target) {
             target.scrollIntoView({ behavior: "smooth", block: "start" });
           } else {
             window.scrollTo({ top: 0, behavior: "smooth" });
