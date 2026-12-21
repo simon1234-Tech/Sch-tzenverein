@@ -951,6 +951,101 @@
       gap: 10px;
     }
 
+    /* Schützenhaus Feiern- & Geburtstags-Anfrage (max. 30 Personen) */
+    .party-card {
+      margin-top: 28px;
+      padding: 28px;
+      border-top: 3px solid var(--brass-frame);
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 34%);
+    }
+
+    @media (max-width: 639px) {
+      .party-card { padding: 22px 18px; }
+    }
+
+    .party-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline-soft);
+      margin-bottom: 20px;
+    }
+
+    .party-card h3 {
+      margin-top: 6px;
+      font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+      line-height: 1.2;
+      color: var(--petrol);
+    }
+
+    .party-card-intro {
+      margin-top: 8px;
+      max-width: 72ch;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    .party-cap-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #fdf6e6;
+      border: 1px solid #e4cc92;
+      color: var(--brass-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .party-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .party-guests-warn {
+      margin-top: 4px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .party-actions {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .party-actions {
+        align-items: flex-start;
+      }
+    }
+
+    .party-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .party-copy-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Öffnungszeiten Saison 2026/2027 */
     .hours-section {
       margin-top: 28px;
@@ -2552,6 +2647,89 @@
           </div>
         </article>
       </div>
+
+      <!-- ANMELDUNG & ANFRAGE: FEIERN, GEBURTSTAGE & VERANSTALTUNGEN (MAX. 30 PERSONEN) -->
+      <article class="card party-card" id="schuetzenhaus-anfrage">
+        <div class="party-card-head">
+          <div>
+            <p class="kicker">Räumlichkeiten mieten &amp; feiern</p>
+            <h3>🎉 Schützenhaus für Feiern &amp; Geburtstage anfragen (bis max. 30 Personen)</h3>
+            <p class="party-card-intro">
+              Ihr plant einen Geburtstag, eine Familienfeier, ein Vereins- oder Firmentreffen in gemütlicher Runde?
+              Unser Schützenhaus in Partenen (Rütler 43b) bietet Platz für <strong>maximal 30 Personen</strong>.
+              Sendet uns einfach eure unverbindliche Termin-Anfrage!
+            </p>
+          </div>
+          <span class="party-cap-tag tabular">👥 max. 30 Personen</span>
+        </div>
+
+        <form class="party-form" id="party-form" novalidate>
+          <div class="editor-field">
+            <label for="party-name">Name / Ansprechpartner *</label>
+            <input type="text" id="party-name" required maxlength="120" placeholder="Vor- und Nachname" autocomplete="name" />
+          </div>
+
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="party-phone">Telefonnummer</label>
+              <input type="tel" id="party-phone" maxlength="40" placeholder="z. B. +43 664 ..." autocomplete="tel" />
+            </div>
+            <div class="editor-field">
+              <label for="party-email">E-Mail (für Rückmeldung)</label>
+              <input type="email" id="party-email" maxlength="120" placeholder="name@beispiel.at" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="party-date">Wunschdatum *</label>
+              <input type="date" id="party-date" required />
+            </div>
+            <div class="editor-field">
+              <label for="party-time">Uhrzeit</label>
+              <input type="text" id="party-time" maxlength="50" value="19:00 Uhr" placeholder="z. B. ab 18:00 Uhr" />
+            </div>
+          </div>
+
+          <div class="editor-row-2">
+            <div class="editor-field">
+              <label for="party-type">Art der Feier / Veranstaltung</label>
+              <select id="party-type">
+                <option value="Geburtstagsfeier">Geburtstagsfeier</option>
+                <option value="Familienfeier">Familienfeier</option>
+                <option value="Vereins- / Firmenabend">Vereins- / Firmenabend</option>
+                <option value="Sonstige Feier">Sonstige Feier</option>
+              </select>
+            </div>
+            <div class="editor-field">
+              <label for="party-guests">Anzahl Personen (max. 30) *</label>
+              <input type="number" id="party-guests" class="tabular" min="1" max="30" value="15" required inputmode="numeric" />
+              <div class="party-guests-warn" id="party-guests-warn" role="alert" style="display:none">
+                Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-field">
+            <label for="party-notes">Bemerkungen / Wünsche <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+            <textarea id="party-notes" maxlength="1200" style="min-height:88px" placeholder="z. B. Bewirtung / Luftgewehrschießen gewünscht, besondere Wünsche …"></textarea>
+          </div>
+
+          <div id="party-form-msg" style="display:none" role="status" aria-live="polite"></div>
+
+          <div class="party-actions">
+            <button type="submit" class="btn btn-petrol btn-lg btn-wrap" id="party-submit-btn">
+              📩 Unverbindliche Termin-Anfrage per E-Mail senden
+            </button>
+            <div class="party-copy-row">
+              <button type="button" class="btn btn-outline btn-wrap" id="party-copy-btn">
+                📋 Anfrage-Text kopieren
+              </button>
+              <span class="party-copy-hint">Kein E-Mail-Programm eingerichtet? Einfach Text kopieren &amp; im Webmail einfügen.</span>
+            </div>
+          </div>
+        </form>
+      </article>
 
       <div style="margin-top:38px">
         <p class="kicker">Verbundenheit &amp; Dachverbände</p>
@@ -5149,6 +5327,186 @@
             evFormMsg.style.display = "block";
           });
       });
+      // ============================================================
+      // SCHÜTZENHAUS FEIERN- & GEBURTSTAGS-ANFRAGE (max. 30 Personen)
+      // ============================================================
+      var partyForm = document.getElementById("party-form");
+      var partyNameInput = document.getElementById("party-name");
+      var partyPhoneInput = document.getElementById("party-phone");
+      var partyEmailInput = document.getElementById("party-email");
+      var partyDateInput = document.getElementById("party-date");
+      var partyTimeInput = document.getElementById("party-time");
+      var partyTypeSelect = document.getElementById("party-type");
+      var partyGuestsInput = document.getElementById("party-guests");
+      var partyGuestsWarn = document.getElementById("party-guests-warn");
+      var partyNotesInput = document.getElementById("party-notes");
+      var partyFormMsg = document.getElementById("party-form-msg");
+      var partyCopyBtn = document.getElementById("party-copy-btn");
+
+      function showPartyMsg(text, isError) {
+        if (!partyFormMsg) return;
+        partyFormMsg.className = isError ? "editor-error" : "editor-ok";
+        partyFormMsg.textContent = text;
+        partyFormMsg.style.display = "block";
+      }
+
+      function checkPartyGuestsLimit() {
+        if (!partyGuestsInput || !partyGuestsWarn) return true;
+        var raw = String(partyGuestsInput.value || "").trim();
+        var num = Number(raw);
+        if (raw !== "" && !isNaN(num) && num > 30) {
+          partyGuestsWarn.style.display = "block";
+          return false;
+        }
+        partyGuestsWarn.style.display = "none";
+        return true;
+      }
+
+      if (partyGuestsInput) {
+        partyGuestsInput.addEventListener("input", checkPartyGuestsLimit);
+        partyGuestsInput.addEventListener("change", checkPartyGuestsLimit);
+      }
+
+      function readPartyFormData() {
+        var iso = partyDateInput ? String(partyDateInput.value || "").trim() : "";
+        return {
+          name: partyNameInput ? partyNameInput.value.trim() : "",
+          phone: partyPhoneInput ? partyPhoneInput.value.trim() : "",
+          email: partyEmailInput ? partyEmailInput.value.trim() : "",
+          dateIso: iso,
+          dateText: iso ? formatIsoToGerman(iso) : "",
+          time: partyTimeInput ? partyTimeInput.value.trim() : "",
+          type: partyTypeSelect ? partyTypeSelect.value : "Geburtstagsfeier",
+          guestsRaw: partyGuestsInput ? String(partyGuestsInput.value || "").trim() : "",
+          guests: partyGuestsInput ? Number(partyGuestsInput.value) : NaN,
+          notes: partyNotesInput ? partyNotesInput.value.trim() : ""
+        };
+      }
+
+      function validatePartyForm(data) {
+        if (!data.name) {
+          showPartyMsg("Bitte geben Sie Ihren Namen / Ansprechpartner an.", true);
+          if (partyNameInput) partyNameInput.focus();
+          return false;
+        }
+        if (!data.dateIso) {
+          showPartyMsg("Bitte wählen Sie ein Wunschdatum aus.", true);
+          if (partyDateInput) partyDateInput.focus();
+          return false;
+        }
+        if (!data.guestsRaw || isNaN(data.guests) || data.guests < 1) {
+          showPartyMsg("Bitte geben Sie eine gültige Personenanzahl zwischen 1 und 30 ein.", true);
+          if (partyGuestsInput) partyGuestsInput.focus();
+          return false;
+        }
+        if (data.guests > 30) {
+          if (partyGuestsWarn) partyGuestsWarn.style.display = "block";
+          showPartyMsg("Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.", true);
+          if (partyGuestsInput) partyGuestsInput.focus();
+          return false;
+        }
+        if (partyGuestsWarn) partyGuestsWarn.style.display = "none";
+        return true;
+      }
+
+      function buildPartyInquiryText(data) {
+        var subject = "Termin-Anfrage Schützenhaus: " + data.type + " am " + (data.dateText || "Wunschdatum") + " (" + (data.guestsRaw || "?") + " Personen)";
+        var lines = [
+          "Grüß Gott lieber Vorstand,",
+          "",
+          "ich möchte gerne unverbindlich anfragen, ob das Schützenhaus Partenen (Rütler 43b) für folgende Feier / Veranstaltung frei ist:",
+          "",
+          "• Art der Feier: " + data.type,
+          "• Wunschdatum: " + (data.dateText || "(bitte ergänzen)"),
+          "• Uhrzeit: " + (data.time || "(noch offen)"),
+          "• Anzahl Personen: " + (data.guestsRaw || "(bitte ergänzen)") + " (max. 30)",
+          "• Name / Ansprechpartner: " + (data.name || "(bitte ergänzen)"),
+          "• Telefonnummer: " + (data.phone || "–"),
+          "• E-Mail für Rückmeldung: " + (data.email || "–")
+        ];
+        if (data.notes) {
+          lines.push("", "Bemerkungen / Wünsche:", data.notes);
+        }
+        lines.push("", "Vielen Dank im Voraus für eure Rückmeldung!", "Freundliche Grüße", data.name || "");
+        return { subject: subject, body: lines.join("\n") };
+      }
+
+      function copyTextFallback(text) {
+        return new Promise(function (resolve, reject) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(resolve).catch(function () {
+              try {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "readonly");
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                var ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                if (ok) resolve(); else reject(new Error("copy-failed"));
+              } catch (err) {
+                reject(err);
+              }
+            });
+            return;
+          }
+          try {
+            var ta2 = document.createElement("textarea");
+            ta2.value = text;
+            ta2.setAttribute("readonly", "readonly");
+            ta2.style.position = "fixed";
+            ta2.style.opacity = "0";
+            document.body.appendChild(ta2);
+            ta2.select();
+            var ok2 = document.execCommand("copy");
+            document.body.removeChild(ta2);
+            if (ok2) resolve(); else reject(new Error("copy-failed"));
+          } catch (err2) {
+            reject(err2);
+          }
+        });
+      }
+
+      if (partyForm) {
+        partyForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var data = readPartyFormData();
+          if (!validatePartyForm(data)) return;
+          var mail = buildPartyInquiryText(data);
+          var mailtoUrl = "mailto:" + EMAIL +
+            "?subject=" + encodeURIComponent(mail.subject) +
+            "&body=" + encodeURIComponent(mail.body);
+          showPartyMsg("Ihr E-Mail-Programm wird mit der ausgefüllten Termin-Anfrage geöffnet. Falls sich nichts öffnet, nutzen Sie bitte „Anfrage-Text kopieren“.", false);
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (partyCopyBtn) {
+        var partyCopyLabel = "📋 Anfrage-Text kopieren";
+        partyCopyBtn.addEventListener("click", function () {
+          var data = readPartyFormData();
+          if (!checkPartyGuestsLimit()) {
+            showPartyMsg("Hinweis: Im Schützenhaus sind maximal 30 Personen möglich.", true);
+            return;
+          }
+          var mail = buildPartyInquiryText(data);
+          var fullText = "Empfänger: " + EMAIL + "\nBetreff: " + mail.subject + "\n\n" + mail.body;
+          copyTextFallback(fullText)
+            .then(function () {
+              partyCopyBtn.textContent = "✓ Anfrage-Text kopiert";
+              showToast("Anfrage-Text kopiert");
+              showPartyMsg("Anfrage-Text wurde in die Zwischenablage kopiert. Einfach im Webmail an " + EMAIL + " einfügen.", false);
+              setTimeout(function () {
+                partyCopyBtn.textContent = partyCopyLabel;
+              }, 2600);
+            })
+            .catch(function () {
+              showPartyMsg("Kopieren nicht möglich. Bitte senden Sie Ihre Anfrage direkt an " + EMAIL + ".", true);
+            });
+        });
+      }
     })();
   </script>
 </body>
