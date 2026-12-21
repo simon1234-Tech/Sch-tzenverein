@@ -3954,6 +3954,122 @@
           /^https:\/\//i.test(src);
       }
 
+      // SICHERE PDF-URL-PRÜFUNG & ZUVERLÄSSIGER BLOB-DOWNLOAD (iPhone/Android/Desktop)
+      function isSafePdfSrc(src) {
+        if (typeof src !== "string") return false;
+        var s = src.trim();
+        return /^data:application\/pdf(?:;[^,]*)?;base64,[A-Za-z0-9+/=\s]+$/i.test(s) ||
+          /^https:\/\//i.test(s);
+      }
+
+      function sanitizePdfFilename(rawName, fallbackTitle) {
+        var base = String(rawName || fallbackTitle || "vereinsdokument")
+          .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_")
+          .replace(/\s+/g, "_")
+          .replace(/_+/g, "_")
+          .replace(/^[._]+|[._]+$/g, "");
+        if (!base) base = "vereinsdokument";
+        if (base.length > 80) base = base.slice(0, 80).replace(/_+$/g, "");
+        if (!/\.pdf$/i.test(base)) base += ".pdf";
+        return base;
+      }
+
+      function dataUrlToPdfBlobFallback(dataUrl) {
+        var commaIdx = dataUrl.indexOf(",");
+        if (commaIdx === -1) throw new Error("Ungültige PDF-Data-URL.");
+        var base64 = dataUrl.slice(commaIdx + 1).replace(/\s+/g, "");
+        var binStr = atob(base64);
+        var len = binStr.length;
+        var bytes = new Uint8Array(len);
+        for (var i = 0; i < len; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        return new Blob([bytes], { type: "application/pdf" });
+      }
+
+      function triggerBlobPdfDownload(blob, safeName) {
+        var pdfBlob = (blob && blob.type === "application/pdf")
+          ? blob
+          : new Blob([blob], { type: "application/pdf" });
+        var blobUrl = URL.createObjectURL(pdfBlob);
+        var a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = safeName;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+        }, 60000);
+      }
+
+      function openOrDownloadPdf(pdfSrc, rawName, fallbackTitle, triggerBtn) {
+        if (!isSafePdfSrc(pdfSrc)) {
+          if (typeof showToast === "function") {
+            showToast(t("PDF-Dokument ist ungültig.", "PDF document is invalid."));
+          }
+          return;
+        }
+        var cleanSrc = pdfSrc.trim();
+        var safeName = sanitizePdfFilename(rawName, fallbackTitle);
+
+        if (/^https:\/\//i.test(cleanSrc)) {
+          var extLink = document.createElement("a");
+          extLink.href = cleanSrc;
+          extLink.target = "_blank";
+          extLink.rel = "noopener noreferrer";
+          extLink.download = safeName;
+          extLink.style.display = "none";
+          document.body.appendChild(extLink);
+          extLink.click();
+          document.body.removeChild(extLink);
+          return;
+        }
+
+        if (triggerBtn) triggerBtn.disabled = true;
+        fetch(cleanSrc)
+          .then(function (r) {
+            if (!r.ok) throw new Error("PDF-Konvertierung fehlgeschlagen.");
+            return r.blob();
+          })
+          .catch(function () {
+            return dataUrlToPdfBlobFallback(cleanSrc);
+          })
+          .then(function (blob) {
+            triggerBlobPdfDownload(blob, safeName);
+          })
+          .catch(function () {
+            if (typeof showToast === "function") {
+              showToast(t("PDF konnte nicht geöffnet werden.", "Could not open PDF."));
+            }
+          })
+          .then(function () {
+            if (triggerBtn) triggerBtn.disabled = false;
+          });
+      }
+
+      function createPdfButtonEl(pdfSrc, pdfName, fallbackTitle) {
+        if (!isSafePdfSrc(pdfSrc)) return null;
+        var safeName = sanitizePdfFilename(pdfName, fallbackTitle);
+        var pdfBtn = document.createElement("button");
+        pdfBtn.type = "button";
+        pdfBtn.className = "btn btn-outline";
+        pdfBtn.style.marginTop = "12px";
+        pdfBtn.style.padding = "7px 13px";
+        pdfBtn.style.fontSize = "0.86rem";
+        pdfBtn.title = safeName;
+        pdfBtn.setAttribute("aria-label", t("PDF-Dokument herunterladen / ansehen: ", "Download / View PDF: ") + safeName);
+        pdfBtn.textContent = t("📄 PDF-Dokument herunterladen / ansehen", "📄 Download / View PDF");
+        pdfBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openOrDownloadPdf(pdfSrc, pdfName, fallbackTitle, pdfBtn);
+        });
+        return pdfBtn;
+      }
+
       var MAX_POST_IMAGES = 6;
 
       // Abwärtskompatibles Auslesen von images[] oder altem Einzelbild-Feld imageData / image
@@ -4105,7 +4221,7 @@
       }
 
       // MODAL MIT OPTIONALER BILDERGALERIE (XSS-frei via textContent)
-      function openModalPost(title, bodyText, metaLine, imagesOrSrc) {
+      function openModalPost(title, bodyText, metaLine, imagesOrSrc, pdfInfo) {
         modalTitle.textContent = title;
         modalBody.innerHTML = "";
         if (metaLine) {
@@ -4136,6 +4252,20 @@
           p.textContent = txt;
           modalBody.appendChild(p);
         });
+        if (pdfInfo && isSafePdfSrc(pdfInfo.pdfData)) {
+          var pdfWrap = document.createElement("div");
+          pdfWrap.style.marginTop = "4px";
+          var modalPdfBtn = createPdfButtonEl(pdfInfo.pdfData, pdfInfo.pdfName, title);
+          if (modalPdfBtn) pdfWrap.appendChild(modalPdfBtn);
+          if (pdfInfo.pdfName) {
+            var pdfNote = document.createElement("p");
+            pdfNote.className = "meta-line";
+            pdfNote.style.marginTop = "6px";
+            pdfNote.textContent = sanitizePdfFilename(pdfInfo.pdfName, title);
+            pdfWrap.appendChild(pdfNote);
+          }
+          modalBody.appendChild(pdfWrap);
+        }
         modalBackdrop.classList.add("open");
         document.body.style.overflow = "hidden";
       }
@@ -4249,6 +4379,11 @@
         top.appendChild(h3);
         if (item.excerpt) top.appendChild(excerpt);
 
+        var cardPdfBtn = createPdfButtonEl(item.pdfData, item.pdfName, item.title);
+        if (cardPdfBtn) {
+          top.appendChild(cardPdfBtn);
+        }
+
         var actionRow = document.createElement("div");
         actionRow.className = "editor-card-actions";
 
@@ -4265,7 +4400,8 @@
             item.title || t("Vereinsmeldung", "Club announcement"),
             item.body || item.excerpt || "",
             displayCatLabel + (item.dateText ? " · " + item.dateText : ""),
-            postImages
+            postImages,
+            { pdfData: item.pdfData || "", pdfName: item.pdfName || "" }
           );
         });
         linkGroup.appendChild(btn);
@@ -4872,7 +5008,9 @@
                 excerpt: d.excerpt || (fullBody.length > 180 ? fullBody.slice(0, 177) + "…" : fullBody),
                 body: fullBody,
                 images: imgs,
-                imageData: imgs[0] || ""
+                imageData: imgs[0] || "",
+                pdfData: isSafePdfSrc(d.pdfData) ? d.pdfData.trim() : "",
+                pdfName: typeof d.pdfName === "string" ? d.pdfName.trim() : ""
               });
             });
             loaded.sort(function (a, b) {
@@ -5436,6 +5574,8 @@
       var selectedPostImages = [];
       var editingPostId = null;
       var editingPostFeatured = false;
+      var editingPostPdfData = "";
+      var editingPostPdfName = "";
       var MAX_POST_TOTAL_BYTES = 850 * 1024;
       var DEFAULT_PHOTO_HINT = "Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 800 px, JPEG Qualität 0.65, ca. 70–90 KB).";
 
@@ -5511,6 +5651,8 @@
       function resetPostFormState() {
         editingPostId = null;
         editingPostFeatured = false;
+        editingPostPdfData = "";
+        editingPostPdfName = "";
         postForm.reset();
         if (postCategorySelect) postCategorySelect.value = "aktuelles";
         if (postDateInput) postDateInput.value = getTodayIsoLocal();
@@ -5535,6 +5677,8 @@
         var catInfo = normalizePostCategory(item.category, item.categoryLabel);
         editingPostId = item.id;
         editingPostFeatured = !!item.featured;
+        editingPostPdfData = isSafePdfSrc(item.pdfData) ? item.pdfData.trim() : "";
+        editingPostPdfName = typeof item.pdfName === "string" ? item.pdfName.trim() : "";
         postTitleInput.value = item.title || "";
         postDateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(item.isoDate || "") ? item.isoDate : getTodayIsoLocal();
         if (postCategorySelect) postCategorySelect.value = catInfo.key;
@@ -5736,7 +5880,9 @@
               excerpt: payload.excerpt,
               body: payload.body,
               images: payload.images.slice(),
-              imageData: payload.imageData
+              imageData: payload.imageData,
+              pdfData: isEditing ? editingPostPdfData : "",
+              pdfName: isEditing ? editingPostPdfName : ""
             };
             var foundIdx = -1;
             for (var i = 0; i < livePosts.length; i++) {
