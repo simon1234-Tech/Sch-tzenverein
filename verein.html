@@ -1075,6 +1075,93 @@
       border-top: 2px solid var(--brass-frame);
     }
 
+    /* Kompakte Öffnungszeiten-Karte im Start-Tab */
+    .home-hours-card {
+      margin-top: 22px;
+      border-top: 2px solid var(--brass-frame);
+      overflow: hidden;
+    }
+
+    .home-hours-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .home-hours-cell {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .home-hours-cell + .home-hours-cell {
+      border-top: 1px solid var(--hairline-soft);
+    }
+
+    .home-hours-cell--next {
+      background: linear-gradient(180deg, #fffbf2 0%, #f8f3e6 100%);
+    }
+
+    .home-hours-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-ink);
+    }
+
+    .home-hours-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 1.8vw, 1.42rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--petrol);
+    }
+
+    .home-hours-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .home-hours-rule {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .home-hours-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--hairline-soft);
+      background: rgba(244, 247, 247, 0.72);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .home-hours-grid {
+        grid-template-columns: 1.15fr 1.25fr 1fr;
+      }
+
+      .home-hours-cell {
+        padding: 20px 22px;
+      }
+
+      .home-hours-cell + .home-hours-cell {
+        border-top: 0;
+        border-left: 1px solid var(--hairline-soft);
+      }
+
+      .home-hours-footer {
+        padding: 12px 22px;
+      }
+    }
+
     .hours-card-label {
       display: flex;
       align-items: center;
@@ -2143,6 +2230,41 @@
           neue Gesichter in der Gemeinde: Bei uns treffen gelebte Tradition, ehrliche Kameradschaft und sportliches
           Schießen in entspannter Atmosphäre zusammen.
         </p>
+
+        <article class="card home-hours-card" id="home-hours-card" aria-label="Öffnungszeiten Schützenhaus Partenen">
+          <div class="home-hours-grid">
+            <div class="home-hours-cell">
+              <p class="home-hours-label">
+                <span>🕒 Öffnungszeiten Schützenhaus Partenen</span>
+                <button type="button" class="edit-inline-btn editor-only" data-edit-text="hours">✏️ Bearbeiten</button>
+              </p>
+              <p class="home-hours-value" id="home-hours-title">Jeden 2. Freitag von 19:00 bis 21:00 Uhr</p>
+              <p class="home-hours-sub" id="home-hours-address">Rütler 43b, 6794 Partenen</p>
+            </div>
+
+            <div class="home-hours-cell">
+              <p class="home-hours-label">
+                <span>🔒 Schließregelung</span>
+                <button type="button" class="edit-inline-btn editor-only" data-edit-text="closing">✏️ Bearbeiten</button>
+              </p>
+              <p class="home-hours-rule" id="home-closing-rule">
+                Haben wir ab 21:00 Uhr keine Gäste mehr, schließen wir. Bei gemütlichem Beisammensein bleibt das Schützenhaus selbstverständlich länger geöffnet!
+              </p>
+            </div>
+
+            <div class="home-hours-cell home-hours-cell--next">
+              <p class="home-hours-label">
+                <span>📅 Nächster Öffnungstag</span>
+                <button type="button" class="edit-inline-btn editor-only" id="home-edit-season-btn" title="Öffnungstage im Terminplan bearbeiten" aria-label="Öffnungstage bearbeiten">✏️</button>
+              </p>
+              <p class="home-hours-value tabular" id="home-next-open">Wird ermittelt …</p>
+              <p class="home-hours-sub" id="home-next-open-sub">Schützenhaus Partenen · Rütler 43b</p>
+            </div>
+          </div>
+          <div class="home-hours-footer">
+            <button type="button" class="text-link-btn" id="home-goto-season-btn" style="margin-top:0">Alle 14 Öffnungstage ansehen →</button>
+          </div>
+        </article>
       </div>
 
       <div style="margin-top:34px">
@@ -3087,6 +3209,13 @@
           }
         }
 
+        var homeNextOpen = document.getElementById("home-next-open");
+        var homeNextOpenSub = document.getElementById("home-next-open-sub");
+        var homeGotoSeasonBtn = document.getElementById("home-goto-season-btn");
+        if (homeGotoSeasonBtn) {
+          homeGotoSeasonBtn.textContent = "Alle " + SEASON_DAYS.length + " Öffnungstage ansehen →";
+        }
+
         badgeCard.classList.remove("closed");
         if (nextOpen) {
           var openTimeText = nextOpen.time && nextOpen.time !== "Geschlossen" && nextOpen.time !== "ab 19:00 Uhr"
@@ -3094,17 +3223,23 @@
             : "19:00 – 21:00 Uhr";
           if (nextOpen.iso === todayIso) {
             badgeText.textContent = "🟢 Heute geöffnet: Freitag, " + nextOpen.label + " · " + openTimeText;
+            if (homeNextOpen) homeNextOpen.textContent = "Heute: Freitag, " + nextOpen.label + " · " + openTimeText;
           } else {
             badgeText.textContent = "🟢 Nächster Öffnungstag: Freitag, " + nextOpen.label + " · " + openTimeText;
+            if (homeNextOpen) homeNextOpen.textContent = "Freitag, " + nextOpen.label + " · " + openTimeText;
           }
           if (nextClosedBeforeOpen) {
             badgeSub.textContent = "Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen · Rütler 43b, 6794 Partenen";
+            if (homeNextOpenSub) homeNextOpenSub.textContent = "Hinweis: Freitag, " + nextClosedBeforeOpen.label + " geschlossen";
           } else {
             badgeSub.textContent = "Schützenhaus Partenen · Rütler 43b, 6794 Partenen";
+            if (homeNextOpenSub) homeNextOpenSub.textContent = "Schützenhaus Partenen · Rütler 43b";
           }
         } else {
           badgeText.textContent = "🟢 Schützenhaus Partenen: Regulär jeden 2. Freitag von 19:00 bis 21:00 Uhr";
           badgeSub.textContent = "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
+          if (homeNextOpen) homeNextOpen.textContent = "Jeden 2. Freitag · 19:00 – 21:00 Uhr";
+          if (homeNextOpenSub) homeNextOpenSub.textContent = "Saison 2026/2027 beendet · Rütler 43b, 6794 Partenen";
         }
       }
 
@@ -4027,17 +4162,26 @@
         var htEl = document.getElementById("txt-hours-title");
         var haEl = document.getElementById("txt-hours-address");
         var crEl = document.getElementById("txt-closing-rule");
+        var hHtEl = document.getElementById("home-hours-title");
+        var hHaEl = document.getElementById("home-hours-address");
+        var hCrEl = document.getElementById("home-closing-rule");
         if (wEl && typeof data.welcome === "string" && data.welcome.trim()) {
           wEl.textContent = data.welcome.trim();
         }
-        if (htEl && typeof data.hoursTitle === "string" && data.hoursTitle.trim()) {
-          htEl.textContent = data.hoursTitle.trim();
+        if (typeof data.hoursTitle === "string" && data.hoursTitle.trim()) {
+          var nextHoursTitle = data.hoursTitle.trim();
+          if (htEl) htEl.textContent = nextHoursTitle;
+          if (hHtEl) hHtEl.textContent = nextHoursTitle;
         }
-        if (haEl && typeof data.hoursAddress === "string" && data.hoursAddress.trim()) {
-          haEl.textContent = data.hoursAddress.trim();
+        if (typeof data.hoursAddress === "string" && data.hoursAddress.trim()) {
+          var nextHoursAddress = data.hoursAddress.trim();
+          if (haEl) haEl.textContent = nextHoursAddress;
+          if (hHaEl) hHaEl.textContent = nextHoursAddress;
         }
-        if (crEl && typeof data.closingRule === "string" && data.closingRule.trim()) {
-          crEl.textContent = data.closingRule.trim();
+        if (typeof data.closingRule === "string" && data.closingRule.trim()) {
+          var nextClosingRule = data.closingRule.trim();
+          if (crEl) crEl.textContent = nextClosingRule;
+          if (hCrEl) hCrEl.textContent = nextClosingRule;
         }
       }
 
@@ -4686,6 +4830,16 @@
         var target = document.getElementById("oeffnungszeiten-saison");
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+
+      function jumpToSeasonSchedule() {
+        switchTab("kontakt", false);
+        var target = document.getElementById("oeffnungszeiten-saison");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      var homeGotoSeasonBtnEl = document.getElementById("home-goto-season-btn");
+      if (homeGotoSeasonBtnEl) homeGotoSeasonBtnEl.addEventListener("click", jumpToSeasonSchedule);
+      var homeEditSeasonBtnEl = document.getElementById("home-edit-season-btn");
+      if (homeEditSeasonBtnEl) homeEditSeasonBtnEl.addEventListener("click", jumpToSeasonSchedule);
 
       // ============================================================
       // FOTO-BEITRAG HOCHLADEN (Mehrfach-Auswahl 1–6 Fotos, max. 800px, JPEG 0.65, ca. 70–90 KB)
