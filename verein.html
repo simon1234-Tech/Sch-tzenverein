@@ -685,6 +685,22 @@
       color: #3a5259;
     }
 
+    .event-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .event-actions { align-items: flex-end; }
+    }
+
+    .event-actions .editor-card-btns {
+      margin-left: 0;
+    }
+
     .empty-state {
       padding: 36px 24px;
       text-align: center;
@@ -1927,14 +1943,15 @@
           <button type="button" class="filter-btn" data-filter="schiesssport">Schießsport</button>
           <button type="button" class="filter-btn" data-filter="brauchtum">Ausrückungen &amp; Brauchtum</button>
           <button type="button" class="filter-btn" data-filter="fest">Feste &amp; Konzerte</button>
+          <button type="button" class="filter-btn" data-filter="vereinsleben">Vereinsleben</button>
         </div>
-        <button type="button" class="btn btn-brass editor-only" id="toggle-event-form-btn">+ Neuer Termin / Fest</button>
+        <button type="button" class="btn btn-brass editor-only" id="toggle-event-form-btn">+ Neuen Termin / Veranstaltung eintragen</button>
       </div>
 
       <!-- TERMIN-FORMULAR (nur nach Login sichtbar) -->
       <div class="card editor-panel editor-only" id="event-form-panel" style="display:none">
         <div class="editor-panel-head">
-          <h4>📅 Neuer Termin / Fest</h4>
+          <h4 id="event-form-heading">📅 + Neuen Termin / Veranstaltung eintragen</h4>
           <button type="button" class="editor-bar-btn" id="close-event-form-btn">Schließen</button>
         </div>
         <form class="editor-form" id="event-form">
@@ -1951,7 +1968,7 @@
           <div class="editor-row-2">
             <div class="editor-field">
               <label for="ev-time">Uhrzeit</label>
-              <input type="text" id="ev-time" maxlength="50" value="ab 19:00 Uhr" placeholder="z. B. ab 19:00 Uhr" />
+              <input type="text" id="ev-time" maxlength="50" value="19:00 – 21:00 Uhr" placeholder="z. B. 19:00 – 21:00 Uhr" />
             </div>
             <div class="editor-field">
               <label for="ev-location">Ort</label>
@@ -1960,10 +1977,11 @@
           </div>
           <div class="editor-field">
             <label for="ev-category">Kategorie</label>
-            <select id="ev-category">
+            <select id="ev-category" required>
               <option value="schiesssport">Schießsport</option>
               <option value="brauchtum">Ausrückungen &amp; Brauchtum</option>
               <option value="fest">Feste &amp; Konzerte</option>
+              <option value="vereinsleben">Vereinsleben</option>
             </select>
           </div>
           <div class="editor-field">
@@ -2558,7 +2576,32 @@
         }
       ];
 
-      var PUBLIC_EVENTS = [
+      var EVENT_CATEGORIES = {
+        schiesssport: "Schießsport",
+        brauchtum: "Ausrückungen & Brauchtum",
+        fest: "Feste & Konzerte",
+        vereinsleben: "Vereinsleben"
+      };
+
+      function normalizeEventCategory(rawCategory) {
+        var key = String(rawCategory || "").trim().toLowerCase();
+        if (EVENT_CATEGORIES[key]) {
+          return { key: key, label: EVENT_CATEGORIES[key] };
+        }
+        if (key.indexOf("schieß") !== -1 || key.indexOf("schiess") !== -1 || key.indexOf("sport") !== -1) {
+          return { key: "schiesssport", label: EVENT_CATEGORIES.schiesssport };
+        }
+        if (key.indexOf("fest") !== -1 || key.indexOf("konzert") !== -1) {
+          return { key: "fest", label: EVENT_CATEGORIES.fest };
+        }
+        if (key.indexOf("verein") !== -1) {
+          return { key: "vereinsleben", label: EVENT_CATEGORIES.vereinsleben };
+        }
+        return { key: "brauchtum", label: EVENT_CATEGORIES.brauchtum };
+      }
+
+      // EINMALIGE STARTER-TERMINE (werden automatisch in Firestore public_events überführt)
+      var STARTER_EVENTS = [
         {
           id: "dreikoenig-2027",
           title: "Dreikönigsschießen & offener Schützenabend",
@@ -3083,8 +3126,8 @@
         });
       });
 
-      // EVENTS RENDERING + ICS EXPORT (rein statisch, lokal im Browser)
-      var allEvents = PUBLIC_EVENTS.slice();
+      // EVENTS RENDERING + ICS EXPORT (live aus Firestore public_events)
+      var allEvents = STARTER_EVENTS.slice();
       var currentFilter = "alle";
       var eventsContainer = document.getElementById("events-container");
 
@@ -3153,7 +3196,9 @@
         if (!list.length) {
           var empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = "In dieser Kategorie sind aktuell keine öffentlichen Termine eingetragen.";
+          empty.textContent = currentFilter === "alle"
+            ? "Aktuell sind keine öffentlichen Termine eingetragen."
+            : "In dieser Kategorie sind aktuell keine öffentlichen Termine eingetragen.";
           eventsContainer.appendChild(empty);
           return;
         }
@@ -3220,10 +3265,7 @@
           body.appendChild(info);
 
           var actionWrap = document.createElement("div");
-          actionWrap.style.display = "flex";
-          actionWrap.style.flexWrap = "wrap";
-          actionWrap.style.gap = "8px";
-          actionWrap.style.alignItems = "center";
+          actionWrap.className = "event-actions";
 
           var btn = document.createElement("button");
           btn.type = "button";
@@ -3240,16 +3282,29 @@
           });
           actionWrap.appendChild(btn);
 
-          if (ev.fromDb) {
-            var evDelBtn = document.createElement("button");
-            evDelBtn.type = "button";
-            evDelBtn.className = "btn-del-sm editor-only";
-            evDelBtn.textContent = "Löschen";
-            attachInlineDelete(evDelBtn, function () {
-              deleteScheduleEntry(ev.id);
-            });
-            actionWrap.appendChild(evDelBtn);
-          }
+          var adminBtns = document.createElement("div");
+          adminBtns.className = "editor-card-btns editor-only";
+
+          var evEditBtn = document.createElement("button");
+          evEditBtn.type = "button";
+          evEditBtn.className = "btn-edit-sm";
+          evEditBtn.textContent = "✏️ Bearbeiten";
+          evEditBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            openEditEventForm(ev);
+          });
+
+          var evDelBtn = document.createElement("button");
+          evDelBtn.type = "button";
+          evDelBtn.className = "btn-del-sm";
+          evDelBtn.textContent = "🗑️ Löschen";
+          attachInlineDelete(evDelBtn, function () {
+            deleteEventEntry(ev);
+          }, "🗑️ Löschen");
+
+          adminBtns.appendChild(evEditBtn);
+          adminBtns.appendChild(evDelBtn);
+          actionWrap.appendChild(adminBtns);
 
           row.appendChild(dateBox);
           row.appendChild(body);
@@ -3389,6 +3444,10 @@
       });
       var deletedOpeningIsos = {};
       var liveEvents = [];
+      var legacyScheduleEvents = [];
+      var eventsMetaInitialized = false;
+      var eventsLoadedFromDb = false;
+      var eventsSeedingInProgress = false;
 
       var toastEl = document.getElementById("editor-toast");
       var toastTimer = null;
@@ -3417,8 +3476,16 @@
       }
 
       function syncEventsView() {
-        allEvents = liveEvents.concat(PUBLIC_EVENTS).sort(function (a, b) {
-          return String(a.isoDate).localeCompare(String(b.isoDate));
+        var merged = liveEvents.concat(legacyScheduleEvents);
+        if (!eventsMetaInitialized) {
+          var existingIds = {};
+          merged.forEach(function (ev) { existingIds[ev.id] = true; });
+          STARTER_EVENTS.forEach(function (s) {
+            if (!existingIds[s.id]) merged.push(s);
+          });
+        }
+        allEvents = merged.sort(function (a, b) {
+          return String(a.isoDate || "").localeCompare(String(b.isoDate || ""));
         });
         renderEvents();
       }
@@ -3564,6 +3631,106 @@
           .catch(function () {});
       }
 
+      function buildStarterEventPayload(ev) {
+        var catInfo = normalizeEventCategory(ev.category);
+        return {
+          title: ev.title,
+          category: catInfo.key,
+          categoryLabel: catInfo.label,
+          isoDate: ev.isoDate,
+          time: ev.time || "19:00 – 21:00 Uhr",
+          location: ev.location || "Schützenhaus Partenen",
+          description: ev.description || "",
+          createdAt: Date.now()
+        };
+      }
+
+      function ensureStarterEventsSeeded(excludeId) {
+        if (!db || !isAdmin || eventsMetaInitialized || eventsSeedingInProgress) {
+          return Promise.resolve();
+        }
+        eventsSeedingInProgress = true;
+        var existingIds = {};
+        liveEvents.forEach(function (ev) { existingIds[ev.id] = true; });
+        legacyScheduleEvents.forEach(function (ev) { existingIds[ev.id] = true; });
+        var toSeed = STARTER_EVENTS.filter(function (s) {
+          return !existingIds[s.id] && s.id !== excludeId;
+        });
+
+        var batch = db.batch();
+        toSeed.forEach(function (s) {
+          var ref = db.collection("public_events").doc(s.id);
+          batch.set(ref, buildStarterEventPayload(s));
+        });
+        batch.set(db.collection("public_settings").doc("events_meta"), {
+          events_initialized: true,
+          seededAt: Date.now()
+        }, { merge: true });
+
+        return batch.commit()
+          .then(function () {
+            toSeed.forEach(function (s) {
+              var payload = buildStarterEventPayload(s);
+              liveEvents.push({
+                id: s.id,
+                fromDb: true,
+                sourceCollection: "public_events",
+                title: payload.title,
+                category: payload.category,
+                categoryLabel: payload.categoryLabel,
+                isoDate: payload.isoDate,
+                time: payload.time,
+                location: payload.location,
+                description: payload.description
+              });
+            });
+            eventsMetaInitialized = true;
+            eventsSeedingInProgress = false;
+            syncEventsView();
+          })
+          .catch(function () {
+            eventsSeedingInProgress = false;
+          });
+      }
+
+      function loadPublicEvents() {
+        if (!db) return;
+        Promise.all([
+          db.collection("public_settings").doc("events_meta").get().catch(function () { return null; }),
+          db.collection("public_events").get()
+        ])
+          .then(function (results) {
+            var metaSnap = results[0];
+            var snap = results[1];
+            var metaData = metaSnap && metaSnap.exists ? (metaSnap.data() || {}) : {};
+            eventsMetaInitialized = metaData.events_initialized === true || metaData.seeded === true;
+            var loaded = [];
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              var catInfo = normalizeEventCategory(d.category);
+              loaded.push({
+                id: doc.id,
+                fromDb: true,
+                sourceCollection: "public_events",
+                title: d.title || "Öffentlicher Termin",
+                category: catInfo.key,
+                categoryLabel: catInfo.label,
+                isoDate: d.isoDate || "",
+                time: d.time || "19:00 – 21:00 Uhr",
+                location: d.location || "Schützenhaus Partenen",
+                description: d.description || ""
+              });
+            });
+            liveEvents = loaded;
+            eventsLoadedFromDb = true;
+            syncEventsView();
+            if (isAdmin && !eventsMetaInitialized) {
+              ensureStarterEventsSeeded(null);
+            }
+          })
+          .catch(function () {});
+      }
+
       function loadPublicSchedule() {
         if (!db) return;
         db.collection("public_schedule").get()
@@ -3574,25 +3741,21 @@
               mergedOpenings[iso] = { iso: base.iso, label: base.label, closed: base.closed, time: base.time };
             });
             deletedOpeningIsos = {};
-            var nextEvents = [];
+            var nextLegacyEvents = [];
 
             snap.forEach(function (doc) {
               var d = doc.data() || {};
               if (d.type === "event") {
-                var catMap = {
-                  schiesssport: "Schießsport",
-                  brauchtum: "Ausrückungen & Brauchtum",
-                  fest: "Feste & Konzerte"
-                };
-                var catKey = catMap[d.category] ? d.category : "brauchtum";
-                nextEvents.push({
+                var catInfo = normalizeEventCategory(d.category);
+                nextLegacyEvents.push({
                   id: doc.id,
                   fromDb: true,
+                  sourceCollection: "public_schedule",
                   title: d.title || "Öffentlicher Termin",
-                  category: catKey,
-                  categoryLabel: catMap[catKey],
+                  category: catInfo.key,
+                  categoryLabel: catInfo.label,
                   isoDate: d.isoDate || "",
-                  time: d.time || "ab 19:00 Uhr",
+                  time: d.time || "19:00 – 21:00 Uhr",
                   location: d.location || "Schützenhaus Partenen",
                   description: d.description || ""
                 });
@@ -3615,7 +3778,7 @@
             });
 
             SEASON_DAYS = Object.keys(mergedOpenings).sort().map(function (k) { return mergedOpenings[k]; });
-            liveEvents = nextEvents;
+            legacyScheduleEvents = nextLegacyEvents;
             updateOpeningBadge();
             renderSeasonTable();
             syncEventsView();
@@ -3668,16 +3831,27 @@
         });
       }
 
-      function deleteScheduleEntry(docId) {
-        if (!db || !isAdmin) return;
-        db.collection("public_schedule").doc(docId).delete()
+      function deleteEventEntry(ev) {
+        if (!db || !isAdmin || !ev) return;
+        var targetCollection = ev.sourceCollection || "public_events";
+        var docId = ev.id;
+        ensureStarterEventsSeeded(docId)
           .then(function () {
-            liveEvents = liveEvents.filter(function (ev) { return ev.id !== docId; });
+            return db.collection(targetCollection).doc(docId).delete();
+          })
+          .then(function () {
+            if (targetCollection === "public_schedule") {
+              legacyScheduleEvents = legacyScheduleEvents.filter(function (e) { return e.id !== docId; });
+            } else {
+              liveEvents = liveEvents.filter(function (e) { return e.id !== docId; });
+            }
+            if (editingEventId === docId) closeEventForm();
             syncEventsView();
             showToast("Termin gelöscht");
           })
           .catch(function () {
             showToast("Fehler beim Löschen.");
+            syncEventsView();
           });
       }
 
@@ -3702,6 +3876,7 @@
       // ÖFFENTLICHE DATEN SOFORT LADEN
       loadPublicTexts();
       loadPublicPosts();
+      loadPublicEvents();
       loadPublicSchedule();
 
       // LOGIN-MODAL (versteckt: ?admin=1 ODER 5× schnell aufs Wappen tippen)
@@ -3771,6 +3946,9 @@
           document.body.classList.toggle("editor-active", isAdmin);
           if (isAdmin && postsLoadedFromDb && !postsMetaSeeded) {
             ensureStartersSeeded(null);
+          }
+          if (isAdmin && eventsLoadedFromDb && !eventsMetaInitialized) {
+            ensureStarterEventsSeeded(null);
           }
           renderSeasonTable();
           refreshNewsView();
@@ -4212,22 +4390,70 @@
       });
 
       var eventFormPanel = document.getElementById("event-form-panel");
+      var eventFormHeading = document.getElementById("event-form-heading");
       var eventForm = document.getElementById("event-form");
+      var evTitleInput = document.getElementById("ev-title");
+      var evDateInput = document.getElementById("ev-date");
+      var evTimeInput = document.getElementById("ev-time");
+      var evLocationInput = document.getElementById("ev-location");
+      var evCategorySelect = document.getElementById("ev-category");
+      var evDescInput = document.getElementById("ev-desc");
+      var evSubmitBtn = document.getElementById("ev-submit-btn");
       var evFormMsg = document.getElementById("ev-form-msg");
+      var editingEventId = null;
+      var editingEventSource = "public_events";
+
+      function resetEventFormState() {
+        editingEventId = null;
+        editingEventSource = "public_events";
+        eventForm.reset();
+        if (evDateInput) evDateInput.value = getTodayIsoLocal();
+        if (evTimeInput) evTimeInput.value = "19:00 – 21:00 Uhr";
+        if (evLocationInput) evLocationInput.value = "Schützenhaus Partenen";
+        if (evCategorySelect) evCategorySelect.value = "schiesssport";
+        if (eventFormHeading) eventFormHeading.textContent = "📅 + Neuen Termin / Veranstaltung eintragen";
+        if (evSubmitBtn) {
+          evSubmitBtn.disabled = false;
+          evSubmitBtn.textContent = "Termin speichern";
+        }
+        if (evFormMsg) evFormMsg.style.display = "none";
+      }
 
       function openEventForm() {
-        var evDate = document.getElementById("ev-date");
-        if (evDate && !evDate.value) evDate.value = getTodayIsoLocal();
+        resetEventFormState();
         eventFormPanel.style.display = "block";
         eventFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       }
+
+      function openEditEventForm(ev) {
+        if (!isAdmin || !ev) return;
+        switchTab("termine", false);
+        var catInfo = normalizeEventCategory(ev.category);
+        editingEventId = ev.id;
+        editingEventSource = ev.sourceCollection || "public_events";
+        evTitleInput.value = ev.title || "";
+        evDateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(ev.isoDate || "") ? ev.isoDate : getTodayIsoLocal();
+        evTimeInput.value = ev.time || "19:00 – 21:00 Uhr";
+        evLocationInput.value = ev.location || "Schützenhaus Partenen";
+        evCategorySelect.value = catInfo.key;
+        evDescInput.value = ev.description || "";
+        if (eventFormHeading) eventFormHeading.textContent = "✏️ Termin bearbeiten";
+        if (evSubmitBtn) {
+          evSubmitBtn.disabled = false;
+          evSubmitBtn.textContent = "Änderungen speichern";
+        }
+        if (evFormMsg) evFormMsg.style.display = "none";
+        eventFormPanel.style.display = "block";
+        eventFormPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
       function closeEventForm() {
         eventFormPanel.style.display = "none";
-        evFormMsg.style.display = "none";
+        resetEventFormState();
       }
 
       document.getElementById("toggle-event-form-btn").addEventListener("click", function () {
-        if (eventFormPanel.style.display === "none") openEventForm();
+        if (eventFormPanel.style.display === "none" || editingEventId) openEventForm();
         else closeEventForm();
       });
       document.getElementById("close-event-form-btn").addEventListener("click", closeEventForm);
@@ -4236,46 +4462,84 @@
       eventForm.addEventListener("submit", function (e) {
         e.preventDefault();
         if (!db || !isAdmin) return;
-        var title = document.getElementById("ev-title").value.trim();
-        var isoDate = document.getElementById("ev-date").value;
-        var time = document.getElementById("ev-time").value.trim() || "ab 19:00 Uhr";
-        var location = document.getElementById("ev-location").value.trim() || "Schützenhaus Partenen";
-        var category = document.getElementById("ev-category").value;
-        var description = document.getElementById("ev-desc").value.trim();
+        var title = evTitleInput.value.trim();
+        var isoDate = evDateInput.value;
+        var time = evTimeInput.value.trim() || "19:00 – 21:00 Uhr";
+        var location = evLocationInput.value.trim() || "Schützenhaus Partenen";
+        var catInfo = normalizeEventCategory(evCategorySelect ? evCategorySelect.value : "schiesssport");
+        var description = evDescInput.value.trim();
         if (!title || !isoDate) return;
 
-        var catLabels = { schiesssport: "Schießsport", brauchtum: "Ausrückungen & Brauchtum", fest: "Feste & Konzerte" };
+        var isEditing = !!editingEventId;
+        var targetId = editingEventId;
+        var targetCollection = isEditing ? (editingEventSource || "public_events") : "public_events";
+        var defaultBtnText = isEditing ? "Änderungen speichern" : "Termin speichern";
+
+        evSubmitBtn.disabled = true;
+        evSubmitBtn.textContent = "Speichere …";
+        evFormMsg.style.display = "none";
+
         var payload = {
-          type: "event",
           title: title,
           isoDate: isoDate,
           time: time,
           location: location,
-          category: category,
+          category: catInfo.key,
+          categoryLabel: catInfo.label,
           description: description,
-          createdAt: Date.now()
+          updatedAt: Date.now()
         };
-        db.collection("public_schedule").add(payload)
-          .then(function (docRef) {
-            liveEvents.push({
-              id: docRef.id,
+        if (targetCollection === "public_schedule") {
+          payload.type = "event";
+        }
+
+        var savePromise;
+        if (isEditing) {
+          savePromise = ensureStarterEventsSeeded(targetId)
+            .then(function () {
+              return db.collection(targetCollection).doc(targetId).set(payload, { merge: true });
+            })
+            .then(function () { return targetId; });
+        } else {
+          payload.createdAt = Date.now();
+          savePromise = ensureStarterEventsSeeded(null)
+            .then(function () {
+              return db.collection("public_events").add(payload);
+            })
+            .then(function (docRef) { return docRef.id; });
+        }
+
+        savePromise
+          .then(function (savedId) {
+            var updatedEv = {
+              id: savedId,
               fromDb: true,
+              sourceCollection: targetCollection,
               title: title,
-              category: category,
-              categoryLabel: catLabels[category] || "Öffentlicher Termin",
+              category: catInfo.key,
+              categoryLabel: catInfo.label,
               isoDate: isoDate,
               time: time,
               location: location,
               description: description
-            });
+            };
+            var listRef = targetCollection === "public_schedule" ? legacyScheduleEvents : liveEvents;
+            var foundIdx = -1;
+            for (var i = 0; i < listRef.length; i++) {
+              if (listRef[i].id === savedId) { foundIdx = i; break; }
+            }
+            if (foundIdx !== -1) listRef[foundIdx] = updatedEv;
+            else listRef.push(updatedEv);
+
             syncEventsView();
-            eventForm.reset();
             closeEventForm();
-            showToast("Termin gespeichert");
+            showToast(isEditing ? "Termin aktualisiert" : "Termin gespeichert");
           })
           .catch(function () {
+            evSubmitBtn.disabled = false;
+            evSubmitBtn.textContent = defaultBtnText;
             evFormMsg.className = "editor-error";
-            evFormMsg.textContent = "Fehler beim Speichern.";
+            evFormMsg.textContent = "Speichern fehlgeschlagen. Bitte prüfen Sie die Firestore-Regeln.";
             evFormMsg.style.display = "block";
           });
       });
