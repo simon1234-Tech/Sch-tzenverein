@@ -711,6 +711,19 @@
     /* Chronicle */
     .chronik-figure { margin: 24px 0 0; }
 
+    .chronik-media-box {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    .chronik-hero-img {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid #e09f3e;
+    }
+
     .chronik-fallback {
       display: none;
       aspect-ratio: 16 / 9;
@@ -724,6 +737,31 @@
       flex-direction: column;
       text-align: center;
       padding: 24px;
+    }
+
+    .chronik-upload-btn {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 4;
+      box-shadow: 0 8px 24px rgba(13, 39, 44, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    .chronik-upload-btn:disabled {
+      opacity: 0.78;
+      cursor: wait;
+    }
+
+    @media (max-width: 640px) {
+      .chronik-upload-btn {
+        position: static;
+        margin-top: 10px;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
     }
 
     .chronik-caption {
@@ -2251,15 +2289,24 @@
       </p>
 
       <figure class="chronik-figure">
-        <img
-          src="./chronik.jpg"
-          alt="Kameradschaftsbund und Schützenverein Gaschurn-Partenen"
-          style="width: 100%; border-radius: 14px; border: 2px solid #e09f3e;"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        />
-        <div class="chronik-fallback" aria-hidden="true">
-          <div style="font-family:var(--font-serif);font-size:26px;color:var(--brass)">Schützenkompanie &amp; Marketenderinnen</div>
-          <div style="margin-top:6px;font-size:14px;color:#d6e4e7">Gaschurn-Partenen</div>
+        <div class="chronik-media-box">
+          <img
+            id="chronik-hero-img"
+            class="chronik-hero-img"
+            src="./chronik.jpg"
+            alt="Kameradschaftsbund und Schützenverein Gaschurn-Partenen"
+            onerror="this.style.display='none'; var fb=document.getElementById('chronik-hero-fallback'); if(fb) fb.style.display='flex';"
+          />
+          <div class="chronik-fallback" id="chronik-hero-fallback" aria-hidden="true">
+            <div style="font-family:var(--font-serif);font-size:26px;color:var(--brass)">Schützenkompanie &amp; Marketenderinnen</div>
+            <div style="margin-top:6px;font-size:14px;color:#d6e4e7">Gaschurn-Partenen</div>
+          </div>
+          <input type="file" id="chronik-photo-input" accept="image/*" style="display:none" />
+          <button
+            type="button"
+            class="btn btn-brass chronik-upload-btn editor-only"
+            id="chronik-upload-btn"
+          >📸 Foto für diesen Bereich auswählen / austauschen</button>
         </div>
         <figcaption class="chronik-caption">
           Ausrückung unserer Schützenkompanie und Marketenderinnen in Uniform und Montafoner Tracht
@@ -4274,11 +4321,161 @@
           });
       }
 
+      // CHRONIK-TITELBILD (Firestore public_settings/chronik_image, Standard ./chronik.jpg)
+      var CHRONIK_DEFAULT_SRC = "./chronik.jpg";
+      var CHRONIK_BTN_LABEL = "📸 Foto für diesen Bereich auswählen / austauschen";
+      var chronikHeroImg = document.getElementById("chronik-hero-img");
+      var chronikHeroFallback = document.getElementById("chronik-hero-fallback");
+      var chronikPhotoInput = document.getElementById("chronik-photo-input");
+      var chronikUploadBtn = document.getElementById("chronik-upload-btn");
+
+      function showChronikFallback() {
+        if (chronikHeroImg) chronikHeroImg.style.display = "none";
+        if (chronikHeroFallback) chronikHeroFallback.style.display = "flex";
+      }
+
+      function applyChronikImage(src) {
+        if (!chronikHeroImg) return;
+        var validSrc = (src === CHRONIK_DEFAULT_SRC || isSafeImageSrc(src)) ? src : "";
+        if (!validSrc) {
+          showChronikFallback();
+          return;
+        }
+        if (chronikHeroFallback) chronikHeroFallback.style.display = "none";
+        chronikHeroImg.style.display = "block";
+        if (chronikHeroImg.getAttribute("src") !== validSrc) {
+          chronikHeroImg.src = validSrc;
+        }
+      }
+
+      if (chronikHeroImg) {
+        chronikHeroImg.addEventListener("load", function () {
+          if (chronikHeroImg.naturalWidth > 0) {
+            chronikHeroImg.style.display = "block";
+            if (chronikHeroFallback) chronikHeroFallback.style.display = "none";
+          }
+        });
+        chronikHeroImg.addEventListener("error", showChronikFallback);
+        if (chronikHeroImg.complete && chronikHeroImg.naturalWidth === 0) {
+          showChronikFallback();
+        }
+      }
+
+      function loadChronikImage() {
+        if (!db) return;
+        db.collection("public_settings").doc("chronik_image").get()
+          .then(function (snap) {
+            if (!snap.exists) return;
+            var d = snap.data() || {};
+            var saved = isSafeImageSrc(d.imageData)
+              ? d.imageData
+              : (isSafeImageSrc(d.image) ? d.image : "");
+            if (saved) applyChronikImage(saved);
+          })
+          .catch(function () {});
+      }
+
+      function compressChronikImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error("Datei konnte nicht gelesen werden.")); };
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onerror = function () { reject(new Error("Ungültiges Bildformat.")); };
+            img.onload = function () {
+              var maxW = 1200;
+              var scale = img.width > maxW ? (maxW / img.width) : 1;
+              var w = Math.max(1, Math.round(img.width * scale));
+              var h = Math.max(1, Math.round(img.height * scale));
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              var targetBytes = 300 * 1024;
+              var qualities = [0.84, 0.74, 0.64, 0.54, 0.44, 0.36];
+              var result = "";
+              for (var i = 0; i < qualities.length; i++) {
+                result = canvas.toDataURL("image/jpeg", qualities[i]);
+                if (estimateDataUrlBytes(result) <= targetBytes) break;
+              }
+              if (estimateDataUrlBytes(result) > 360 * 1024 && w > 960) {
+                var r2 = 960 / w;
+                canvas.width = Math.max(1, Math.round(w * r2));
+                canvas.height = Math.max(1, Math.round(h * r2));
+                ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                result = canvas.toDataURL("image/jpeg", 0.58);
+                if (estimateDataUrlBytes(result) > 360 * 1024) {
+                  result = canvas.toDataURL("image/jpeg", 0.48);
+                }
+              }
+              resolve({
+                dataUrl: result,
+                bytes: estimateDataUrlBytes(result),
+                width: canvas.width,
+                height: canvas.height
+              });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (chronikUploadBtn && chronikPhotoInput) {
+        chronikUploadBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (!db || !isAdmin) return;
+          chronikPhotoInput.click();
+        });
+        chronikPhotoInput.addEventListener("click", function (e) {
+          e.stopPropagation();
+        });
+        chronikPhotoInput.addEventListener("change", function () {
+          var file = chronikPhotoInput.files && chronikPhotoInput.files[0];
+          chronikPhotoInput.value = "";
+          if (!file || !db || !isAdmin) return;
+          if (!/^image\//i.test(file.type || "")) {
+            showToast("Bitte eine gültige Bilddatei auswählen.");
+            return;
+          }
+          chronikUploadBtn.disabled = true;
+          chronikUploadBtn.textContent = "Speichere Foto …";
+          compressChronikImageFile(file)
+            .then(function (res) {
+              return db.collection("public_settings").doc("chronik_image").set({
+                imageData: res.dataUrl,
+                updatedAt: Date.now()
+              }, { merge: true }).then(function () {
+                return res;
+              });
+            })
+            .then(function (res) {
+              applyChronikImage(res.dataUrl);
+              showToast("Chronik-Foto gespeichert (ca. " + Math.round(res.bytes / 1024) + " KB)");
+            })
+            .catch(function (err) {
+              showToast((err && err.message) ? err.message : "Chronik-Foto konnte nicht gespeichert werden.");
+            })
+            .then(function () {
+              chronikUploadBtn.disabled = false;
+              chronikUploadBtn.textContent = CHRONIK_BTN_LABEL;
+            });
+        });
+      }
+
       // ÖFFENTLICHE DATEN SOFORT LADEN
       loadPublicTexts();
       loadPublicPosts();
       loadPublicEvents();
       loadPublicSchedule();
+      loadChronikImage();
 
       // LOGIN-MODAL (versteckt: ?admin=1 ODER 5× schnell aufs Wappen tippen)
       var loginBackdrop = document.getElementById("login-backdrop");
