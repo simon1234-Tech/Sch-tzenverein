@@ -1658,12 +1658,123 @@
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--hairline-soft);
-      margin-bottom: 14px;
       display: block;
+      cursor: zoom-in;
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .news-card-img:hover {
+      filter: brightness(0.96);
     }
 
     .news-card.featured .news-card-img {
       max-height: 360px;
+    }
+
+    .news-gallery {
+      margin-bottom: 14px;
+    }
+
+    .news-gallery-main {
+      position: relative;
+      display: block;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .gallery-count-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(8, 39, 47, 0.82);
+      border: 1px solid rgba(243, 198, 119, 0.55);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .news-gallery-thumbs {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 8px;
+    }
+
+    .news-gallery-thumb-btn {
+      padding: 0;
+      border: 1px solid var(--hairline);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--petrol-soft);
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+      display: block;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+
+    .news-gallery-thumb-btn:hover {
+      border-color: var(--brass-frame);
+      transform: translateY(-1px);
+    }
+
+    .news-gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editor-thumbs-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+    }
+
+    .editor-thumb-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--frost);
+    }
+
+    .editor-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editor-thumb-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(153, 27, 27, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .editor-thumb-remove:hover {
+      background: #7f1d1d;
     }
 
     .modal-photo {
@@ -1672,8 +1783,131 @@
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--hairline);
-      margin-bottom: 16px;
       display: block;
+      cursor: zoom-in;
+    }
+
+    .modal-gallery {
+      margin-bottom: 16px;
+    }
+
+    /* FULLSCREEN LIGHTBOX */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(6, 20, 25, 0.94);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 58px 16px 68px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: min(92vw, 1120px);
+      max-height: calc(100vh - 150px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+      background: #061e24;
+      user-select: none;
+    }
+
+    .lightbox-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      color: #e2edf0;
+      font-size: 13.5px;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #lightbox-counter {
+      color: var(--brass);
+      font-weight: 700;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 198, 119, 0.5);
+      background: rgba(8, 39, 47, 0.85);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 92;
+    }
+
+    .lightbox-close:hover {
+      background: var(--petrol-mid);
+      border-color: var(--brass);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 198, 119, 0.48);
+      background: rgba(8, 39, 47, 0.82);
+      color: var(--brass);
+      font-size: 32px;
+      line-height: 1;
+      padding: 0 0 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 92;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--petrol-mid);
+      border-color: var(--brass);
+      color: #ffffff;
+    }
+
+    .lightbox-prev { left: 14px; }
+    .lightbox-next { right: 14px; }
+
+    @media (max-width: 520px) {
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 28px;
+      }
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
     }
 
     .status-toggle-btn {
@@ -1897,13 +2131,10 @@
             <textarea id="post-body" required maxlength="4000" placeholder="Kurzer Bericht für Gäste und Gemeindebürger …"></textarea>
           </div>
           <div class="editor-field">
-            <label for="post-photo">Foto vom Handy oder PC (optional)</label>
-            <input type="file" id="post-photo" accept="image/*" />
-            <span class="editor-hint" id="post-photo-info">Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.</span>
-            <div class="editor-preview" id="post-photo-preview" style="display:none">
-              <img id="post-photo-img" alt="Vorschau des gewählten Beitragsfotos" />
-              <button type="button" class="btn-del-sm" id="post-photo-clear">Foto entfernen</button>
-            </div>
+            <label for="post-photo">📸 Fotos auswählen (1 bis 6 Fotos gleichzeitig möglich)</label>
+            <input type="file" id="post-photo" accept="image/*" multiple />
+            <span class="editor-hint" id="post-photo-info">Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 900 px, JPEG Qualität 0.72, ca. 120–150 KB).</span>
+            <div class="editor-thumbs-grid" id="post-photo-preview" style="display:none"></div>
           </div>
           <div id="post-form-msg" style="display:none"></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
@@ -2485,6 +2716,20 @@
 
   <div class="editor-toast" id="editor-toast" role="status" aria-live="polite"></div>
 
+  <!-- VOLLBILD-GALERIE (Lightbox) -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Foto-Vollbildansicht">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Schließen">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Vorheriges Foto">‹</button>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightbox-img" alt="Vollbildfoto" />
+      <div class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <span class="tabular" id="lightbox-counter"></span>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Nächstes Foto">›</button>
+  </div>
+
   <script>
     (function () {
       var EMAIL = "schutzenvereingaschurn@gmail.com";
@@ -2816,6 +3061,12 @@
         if (e.target === modalBackdrop) closeModal();
       });
       document.addEventListener("keydown", function (e) {
+        if (lightboxBackdrop && lightboxBackdrop.classList.contains("open")) {
+          if (e.key === "Escape") closeLightbox();
+          else if (e.key === "ArrowLeft") stepLightbox(-1);
+          else if (e.key === "ArrowRight") stepLightbox(1);
+          return;
+        }
         if (e.key === "Escape") closeModal();
       });
 
@@ -2863,8 +3114,156 @@
           /^https:\/\//i.test(src);
       }
 
-      // MODAL MIT OPTIONALEM FOTO (XSS-frei via textContent)
-      function openModalPost(title, bodyText, metaLine, imageSrc) {
+      var MAX_POST_IMAGES = 6;
+
+      // Abwärtskompatibles Auslesen von images[] oder altem Einzelbild-Feld imageData / image
+      function extractPostImages(d) {
+        if (!d || typeof d !== "object") return [];
+        var out = [];
+        if (Array.isArray(d.images)) {
+          d.images.forEach(function (src) {
+            if (isSafeImageSrc(src) && out.length < MAX_POST_IMAGES) out.push(src);
+          });
+        }
+        if (!out.length && isSafeImageSrc(d.imageData)) {
+          out.push(d.imageData);
+        }
+        if (!out.length && isSafeImageSrc(d.image)) {
+          out.push(d.image);
+        }
+        return out;
+      }
+
+      // VOLLBILD-LIGHTBOX (mit Vor-/Zurück-Pfeilen, Tastatur, Wischen & Schließen)
+      var lightboxBackdrop = document.getElementById("lightbox-backdrop");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxTitle = document.getElementById("lightbox-title");
+      var lightboxCounter = document.getElementById("lightbox-counter");
+      var lightboxPrev = document.getElementById("lightbox-prev");
+      var lightboxNext = document.getElementById("lightbox-next");
+      var lightboxClose = document.getElementById("lightbox-close");
+      var lightboxImages = [];
+      var lightboxIndex = 0;
+      var lightboxCaptionText = "";
+
+      function renderLightboxFrame() {
+        if (!lightboxImages.length) return;
+        var safeIdx = ((lightboxIndex % lightboxImages.length) + lightboxImages.length) % lightboxImages.length;
+        lightboxIndex = safeIdx;
+        lightboxImg.src = lightboxImages[safeIdx];
+        lightboxImg.alt = lightboxCaptionText ? (lightboxCaptionText + " (" + (safeIdx + 1) + "/" + lightboxImages.length + ")") : "Beitragsfoto";
+        lightboxTitle.textContent = lightboxCaptionText;
+        lightboxCounter.textContent = lightboxImages.length > 1 ? ((safeIdx + 1) + " / " + lightboxImages.length) : "";
+        var showArrows = lightboxImages.length > 1;
+        lightboxPrev.style.display = showArrows ? "flex" : "none";
+        lightboxNext.style.display = showArrows ? "flex" : "none";
+      }
+
+      function openLightbox(images, startIndex, titleText) {
+        var valid = (Array.isArray(images) ? images : []).filter(isSafeImageSrc);
+        if (!valid.length || !lightboxBackdrop) return;
+        lightboxImages = valid;
+        lightboxIndex = typeof startIndex === "number" ? startIndex : 0;
+        lightboxCaptionText = titleText || "";
+        renderLightboxFrame();
+        lightboxBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        if (!lightboxBackdrop) return;
+        lightboxBackdrop.classList.remove("open");
+        lightboxImg.removeAttribute("src");
+        var anyModalOpen = modalBackdrop && modalBackdrop.classList.contains("open");
+        if (!anyModalOpen) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      function stepLightbox(delta) {
+        if (lightboxImages.length <= 1) return;
+        lightboxIndex += delta;
+        renderLightboxFrame();
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(-1); });
+      if (lightboxNext) lightboxNext.addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(1); });
+      if (lightboxBackdrop) {
+        lightboxBackdrop.addEventListener("click", function (e) {
+          if (e.target === lightboxBackdrop) closeLightbox();
+        });
+        var touchStartX = null;
+        lightboxBackdrop.addEventListener("touchstart", function (e) {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        lightboxBackdrop.addEventListener("touchend", function (e) {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+
+      // Galerie-Element für Beitrags-Karten und Artikel-Modal
+      function buildGalleryElement(images, titleText, isModal) {
+        var valid = (Array.isArray(images) ? images : []).filter(isSafeImageSrc);
+        if (!valid.length) return null;
+
+        var wrap = document.createElement("div");
+        wrap.className = isModal ? "modal-gallery" : "news-gallery";
+
+        var mainWrap = document.createElement("div");
+        mainWrap.className = "news-gallery-main";
+
+        var heroImg = document.createElement("img");
+        heroImg.className = isModal ? "modal-photo" : "news-card-img";
+        heroImg.src = valid[0];
+        heroImg.alt = titleText || "Vereinsbeitrag";
+        heroImg.loading = isModal ? "eager" : "lazy";
+        heroImg.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openLightbox(valid, 0, titleText || "Vereinsbeitrag");
+        });
+        mainWrap.appendChild(heroImg);
+
+        if (valid.length > 1) {
+          var countBadge = document.createElement("span");
+          countBadge.className = "gallery-count-badge tabular";
+          countBadge.textContent = "📷 " + valid.length + " Fotos";
+          mainWrap.appendChild(countBadge);
+        }
+        wrap.appendChild(mainWrap);
+
+        if (valid.length > 1) {
+          var thumbs = document.createElement("div");
+          thumbs.className = "news-gallery-thumbs";
+          for (var i = 1; i < valid.length; i++) {
+            (function (idx) {
+              var tBtn = document.createElement("button");
+              tBtn.type = "button";
+              tBtn.className = "news-gallery-thumb-btn";
+              tBtn.setAttribute("aria-label", "Foto " + (idx + 1) + " von " + valid.length + " vergrößern");
+              var tImg = document.createElement("img");
+              tImg.src = valid[idx];
+              tImg.alt = (titleText || "Vereinsbeitrag") + " – Foto " + (idx + 1);
+              tImg.loading = "lazy";
+              tBtn.appendChild(tImg);
+              tBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                openLightbox(valid, idx, titleText || "Vereinsbeitrag");
+              });
+              thumbs.appendChild(tBtn);
+            })(i);
+          }
+          wrap.appendChild(thumbs);
+        }
+
+        return wrap;
+      }
+
+      // MODAL MIT OPTIONALER BILDERGALERIE (XSS-frei via textContent)
+      function openModalPost(title, bodyText, metaLine, imagesOrSrc) {
         modalTitle.textContent = title;
         modalBody.innerHTML = "";
         if (metaLine) {
@@ -2873,18 +3272,18 @@
           meta.textContent = metaLine;
           modalBody.appendChild(meta);
         }
-        if (isSafeImageSrc(imageSrc)) {
-          var img = document.createElement("img");
-          img.className = "modal-photo";
-          img.src = imageSrc;
-          img.alt = title;
-          if (metaLine) img.style.marginTop = "12px";
-          modalBody.appendChild(img);
+        var imgs = Array.isArray(imagesOrSrc)
+          ? imagesOrSrc.filter(isSafeImageSrc)
+          : (isSafeImageSrc(imagesOrSrc) ? [imagesOrSrc] : []);
+        var galleryEl = buildGalleryElement(imgs, title, true);
+        if (galleryEl) {
+          if (metaLine) galleryEl.style.marginTop = "12px";
+          modalBody.appendChild(galleryEl);
         }
         var paras = String(bodyText || "").split(/\n\s*\n/).filter(Boolean);
         (paras.length ? paras : [String(bodyText || "")]).forEach(function (txt, idx) {
           var p = document.createElement("p");
-          if (idx === 0 && (metaLine || isSafeImageSrc(imageSrc))) p.style.marginTop = "12px";
+          if (idx === 0 && (metaLine || galleryEl)) p.style.marginTop = "12px";
           else if (idx > 0) p.style.marginTop = "12px";
           p.textContent = txt;
           modalBody.appendChild(p);
@@ -2976,13 +3375,10 @@
         catBadge.textContent = catInfo.label;
         top.appendChild(catBadge);
 
-        if (isSafeImageSrc(item.imageData)) {
-          var photo = document.createElement("img");
-          photo.className = "news-card-img";
-          photo.src = item.imageData;
-          photo.alt = item.title || "Vereinsbeitrag";
-          photo.loading = "lazy";
-          top.appendChild(photo);
+        var postImages = extractPostImages(item);
+        var galleryEl = buildGalleryElement(postImages, item.title || "Vereinsbeitrag", false);
+        if (galleryEl) {
+          top.appendChild(galleryEl);
         }
 
         if (item.dateText) {
@@ -3018,7 +3414,7 @@
             item.title || "Vereinsmeldung",
             item.body || item.excerpt || "",
             catInfo.label + (item.dateText ? " · " + item.dateText : ""),
-            item.imageData || ""
+            postImages
           );
         });
         actionRow.appendChild(btn);
@@ -3521,6 +3917,7 @@
 
       function buildStarterPayload(item) {
         var catInfo = normalizePostCategory(item.category, item.categoryLabel);
+        var imgs = extractPostImages(item);
         return {
           title: item.title,
           dateIso: item.isoDate,
@@ -3530,7 +3927,8 @@
           body: item.body,
           excerpt: item.excerpt,
           featured: !!item.featured,
-          imageData: item.imageData || "",
+          images: imgs,
+          imageData: imgs[0] || "",
           createdAt: Date.now()
         };
       }
@@ -3572,6 +3970,7 @@
                 featured: payload.featured,
                 excerpt: payload.excerpt,
                 body: payload.body,
+                images: payload.images.slice(),
                 imageData: payload.imageData
               });
             });
@@ -3603,6 +4002,7 @@
               var rawDate = typeof d.dateIso === "string" ? d.dateIso : "";
               var fullBody = typeof d.body === "string" ? d.body : "";
               var catInfo = normalizePostCategory(d.category, d.categoryLabel);
+              var imgs = extractPostImages(d);
               loaded.push({
                 id: doc.id,
                 fromDb: true,
@@ -3615,7 +4015,8 @@
                 featured: !!d.featured,
                 excerpt: d.excerpt || (fullBody.length > 180 ? fullBody.slice(0, 177) + "…" : fullBody),
                 body: fullBody,
-                imageData: typeof d.imageData === "string" ? d.imageData : ""
+                images: imgs,
+                imageData: imgs[0] || ""
               });
             });
             loaded.sort(function (a, b) {
@@ -4002,7 +4403,7 @@
       });
 
       // ============================================================
-      // FOTO-BEITRAG HOCHLADEN (HTML5-Canvas max. 1000px / ~300 KB JPEG)
+      // FOTO-BEITRAG HOCHLADEN (Mehrfach-Auswahl 1–6 Fotos, max. 900px, JPEG 0.72, ca. 120–150 KB)
       // ============================================================
       var postFormPanel = document.getElementById("post-form-panel");
       var postFormHeading = document.getElementById("post-form-heading");
@@ -4014,12 +4415,70 @@
       var postPhotoInput = document.getElementById("post-photo");
       var postPhotoInfo = document.getElementById("post-photo-info");
       var postPhotoPreview = document.getElementById("post-photo-preview");
-      var postPhotoImg = document.getElementById("post-photo-img");
       var postFormMsg = document.getElementById("post-form-msg");
       var postSubmitBtn = document.getElementById("post-submit-btn");
-      var compressedImageData = "";
+      var selectedPostImages = [];
       var editingPostId = null;
       var editingPostFeatured = false;
+      var DEFAULT_PHOTO_HINT = "Bis zu 6 Fotos · Jedes Bild wird automatisch komprimiert (max. 900 px, JPEG Qualität 0.72, ca. 120–150 KB).";
+
+      function estimateDataUrlBytes(dataUrl) {
+        if (typeof dataUrl !== "string" || !dataUrl.length) return 0;
+        var commaIdx = dataUrl.indexOf(",");
+        var base64Len = commaIdx !== -1 ? (dataUrl.length - commaIdx - 1) : dataUrl.length;
+        return Math.max(0, Math.round(base64Len * 0.75));
+      }
+
+      function updatePhotoInfoSummary(extraNote) {
+        if (!postPhotoInfo) return;
+        if (!selectedPostImages.length) {
+          postPhotoInfo.textContent = extraNote || DEFAULT_PHOTO_HINT;
+          return;
+        }
+        var totalBytes = 0;
+        selectedPostImages.forEach(function (src) {
+          if (src.indexOf("data:image/") === 0) totalBytes += estimateDataUrlBytes(src);
+        });
+        var summary = selectedPostImages.length + " von " + MAX_POST_IMAGES + " Fotos gewählt";
+        if (totalBytes > 0) summary += " · ca. " + Math.round(totalBytes / 1024) + " KB gesamt";
+        if (extraNote) summary += " · " + extraNote;
+        postPhotoInfo.textContent = summary;
+      }
+
+      function renderPostPhotoPreviews(extraNote) {
+        if (!postPhotoPreview) return;
+        postPhotoPreview.innerHTML = "";
+        if (!selectedPostImages.length) {
+          postPhotoPreview.style.display = "none";
+          updatePhotoInfoSummary(extraNote);
+          return;
+        }
+        postPhotoPreview.style.display = "grid";
+        selectedPostImages.forEach(function (src, idx) {
+          var itemWrap = document.createElement("div");
+          itemWrap.className = "editor-thumb-item";
+
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = "Vorschau Foto " + (idx + 1);
+
+          var remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "editor-thumb-remove";
+          remBtn.setAttribute("aria-label", "Foto " + (idx + 1) + " entfernen");
+          remBtn.title = "Foto entfernen";
+          remBtn.textContent = "✕";
+          remBtn.addEventListener("click", function () {
+            selectedPostImages.splice(idx, 1);
+            renderPostPhotoPreviews("");
+          });
+
+          itemWrap.appendChild(img);
+          itemWrap.appendChild(remBtn);
+          postPhotoPreview.appendChild(itemWrap);
+        });
+        updatePhotoInfoSummary(extraNote);
+      }
 
       function resetPostFormState() {
         editingPostId = null;
@@ -4027,11 +4486,9 @@
         postForm.reset();
         if (postCategorySelect) postCategorySelect.value = "aktuelles";
         if (postDateInput) postDateInput.value = getTodayIsoLocal();
-        compressedImageData = "";
+        selectedPostImages = [];
         postPhotoInput.value = "";
-        postPhotoPreview.style.display = "none";
-        postPhotoImg.removeAttribute("src");
-        postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+        renderPostPhotoPreviews("");
         if (postFormHeading) postFormHeading.textContent = "📸 + Neuer Beitrag mit Foto";
         postSubmitBtn.disabled = false;
         postSubmitBtn.textContent = "Beitrag veröffentlichen";
@@ -4056,17 +4513,8 @@
         postBodyInput.value = item.body || item.excerpt || "";
         postPhotoInput.value = "";
 
-        if (isSafeImageSrc(item.imageData)) {
-          compressedImageData = item.imageData;
-          postPhotoImg.src = item.imageData;
-          postPhotoPreview.style.display = "flex";
-          postPhotoInfo.textContent = "Vorhandenes Foto bleibt erhalten, sofern Sie kein neues Foto auswählen.";
-        } else {
-          compressedImageData = "";
-          postPhotoPreview.style.display = "none";
-          postPhotoImg.removeAttribute("src");
-          postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
-        }
+        selectedPostImages = extractPostImages(item);
+        renderPostPhotoPreviews(selectedPostImages.length ? "Mit ✕ entfernen oder weitere hinzufügen." : "");
 
         if (postFormHeading) postFormHeading.textContent = "✏️ Beitrag bearbeiten";
         postSubmitBtn.disabled = false;
@@ -4096,8 +4544,9 @@
             var img = new Image();
             img.onerror = function () { reject(new Error("Ungültiges Bildformat.")); };
             img.onload = function () {
-              var maxW = 1000;
-              var scale = img.width > maxW ? (maxW / img.width) : 1;
+              var maxSide = 900;
+              var largest = Math.max(img.width, img.height);
+              var scale = largest > maxSide ? (maxSide / largest) : 1;
               var w = Math.max(1, Math.round(img.width * scale));
               var h = Math.max(1, Math.round(img.height * scale));
               var canvas = document.createElement("canvas");
@@ -4108,25 +4557,29 @@
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
 
-              var targetBytes = 300 * 1024;
-              var qualities = [0.84, 0.74, 0.64, 0.54, 0.44, 0.36];
+              var targetBytes = 150 * 1024;
+              var qualities = [0.72, 0.62, 0.52, 0.42, 0.34];
               var result = "";
               for (var i = 0; i < qualities.length; i++) {
                 result = canvas.toDataURL("image/jpeg", qualities[i]);
-                var approxBytes = Math.round((result.length - 23) * 0.75);
-                if (approxBytes <= targetBytes) break;
+                if (estimateDataUrlBytes(result) <= targetBytes) break;
               }
-              if (Math.round((result.length - 23) * 0.75) > 360 * 1024 && w > 760) {
-                var r2 = 760 / w;
-                canvas.width = Math.round(w * r2);
-                canvas.height = Math.round(h * r2);
+              if (estimateDataUrlBytes(result) > 155 * 1024 && Math.max(w, h) > 720) {
+                var r2 = 720 / Math.max(w, h);
+                canvas.width = Math.max(1, Math.round(w * r2));
+                canvas.height = Math.max(1, Math.round(h * r2));
                 ctx = canvas.getContext("2d");
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                result = canvas.toDataURL("image/jpeg", 0.58);
+                result = canvas.toDataURL("image/jpeg", 0.55);
               }
-              resolve({ dataUrl: result, bytes: Math.round((result.length - 23) * 0.75), width: canvas.width, height: canvas.height });
+              resolve({
+                dataUrl: result,
+                bytes: estimateDataUrlBytes(result),
+                width: canvas.width,
+                height: canvas.height
+              });
             };
             img.src = ev.target.result;
           };
@@ -4135,28 +4588,44 @@
       }
 
       postPhotoInput.addEventListener("change", function () {
-        var file = postPhotoInput.files && postPhotoInput.files[0];
-        if (!file) return;
-        postPhotoInfo.textContent = "Foto wird komprimiert …";
-        compressImageFile(file)
-          .then(function (res) {
-            compressedImageData = res.dataUrl;
-            postPhotoImg.src = res.dataUrl;
-            postPhotoPreview.style.display = "flex";
-            postPhotoInfo.textContent = "Optimiert: " + res.width + "×" + res.height + " px · ca. " + Math.round(res.bytes / 1024) + " KB JPEG";
-          })
-          .catch(function (err) {
-            compressedImageData = "";
-            postPhotoPreview.style.display = "none";
-            postPhotoInfo.textContent = err.message || "Fehler beim Bild-Upload.";
-          });
-      });
-
-      document.getElementById("post-photo-clear").addEventListener("click", function () {
-        compressedImageData = "";
+        var files = Array.prototype.slice.call(postPhotoInput.files || []);
         postPhotoInput.value = "";
-        postPhotoPreview.style.display = "none";
-        postPhotoInfo.textContent = "Wird automatisch auf max. 1000 px Breite (~300 KB JPEG) komprimiert.";
+        if (!files.length) return;
+
+        var remaining = MAX_POST_IMAGES - selectedPostImages.length;
+        if (remaining <= 0) {
+          updatePhotoInfoSummary("Maximal 6 Fotos pro Beitrag erreicht.");
+          return;
+        }
+        var note = "";
+        if (files.length > remaining) {
+          files = files.slice(0, remaining);
+          note = "Max. 6 Fotos – überzählige Bilder übersprungen.";
+        }
+
+        var errorCount = 0;
+        var chain = Promise.resolve();
+        files.forEach(function (file, i) {
+          chain = chain.then(function () {
+            postPhotoInfo.textContent = "Komprimiere Foto " + (i + 1) + " von " + files.length + " …";
+            return compressImageFile(file)
+              .then(function (res) {
+                selectedPostImages.push(res.dataUrl);
+              })
+              .catch(function () {
+                errorCount++;
+              });
+          });
+        });
+
+        chain.then(function () {
+          var finalNote = note;
+          if (errorCount > 0) {
+            var errMsg = errorCount + " Bild(er) konnten nicht gelesen werden.";
+            finalNote = finalNote ? (finalNote + " " + errMsg) : errMsg;
+          }
+          renderPostPhotoPreviews(finalNote);
+        });
       });
 
       postForm.addEventListener("submit", function (e) {
@@ -4174,6 +4643,7 @@
         var targetId = editingPostId;
         var keepFeatured = isEditing ? !!editingPostFeatured : false;
         var defaultBtnText = isEditing ? "Änderungen speichern" : "Beitrag veröffentlichen";
+        var finalImages = selectedPostImages.slice(0, MAX_POST_IMAGES);
 
         postSubmitBtn.disabled = true;
         postSubmitBtn.textContent = "Speichere …";
@@ -4188,7 +4658,8 @@
           body: body,
           excerpt: body.length > 180 ? body.slice(0, 177) + "…" : body,
           featured: keepFeatured,
-          imageData: compressedImageData || "",
+          images: finalImages,
+          imageData: finalImages[0] || "",
           updatedAt: Date.now()
         };
 
@@ -4226,6 +4697,7 @@
               featured: payload.featured,
               excerpt: payload.excerpt,
               body: payload.body,
+              images: payload.images.slice(),
               imageData: payload.imageData
             };
             var foundIdx = -1;
