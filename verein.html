@@ -2046,6 +2046,20 @@
       font-weight: 700;
     }
 
+    .editor-bar-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .editor-bar-stats {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
     .editor-bar-actions {
       display: flex;
       flex-wrap: wrap;
@@ -2579,7 +2593,10 @@
   <!-- REDAKTIONS-LEISTE (nur nach Login sichtbar) -->
   <div class="editor-bar editor-only" id="editor-bar" role="region" aria-label="Redaktions-Modus">
     <div class="container editor-bar-inner">
-      <span>✏️ Redaktions-Modus aktiv</span>
+      <div class="editor-bar-status">
+        <span>✏️ Redaktions-Modus aktiv</span>
+        <span class="editor-bar-stats" id="editor-bar-stats">· 👁️ <span id="stat-views">–</span> Aufrufe · 📲 <span id="stat-shares">–</span>× geteilt</span>
+      </div>
       <div class="editor-bar-actions">
         <button type="button" class="editor-bar-btn" id="bar-new-post-btn">+ Beitrag mit Foto</button>
         <button type="button" class="editor-bar-btn" id="bar-schedule-btn">Öffnungstage</button>
@@ -3310,7 +3327,7 @@
           <div class="member-roles-grid">
             <div class="member-role-item">
               <h3 data-i18n="memberRole1Title">🎯 Aktive Schützen &amp; Sportschützen</h3>
-              <p data-i18n="memberRole1Desc">Sportliches Luftgewehr-, Luftpistole- und Kleinkaliberschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.</p>
+              <p data-i18n="memberRole1Desc">Sportliches Luftgewehr- und Luftpistoleschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.</p>
             </div>
             <div class="member-role-item">
               <h3 data-i18n="memberRole2Title">🌱 Jungschützen &amp; Einsteiger</h3>
@@ -3659,7 +3676,7 @@
           joinDesc: "Ob als aktiver Sportschütze, in der Traditionsschützenkompanie, als Marketenderin in Montafoner Tracht oder als förderndes Mitglied – wir freuen uns über jede Verstärkung und interessierte Jungschützen.",
           joinBtn: "🤝 Mitglied / Marketenderin werden",
           memberRole1Title: "🎯 Aktive Schützen & Sportschützen",
-          memberRole1Desc: "Sportliches Luftgewehr-, Luftpistole- und Kleinkaliberschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.",
+          memberRole1Desc: "Sportliches Luftgewehr- und Luftpistoleschießen sowie gemütliche Vereinsabende im Schützenhaus Partenen.",
           memberRole2Title: "🌱 Jungschützen & Einsteiger",
           memberRole2Desc: "Unverbindlich schnuppern, Leihgewehre testen und unter ruhiger Anleitung den Schießsport kennenlernen.",
           memberRole3Title: "🎖️ Marketenderinnen & Tradition",
@@ -3801,7 +3818,7 @@
           joinDesc: "Whether as an active sport shooter, in the traditional rifle company, as a Marketenderin in Montafon traditional dress, or as a supporting member – we warmly welcome newcomers and junior shooters.",
           joinBtn: "🤝 Become a Member / Marketenderin",
           memberRole1Title: "🎯 Active & Sport Shooters",
-          memberRole1Desc: "Competitive air rifle, air pistol, and small-bore shooting plus convivial club evenings at Clubhouse Partenen.",
+          memberRole1Desc: "Sport air rifle and air pistol shooting as well as convivial club evenings at the Partenen clubhouse.",
           memberRole2Title: "🌱 Junior Shooters & Beginners",
           memberRole2Desc: "Drop by for a trial evening, test our loaner rifles, and learn sport shooting with calm guidance.",
           memberRole3Title: "🎖️ Marketenderinnen & Tradition",
@@ -3931,6 +3948,71 @@
           db = null;
           auth = null;
         }
+      }
+
+      // ANONYME BESUCHER- & TEILEN-STATISTIK (public_stats/counter, nur im Redaktions-Modus sichtbar)
+      var statsCountChecked = false;
+      var statsUnsubscribe = null;
+      var statViewsEl = document.getElementById("stat-views");
+      var statSharesEl = document.getElementById("stat-shares");
+
+      function formatStatNum(val) {
+        var n = Number(val);
+        if (!isFinite(n) || n < 0) n = 0;
+        try {
+          return Math.floor(n).toLocaleString("de-AT");
+        } catch (err) {
+          return String(Math.floor(n));
+        }
+      }
+
+      function recordPublicView() {
+        if (!db || typeof firebase === "undefined" || !firebase.firestore || !firebase.firestore.FieldValue) return;
+        try {
+          if (sessionStorage.getItem("sv_counted")) return;
+          sessionStorage.setItem("sv_counted", "1");
+        } catch (err) {
+          return;
+        }
+        try {
+          db.collection("public_stats").doc("counter").set(
+            { views: firebase.firestore.FieldValue.increment(1) },
+            { merge: true }
+          ).catch(function () {});
+        } catch (err) {}
+      }
+
+      function recordPublicShare() {
+        if (!db || typeof firebase === "undefined" || !firebase.firestore || !firebase.firestore.FieldValue) return;
+        try {
+          db.collection("public_stats").doc("counter").set(
+            { shares: firebase.firestore.FieldValue.increment(1) },
+            { merge: true }
+          ).catch(function () {});
+        } catch (err) {}
+      }
+
+      function startPublicStatsListener() {
+        if (!db || statsUnsubscribe) return;
+        try {
+          statsUnsubscribe = db.collection("public_stats").doc("counter").onSnapshot(
+            function (snap) {
+              var data = snap && snap.exists ? (snap.data() || {}) : {};
+              if (statViewsEl) statViewsEl.textContent = formatStatNum(data.views);
+              if (statSharesEl) statSharesEl.textContent = formatStatNum(data.shares);
+            },
+            function () {}
+          );
+        } catch (err) {}
+      }
+
+      function stopPublicStatsListener() {
+        if (statsUnsubscribe) {
+          try { statsUnsubscribe(); } catch (err) {}
+          statsUnsubscribe = null;
+        }
+        if (statViewsEl) statViewsEl.textContent = "–";
+        if (statSharesEl) statSharesEl.textContent = "–";
       }
 
       var yearEl = document.getElementById("year");
@@ -4235,6 +4317,7 @@
       var shareBtn = document.getElementById("share-btn");
       if (shareBtn) {
         shareBtn.addEventListener("click", function () {
+          recordPublicShare();
           var shareData = {
             title: CLUB,
             text: t(
@@ -5933,6 +6016,17 @@
         auth.onAuthStateChanged(function (user) {
           isAdmin = !!user;
           document.body.classList.toggle("editor-active", isAdmin);
+          if (!statsCountChecked) {
+            statsCountChecked = true;
+            if (!isAdmin) {
+              recordPublicView();
+            }
+          }
+          if (isAdmin) {
+            startPublicStatsListener();
+          } else {
+            stopPublicStatsListener();
+          }
           if (isAdmin && postsLoadedFromDb && !postsMetaSeeded) {
             ensureStartersSeeded(null);
           }
@@ -5943,6 +6037,8 @@
           refreshNewsView();
           syncEventsView();
         });
+      } else {
+        recordPublicView();
       }
 
       // Trigger 1: Geheimer URL-Parameter ?admin=1
